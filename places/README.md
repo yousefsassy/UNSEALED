@@ -22,3 +22,5 @@ Copy `places/` to a second drive or cloud folder now and then; it's not in git.
 |---|---|---|---|---|
 | UNSEALED_M0_BEFORE.rbxl | M0 | none (pre-repo) | 2026-12-07 | Original empty baseplate, before any Rojo sync (88,265 B) |
 | UNSEALED_M0_AFTER.rbxl | M0 | initial commit (pending approval) | 2026-12-07 | After the Rojo sync and verification, taken with Rojo disconnected (92,255 B) |
+| UNSEALED_M1_BEFORE.rbxl | M1 | 5c27cfa | 2026-12-07 | Before any M1 change; taken by the owner, Rojo connected (92,255 B, valid header) |
+| UNSEALED_M1_AFTER.rbxl | M1 | M1 commit | 2026-12-07 | After M1, taken by the owner (113,605 B, valid header): M1 scripts + `Workspace.M1TestArea`. Taken with Rojo connected, so it may contain `ServerStorage.__Rojo_SessionLock`; delete it if present after restoring. |

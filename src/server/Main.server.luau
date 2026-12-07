@@ -5,4 +5,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Boot = require(ReplicatedStorage.Shared.Boot)
 
-Boot("Server", {})
+Boot("Server", {
+	script.Parent.Services.CharacterService,
+	script.Parent.Services.NoiseService,
+	script.Parent.Services.InteractionService,
+})

@@ -18,7 +18,7 @@ Inventory taken 2026-12-07:
 | Data | `fwjelaa:fwjelaa-datastore-safety` | DataService milestone |
 | Tests / debug | `rbx-unit-test`, `rbx-debug`, `fwjelaa:fwjelaa-debugging` | Spec runs, breakpoints, races and desync |
 | Performance | `rbx-perf-profiling`, `rbx-scene-analysis`, `fwjelaa:fwjelaa-performance-audit` | M2, M7, every sector pass |
-| Network / device | `rbx-network-simulator`, `rbx-device-simulator-lua` | Co-op latency (M6), mobile UI (M1, M7) |
+| Network / device | `rbx-network-simulator`, `rbx-device-simulator-lua` | Co-op latency (M6); mobile UI deferred to the MVP (used once in M1) |
 | Environment | `fwjelaa:fwjelaa-worldbuilding` (plan and critique), `fwjelaa:make-map` (method, walk test, budget), `fwjelaa:fwjelaa-assets`, `fwjelaa:fwjelaa-asset-import`, `rbx-import-asset` | Graybox, room templates, props |
 | Models | `fwjelaa:make-model`, `fwjelaa:fwjelaa-blender-modeling`, Blender MCP | Vault door, Listener, artifacts (after the graybox) |
 | Animation | `fwjelaa:make-anim`, `animate-roblox-characters`, `universal-r15-animation-director`, `animation` | Listener locomotion, first-person actions |
@@ -51,7 +51,7 @@ Inventory taken 2026-12-07:
 | M4 | `fwjelaa-system-builder`, `rbx-unit-test`, `cinematic-scene-direction`, `fwjelaa-vfx`; `fwjelaa-systems` (Odds) for the candidate review |
 | M5 | `fwjelaa-system-builder`, `fwjelaa-sfx`, `rbx-debug`; `make-anim` if a rig is ready |
 | M6 | `fwjelaa-system-builder`, `rbx-network-simulator`, `fwjelaa-anti-exploit-review` / `/fwjelaa:audit` |
-| M7 | `rbx-perf-profiling`, `fwjelaa-performance-audit`, `rbx-device-simulator-lua`, `scope-auditor` / `red-team` / council |
+| M7 | `rbx-perf-profiling`, `fwjelaa-performance-audit`, `scope-auditor` / `red-team` / council (`rbx-device-simulator-lua` moves to the MVP) |
 
 ## Third-party module policy (fwjelaa-systems and others)
 Modules are **candidates, not approved dependencies**. Nothing is vendored in M0. Before adopting one:

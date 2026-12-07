@@ -2,17 +2,19 @@
 
 Each milestone is done in one fresh session. Status values: Not started / In progress / Done / Blocked.
 
+**Platform priority (owner, 2026-12-07):** the vertical slice (M0–M7) targets desktop. Mobile testing and optimization move to the MVP and do not block M1–M7. Existing mobile controls are kept. Multiplayer, security and desktop performance testing stay mandatory.
+
 | # | Milestone | Scope | Status |
 |---|---|---|---|
 | M0 | Foundation | Toolchain, Rojo sync, docs, bootstraps, first-person camera, place checkpoints | **Done** on 2026-12-07: all 13 criteria passed (DEVLOG). The initial commit waits for the owner's approval. |
-| M1 | Player and interaction | Crouch/walk/sprint noise tiers (no stamina), replicated flashlight, validated remote pattern, ProximityPrompt→UI pattern, graybox test room | Not started |
+| M1 | Player and interaction | Crouch/walk/sprint noise tiers (no stamina), replicated flashlight, validated remote pattern, ProximityPrompt→UI pattern, graybox test room | **Done** on 2026-12-07: all blocking criteria passed, 2-player check passed (owner), mobile sprint toggle Deferred to MVP (DEVLOG). |
 | M2 | Graybox facility | About 5 handcrafted rooms (corridor, power room, vault chamber, freight elevator) and the lighting/atmosphere baseline from VISUAL_DIRECTION | Not started |
 | M3 | Electrical restoration task | Server-validated wire-routing puzzle and breaker; authorizes the vault | Not started |
 | M4 | Vault and artifact roll | Vault state machine, cinematic opening, loot roll and specs, reveal, pickup | Not started |
 | M5 | The Listener | NoiseService, Listener states (Dormant, Listening, Investigating, Hunting, Lost), warning cues, counterplay | Not started |
 | M6 | Extraction and round loop | Freight-elevator extraction, results screen, spectate-on-death, round reset. **Vertical slice complete.** | Not started |
-| M7 | Slice polish and review | Audio/lighting pass, mobile performance, solo and 2-player playtests, go/no-go | Not started |
-| M8+ | MVP track | Generator, instability, 2 more tasks, 2 more entities, 6 artifacts, 3 vault types, Director v1, downed/rescue, Remote Operator, DataService, HQ and teleport, intro | Not started |
+| M7 | Slice polish and review | Audio/lighting pass, desktop performance, solo and 2-player playtests, go/no-go | Not started |
+| M8+ | MVP track | Mobile testing and optimization (deferred from the slice), generator, instability, 2 more tasks, 2 more entities, 6 artifacts, 3 vault types, Director v1, downed/rescue, Remote Operator, DataService, HQ and teleport, intro | Not started |
 
 ## Acceptance criteria
 
@@ -37,7 +39,7 @@ Each milestone is done in one fresh session. Status values: Not started / In pro
 - Teammates can see each player's flashlight.
 - A prompt opens a UI.
 - The server rejects requests that are out of range or spammed. This is shown with a client-side exploit attempt through `execute_luau` on the Client.
-- The UI holds up in the mobile device simulator.
+- ~~The UI holds up in the mobile device simulator.~~ Deferred to the MVP (platform priority). Layout was checked in M1 anyway; the touch sprint toggle is untested.
 
 ### M2
 - Every room can be walked from spawn to the vault and the elevator (`character_navigation`).

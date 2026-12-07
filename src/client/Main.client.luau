@@ -5,4 +5,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Boot = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Boot"))
 
-Boot("Client", {})
+Boot("Client", {
+	script.Parent:WaitForChild("Controllers"):WaitForChild("CharacterController"),
+	script.Parent:WaitForChild("Controllers"):WaitForChild("FlashlightController"),
+	script.Parent:WaitForChild("Controllers"):WaitForChild("InteractionController"),
+})

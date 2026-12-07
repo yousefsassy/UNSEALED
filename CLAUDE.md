@@ -20,6 +20,10 @@ The owner sets the creative direction. Implement that vision and don't change it
 7. Rewards are earned only. Never offer paid rolls, rerolls or luck.
 8. Explain important architectural decisions in `docs/ARCHITECTURE.md`.
 
+## Platform priority
+- Vertical slice (M0–M7) targets **desktop**. Mobile testing and optimization are deferred to the MVP and never block M1–M7 acceptance.
+- Keep existing mobile controls working. Multiplayer, security and desktop performance testing stay mandatory.
+
 ## Ownership boundaries
 - **Git and Rojo own the code:** `src/`, `tests/`, configs and docs. **Never edit Rojo-managed scripts through Studio MCP.** Edit the files.
 - **The place owns everything else:** `Workspace` geometry, `Lighting`, `ServerStorage.RoomTemplates`, entity models, sounds and assets. Build these through Studio MCP or by hand. Protect them with `.rbxl` checkpoints (`places/README.md`).
