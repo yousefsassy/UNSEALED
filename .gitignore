@@ -1,0 +1,13 @@
+# Place checkpoints are binary and large; they live in places/ (see places/README.md), not in git.
+places/*.rbxl
+places/*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+
+# Generated
+sourcemap.json
+roblox.yml
+
+# OS
+desktop.ini
+Thumbs.db

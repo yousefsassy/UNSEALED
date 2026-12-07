@@ -1,0 +1,8 @@
+--!strict
+-- Client bootstrap: StarterPlayer.StarterPlayerScripts.Client.Main
+-- Add each controller ModuleScript (src/client/Controllers/<Name>.luau) to the list in dependency order.
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Boot = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Boot"))
+
+Boot("Client", {})
