@@ -4,16 +4,18 @@ Each milestone is done in one fresh session. Status values: Not started / In pro
 
 **Platform priority (owner, 2026-12-07):** the vertical slice (M0–M7) targets desktop. Mobile testing and optimization move to the MVP and do not block M1–M7. Existing mobile controls are kept. Multiplayer, security and desktop performance testing stay mandatory.
 
+**Multiplayer testing (owner, 2026-12-07):** during slice development the default multiplayer check is a 2-player local Studio test with reduced graphics quality, while CPU, RAM and GPU memory are monitored. A full 4-player test is still required before the vertical slice is release-ready; it runs only in a stable test environment and with the owner's explicit approval. Expeditions stay 1–4 players: this changes how we test, not what we build.
+
 | # | Milestone | Scope | Status |
 |---|---|---|---|
 | M0 | Foundation | Toolchain, Rojo sync, docs, bootstraps, first-person camera, place checkpoints | **Done** on 2026-12-07: all 13 criteria passed (DEVLOG). The initial commit waits for the owner's approval. |
 | M1 | Player and interaction | Crouch/walk/sprint noise tiers (no stamina), replicated flashlight, validated remote pattern, ProximityPrompt→UI pattern, graybox test room | **Done** on 2026-12-07: all blocking criteria passed, 2-player check passed (owner), mobile sprint toggle Deferred to MVP (DEVLOG). |
-| M2 | Graybox facility | About 5 handcrafted rooms (corridor, power room, vault chamber, freight elevator) and the lighting/atmosphere baseline from VISUAL_DIRECTION | Not started |
+| M2 | Graybox facility | About 5 handcrafted rooms (corridor, power room, vault chamber, freight elevator) and the lighting/atmosphere baseline from VISUAL_DIRECTION | **Done** on 2026-12-07: built and verified; west-door jamb snag fixed; 2-player regression passed; canonical checkpoint `UNSEALED_M2_AFTER_FIXED.rbxl`. 4-player test **Deferred to M7** (hardware limitations). Owner's visual review **pending** (DEVLOG). |
 | M3 | Electrical restoration task | Server-validated wire-routing puzzle and breaker; authorizes the vault | Not started |
 | M4 | Vault and artifact roll | Vault state machine, cinematic opening, loot roll and specs, reveal, pickup | Not started |
 | M5 | The Listener | NoiseService, Listener states (Dormant, Listening, Investigating, Hunting, Lost), warning cues, counterplay | Not started |
 | M6 | Extraction and round loop | Freight-elevator extraction, results screen, spectate-on-death, round reset. **Vertical slice complete.** | Not started |
-| M7 | Slice polish and review | Audio/lighting pass, desktop performance, solo and 2-player playtests, go/no-go | Not started |
+| M7 | Slice polish and review | Audio/lighting pass, desktop performance, solo and 2-player playtests, full 4-player test (stable test environment; includes the deferred M2 check), go/no-go | Not started |
 | M8+ | MVP track | Mobile testing and optimization (deferred from the slice), generator, instability, 2 more tasks, 2 more entities, 6 artifacts, 3 vault types, Director v1, downed/rescue, Remote Operator, DataService, HQ and teleport, intro | Not started |
 
 ## Acceptance criteria

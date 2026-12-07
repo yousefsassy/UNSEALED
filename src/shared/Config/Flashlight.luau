@@ -1,17 +1,18 @@
 --!strict
--- Flashlight tuning (pure data). One SpotLight per lit character, none cast shadows:
--- with voxel-based local-light shadows (ShadowMap/Voxel lighting) a light at the player's own head is self-occluded
--- and lights nothing (seen in the M1 playtest). Revisit LocalShadows with the M2 lighting baseline.
+-- Flashlight tuning (pure data). One SpotLight per lit character.
+-- M2 (LightingStyle Realistic): brightness 5 blew far walls out to white; 1.8 / 45 / 50 keeps a soft, visible cone.
+-- The own light casts shadows: under Realistic it is not self-occluded (M1's problem was the Soft/voxel path),
+-- props throw real shadows, and the measured cost was within noise (60 fps capped, worst frame 56.0 vs 55.3).
 return {
-	Brightness = 5,
+	Brightness = 1.8,
 	Range = 45,
-	Angle = 55,
+	Angle = 50,
 	Color = Color3.fromRGB(255, 238, 214),
 
 	-- Own light: offset from the camera (slightly low and right, as if held), ahead of the head.
 	LocalOffset = CFrame.new(0.3, -0.3, -1),
-	LocalShadows = false,
-	-- Teammates' lights: offset from their Head, tilted a little down; no shadows (cost).
+	LocalShadows = true,
+	-- Teammates' lights: offset from their Head, tilted a little down; no shadows (cost grows with each teammate).
 	RemoteOffset = CFrame.new(0, 0, -0.7) * CFrame.Angles(math.rad(-8), 0, 0),
 	RemoteShadows = false,
 

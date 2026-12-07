@@ -22,17 +22,23 @@ This document replaces re-analysing `references/`. The images there are **inspir
 | Vault haze | `#C2401E` | Vault-door interior and opening sequence |
 | Forbidden white | `#F2F4FF` | Sector X and Forbidden tier only |
 
-## 3. Roblox lighting baseline (starting values; tune in M2)
+## 3. Roblox lighting baseline (M2 final values, tuned with first-person screenshots)
 - **Lighting**
-  - `Technology = Future`
-  - `Ambient` and `OutdoorAmbient` near black (`#0A0C0F`)
-  - `Brightness ≈ 0` underground, `ClockTime = 0`
-  - Remove `SunRays` underground
-- **Atmosphere:** `Density ≈ 0.35`, low `Haze`, `Color`/`Decay` cool grey-blue
-- **ColorCorrection:** `Saturation ≈ -0.2`, `Contrast ≈ 0.1`, slight cool tint
-- **Bloom:** low intensity, so only practical lights glow
-- **DepthOfField:** off or subtle, mainly for cinematics
-- **Lights:** PointLight and SpotLight practicals. Allow only 1–2 shadow-casting lights per room, because of mobile cost.
+  - `LightingStyle = Realistic`, `PrioritizeLightingQuality = true`. (`Technology` is deprecated and not scriptable;
+    `LightingStyle` replaces it. Realistic is needed for shadowed local lights and a non-occluded flashlight.)
+  - `Ambient` and `OutdoorAmbient` `(76,82,94)`, `ExposureCompensation = 0.35`. The first idea, near-black `#0A0C0F`,
+    rendered dark concrete as pure black under Realistic; this value keeps unlit walls readable but oppressive.
+  - `Brightness = 0`, `ClockTime = 0`, `EnvironmentDiffuseScale = 0.2`, `EnvironmentSpecularScale = 0.3`
+  - `SunRays.Enabled = false` (kept, not deleted). Sky untouched (never seen underground).
+- **Atmosphere:** `Density 0.35`, `Offset 0`, `Haze 0.5`, `Glare 0`, `Color (34,40,48)`, `Decay (18,22,28)`
+- **ColorCorrection** `Grade`: `Saturation -0.2`, `Contrast 0.1`, `TintColor (232,240,255)`
+- **Bloom:** `Intensity 0.6`, `Size 20`, `Threshold 1.4`, so only Neon lenses and practicals glow
+- **DepthOfField:** off (kept for cinematics)
+- **Lights:** PointLight, SpotLight and SurfaceLight practicals in fixture models (dark Housing + Lens: Neon when lit,
+  Glass when dead). 1–2 shadow-casting lights per room. Amber lens `(190,118,44)`. Range clamps at 120, SpotLight
+  Angle at 180.
+- **Wayfinding by light:** cyan = circulation, amber = task, red = vault and containment.
+- **Flashlight:** Brightness 1.8, Range 45, Angle 50, own light shadowed (see ARCHITECTURE §3).
 - **Materials:** Concrete, Slate, DiamondPlate, CorrodedMetal, Metal and Glass. MaterialVariants for custom PBR come later.
 
 ## 4. Space recipes

@@ -12,6 +12,169 @@ Entry template:
 
 ---
 
+## 2026-12-07: M2 Graybox facility (Done; 4-player test Deferred to M7; owner visual review pending)
+
+**Done**
+- Preflight: HEAD `3d55061`, clean tree, placeId 123215732655467, Rojo connected. The owner saved `places/UNSEALED_M2_BEFORE.rbxl` (113,605 B, valid header) before the first Studio change.
+- Built `Workspace.Facility`: 6 room models (FreightElevator, MainCorridor + junction, PowerRoom, ServiceTunnel, SecurityAntechamber, VaultChamber + sealed cell) and the marker set. Layout, dimensions and hierarchy follow the approved plan (floor top Y −100; hierarchy in ARCHITECTURE §7).
+- Loop junction → power room → service tunnel → antechamber kept; power room and antechamber each have two exits.
+- Vault chamber cover: CoolantTank (−12,−172), crate stack near (12,−162), MachineLow (−6,−186), Generator (13,−188), plus 5 ribs with pilasters. Lanes ≥ 13.25 wide, so no unavoidable pursuit trap.
+- Atmosphere pass: industrial silhouettes (cage, pipes, ribs, pilasters, beams, switchgear, booth, lockers), motivated practicals (22 lights, 6 shadowed), light-coded wayfinding (cyan circulation, amber task, red vault), stencilled junction arrows, freight-lift sign, hero vault door (Ø16 disc, hub, spokes, pistons, clamps, key light).
+- Lighting baseline (Studio-owned): `LightingStyle = Realistic`; final values in VISUAL_DIRECTION §3.
+- `SpawnLocation` moved to `Facility.Markers.PlayerSpawn` (decal removed). M1 Terminal moved to `SecurityAntechamber.Props.SecurityTerminal` ("SECURITY TERMINAL S-01"). The rest of `M1TestArea` deleted (kept in the BEFORE checkpoint).
+- Flashlight recalibrated (config only): Brightness 5 → 1.8, Angle 55 → 50, Range 45, own-light shadows on.
+
+**Files**
+- `src/shared/Config/Flashlight.luau`: values and comment.
+- `docs/ARCHITECTURE.md` (flashlight shadows, Facility section, measured budgets), `docs/VISUAL_DIRECTION.md` (§3 final values), `docs/ROADMAP.md`, `docs/DEVLOG.md`, `places/README.md`.
+- No new scripts, services, remotes or dependencies.
+
+**Studio changes** (via MCP, not saved to the cloud)
+- Created `Workspace.Facility` (389 parts, 496 instances, 0 MeshParts/decals/textures/particles).
+- Moved and modified SpawnLocation and the M1 Terminal; deleted `Workspace.M1TestArea`. Baseplate untouched.
+- Lighting: properties changed; SunRays disabled; Atmosphere and Bloom retuned; ColorCorrectionEffect `Grade` added. Sky and DepthOfField untouched.
+- **Pre-M2 Lighting (rollback values):** LightingStyle Soft, PrioritizeLightingQuality true, Ambient/OutdoorAmbient (70,70,70), Brightness 3, ColorShift (0,0,0), EnvironmentDiffuse/SpecularScale 1/1, GlobalShadows true, ShadowSoftness 0.2, ClockTime 14.5, Latitude 0, Exposure 0, Fog (192,192,192) 0–100000. SunRays on 0.01/0.1. Atmosphere Density 0.3, Offset 0.25, Color (199,199,199), Decay (106,112,125), Glare 0, Haze 0. Bloom 1/24/2. No ColorCorrection. SpawnLocation at (0,0.5,0) with its Decal. Terminal pivot (59,2,−14.25), yaw 180, DisplayName "TERMINAL T-01".
+- Full rollback: delete `Workspace.Facility`, copy SpawnLocation and M1TestArea back from `UNSEALED_M2_BEFORE.rbxl`, restore the values above. Code: `git checkout -- src/shared/Config/Flashlight.luau`.
+
+**Decisions**
+- `LightingStyle = Realistic` replaces VISUAL_DIRECTION's `Technology = Future` (deprecated, not scriptable; checked with rbx-docs-search). Needed for shadowed local lights.
+- Ambient (76,82,94) + Exposure 0.35, far above the near-black start value: under Realistic the dark concrete went pure black at (10,12,15). Darkness stays oppressive; routes stay readable.
+- Own flashlight casts shadows (not self-occluded under Realistic; cost within noise). Teammates' lights stay shadowless.
+- Per-room Shell/Props/Lights folders (not global Props/Lights folders) so each room can become a RoomTemplate later.
+- Markers that sit in or on geometry carry an `Approach` Attachment on navigable floor; nav tests and future systems path to it.
+- Room sizes and light counts set the per-room budgets in ARCHITECTURE §9.
+- **Multiplayer testing strategy (owner, after the crash):** 2-player local Studio testing with reduced graphics quality is the default multiplayer check during the slice. 3–4 clients only with explicit owner approval. The full 4-player test stays required before the slice is release-ready and is deferred until a stable test environment exists (M7 at the latest). Four-player requirements and the 1–4 expedition size are unchanged. Recorded in CLAUDE.md, ROADMAP and ARCHITECTURE §8.
+
+**Tests**
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 1 | Every intended room reachable | Passed | PathfindingService Success for Player agent (r 2, h 5) and Listener agent (r 2.5, h 9) to every room; VaultCell Success only with the door's collision disabled in the playtest (NoPath when closed, by design) |
+| 2 | Elevator → power room → vault → back | Passed | `character_navigation` walk spawn → power → tunnel → vault → cage; paths both ways, no Jump waypoints (Vault door ↔ Extract 202 studs) |
+| 3 | Four-player movement | Partly Passed; 4-player test **Deferred** due to hardware limitations, not Passed (attempt aborted by a PC crash, see Known issues) | Clear widths after props: landing gate 9.75, corridor 9.75–10.75, doors 9.75, power north door / tunnel / antechamber west door 7.75, checkpoint shutter 8.25, vault arch 11.75, vault lanes ≥ 13.25. The 2-abreast proxy agent (r 3) fails only mid-corridor (navmesh voxel quantization; measured width 9.75). Owner's 4-player test below |
+| 4 | No collision gaps or inaccessible spaces | Passed | Floor-gap ray scan: no gaps. Seam scan: no leaks. Headroom ≥ 10 everywhere. 0 parts below Y −102, 0 unanchored. Openings and props excluded from scans by design |
+| 5 | Listener navigation | Passed (provisional size) | Listener agent Success on the whole loop and Spawn → L1/L2/L3; all markers clear for a 4.6×9×4.6 box |
+| 6 | Atmosphere with visibility | Passed (visual review) | First-person playtest screenshots per room (below) |
+| 7 | Flashlight useful | Passed | Tested 5/45/55 (blown out), 2.5/45/60, 1.4/40/50, 1.8/45/50 (chosen); shadows and self-occlusion tested separately; runtime light reads 1.8/45/50, Shadows true; F toggles on and off |
+| 8 | M1 systems intact | Passed | Boot 3+3 modules; 20/20 specs; noise on facility floors: idle None, walk Moderate, sprint High, crouch Low; SecurityTerminal: E opens panel, E closes it, prompt restored; flashlight toggle |
+| 9 | Desktop performance | Passed | 6 views: 60.0 fps avg (capped), worst frame 53.4–54.4 fps; max 10.7k tris / 132 draw calls (vault). Studio memory ~3,000 MB (includes the editor) |
+| 10 | Scene analysis | Passed | Facility 389 parts / 496 instances / 22 lights (6 shadowed); `GetUnparentedInstancesAsync`: 0 |
+| 11 | Organized and named | Passed | Hierarchy matches ARCHITECTURE §7 |
+| 12 | Real first-person screenshots | Passed | Playtest, character camera: elevator, corridor, junction, power room, tunnel, antechamber, vault, flashlight off/on, terminal panel |
+| 13 | Static checks | Passed | `selene` 0/0/0, `stylua --check` OK, `rojo build` OK |
+| — | AFTER checkpoint | Passed | `places/UNSEALED_M2_AFTER.rbxl` saved by the owner at the PC: 129,444 B, valid `<roblox!` binary header, ends with `</roblox>`. All 1,908 chunks decompressed (zstd) and parsed read-only: 604 instances, 95 classes. Holds `Facility`, all 6 rooms, every marker, `SecurityTerminal` ("SECURITY TERMINAL S-01"), `Grade`; no `M1TestArea`/`DarkRoom`. Part 379 + WedgePart 10 = 389 and SpotLight 4 + PointLight 12 + SurfaceLight 6 = 22 lights, matching the live Facility. BEFORE parsed the same way: 140 instances, `M1TestArea` present, no Facility |
+| — | Rojo sync after the save | Passed | Studio placeId 123215732655467, Edit mode; `ServerStorage.__Rojo_SessionLock` present; `rojo serve` listening on 34872 with connections from Studio; Studio's `Shared.Config.Flashlight` source matches the file (1,035 chars, M2 values) |
+| — | Console | Passed | Only the known `rbxassetid://203785492` warning |
+| — | Mobile | Deferred | MVP (platform priority) |
+
+Per-view measurements (Client, eye height, flashlight on):
+
+| View | Avg fps | Worst fps | Triangles | Draw calls |
+|---|---|---|---|---|
+| Spawn | 60.0 | 54.1 | 4,076 | 31 |
+| Corridor | 60.0 | 54.4 | 5,925 | 92 |
+| Junction | 60.0 | 54.2 | 5,277 | 90 |
+| Power room | 60.0 | 54.2 | 1,774 | 27 |
+| Antechamber | 60.0 | 53.4 | 4,996 | 70 |
+| Vault | 60.0 | 54.1 | 10,674 | 132 |
+
+**Controlled 2-player regression (2026-12-07 23:08–23:19)**
+Setup: the local checkpoint file `UNSEALED_M2_AFTER.rbxl` opened in Studio (PlaceId 0); Test → Server & Clients, 2 players, started with Computer Use. Graphics quality Level01 in Studio and in both clients (`settings().Rendering.QualityLevel`), restored to Automatic afterwards. Nothing saved: the checkpoint's SHA-256 is unchanged (`95064b21…cffd`). Characters were driven with `Humanoid:MoveTo` along PathfindingService paths (agent r 2, h 5), positions sampled on the server.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Spawning | Passed | Both in the cage on the floor (HRP Y −96.9), 5.7 studs apart, velocity 0 |
+| Corridor circulation | Passed | Both walked side by side from the cage to the junction (targets 6 studs apart), no stuck events; closest 1.2 studs (bodies touching), no fall |
+| Doorway clearance | Passed, with one finding | Landing gate, corridor, junction doors, power-room north door, antechamber south door, vault arch: no stuck events. Antechamber west door: see the finding below |
+| Service tunnel | Passed | Players crossed the tunnel in opposite directions at the same time: closest 1.5 studs at (−48, −139), no one stuck or fallen (lowest HRP Y −98.5 during the bump). P2 crossed in 7.9 s; P2 later went power room → tunnel → vault in 13.4 s |
+| Flashlight replication | Passed | P1 on: server attribute true, P1 own light on (1.8, shadows on), P2 sees P1's head light on (no shadows). P1 off: P2 sees it off. P2 on: P1 sees it. Toggled through the `SetFlashlight` remote; the F key itself was not pressed |
+| Return to extraction | Passed | Both walked vault → cage (16.5 s / 19.5 s) and ended inside the `ExtractionPoint` volume |
+| Console | Passed | No project errors. Known `rbxassetid://203785492` warning. Client 2 logged Roblox CoreGui errors (`Invalid value for enum CreatorType` in PlayerList/TopBar), most likely because the local file has no place identity (PlaceId 0); not project code |
+| Resources | Passed | 201 samples: GPU memory 1,130 → 2,481 MB max of 12,288 (≥ 9,633 MB free), RAM ≥ 17 GB free, 4 Studio processes ~7.9 GB, CPU low, GPU ≤ 49 °C. No alerts, no instability |
+
+- **Finding (fixed, see below):** a character walking a path that hugs the tunnel's south wall (z ≈ −138.8) catches on the antechamber west door's jamb corner at (−19, −139) and stays stuck. Through the middle of the doorway it passes freely (18 studs in 2.5 s), and P2 used the same door at least three times without trouble. The doorway is wide enough for players; the risk is for AI agents (Listener, M5) whose PathfindingService waypoints hug walls. Possible fixes: chamfer the jamb, or handle it in M5 with path smoothing or a PathfindingModifier.
+**West-door jamb fix (owner-approved, 2026-12-07 23:20–23:34)**
+- Cause, reproduced in solo Play: on the route power room → antechamber, PathfindingService puts a waypoint at (−18.0, −135.5), on the antechamber face of `WallWest_2` just past its square south end. The character turns into that end face and wedges at (−19.2, −138.5), touching `WallWest_2` and `WallSouthB`. Straight wall-hugging and diagonal walks did not snag.
+- Obstructing instance: `Workspace.Facility.Rooms.SecurityAntechamber.Shell.WallWest_2` (the doorway's north jamb; square corner at (−18, −138)).
+- Change (Studio, one ChangeHistory step each):
+  - `WallWest_2`: size (2,14,16) → (2,14,14), position (−19,−93,−130) → (−19,−93,−129). The jamb end moves from z −138 to z −136.
+  - New `WallWest_2_JambBevel` (WedgePart, same Concrete, colour, anchoring and collision flags as the wall), size (14,2,2) at (−19,−93,−137): a 45° bevel from (−20,−138) to (−18,−136), full wall height. The tunnel wall `WallSouthB` still meets it along x −20, so the enclosure is closed.
+  - A first 1×1 bevel (with a 1-stud fill block) still snagged (3/3) on the remaining flat face; it was replaced by the 2×2 bevel. The fill part was deleted.
+  - Rollback: set `WallWest_2` back to (2,14,16) at (−19,−93,−130) and delete `WallWest_2_JambBevel`.
+- Verification (solo Play; Studio window in the background ran the client at ~7 fps, so walk times are slow but equal on every route):
+
+| Check | Result |
+|---|---|
+| Original route power room → antechamber (the snag) | Passed 3/3 (was Stuck 3/3) |
+| Reverse antechamber → power room | Passed 2/2 |
+| Tunnel ↔ antechamber near-wall routes, vault ↔ power room both ways | Passed |
+| Pushes: hug z −138.8 east and west, diagonal into the bevel both ways, turn the corner, north/south past the bevel | Passed |
+| Player agent (r 2, h 5) and Listener agent (r 2.5, h 9) paths through the west door, 5 routes each, both directions | Success, 0 Jump waypoints |
+| Character walking the Listener agent's waypoints, both directions | Passed |
+| Listener box (4.6×9×4.6) in the doorway | No blockers |
+| Leak sweep (2,160 horizontal rays around the doorway) | 0 escaped, 0 non-facility hits |
+| Floor and headroom grid inside the doorway area | All open cells have floor at Y −100, headroom ≥ 10 |
+| Console | No project errors |
+
+- Facility now 390 parts, 497 instances, 22 lights. Saved as `places/UNSEALED_M2_AFTER_FIXED.rbxl` with File → Save to File As (130,683 B, valid header, 610 instances; vs AFTER only +1 WedgePart plus Studio-internal services). `UNSEALED_M2_AFTER.rbxl` unchanged (SHA-256 `95064b21…cffd`). The open Studio document now points to the FIXED file.
+- `places/recovery/M2_Facility_Rebuild.luau` predates the fix; `places/recovery/M2_JambFix_Patch.luau` applies it (linted, not executed).
+
+**Finalization (owner-approved)**
+- `UNSEALED_M2_AFTER_FIXED.rbxl` re-read from disk: `WallWest_2` size (2,14,14) at (−19,−93,−129) and WedgePart `WallWest_2_JambBevel` size (14,2,2) at (−19,−93,−137). The original AFTER file still has the pre-fix wall.
+- It is the canonical M2 checkpoint; all earlier checkpoints are kept (places/README).
+- 4-player test: **Deferred to M7** (hardware limitations; 2-player regression passed).
+- Owner's ChatGPT visual review of the M2 screenshots: **Pending**.
+- Testing stays desktop-first with 2-player local tests by default; tool-efficiency rules added to CLAUDE.md.
+
+- Harness note: server-issued `MoveTo` on a client-owned character stopped reaching P1's client after an idle period (no geometry near it). Moving the driver to the clients fixed it. Not a project defect.
+
+**Manual four-player test (owner; Deferred, hardware limitations)**: Studio → Test → Clients and Servers, 4 players.
+1. All four spawn in the cage without overlapping or falling.
+2. All four walk the main corridor side by side, then pass through the landing gate and junction doors together.
+3. Two players pass each other in the service tunnel, including at the bend.
+4. All four enter the vault chamber through the arch and spread behind the cover pieces.
+5. All four cluster inside the cage (extraction volume).
+6. Each toggles the flashlight; check that teammates' beams are visible in the dark tunnel.
+7. Record any snag, stuck spot or frame drop with its location.
+
+**Known issues**
+- The corridor's middle stretch is dim between tube fixtures; readable with the flashlight. Revisit in the M7 lighting pass.
+- 2-abreast proxy agent fails mid-corridor due to navmesh quantization, not geometry; the 4-player manual test is the authority.
+- Listener size is provisional (r 2.5, h 9); re-run the nav tests if M5 changes it.
+- Whether the Listener may enter the cage: decide in M5/M6.
+- Teammate flashlight yaw-only (from M1): before multiplayer horror testing.
+- Studio window minimized → blank captures; fixed during the session by restoring the window (owner request). No effect on the place.
+- **Remote attempt at the AFTER checkpoint and 4-player test (owner on Remote Control): Blocked.** Computer use needs a one-time setup in the desktop app on the PC, so no Studio UI could be driven: no Rojo disconnect, no File → Download a Copy, no Test → Clients and Servers. MCP `save_place` was not used because this place is cloud-persisted (`persistedToCloud: true`), so it would create a cloud version. No new test results; `UNSEALED_M2_AFTER.rbxl` does not exist yet. Studio left open in Edit mode with all M2 changes unsaved.
+- **M2 stopped by the owner** pending the checkpoint and 4-player test. Crash insurance while the place is unsaved:
+  - `places/recovery/M2_Facility_Rebuild.luau`: read-only snapshot of the final `Workspace.Facility` (497 instances, tags, attributes, PrimaryParts) and the Lighting baseline, written as a standalone script. Run once in Edit mode on a place restored from `UNSEALED_M2_BEFORE.rbxl`; it refuses to run if `Workspace.Facility` exists. Parses cleanly (selene: 0 errors). **Not yet test-run** (running it would need the live facility removed).
+  - `places/recovery/M2_build_commands.md`: every Edit-mode `execute_luau` call from the M2 session, verbatim and in order, with results.
+  - Screenshots: `docs/screenshots/M2/` (10 files).
+- **Back at the PC:** the owner saved `UNSEALED_M2_AFTER.rbxl` (verified above), so the checkpoint is no longer blocked. The recovery files stay as a second backup.
+- **4-player attempt crashed the PC (2026-12-07 22:47).** Started through Computer Use (Test → Server + 4 clients). No test result.
+  - Timeline: server and 4 clients launched 22:47:02–22:47:11. Two clients logged `RBXCRASH: OutOfMemoryGraphics` (22:47:13–14), one `RBXCRASH: FatalRuntimeError (RSL - panic)`. Windows hard-reset before 22:47:41: Kernel-Power 41 with BugcheckCode 0, no power-button press, no WHEA errors, no dump (`volmgr 46`, no pagefile configured).
+  - Load at launch: 8 Studio processes (main Studio up 7+ h at ~2.7 GB, 2 idle Studio start-page windows, server, 4 clients), plus Blender, Brave and Discord. One GPU: RTX 3060.
+  - Probable cause: GPU memory exhaustion while five Studio windows initialised their renderers at once, on a machine with no pagefile. The facility itself is small (≤ 10.7k tris, 22 lights per scene), but each window also allocates Realistic-lighting shadow maps.
+  - Not UNSEALED alone: the same PC had 4 earlier unexpected shutdowns (2026-11-09, 11-14 ×2, 12-02), before the project began. A full OS reset from one app's GPU OOM points to a platform weakness (driver, PSU transients or hardware stability) as well.
+  - Recovery check after the reboot: git tree unchanged (6 modified files, 2 untracked folders, HEAD `3d55061`); `UNSEALED_M2_AFTER.rbxl` intact (129,444 B, 604 instances, re-parsed); recovery files and all 10 screenshots intact (valid JPEG markers). Studio has two places open: the cloud dev place (placeId 123215732655467) and the local file `UNSEALED_M2_AFTER.rbxl` (PlaceId 0, not linked to the universe). Both hold `Workspace.Facility`: 6 rooms, 389 parts, 22 lights (6 shadowed), all markers, terminal tagged, Realistic + `Grade`. Both have all 19 Rojo-managed scripts matching the files on disk. The cloud place's Rojo panel shows Connected; the local-file Studio also holds a connection to `rojo serve`.
+  - Safer retry plan (owner's go-ahead first): reboot, close Blender, browsers and idle Studio windows; one Studio only; start with 2 clients (3–4 only with owner approval); lower Studio's graphics quality for the client windows; watch GPU memory in Task Manager.
+  - Pagefile (owner decision): Windows paging settings stay unchanged. Enabling a system-managed pagefile is an optional troubleshooting step for repeated crashes or missing crash dumps, not a prerequisite for UNSEALED development.
+
+**Dependencies:** none added. No paid generative tools, no imported assets.
+
+**Next: M3, Electrical restoration task.** Handoff:
+- Start from a copy of the canonical checkpoint (`places/UNSEALED_M3_BEFORE.rbxl`), never the canonical file itself.
+- Studio integration points:
+  - `Workspace.Facility.Markers.ElectricalTaskPoint`: (−68.9, −95.5, −91), LookVector +X (towards the player). Its `Approach` Attachment is at (−65, −97, −91) on the floor.
+  - `Workspace.Facility.Rooms.PowerRoom`: PrimaryPart `Bounds` (Door_Junction, Door_ServiceTunnel attachments).
+  - `PowerRoom.Props.JunctionBoxWall`: the junction-box stand-in for the puzzle panel.
+  - `PowerRoom.Props.Switchgear` ×4 and `SwitchgearLamp` ×4: breaker cabinets and indicators.
+  - `PowerRoom.Lights.TaskLamp`: amber key light.
+  - Vault: `Workspace.Facility.Markers.VaultDoorPoint` and `Rooms.VaultChamber.Props.VaultDoor`. M3 only sets the vault state to `Authorized`; the door's behaviour is M4.
+- Code: a new service under `src/server/Services/`, a client controller under `src/client/Controllers/` and pure-data config in `src/shared/Config/`, each added to the explicit lists in `src/server/Main.server.luau` / `src/client/Main.client.luau`. Remotes go through `src/server/Remote.luau` (type, rate, distance and state checks). The panel opens with the existing tag + ProximityPrompt pattern (`InteractionService`, as used by `SecurityTerminal`).
+- Acceptance (ROADMAP M3): puzzle → vault `Authorized`; wrong solutions sent through remotes rejected; 2-player test with no desync.
+
+---
+
 ## 2026-12-07: M1 finalization (Done)
 
 **Done**

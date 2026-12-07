@@ -75,8 +75,10 @@ Rules:
 ### Flashlight
 - The server only owns the `Flashlight` attribute. Each client draws lights: its own on a local part under the Camera that
   follows the camera; teammates' on a local SpotLight in their Head (no pitch: heads don't replicate look pitch).
-- No light casts shadows. With voxel-based local-light shadows (ShadowMap/Voxel lighting) a light at the player's head is
-  self-occluded and lights nothing (observed in the M1 playtest). Revisit with the M2 lighting baseline.
+- Shadows (M2): the **own** light casts shadows (`LocalShadows = true`); teammates' lights do not (`RemoteShadows =
+  false`, cost grows per teammate). M1's self-occlusion came from the Soft/voxel lighting path; under
+  `LightingStyle = Realistic` the own light is not self-occluded and props throw real shadows. Measured cost was within
+  noise (60 fps capped both ways; worst frame 56.0 vs 55.3 fps). Values: Brightness 1.8, Range 45, Angle 50.
 - Toggle is predicted locally; the attribute wins once the server answers or after 1 s if it rejected the request.
 
 ### Interaction pattern
@@ -129,17 +131,60 @@ Client: CameraController, CharacterController (stance, flashlight), TaskUIContro
 - **Slice:** a single place.
 - **MVP:** an HQ/lobby place and an Expedition place in the same universe, connected by TeleportService reserved servers. This needs the owner's approval before any place is created.
 
+### Facility (M2, Studio-owned)
+The slice facility is handcrafted geometry in the place, not in Rojo. Floor top is Y −100, under the untouched Baseplate.
+```
+Workspace.Facility                      Folder
+  Rooms                                 Folder
+    FreightElevator | MainCorridor | PowerRoom | ServiceTunnel | SecurityAntechamber | VaultChamber   Model
+      Bounds        PrimaryPart: invisible footprint, CanCollide/CanQuery/CanTouch off
+        Door_<Name> Attachment per doorway, LookVector out of the room
+      Shell         Folder: floor, walls, ceiling (structural)
+      Props         Folder: dressing; collides only where it blocks
+      Lights        Folder: fixture Models (Housing + Lens) holding the Light
+  Markers                               Folder
+    PlayerSpawn                         SpawnLocation (moved from M0), invisible, CanCollide off
+    ExtractionPoint                     19.2×10×19.2 volume over the cage
+    ElectricalTaskPoint / VaultDoorPoint / ArtifactRevealPoint   1×1×1, each with an `Approach` Attachment
+    EntitySpawnPoints                   Folder: Listener1_Junction, Listener2_Tunnel, Listener3_Vault
+```
+- **Marker contract:** each marker is an anchored, invisible Part with CanCollide/CanQuery/CanTouch off. Its CFrame is the
+  contract (position plus facing). `Approach` is the navigable floor point next to a marker that sits inside or on
+  geometry; server systems and nav tests path to the Approach, not to the marker. Markers are read on the server.
+- **Room models** are self-contained (own Shell/Props/Lights and door attachments) so they can later be copied into
+  `ServerStorage.RoomTemplates` for generation.
+- **Collision rules:** everything anchored; decor has CanCollide/CanTouch/CanQuery off; floors keep CanQuery on because
+  the NoiseService ground probe raycasts them. No route needs a jump or a crouch (crouch keeps the collision height).
+- **Vault door stand-in** (`VaultChamber.Props.VaultDoor`, PrimaryPart `Plug`): Plug and Disc are collidable and seal the
+  cell until M4. Nav tests that reach `ArtifactRevealPoint` disable its collision in the playtest only.
+- **Lighting** is Studio-owned: `LightingStyle = Realistic` (the scriptable successor of the deprecated `Technology`),
+  needed for shadowed local lights. Values are in VISUAL_DIRECTION §3.
+- **Rollback:** `places/UNSEALED_M2_BEFORE.rbxl` plus the pre-M2 Lighting values in the M2 DEVLOG entry.
+
 ## 8. Testing
 | Level | How |
 |---|---|
 | Unit | Specs (`tests/<Module>.spec.luau`, each returns `function(t)` using `t.test`/`t.expect`) run during Play with `return require(game.ServerStorage.Tests.Run)()` from `execute_luau` on the Server. `tests/Run.luau` is a ~60-line local runner (no framework dependency). |
 | Playtest | MCP runs `start_stop_play`, then `get_console_output`, `screen_capture` and `execute_luau` on Server or Client, then stops. |
-| Multi-client | Manual: Studio → Test → Clients and Servers (2 players), with the steps written in the DEVLOG |
+| Multi-client | Default: Studio → Test → Clients and Servers with 2 players and reduced graphics quality, resource use monitored, steps in the DEVLOG. A full 4-player test is required before the slice is release-ready (stable test environment, owner approval). Systems are still designed and budgeted for 4 players. |
 | Static | `selene src tests`, `stylua --check src tests`, plus the fwjelaa Luau-check hook (advisory) |
 
 Results are reported as Passed, Failed, Untested or Requires Manual Verification.
 
-## 9. Performance budgets (to calibrate in M2/M7)
-- Future lighting, with few shadow-casting lights per room. StreamingEnabled stays on.
+## 9. Performance budgets (desktop; measured in M2, recalibrate in M7)
+- `LightingStyle = Realistic`, few shadow-casting lights per room. StreamingEnabled stays on.
 - Pathfinding and NPCs run on the server. The slice (M0–M7) targets desktop; mobile budgets are set in the MVP.
-- Per-room part and light budgets get defined in M2.
+
+| Metric | Budget | M2 measured |
+|---|---|---|
+| Parts in `Workspace.Facility` | ≤ 1,200 | 390 (382 in rooms + 8 markers; +1 jamb bevel after the 2-player regression) |
+| Instances in Facility | ≤ 2,500 | 496 |
+| Lights total / per room | ≤ 32 / ≤ 8 | 22 / max 5 (MainCorridor) |
+| Shadow-casting lights | ≤ 2 per room, ≤ 8 total | 6 (vault 2, others ≤ 1) + own flashlight |
+| Triangles per view | ≤ 300k | max 10.7k (vault view; 8.6k of it shadow pass) |
+| Draw calls per view | ≤ 400 | max 132 (vault view) |
+| Client FPS (Studio playtest, focused) | ≥ 60 avg at the worst view | 60.0 avg at all 6 views (capped); worst frame 53.4–54.4 |
+| MeshParts / textures / decals / particles | 0 in M2 | 0 / 0 / 0 / 0 |
+
+Triangles and draw calls come from `SceneAnalysisService:GetTriangleCompositionAsync()` (view-dependent) at eye height.
+Memory from `Stats:GetTotalMemoryUsageMb()` is ~3,000 MB in a Studio playtest, which includes the Studio editor, so it is not a client budget figure.

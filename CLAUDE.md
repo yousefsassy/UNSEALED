@@ -34,6 +34,7 @@ The owner sets the creative direction. Implement that vision and don't change it
   - `tests` → `ServerStorage.Tests`
   - `StarterPlayer.CameraMode = LockFirstPerson`
 - Dev place: placeId `123215732655467` (universe `10782099944`). Check it with `list_roblox_studios` before any Studio change.
+- Canonical place checkpoint: `places/UNSEALED_M2_AFTER_FIXED.rbxl`. Never save over it; each milestone works on a copy (`places/README.md`).
 
 ## Code conventions
 - Bootstraps: `src/server/Main.server.luau` and `src/client/Main.client.luau` call `Shared/Boot.luau` with an **explicit ordered list** of ModuleScripts. A module may only require modules listed before it.
@@ -55,6 +56,9 @@ stylua --check src tests       # format check (stylua src tests to fix)
 ## Testing
 - Use Studio MCP: `start_stop_play`, then `get_console_output`, `screen_capture` and `execute_luau` on Server or Client, then stop.
 - Run unit specs from `ServerStorage.Tests`. For multi-client tests, write manual steps (Test → Clients and Servers).
+- **Multiplayer (owner, 2026-12-07):** a 2-player local Studio test (Clients and Servers, reduced graphics quality) is the default check during the slice. Watch CPU, RAM and GPU memory; stop if usage or stability is concerning.
+- Never launch 3 or 4 clients without the owner's explicit approval. A full 4-player test is still required before the slice is release-ready. The game stays designed for 1–4 players.
+- **Tools:** prefer file tools, the terminal, Rojo and Studio MCP. Use Computer Use only for what they can't do (local place saves, Studio UI). Avoid redundant screenshots, scans and re-checks, but never skip a required test or a permission.
 - Every milestone's acceptance criteria are in `docs/ROADMAP.md`.
 
 ## Docs
