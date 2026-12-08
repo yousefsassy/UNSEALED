@@ -49,7 +49,7 @@ Inventory taken 2026-12-07:
 | M2 | `fwjelaa-worldbuilding`, `make-map` (method/checks), `fwjelaa-assets`, `rbx-scene-analysis` |
 | M3 | `fwjelaa-system-builder`, `fwjelaa-secure-remotes`, `fwjelaa-ui-builder` |
 | M4 | `fwjelaa-system-builder`, `rbx-unit-test`, `cinematic-scene-direction`, `fwjelaa-vfx`; `fwjelaa-systems` (Odds) for the candidate review |
-| M5 | `fwjelaa-system-builder`, `fwjelaa-sfx`, `rbx-debug`; `make-anim` if a rig is ready |
+| M5 | `fwjelaa-system-builder`, `fwjelaa-sfx`, `rbx-debug`; `make-anim` if a rig is ready; `fwjelaa-blender-modeling` only if the Listener model is made (silhouette approved first) |
 | M6 | `fwjelaa-system-builder`, `rbx-network-simulator`, `fwjelaa-anti-exploit-review` / `/fwjelaa:audit` |
 | M7 | `rbx-perf-profiling`, `fwjelaa-performance-audit`, `scope-auditor` / `red-team` / council (`rbx-device-simulator-lua` moves to the MVP) |
 
@@ -69,4 +69,5 @@ If adopted, the module is copied into the repo, pinned, and credited in a NOTICE
 3. **Caveman hooks** inject a task contract. They classified the M0 planning prompt as a "bugfix", which was wrong. The milestone defines the scope, and terse modes must never drop docs, tests or test-status reporting.
 4. **ponytail** (minimal-change) matches "no overengineering". Explicit project requirements still win.
 5. **Paid generators** (Studio `generate_*`, Blender `generate_3d`/`generate_image`/`generate_video`) need the owner's approval each time.
-6. **Skill layouts** that clash with the Rojo tree or the visual direction get adapted to the project, not followed.
+6. **Blender:** follow `assets/README.md` (units, axes, export). If the MCP reports a protocol mismatch, run `uvx mcp-for-blender install-addon` and re-enable the add-on (M4).
+7. **Skill layouts** that clash with the Rojo tree or the visual direction get adapted to the project, not followed.

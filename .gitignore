@@ -4,6 +4,10 @@ places/*.rbxlx
 *.rbxl.lock
 *.rbxlx.lock
 
+# Blender automatic backups
+*.blend1
+*.blend2
+
 # Generated
 sourcemap.json
 roblox.yml

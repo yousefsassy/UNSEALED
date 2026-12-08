@@ -2,7 +2,7 @@
 -- Electrical restoration (M3): wire-routing puzzle at the power-room junction box, then the main breaker.
 -- Server-authoritative; see docs/ARCHITECTURE.md "Electrical task" for the full contract.
 --   Task  JunctionBoxWall.State: Wiring -> Ready -> Powered (forward only).
---   Vault VaultDoor.State:       Locked -> Authorized, in the same step as Powered. M4 reads it.
+--   Vault: the breaker calls VaultService.Authorize() in the same step as Powered (VaultService owns VaultDoor.State).
 -- The seed and solution stay in this module (private seed from an unseeded Random, logged on the server).
 -- Studio only: ServerStorage attribute ElectricalSeed overrides the seed, ElectricalSolution exposes the solution
 -- for tests (ServerStorage never replicates).
@@ -22,6 +22,7 @@ local RateLimit = require(script.Parent.Parent.RateLimit)
 local Remote = require(script.Parent.Parent.Remote)
 local InteractionService = require(script.Parent.InteractionService)
 local NoiseService = require(script.Parent.NoiseService)
+local VaultService = require(script.Parent.VaultService)
 
 type State = "Wiring" | "Ready" | "Powered"
 
@@ -47,7 +48,6 @@ local box: Instance
 local panelPrompt: ProximityPrompt
 local breaker: Instance
 local breakerPrompt: ProximityPrompt
-local vaultDoor: Instance
 local terminalLamps: { BasePart } = {}
 local circuitLamp: BasePart
 local readyLamp: BasePart
@@ -193,7 +193,7 @@ local function onBreakerTriggered(player: Player)
 	-- Check and set with no yield in between: exactly one trigger performs the transition.
 	state = "Powered"
 	breakerPrompt.Enabled = false
-	vaultDoor:SetAttribute("State", "Authorized")
+	VaultService.Authorize()
 	publish()
 	NoiseService.Emit(hinge.WorldPosition, ElectricalTask.BreakerNoise :: NoiseService.Tier, "breaker", player)
 	print(`[Task] power restored by {player.UserId}; vault Authorized`)
@@ -255,7 +255,6 @@ function TaskService.Init()
 	local props = child(room, "Props")
 	box = child(props, "JunctionBoxWall")
 	breaker = child(props, "MainBreaker")
-	vaultDoor = path("Facility", "Rooms", "VaultChamber", "Props", "VaultDoor")
 	local foundPanelPrompt = box:FindFirstChildWhichIsA("ProximityPrompt", true)
 	local foundBreakerPrompt = breaker:FindFirstChildWhichIsA("ProximityPrompt", true)
 	assert(foundPanelPrompt and foundBreakerPrompt, "TaskService: panel or breaker prompt missing")
@@ -283,7 +282,6 @@ function TaskService.Init()
 		ServerStorage:SetAttribute("ElectricalSolution", ElectricalPuzzle.Encode(puzzle.solution))
 	end
 	box:SetAttribute("Known", ElectricalPuzzle.EncodeKnown(puzzle))
-	vaultDoor:SetAttribute("State", "Locked")
 	publish()
 
 	remote = Remote.Listen("ElectricalTask", ElectricalTask.RequestRate, {

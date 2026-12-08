@@ -10,4 +10,5 @@ Boot("Client", {
 	script.Parent:WaitForChild("Controllers"):WaitForChild("FlashlightController"),
 	script.Parent:WaitForChild("Controllers"):WaitForChild("InteractionController"),
 	script.Parent:WaitForChild("Controllers"):WaitForChild("ElectricalTaskController"),
+	script.Parent:WaitForChild("Controllers"):WaitForChild("VaultController"),
 })

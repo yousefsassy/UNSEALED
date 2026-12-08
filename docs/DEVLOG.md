@@ -12,6 +12,63 @@ Entry template:
 
 ---
 
+## 2026-12-08: M4 Vault and artifacts (Done; owner approved)
+
+**Done**
+- Server-owned vault lifecycle (`Locked → Authorized → Opening → Open`), 11 s server-driven opening, one loot roll per opening, reveal with placard and cell light, single carrier, drop and recovery. Contract: ARCHITECTURE §3 "Vault".
+- Six outcomes at weights 450/280/170/70/27/3 of 1000. **Artifact effects are not implemented.**
+- Five original Blender models imported as 18 meshes under the owner's account (uploads authorized per asset; no payment). Primitive fallbacks kept. Ids and specs: `assets/README.md`.
+- Blind Eye description updated to match its model.
+
+**Files**
+- New: `src/shared/Config/Artifacts.luau`, `Vault.luau`; `src/server/ArtifactRoll.luau`; `src/server/Services/VaultService.luau`; `src/client/Controllers/VaultController.luau`; `tests/ArtifactRoll.spec.luau`; `places/recovery/M4_Vault_Patch.luau`; `assets/` (README, 5 `.blend`, 5 FBX); `docs/screenshots/M4_*`.
+- Changed: `TaskService.luau` (calls `VaultService.Authorize()`), both `Main` boot lists, `.gitignore`, `CLAUDE.md`, docs.
+- No code dependencies added.
+
+**Studio changes** (`UNSEALED_M4_WORKING`, reproduced by the M4 patch): see ARCHITECTURE §7 "M4 additions". Also fixed: primitive artifact pivots were at the Base centre, so models sank into surfaces. Canonical result: `UNSEALED_M4_AFTER.rbxl`.
+
+**Decisions** (owner): six canonical outcomes; VaultService is the only writer of `VaultDoor.State`; server-driven animation, no flashing or camera shake; secrecy until `Open`; one carrier, team rewards wait for M6; effects are data only; hybrid assets (primitive door and pedestal, custom artifacts).
+
+**Tests** (simulated = Studio hooks or injected input; networked = real server with 2 local clients)
+
+| # | Test | Result | Evidence |
+|---|---|---|---|
+| 1 | 100k rolls within ±0.5 points (ROADMAP) | Passed | Spec. Observed C 45.187, U 27.955, R 16.987, E 6.905, L 2.660, F 0.306 % (config 45 / 28 / 17 / 7 / 2.7 / 0.3) |
+| 2 | Same seed, same result (ROADMAP) | Passed | Spec |
+| 3 | Opening plays on every client (ROADMAP) | Passed (networked) | Same door pose at +3/+6/+9 s on both; no artifact or attribute before Open; same reveal and placard |
+| 4 | Picked up only once, in range (ROADMAP) | Passed (networked + simulated) | Take race 0.4 ms apart: 1 carrier. Far request refused (`reach`) |
+| 5 | Door race | Passed (networked) | 0.25 ms apart: 1 roll, second refused (`state`). Race input was scripted on both clients |
+| 6 | Carrier disconnect | Passed (networked) | One drop, same artifact, other client took it |
+| 7 | Death drop, invalid spots, Reset, blocked entrance, no door push | Passed (simulated, solo) | Server hook; invalid spots → pedestal; entrance blocked until Open; Reset mid-opening cancels all |
+| 8 | Puzzle and breaker → vault `Authorized` | Passed (networked) | Both clients |
+| 9 | Desktop run with real input | Passed (automated, solo) | Computer Use clicks and E holds: puzzle → breaker → door → take |
+| 10 | Mesh import (5 models) | Passed | Triangles, sizes, bottom-centre pivot, front −Z, prompt, collision flags, owner of all uploads |
+| 11 | Mesh artifacts: reveal, take, drop, retake (all 5) | Passed (simulated, solo) | Forced roll; flush on pedestal and floor. For the last four: door via hook, E hold injected through Studio MCP, drop via `DropFrom` |
+| 12 | M1 regression, navigation | Passed (solo) | Speeds and noise tiers, flashlight, terminal; spawn → cell → power room |
+| 13 | Specs and static checks | Passed | 35/35; `selene` 0/0; `stylua --check`; `rojo build` |
+| 14 | 2-player resources | Passed | CPU 6–12 %, free RAM ≥ 10.7 GB, GPU ≤ 43 %, VRAM ≤ 3.1 GB, ≤ 53 °C (graphics not lowered) |
+| 15 | Checkpoint integrity | Passed | AFTER = WORKING by SHA-256; all chunks decompress; 18 mesh ids present |
+| 16 | Late-client synchronization | **Untested**, deferred to M7 | `AddPlayers` is refused from MCP scripts. Steps: open the vault and take the artifact, add a client, check door pose, placard, `Holder`, no carry line; repeat with a join during Opening |
+| 17 | 4-player test | Deferred | M7 |
+| 18 | Mobile | Deferred | MVP |
+| 19 | Recovery patch from a clean checkpoint | Untested | |
+| 20 | Desktop performance / scene budgets | Untested | Not re-measured in M4 |
+
+The 2-player runs (3–6, 8, 14) used the primitive templates, before the mesh imports.
+
+**Known issues**
+- Visual: ROADMAP "M7 visual polish backlog".
+- No vault audio or alarms yet (licensed audio, M7).
+- A dropped artifact always faces world −Z.
+- Console: known `rbxassetid://203785492` warning only.
+- Owner/reviewer visual reviews of M2 and M3 are still pending.
+- MCP `user_keyboard_input` completed the 0.75 s Take hold (it had not completed holds in M3).
+
+**Next**
+- M5 The Listener, in a fresh session. Handoff: `docs/CURRENT_MILESTONE.md`.
+
+---
+
 ## 2026-12-08: M3 Electrical restoration (Done; owner approved)
 
 **Done**

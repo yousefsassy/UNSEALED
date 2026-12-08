@@ -88,7 +88,7 @@ ProximityPrompt is only the *entry point*. The task itself is a real interaction
 | Living Map | Reveals rooms | Occasionally changes | TBD |
 | The First Seal | Triggers an extraordinary forbidden encounter | — | **Forbidden** ✅ |
 
-- **[Slice]** has one randomized outcome system with a small pool: Emergency Supplies (Common), Whispering Radio (Uncommon) and Broken Clock (Epic). The roll happens only among tiers that have content, re-normalized **for the slice only**. Canonical rarities stay as they are.
+- **[Slice]** has one randomized outcome per vault opening among six canonical outcomes, one per tier, at the table's weights (owner, 2026-12-08; replaces the earlier three-artifact, re-normalized pool): Emergency Supplies, Whispering Radio, Blind Eye, Broken Clock, Mirror Heart, The First Seal. Artifacts are identified, revealed and carried; **no benefit or consequence is implemented yet**, and the First Seal encounter is [Later]. One carrier at a time.
 - **[MVP]** has 6 artifacts (which ones is TBD).
 - ✅ Extraction rewards are **team-shared** by preference. Exact distribution rules are set at the extraction and progression milestone.
 

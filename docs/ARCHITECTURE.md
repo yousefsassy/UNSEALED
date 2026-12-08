@@ -1,6 +1,6 @@
 # UNSEALED — Architecture
 
-Status: M1. Player and interaction systems exist (sections 3–5). Sections marked *(target)* describe planned design; update them as systems are built.
+Status: M4. Player, interaction, electrical task and vault systems exist (sections 3–5). Sections marked *(target)* describe planned design; update them as systems are built.
 
 ## 1. Ownership
 | Owner | What | Protected by |
@@ -36,21 +36,24 @@ Rules:
 - **Locations:** services in `src/server/Services/`, controllers in `src/client/Controllers/`, config in `src/shared/Config/`.
   Helper modules that are not services (`src/server/RateLimit`, `src/server/Remote`, `src/client/TouchButton`) are required directly and are not in a Boot list.
 
-### Current module list (M3)
+### Current module list (M4)
 | Boot order | Module | Studio path | Role |
 |---|---|---|---|
 | Server 1 | `CharacterService` | `ServerScriptService.Server.Services.CharacterService` | Stance and Flashlight attributes, WalkSpeed, respawn defaults, `GetAlive` |
 | Server 2 | `NoiseService` | `…Services.NoiseService` | Server-derived footstep noise, `Emit`/`OnNoise` events |
 | Server 3 | `InteractionService` | `…Services.InteractionService` | ProximityPrompt → session → validated panel actions; exports `CanReach` |
-| Server 4 | `TaskService` | `…Services.TaskService` | Electrical task (M3): puzzle state, operator lock, breaker, vault `Authorized` |
+| Server 4 | `VaultService` | `…Services.VaultService` | Vault lifecycle, loot roll, reveal, carry and drop (M4) |
+| Server 5 | `TaskService` | `…Services.TaskService` | Electrical task (M3): puzzle state, operator lock, breaker, calls `VaultService.Authorize()` |
 | Client 1 | `CharacterController` | `StarterPlayer.StarterPlayerScripts.Client.Controllers.CharacterController` | Sprint/crouch input, speed and camera easing, Studio noise readout |
 | Client 2 | `FlashlightController` | `…Controllers.FlashlightController` | Draws own and teammates' lights from attributes |
 | Client 3 | `InteractionController` | `…Controllers.InteractionController` | Terminal panel UI |
 | Client 4 | `ElectricalTaskController` | `…Controllers.ElectricalTaskController` | Junction box panel UI, drawn only from replicated attributes |
+| Client 5 | `VaultController` | `…Controllers.VaultController` | Vault captions and carry line, from `VaultDoor` attributes only |
+| helper | `ArtifactRoll` | `ServerScriptService.Server.ArtifactRoll` | Pure weighted roll, spec-tested |
 | helper | `RateLimit`, `Remote` | `ServerScriptService.Server.RateLimit`, `.Remote` | Token bucket; validated RemoteEvent factory |
 | helper | `ElectricalPuzzle` | `ServerScriptService.Server.ElectricalPuzzle` | Pure puzzle logic (generate, patch, reading, solved); server-only so the solution never replicates |
 | helper | `TouchButton` | `StarterPlayer.StarterPlayerScripts.Client.TouchButton` | Places CAS touch buttons beside the jump button |
-| config | `Movement`, `Noise`, `Flashlight`, `Interaction`, `ElectricalTask` | `ReplicatedStorage.Shared.Config.*` | Tunable data |
+| config | `Movement`, `Noise`, `Flashlight`, `Interaction`, `ElectricalTask`, `Vault`, `Artifacts` | `ReplicatedStorage.Shared.Config.*` | Tunable data |
 
 ### Character state (M1)
 - Attributes on the character model, written by the server only: `Stance` (`Walk`/`Crouch`/`Sprint`), `Flashlight` (bool).
@@ -125,12 +128,27 @@ Rules:
 - **Client recovery:** after a send the UI waits for a new revision, or 1 s (`ResyncTimeout`) for a lost, rejected or
   rate-limited request, then redraws from the current snapshot.
 - **Breaker:** the 0.5 s hold is presentation only. The server checks rate, `CanReach` (slack 2) and `State == "Ready"`,
-  then without yielding sets `Powered`, disables the prompt, sets `VaultDoor.State = "Authorized"`, emits one `High`
+  then without yielding sets `Powered`, disables the prompt, calls `VaultService.Authorize()`, emits one `High`
   "breaker" noise and fires `ElectricalTask("Powered")` to all clients (4 s caption). Lever, lamps and a 0.2 s tube
   dropout follow as runtime effects. A second trigger fails the state check, so the transition and noise happen once.
-- **Vault contract (for M4):** `VaultChamber.Props.VaultDoor` attribute `State` = `"Locked"` (set by TaskService at Init) |
-  `"Authorized"` (set once, on the breaker). Server-written only. M4's VaultService takes over the initial `Locked` and adds
-  its own states (`Opening`, `Open`). M3 does not touch the door's parts or `StatusLamp`.
+- TaskService never writes the vault: see Vault below.
+
+### Vault (M4)
+- **Ownership:** `VaultService` is the only writer of `VaultChamber.Props.VaultDoor` attributes and the door's parts.
+- **States** (`State`): `Locked → Authorized → Opening → Open`, forward only until `Reset()`.
+  - `Authorize()`: `Locked → Authorized` (TaskService, on the breaker). No-op otherwise.
+  - A valid door-prompt trigger (rate, `CanReach` +2, `Authorized`; no yield between check and set) rolls once and starts `Opening`.
+  - A server Heartbeat timeline (11 s, `Config/Vault`) moves the real parts and ends in `Open`, with or without players.
+- **Collision:** the disc stops colliding while it moves; the invisible `Plug` blocks the entrance until `Open`; the disc collides again once no character overlaps it.
+- **Replicated:** `State`, `Artifact` (id; from `Open` only), `Holder` (UserId, 0 = none). The seed, the roll, the timeline and the drop samples stay on the server. The model leaves `ServerStorage.Artifacts` only at `Open`.
+- **Roll:** integer weights, total 1000 (`Config/Artifacts`), `ArtifactRoll` with a per-vault `Random`; seed logged.
+- **Carry:** one carrier. Take = prompt trigger with rate, `CanReach` +2, `Open`, no holder, alive. The model is unparented while carried.
+- **Drop and recovery:** death, respawn or leaving drops the same model once (idempotent) at the carrier's last valid sample: a `Shell` floor facing up with a clear box above (sampled every 0.5 s). Otherwise it returns to the pedestal. A drop faces world −Z.
+- **API:** `Authorize()`, `GetHolder(): Player?`, `Reset()`. `Reset` is server-only and cancels the timeline, tweens, collision check and drop callbacks. M6 RoundService must reset TaskService in the same step (TaskService has no reset yet).
+- **Noise:** `High`, source `"vault"`, at 0 s and 4.4 s of the opening, from the door's rest position, no player.
+- **Effects:** `Config/Artifacts.Effect = {Key, Needs}` is data only. No benefit or curse is implemented.
+- **Template contract** (`ServerStorage.Artifacts.<Model>`): PrimaryPart `Base`; pivot = bottom centre (`Base.PivotOffset`); front = −Z; all parts anchored, no CanCollide/CanTouch; only `Base` CanQuery; disabled Take prompt on `Base.PromptAttachment`.
+- **Studio only:** `ServerStorage` attributes `VaultSeed`, `VaultForceRoll` (1..1000) and BindableFunction `ServerStorage.VaultTest` (`Authorize`, `Trigger`, `Take`, `DropFrom`, `Reset`, `State`).
 
 ## 4. Planned systems and dependencies (target)
 ```
@@ -165,6 +183,7 @@ Client: CameraController, CharacterController (stance, flashlight), TaskUIContro
 | `ElectricalTask` | C→S | `session: int, action: "Patch" \| "Close", feed: int 0..N, terminal: int 0..N, revision: int ≥ 0` | exact count (5); finite whole integers in range; then in order: current session, `CanReach` (prompt distance + 2, line of sight; failure closes the session), `Close` always allowed, `State == "Wiring"`, sender is the operator, `revision` is current, `ElectricalPuzzle.Patch` (no-change and out-of-range refused). Solved is computed on the server only | 6, 4 |
 | `ElectricalTask` | S→C | `"Open", session, box` · `"Close", session` · `"Powered"` (all clients) | server-built values only | — |
 | (Panel / breaker prompt `Triggered`) | engine → S | player | panel: rate, no other panel open, `CanReach` (+2), not locked by another operator. Breaker: rate, `CanReach` (+2), `State == "Ready"` | 3, 1 per player |
+| (Vault door / Take prompt `Triggered`) | engine → S | player | rate, `CanReach` (+2, line of sight); door: `Authorized`; take: `Open`, no holder, alive. M4 adds no remote | 3, 1 per player |
 
 ## 6. Randomness and reproducibility
 - Each expedition has one seed. Every subsystem gets its own generator: `Random.new(hash(seed, "map" | "loot" | "director"))`.
@@ -198,8 +217,7 @@ Workspace.Facility                      Folder
   `ServerStorage.RoomTemplates` for generation.
 - **Collision rules:** everything anchored; decor has CanCollide/CanTouch/CanQuery off; floors keep CanQuery on because
   the NoiseService ground probe raycasts them. No route needs a jump or a crouch (crouch keeps the collision height).
-- **Vault door stand-in** (`VaultChamber.Props.VaultDoor`, PrimaryPart `Plug`): Plug and Disc are collidable and seal the
-  cell until M4. Its `State` attribute is the M3→M4 contract (§3, Electrical task). Nav tests that reach `ArtifactRevealPoint` disable its collision in the playtest only.
+- **Vault door** (`VaultChamber.Props.VaultDoor`, PrimaryPart `Plug`): seals the cell until `Open` (§3, Vault).
 - **Lighting** is Studio-owned: `LightingStyle = Realistic` (the scriptable successor of the deprecated `Technology`),
   needed for shadowed local lights. Values are in VISUAL_DIRECTION §3.
 - **Rollback:** `places/UNSEALED_M2_BEFORE.rbxl` plus the pre-M2 Lighting values in the M2 DEVLOG entry.
@@ -211,6 +229,11 @@ Workspace.Facility                      Folder
     Attachment and a `PromptAttachment` (y −95.4; Engage / "MAIN BREAKER" / E / Hold 0.5 / Max 8 / LOS); `Handle` and
     `ReadyLamp` (with PointLight `ReadyGlow`, off in Edit) have CanQuery off so they never block the prompt's sight line.
   - Facility after M3: 507 instances, 393 parts, 23 lights.
+
+- **M4 additions** (`places/recovery/M4_Vault_Patch.luau`): door prompt on `Hub`; 16 `FrameSegment` parts replace the solid
+  `FrameRing`; `SlideRail`, `ContainmentCollar`, `Placard`; `Lights.CellLight`; `ServerStorage.Artifacts` (6 templates, 5 of
+  them custom meshes) and `ServerStorage.ArtifactFallbacks` (5 primitives). Mesh ids: `assets/README.md`. At most one
+  artifact (≤ 4 MeshParts, ≤ 1,834 tris) is in Workspace. Scene budgets below were not re-measured in M4.
 
 ## 8. Testing
 | Level | How |

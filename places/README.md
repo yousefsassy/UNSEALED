@@ -30,12 +30,19 @@ Copy `places/` to a second drive or cloud folder now and then; it's not in git.
 | UNSEALED_M3_BEFORE.rbxl | M3 | e7dcba4 | 2026-12-07 | Byte copy of `UNSEALED_M2_AFTER_FIXED.rbxl` (130,683 B, SHA-256 `fffdebae…7cdf05c68`), made before any M3 change. **Read-only** file attribute, like the canonical M2 file |
 | UNSEALED_M3_WORKING.rbxl | M3 | uncommitted | 2026-12-08 | The editable M3 file (local, PlaceId 0). Saved with Ctrl+S during M3. Later milestones copy AFTER instead of reusing this file |
 | UNSEALED_M3_AFTER.rbxl | M3 | M3 commit | 2026-12-08 | **Canonical M3 checkpoint.** Copy of WORKING after all M3 tests (141,471 B, SHA-256 `a165335b93ccf4a4bf75a7911565189c010cc8f7d0a4a3d3cc90f7bae06a4180`, read-only). Adds the junction box prompt, renamed panel lamps and `MainBreaker` (Facility 507 instances / 393 parts / 23 lights). No runtime attributes saved |
+| UNSEALED_M4_BEFORE.rbxl | M4 | e5b385a | 2026-12-08 | Byte copy of `UNSEALED_M3_AFTER.rbxl` (141,471 B, SHA-256 `a165335b…4180`), read-only |
+| UNSEALED_M4_WORKING.rbxl | M4 | M4 commit | 2026-12-08 | The editable M4 file (local, PlaceId 0). Do not reuse; copy AFTER instead |
+| UNSEALED_M4_AFTER.rbxl | M4 | M4 commit | 2026-12-08 | **Canonical M4 checkpoint.** Byte copy of WORKING (224,322 B, SHA-256 `1075de6bc7a0e4ada2d82b55d63f526dbdef8bad60863bcc4d5c5c0e2113fabe`, read-only; 769 instances; all chunks decompress). Vault objects, 6 artifact templates (18 mesh ids), 5 primitive fallbacks. No runtime attributes, no Rojo lock |
 
-**Canonical checkpoint (owner, 2026-12-08):** `UNSEALED_M3_AFTER.rbxl` is the base for all further development. M4 starts by copying it to `UNSEALED_M4_BEFORE.rbxl` (read-only) and `UNSEALED_M4_WORKING.rbxl`, then opens the WORKING copy. Every earlier checkpoint stays as it is, and `UNSEALED_M2_AFTER_FIXED.rbxl` and `UNSEALED_M3_BEFORE.rbxl` stay read-only.
+**Canonical checkpoint (owner, 2026-12-08):** `UNSEALED_M4_AFTER.rbxl` is the base for all further development. M5 starts by copying it to `UNSEALED_M5_BEFORE.rbxl` (read-only) and `UNSEALED_M5_WORKING.rbxl`, then opens the WORKING copy. Never save over it or any earlier checkpoint.
+
+**Previous canonical checkpoint (owner, 2026-12-08):** `UNSEALED_M3_AFTER.rbxl` was the base for M4. M4 started by copying it to `UNSEALED_M4_BEFORE.rbxl` (read-only) and `UNSEALED_M4_WORKING.rbxl`, then opened the WORKING copy. Every earlier checkpoint stays as it is, and `UNSEALED_M2_AFTER_FIXED.rbxl` and `UNSEALED_M3_BEFORE.rbxl` stay read-only.
 
 **Previous canonical checkpoint (owner, 2026-12-07):** `UNSEALED_M2_AFTER_FIXED.rbxl` was the base until M3. Treat it as immutable: never save over it. Each later milestone starts from a copy (M3: copy it to `UNSEALED_M3_BEFORE.rbxl` and open the copy, or bring the cloud dev place up to it). All earlier checkpoints are kept.
 
 ## Recovery scripts
+- `recovery/M4_Vault_Patch.luau`: rebuilds the M4 Studio content on a place restored from `UNSEALED_M3_AFTER.rbxl` / `UNSEALED_M4_BEFORE.rbxl`. Run once in Edit mode; guarded against running twice; needs access to the owner's mesh assets. **The whole patch has not been run from a clean checkpoint** (its mesh-swap block ran on the live place), so prefer `UNSEALED_M4_AFTER.rbxl`.
+- **Primitive fallback:** if a mesh artifact fails to load or must be rolled back, move `ServerStorage.Artifacts.<Name>` out and `ServerStorage.ArtifactFallbacks.<Name>` into `Artifacts`. No code change.
 `places/recovery/` holds scripts that rebuild Studio-owned content when no `.rbxl` checkpoint exists yet.
 - `M2_Facility_Rebuild.luau` (pre-fix snapshot; it does not include the jamb bevel, so prefer `UNSEALED_M2_AFTER_FIXED.rbxl`): rebuilds `Workspace.Facility` and the M2 Lighting baseline on top of `UNSEALED_M2_BEFORE.rbxl` (see the M2 DEVLOG entry).
 - `M2_JambFix_Patch.luau`: applies the west-door jamb bevel (`WallWest_2` shortened, `WallWest_2_JambBevel` added). Run it after `M2_Facility_Rebuild.luau`, or on a place restored from `UNSEALED_M2_AFTER.rbxl`. It checks the pre-fix state first. Linted, not executed.

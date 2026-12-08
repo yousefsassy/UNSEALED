@@ -57,6 +57,12 @@ This document replaces re-analysing `references/`. The images there are **inspir
 | Sector D Impossible | Recursive white-concrete stairs, Escher-like, too clean | Sector D |
 | Sector X Forbidden | White monolith, colossal stone hands, black sky, pure white light | Sector X |
 
+### Containment chamber and artifacts (M4)
+- Vault events: emergency red and vault haze; status lamp amber only while `Authorized`. No flashing, no camera shake.
+- Reveal: one cell SpotLight fades in, coloured by rarity (`Config/Artifacts.RarityLight`): cyan (Common–Rare), vault haze (Epic, Legendary), forbidden white (Forbidden).
+- Artifacts are original, low-poly, built-in materials, no textures; Neon only as small dim accents (`assets/README.md`).
+- Known shortfalls (dark chamber, red wash, readability): ROADMAP, M7 visual polish backlog.
+
 ## 5. Entity visual identity
 | Entity | Direction | Reference notes |
 |---|---|---|
