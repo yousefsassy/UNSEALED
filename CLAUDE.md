@@ -4,11 +4,12 @@ Cinematic co-op (1–4) first-person horror extraction game for Roblox, written 
 The owner sets the creative direction. Implement that vision and don't change it. Specs live in `docs/`. Keep this file short.
 
 ## Session workflow
-- **Start:** read this file, the last entry in `docs/DEVLOG.md`, the current milestone in `docs/ROADMAP.md`, and that milestone's row in `docs/SKILLS.md`.
+- **Start:** read this file, `docs/CURRENT_MILESTONE.md`, the last entry in `docs/DEVLOG.md`, the current milestone in `docs/ROADMAP.md`, and that milestone's row in `docs/SKILLS.md`.
 - Read only the docs and files the task touches. Never re-analyse `references/`; use `docs/VISUAL_DIRECTION.md`.
 - **Skills:** before implementing a feature, load only the skills `docs/SKILLS.md` lists for this milestone or task. Never load all of them.
 - **Precedence:** project rules here override any skill or plugin default (style, UI kit, scope, terse-mode hooks). The milestone defines the scope.
-- **End:** add a DEVLOG entry (done, files, decisions, tests as Passed/Failed/Untested/Manual, issues, next task), update the ROADMAP status, and give a handoff summary.
+- **During:** keep `docs/CURRENT_MILESTONE.md` short and current: the approved plan, important decisions, progress and outstanding tests. It is what survives context compaction. Update it after each approval, decision or finished step.
+- **End:** reduce `docs/CURRENT_MILESTONE.md` to a summary plus a DEVLOG pointer, or archive it. Then add a DEVLOG entry (done, files, decisions, tests as Passed/Failed/Untested/Manual, issues, next task), update the ROADMAP status, and give a handoff summary.
 
 ## Rules
 1. Implement one milestone per session. Work in small, testable steps. Get approval before adding mechanics that aren't in `docs/GDD.md`.
@@ -34,7 +35,7 @@ The owner sets the creative direction. Implement that vision and don't change it
   - `tests` → `ServerStorage.Tests`
   - `StarterPlayer.CameraMode = LockFirstPerson`
 - Dev place: placeId `123215732655467` (universe `10782099944`). Check it with `list_roblox_studios` before any Studio change.
-- Canonical place checkpoint: `places/UNSEALED_M2_AFTER_FIXED.rbxl`. Never save over it; each milestone works on a copy (`places/README.md`).
+- Canonical place checkpoint: `places/UNSEALED_M3_AFTER.rbxl` (read-only). Never save over it or any earlier checkpoint. Each milestone works on a copy (`places/README.md`).
 
 ## Code conventions
 - Bootstraps: `src/server/Main.server.luau` and `src/client/Main.client.luau` call `Shared/Boot.luau` with an **explicit ordered list** of ModuleScripts. A module may only require modules listed before it.
@@ -68,4 +69,5 @@ stylua --check src tests       # format check (stylua src tests to fix)
 - `docs/VISUAL_DIRECTION.md`: art direction and reference index
 - `docs/SKILLS.md`: skills per milestone
 - `docs/DEVLOG.md`: history
+- `docs/CURRENT_MILESTONE.md`: the active milestone's plan, decisions, progress and open tests
 - `places/README.md`: place checkpoints

@@ -36,18 +36,21 @@ Rules:
 - **Locations:** services in `src/server/Services/`, controllers in `src/client/Controllers/`, config in `src/shared/Config/`.
   Helper modules that are not services (`src/server/RateLimit`, `src/server/Remote`, `src/client/TouchButton`) are required directly and are not in a Boot list.
 
-### Current module list (M1)
+### Current module list (M3)
 | Boot order | Module | Studio path | Role |
 |---|---|---|---|
 | Server 1 | `CharacterService` | `ServerScriptService.Server.Services.CharacterService` | Stance and Flashlight attributes, WalkSpeed, respawn defaults, `GetAlive` |
 | Server 2 | `NoiseService` | `…Services.NoiseService` | Server-derived footstep noise, `Emit`/`OnNoise` events |
-| Server 3 | `InteractionService` | `…Services.InteractionService` | ProximityPrompt → session → validated panel actions |
+| Server 3 | `InteractionService` | `…Services.InteractionService` | ProximityPrompt → session → validated panel actions; exports `CanReach` |
+| Server 4 | `TaskService` | `…Services.TaskService` | Electrical task (M3): puzzle state, operator lock, breaker, vault `Authorized` |
 | Client 1 | `CharacterController` | `StarterPlayer.StarterPlayerScripts.Client.Controllers.CharacterController` | Sprint/crouch input, speed and camera easing, Studio noise readout |
 | Client 2 | `FlashlightController` | `…Controllers.FlashlightController` | Draws own and teammates' lights from attributes |
 | Client 3 | `InteractionController` | `…Controllers.InteractionController` | Terminal panel UI |
+| Client 4 | `ElectricalTaskController` | `…Controllers.ElectricalTaskController` | Junction box panel UI, drawn only from replicated attributes |
 | helper | `RateLimit`, `Remote` | `ServerScriptService.Server.RateLimit`, `.Remote` | Token bucket; validated RemoteEvent factory |
+| helper | `ElectricalPuzzle` | `ServerScriptService.Server.ElectricalPuzzle` | Pure puzzle logic (generate, patch, reading, solved); server-only so the solution never replicates |
 | helper | `TouchButton` | `StarterPlayer.StarterPlayerScripts.Client.TouchButton` | Places CAS touch buttons beside the jump button |
-| config | `Movement`, `Noise`, `Flashlight`, `Interaction` | `ReplicatedStorage.Shared.Config.*` | Tunable data |
+| config | `Movement`, `Noise`, `Flashlight`, `Interaction`, `ElectricalTask` | `ReplicatedStorage.Shared.Config.*` | Tunable data |
 
 ### Character state (M1)
 - Attributes on the character model, written by the server only: `Stance` (`Walk`/`Crouch`/`Sprint`), `Flashlight` (bool).
@@ -71,6 +74,9 @@ Rules:
   terminal's "machinery") reach subscribers of `NoiseService.OnNoise(fn)` as `{position, tier, radius, source, player}`.
   Radii per tier are in `Config/Noise.Tiers`. The Listener (M5) subscribes; nothing else does in M1.
 - Pure logic (`Classify`, `Step`) is unit-tested in `tests/NoiseService.spec.luau`.
+- Studio only: every non-footstep `Emit` increments `workspace.NoiseCount_<source>` (for example `NoiseCount_breaker`).
+  Tests count real emissions with it, because `execute_luau` runs in a separate module instance whose `OnNoise`
+  subscribers never see the game's events.
 
 ### Flashlight
 - The server only owns the `Flashlight` attribute. Each client draws lights: its own on a local part under the Camera that
@@ -87,10 +93,44 @@ Rules:
 - Prompt `Triggered` (server) → rate, alive and distance checks → session `player → target` → `Interaction("Open", target)`
   to that client. Panel buttons send `Interaction(target, action)`; the server requires the matching session, a living
   character and range. A 0.5 s watchdog closes sessions on death, range loss or a removed target (`Interaction("Close", target)`).
+- **Reach (M3):** `InteractionService.CanReach(player, target, slack?)` = alive, within `MaxActivationDistance + slack`
+  (default `Interaction.DistanceSlack` = 4), and, when the prompt has `RequiresLineOfSight`, a server raycast from the head
+  to the prompt point that ignores all characters and may only hit the target itself. TaskService reuses it.
+- **One panel at a time (M3):** the server-owned Player attribute `OpenPanel` (`"Interaction"` | `"Electrical"`) is set on
+  open and cleared on every exit (Close, watchdog, death, leaving). Each service refuses to open while the other's panel is set.
 - The panel (`PlayerGui.InteractionUI`) uses the VISUAL_DIRECTION palette (shadow, concrete, CRT green, sodium amber),
   `RobotoMono`, 44 px buttons, max width 380 px; `Modal` buttons free the mouse in first person.
 - M1 actions: `Activate` (counts `Activations` on the target and emits Moderate "terminal" noise) and `Close`. Task
   mechanics (M3) replace `Activate` with real interactions; the session and validation pattern stays.
+
+### Electrical task (M3)
+- Studio objects in `PowerRoom.Props` (see §7): `JunctionBoxWall` (panel prompt, `TerminalLamp1..5`, `CircuitLamp`) and
+  `MainBreaker` (`Plate`, `Handle`, `ReadyLamp` with `ReadyGlow`, breaker prompt). TaskService asserts they exist at Init.
+- **Puzzle:** 5 lettered, coloured feeds (A red, B yellow, C blue, D white, E green) go to 5 numbered terminals. The solution
+  is a random permutation; the panel shows 2 known pairs (the load schedule) and an ammeter reading = feeds seated
+  correctly. `ElectricalPuzzle` is pure and spec-tested; sizes 4–6 work (`Config/ElectricalTask.Connections`).
+- **Seed:** private to the server. Drawn from an unseeded `Random.new()` and logged on the server
+  (`[Task] electrical puzzle seed …`). Never put in an attribute or a shared module. Studio only: the `ServerStorage`
+  attribute `ElectricalSeed` overrides it, and `ServerStorage.ElectricalSolution` exposes the solution to tests
+  (ServerStorage never replicates).
+- **States** (`JunctionBoxWall.State`): `Wiring → Ready → Powered`, forward only.
+- **Replication:** `JunctionBoxWall.Snapshot` = `"rev;state;patch;reading;operatorUserId"` is one atomic string, so clients
+  never see half an update; `patch` is the terminal per feed (`0` = loose). `Known` = `"feed:terminal,..."` is written once at
+  Init. The solution is never replicated. Clients draw only from these attributes.
+- **Sessions:** each panel open gets a new server session id, sent as `ElectricalTask("Open", id, box)`. Every request must
+  carry the current id, so a delayed request from an older session (even the same player's) fails with `session`.
+- **Operator lock:** only in `Wiring`. The first valid open takes it; others are refused (`inuse`) and see the prompt text
+  "JUNCTION BOX JB-2 — IN USE". Close, walking out of reach or sight (0.5 s watchdog), death, leaving and solving release
+  it; progress is kept. In `Ready`/`Powered` anyone may open the panel read-only; only `Close` is accepted.
+- **Client recovery:** after a send the UI waits for a new revision, or 1 s (`ResyncTimeout`) for a lost, rejected or
+  rate-limited request, then redraws from the current snapshot.
+- **Breaker:** the 0.5 s hold is presentation only. The server checks rate, `CanReach` (slack 2) and `State == "Ready"`,
+  then without yielding sets `Powered`, disables the prompt, sets `VaultDoor.State = "Authorized"`, emits one `High`
+  "breaker" noise and fires `ElectricalTask("Powered")` to all clients (4 s caption). Lever, lamps and a 0.2 s tube
+  dropout follow as runtime effects. A second trigger fails the state check, so the transition and noise happen once.
+- **Vault contract (for M4):** `VaultChamber.Props.VaultDoor` attribute `State` = `"Locked"` (set by TaskService at Init) |
+  `"Authorized"` (set once, on the breaker). Server-written only. M4's VaultService takes over the initial `Locked` and adds
+  its own states (`Opening`, `Open`). M3 does not touch the door's parts or `StatusLamp`.
 
 ## 4. Planned systems and dependencies (target)
 ```
@@ -105,7 +145,7 @@ Client: CameraController, CharacterController (stance, flashlight), TaskUIContro
 - The server is authoritative for noise (derived from server-side velocity and stance), puzzle solutions, loot rolls, inventory, pickups and extraction. Entity network ownership stays on the server (`SetNetworkOwner(nil)`).
 - Every client-to-server remote validates argument count and types, value ranges, a per-player rate limit, distance, and game state.
 - Unreliable remotes carry cosmetic traffic only.
-- State is replicated with **Attributes**: Workspace `Phase`/`Seed`, vault `State`, task `Progress`. Clients only read them.
+- State is replicated with **Attributes**: Workspace `Phase`/`Seed` (planned), vault `State`, task `State`/`Snapshot` (M3). Clients only read them.
 - **Remote pattern (M1):** `Remote.Listen(name, rate, validators, handler)` creates `ReplicatedStorage.Remotes.<name>`.
   Order per request: per-player token bucket → exact argument count → one validator per argument → handler (state, target,
   distance). The handler returns nil (accept) or a reason (reject). Rejections warn at most once per second per remote; in
@@ -119,9 +159,12 @@ Client: CameraController, CharacterController (stance, flashlight), TaskUIContro
 |---|---|---|---|---|
 | `SetStance` | C→S | `stance: "Walk" \| "Crouch" \| "Sprint"` | exact count, enum; character alive | 10, 8 |
 | `SetFlashlight` | C→S | `on: boolean` | exact count, boolean; character alive | 6, 4 |
-| `Interaction` | C→S | `target: Instance, action: "Activate" \| "Close"` | exact count; target tagged `Interactable` and in Workspace; action enum; open session for that target; alive; within prompt distance + 4 studs | 5, 2 |
+| `Interaction` | C→S | `target: Instance, action: "Activate" \| "Close"` | exact count; target tagged `Interactable` and in Workspace; action enum; open session for that target; alive; within prompt distance + 4 studs; line of sight (M3) | 5, 2 |
 | `Interaction` | S→C | `"Open" \| "Close", target` | server-built values only | — |
-| (ProximityPrompt `Triggered`) | engine → S | player | alive; within prompt distance + 4 studs | 3, 1 per player |
+| (ProximityPrompt `Triggered`) | engine → S | player | alive; within prompt distance + 4 studs; line of sight; no other panel open | 3, 1 per player |
+| `ElectricalTask` | C→S | `session: int, action: "Patch" \| "Close", feed: int 0..N, terminal: int 0..N, revision: int ≥ 0` | exact count (5); finite whole integers in range; then in order: current session, `CanReach` (prompt distance + 2, line of sight; failure closes the session), `Close` always allowed, `State == "Wiring"`, sender is the operator, `revision` is current, `ElectricalPuzzle.Patch` (no-change and out-of-range refused). Solved is computed on the server only | 6, 4 |
+| `ElectricalTask` | S→C | `"Open", session, box` · `"Close", session` · `"Powered"` (all clients) | server-built values only | — |
+| (Panel / breaker prompt `Triggered`) | engine → S | player | panel: rate, no other panel open, `CanReach` (+2), not locked by another operator. Breaker: rate, `CanReach` (+2), `State == "Ready"` | 3, 1 per player |
 
 ## 6. Randomness and reproducibility
 - Each expedition has one seed. Every subsystem gets its own generator: `Random.new(hash(seed, "map" | "loot" | "director"))`.
@@ -156,10 +199,18 @@ Workspace.Facility                      Folder
 - **Collision rules:** everything anchored; decor has CanCollide/CanTouch/CanQuery off; floors keep CanQuery on because
   the NoiseService ground probe raycasts them. No route needs a jump or a crouch (crouch keeps the collision height).
 - **Vault door stand-in** (`VaultChamber.Props.VaultDoor`, PrimaryPart `Plug`): Plug and Disc are collidable and seal the
-  cell until M4. Nav tests that reach `ArtifactRevealPoint` disable its collision in the playtest only.
+  cell until M4. Its `State` attribute is the M3→M4 contract (§3, Electrical task). Nav tests that reach `ArtifactRevealPoint` disable its collision in the playtest only.
 - **Lighting** is Studio-owned: `LightingStyle = Realistic` (the scriptable successor of the deprecated `Technology`),
   needed for shadowed local lights. Values are in VISUAL_DIRECTION §3.
 - **Rollback:** `places/UNSEALED_M2_BEFORE.rbxl` plus the pre-M2 Lighting values in the M2 DEVLOG entry.
+- **M3 additions** (rebuild script `places/recovery/M3_Electrical_Patch.luau`):
+  - `JunctionBoxWall.Panel.PromptAttachment` at (−68.95, −95.5, −91): prompt Open / "JUNCTION BOX JB-2" / E / Max 8 / Hold 0 / LOS.
+  - The 6 `BreakerLamp` parts renamed by z, descending: `TerminalLamp1` (z −88.5) … `TerminalLamp5` (z −92.5), `CircuitLamp`
+    (z −93.5), so the lamps read 1→5 left to right from the panel.
+  - `PowerRoom.Props.MainBreaker` Model on the north switchgear: `Plate` (1.2×1.8×0.2 at (−66.6, −96, −77.5)) with a `Hinge`
+    Attachment and a `PromptAttachment` (y −95.4; Engage / "MAIN BREAKER" / E / Hold 0.5 / Max 8 / LOS); `Handle` and
+    `ReadyLamp` (with PointLight `ReadyGlow`, off in Edit) have CanQuery off so they never block the prompt's sight line.
+  - Facility after M3: 507 instances, 393 parts, 23 lights.
 
 ## 8. Testing
 | Level | How |

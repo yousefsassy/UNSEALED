@@ -6,7 +6,8 @@
 --   An unexplained jump in position counts as High. In the air (server raycast, not the humanoid state the
 --   client reports) the take-off tier holds briefly, then a long fall goes silent.
 -- Discrete sources (machinery, tasks, vault mechanisms) call Emit. Consumers subscribe with OnNoise.
--- Studio only: characters show NoiseTier and NoiseSpeed attributes; Workspace shows LastNoise.
+-- Studio only: characters show NoiseTier and NoiseSpeed attributes; Workspace shows LastNoise and
+-- NoiseCount_<source> (discrete sources).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -119,6 +120,9 @@ function NoiseService.Emit(position: Vector3, tier: Tier, source: string, player
 	end
 	if IS_STUDIO and source ~= "footsteps" then
 		workspace:SetAttribute("LastNoise", `{source}:{tier}`)
+		-- Counts real emissions per source so playtests can check exactly-once events (test code runs in its own VM).
+		local key = `NoiseCount_{source}`
+		workspace:SetAttribute(key, ((workspace:GetAttribute(key) :: number?) or 0) + 1)
 	end
 end
 

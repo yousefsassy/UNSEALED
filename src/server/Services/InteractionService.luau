@@ -7,6 +7,9 @@
 --      the session matches, the player is alive and in range -> acts.
 --   3. The server closes a session (and tells the client) on death, range loss, leaving or a removed target.
 -- Actions: "Activate" counts Activations on the target and emits machinery noise; "Close" ends the session.
+-- One panel per player: the server-owned Player attribute OpenPanel names the open panel ("Interaction" here,
+-- "Electrical" in TaskService); a trigger is refused while another panel is open.
+-- CanReach (alive, in prompt range, server line of sight) is shared with TaskService.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -49,16 +52,41 @@ local function isAction(value: any): boolean
 	return type(value) == "string" and ACTIONS[value] == true
 end
 
--- True when the player is alive and within the prompt's activation distance (+ slack) of target.
-local function canReach(player: Player, target: Instance): boolean
-	local _, _, root = CharacterService.GetAlive(player)
+local sightParams = RaycastParams.new()
+sightParams.FilterType = Enum.RaycastFilterType.Exclude
+
+-- Server line of sight from the head to the prompt point: clear, or the first hit belongs to target.
+-- Characters never block (the engine's prompt check ignores them too).
+local function inSight(character: Model, root: BasePart, target: Instance, position: Vector3): boolean
+	local head = character:FindFirstChild("Head")
+	local origin = if head and head:IsA("BasePart") then head.Position else root.Position
+	local characters = {}
+	for _, other in Players:GetPlayers() do
+		if other.Character then
+			table.insert(characters, other.Character)
+		end
+	end
+	sightParams.FilterDescendantsInstances = characters
+	local hit = workspace:Raycast(origin, position - origin, sightParams)
+	return hit == nil or hit.Instance:IsDescendantOf(target)
+end
+
+-- True when the player is alive, within the prompt's activation distance (+ slack) of target and, if the prompt
+-- requires it, in line of sight. slack defaults to Config.Interaction.DistanceSlack.
+local function canReach(player: Player, target: Instance, slack: number?): boolean
+	local character, _, root = CharacterService.GetAlive(player)
 	local prompt = getPrompt(target)
 	local position = prompt and promptPosition(prompt)
-	if not root or not prompt or not position or not target:IsDescendantOf(workspace) then
+	if not character or not root or not prompt or not position or not target:IsDescendantOf(workspace) then
 		return false
 	end
-	return (root.Position - position).Magnitude <= prompt.MaxActivationDistance + Interaction.DistanceSlack
+	local reach = prompt.MaxActivationDistance + (slack or Interaction.DistanceSlack)
+	if (root.Position - position).Magnitude > reach then
+		return false
+	end
+	return not prompt.RequiresLineOfSight or inSight(character, root, target, position)
 end
+InteractionService.CanReach = canReach
 
 local function close(player: Player)
 	local target = sessions[player]
@@ -66,6 +94,9 @@ local function close(player: Player)
 		return
 	end
 	sessions[player] = nil
+	if player:GetAttribute("OpenPanel") == "Interaction" then
+		player:SetAttribute("OpenPanel", nil)
+	end
 	if player.Parent == Players then
 		remote:FireClient(player, "Close", target)
 	end
@@ -75,11 +106,16 @@ local function onTriggered(target: Instance, player: Player)
 	if not triggerLimit:Allow(player) then
 		return
 	end
+	local open = player:GetAttribute("OpenPanel")
+	if open ~= nil and open ~= "Interaction" then
+		return -- another panel (electrical task) is open
+	end
 	if not canReach(player, target) then
 		warn(`[Interaction] trigger of {target:GetFullName()} by {player.UserId} rejected: out of reach`)
 		return
 	end
 	sessions[player] = target
+	player:SetAttribute("OpenPanel", "Interaction")
 	remote:FireClient(player, "Open", target)
 end
 
@@ -110,6 +146,7 @@ function InteractionService.Init()
 			end
 			if action == "Close" then
 				sessions[player] = nil
+				player:SetAttribute("OpenPanel", nil)
 				return nil
 			end
 			target:SetAttribute("Activations", ((target:GetAttribute("Activations") :: number?) or 0) + 1)

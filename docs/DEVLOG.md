@@ -12,6 +12,100 @@ Entry template:
 
 ---
 
+## 2026-12-08: M3 Electrical restoration (Done; owner approved)
+
+**Done**
+- Backups: `UNSEALED_M3_BEFORE.rbxl` and `UNSEALED_M3_WORKING.rbxl` copied from the canonical `UNSEALED_M2_AFTER_FIXED.rbxl` (hashes matched). M2_AFTER_FIXED and M3_BEFORE set read-only. Work happened in WORKING only (local file, PlaceId 0). Nothing was published or saved to the cloud.
+- Electrical task, server-authoritative. Flow: junction box panel → wire puzzle → main breaker → power restored → vault `Authorized`.
+  - Puzzle: 5 lettered and coloured feeds go to 5 numbered terminals. The solution is a seeded permutation. The panel's load schedule shows 2 known pairs; an ammeter shows how many feeds sit correctly. Wrong wires can be pulled or displaced, so no restart is needed.
+  - The server owns the solution and seed. Clients only see `State`, `Snapshot` and `Known`.
+  - Co-op: one operator at a time with shared progress. "IN USE" is shown to others. Read-only viewing in Ready/Powered.
+- Robustness (PROMPT #012):
+  - The snapshot attribute is atomic and carries a revision. Each open gets a session id, so old-session requests are refused.
+  - The UI recovers within 1 s after a rejected, stale or lost request.
+  - The lock is released on close, walk-away, loss of sight, death, leaving and solving.
+  - `OpenPanel` prevents the terminal and junction box panels from overlapping.
+  - The breaker is atomic and idempotent, with exactly one High noise emission.
+- InteractionService gained a server line-of-sight check and an exported `CanReach`. NoiseService counts non-footstep emissions in Studio (`workspace.NoiseCount_<source>`).
+- Visual feedback:
+  - Lamps per terminal plus a circuit lamp. The breaker has a ReadyLamp with an amber glow in Ready.
+  - Power-on: the switchgear lamps turn green, the lever swings up, the tube drops out for 0.2 s and returns brighter.
+  - All players see a 4 s caption "POWER RESTORED / VAULT ACCESS AUTHORIZED". No audio (waits for M7 licensed assets).
+
+**Files**
+- New:
+  - `src/shared/Config/ElectricalTask.luau`
+  - `src/server/ElectricalPuzzle.luau`
+  - `src/server/Services/TaskService.luau`
+  - `src/client/Controllers/ElectricalTaskController.luau`
+  - `tests/ElectricalPuzzle.spec.luau`
+  - `places/recovery/M3_Electrical_Patch.luau`
+  - `docs/screenshots/M3/01_panel_before.jpg`, `02_circuit_completed.jpg`, `03_breaker_ready.jpg`, `04_power_restored.jpg`
+- Changed:
+  - `src/server/Services/InteractionService.luau`: `CanReach` with line of sight, `OpenPanel`.
+  - `src/server/Services/NoiseService.luau`: Studio emission counter.
+  - `src/server/Main.server.luau`, `src/client/Main.client.luau`: Boot lists.
+  - `docs/ARCHITECTURE.md`, `docs/ROADMAP.md`, `docs/DEVLOG.md`, `places/README.md`.
+- No dependencies. The planned `src/shared/Seed.luau` was dropped (the puzzle seed is private to the server).
+
+**Studio changes** (WORKING, Edit mode via MCP; reproduced by `places/recovery/M3_Electrical_Patch.luau`)
+- `JunctionBoxWall.Panel.PromptAttachment` + ProximityPrompt (Open / "JUNCTION BOX JB-2" / E / Max 8 / Hold 0 / LOS).
+- `BreakerLamp` ×6 renamed `TerminalLamp1..5` and `CircuitLamp`, in z-descending order. That order reads 1→5 left to right from the panel. The first plan had the order reversed.
+- New `PowerRoom.Props.MainBreaker`: Plate, Hinge, Handle, ReadyLamp + `ReadyGlow` PointLight, PromptAttachment + prompt (Engage / "MAIN BREAKER" / Hold 0.5 / Max 8 / LOS). Handle and ReadyLamp have CanQuery off: the lowered lever first blocked the prompt's line of sight.
+- Facility: 496 → 507 instances, 389 → 393 parts, 22 → 23 lights. No runtime attributes were saved into the place.
+- Rollback: restore `UNSEALED_M3_BEFORE.rbxl`. Code: `git checkout` the 4 changed files and delete the new ones.
+
+**Decisions** (owner-approved in PROMPT #012 and the final approval)
+- 5 feeds / 5 terminals, 2 known pairs plus an ammeter. Single operator, shared progress. Breaker noise `High`; wiring makes no noise. Visual-only power-on feedback.
+- Session id is the 1st of the 5 `ElectricalTask` arguments. Read-only sessions (Ready/Powered) accept Close only and are cleaned up like the others.
+- Reach is the configured prompt distance plus `ElectricalTask.DistanceSlack = 2`. That covers walking at 12 st/s with about 0.15 s latency; the config documents it. It replaces the M1 "+4". The M1 terminal keeps its own `Interaction.DistanceSlack = 4`.
+- `OpenPanel` is cleared on every exit path.
+- Exactly-once noise is checked with a Studio-only server counter, not `OnNoise`: `execute_luau` runs a separate module instance (verified), so test-side subscribers never see game events.
+- Completion time (30–60 s) is a design target only.
+- Skills loaded: `fwjelaa-secure-remotes`, `fwjelaa-ui-builder`. `fwjelaa-system-builder` and `rbx-unit-test` were not loaded; the existing service and spec patterns covered them.
+
+**Tests**
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 1 | Solving sets the vault to `Authorized` (ROADMAP) | Passed | Solo and 2-player: solve → `Ready`; breaker → `Powered`, `VaultDoor.State = Authorized`, server log `power restored by -1; vault Authorized` |
+| 2 | Wrong solutions through remotes rejected (ROADMAP) | Passed | Specs: rotations and swaps never solve. Play: a wrong full arrangement stays `Wiring`/`Locked`. Breaker in `Wiring` is refused (`state`), no noise |
+| 3 | Two players without desync (ROADMAP) | Passed | 2-player run: P1 operates, P2 refused (`inuse`, prompt "IN USE"). Both clients read identical snapshots and lamps through rev 12. P1 walks away and is released; P2 takes over, fixes a wrong pair with the ammeter and solves. P1 reopens read-only while P2's panel is open |
+| 4 | Real UI playthrough | Passed | Solo, E key and mouse clicks only: solved from the displayed schedule and ammeter; a wrong wire was corrected by pulling and re-routing; close and reopen worked |
+| 5 | Malformed requests | Passed | Rejected: wrong arg count, string session, bad action, 1.5, NaN, inf, feed 99, negative revision, extra argument, wrong session, Patch after Ready (`state`), no-change |
+| 6 | UI recovery after rejection | Passed | A rejected `nochange` request; input unlocked and the next patch was accepted after about 1 s |
+| 7 | Old session | Passed | After a reopen, the old session's Close and Patch were rejected (`session`); the new session kept the lock and stayed open |
+| 8 | Lock release | Passed | Walk-away and death: `Operator = 0`, `OpenPanel` cleared, panel hidden, progress kept. Disconnect: P2 was kicked while holding a read-only panel; the server cleaned up and the state was unchanged |
+| 9 | Breaker only after a valid physical interaction | Passed | Solo: a real 0.5 s E hold (Computer Use) → Powered. A forced local re-enable plus 2 more holds → `state`. 2-player: both clients held the prompt (`InputHoldBegin/End`) |
+| 10 | Noise exactly once | Passed | `NoiseCount_breaker = 1` after every breaker attempt, solo and 2-player |
+| 11 | Modal conflict with the SecurityTerminal | Passed | Junction box refused (`otherpanel`) while the terminal panel is open, and the reverse. The terminal still opens and closes normally with the new line-of-sight check |
+| 12 | Rate limit | Passed | A burst of 12 requests: all rejected (`session`, then `rate`) |
+| 13 | Specs | Passed | 28/28 (20 existing + 8 `ElectricalPuzzle`; 1,000-seed validity, reproducibility, variety, patch rules) |
+| 14 | Static checks | Passed | `selene` 0/0/0, `stylua --check` OK, `rojo build` OK |
+| 15 | M1/M2 intact | Passed | Boot 4+4 modules; flashlight F toggles; SecurityTerminal works; Facility counts only grew by the M3 objects |
+| 16 | Console | Passed | Server and both clients: only the known `rbxassetid://203785492` warning and expected test rejections |
+| 17 | 2-player resources (Level01 graphics, 2 clients only) | Passed | Sampled every 2 s for about 9 min. Peak GPU memory 2,921 MB, GPU 55 °C, GPU load 78%. Free RAM ≥ 14.1 GB. Peak Studio total 7,752 MB over 4 processes. No instability. Quality restored to Automatic |
+| 18 | Screenshots | Passed | `docs/screenshots/M3/01–04` |
+| 19 | Truly simultaneous breaker triggers | Untested | The two 2-player holds ran 6 s apart (sequential tool calls). The second found the prompt already disabled. Same-frame handling relies on the non-yielding handler plus the state guard |
+| 20 | 4-player test | Deferred | M7 (owner policy) |
+| 21 | Mobile | Deferred | MVP; no mobile-specific M3 work. The panel uses `Activated` and the ProximityPrompt is tappable |
+
+**Known issues**
+- MCP `user_keyboard_input` key down/up does not complete a ProximityPrompt hold. Solo breaker tests used Computer Use `hold_key`; the 2-player test used `InputHoldBegin/End`.
+- The ReadyGlow is subtle in Ready. Revisit in the M7 lighting pass.
+- The recovery patch is linted, not executed.
+- New-player completion time has not been measured.
+
+**Next**
+- The owner approved M3 on 2026-12-08 and made `UNSEALED_M3_AFTER.rbxl` the canonical checkpoint. M4 starts from a copy of it.
+- New workflow rule (CLAUDE.md): keep `docs/CURRENT_MILESTONE.md` during each milestone, and summarize or archive it at the end.
+- M4 integration points:
+  - Read `VaultDoor.State` (`Locked` / `Authorized`) on the server.
+  - Take over writing the initial `Locked`; TaskService currently writes it at Init. Add `Opening` / `Open`.
+  - `JunctionBoxWall.State` is public for any UI or entity logic.
+
+---
+
 ## 2026-12-07: M2 Graybox facility (Done; 4-player test Deferred to M7; owner visual review pending)
 
 **Done**

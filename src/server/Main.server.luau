@@ -9,4 +9,5 @@ Boot("Server", {
 	script.Parent.Services.CharacterService,
 	script.Parent.Services.NoiseService,
 	script.Parent.Services.InteractionService,
+	script.Parent.Services.TaskService,
 })

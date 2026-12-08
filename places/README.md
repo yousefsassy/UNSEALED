@@ -27,11 +27,19 @@ Copy `places/` to a second drive or cloud folder now and then; it's not in git.
 | UNSEALED_M2_BEFORE.rbxl | M2 | 3d55061 | 2026-12-07 | Before any M2 change; taken by the owner (113,605 B, valid header, same size as M1_AFTER): `M1TestArea`, SpawnLocation at origin, pre-M2 Lighting |
 | UNSEALED_M2_AFTER.rbxl | M2 | M2 commit | 2026-12-07 | After M2; taken by the owner (129,444 B, valid header, 604 instances): `Workspace.Facility` (6 rooms, markers, SecurityTerminal), M2 Lighting baseline with `Grade`, no `M1TestArea` |
 | UNSEALED_M2_AFTER_FIXED.rbxl | M2 | M2 commit | 2026-12-07 | **Canonical M2 checkpoint.** `UNSEALED_M2_AFTER` plus the antechamber west-door jamb bevel (130,683 B, valid header, 610 instances; only content change: +1 WedgePart `WallWest_2_JambBevel`, `WallWest_2` shortened 2 studs). Saved with Save to File As; the original AFTER file is unchanged |
+| UNSEALED_M3_BEFORE.rbxl | M3 | e7dcba4 | 2026-12-07 | Byte copy of `UNSEALED_M2_AFTER_FIXED.rbxl` (130,683 B, SHA-256 `fffdebae…7cdf05c68`), made before any M3 change. **Read-only** file attribute, like the canonical M2 file |
+| UNSEALED_M3_WORKING.rbxl | M3 | uncommitted | 2026-12-08 | The editable M3 file (local, PlaceId 0). Saved with Ctrl+S during M3. Later milestones copy AFTER instead of reusing this file |
+| UNSEALED_M3_AFTER.rbxl | M3 | M3 commit | 2026-12-08 | **Canonical M3 checkpoint.** Copy of WORKING after all M3 tests (141,471 B, SHA-256 `a165335b93ccf4a4bf75a7911565189c010cc8f7d0a4a3d3cc90f7bae06a4180`, read-only). Adds the junction box prompt, renamed panel lamps and `MainBreaker` (Facility 507 instances / 393 parts / 23 lights). No runtime attributes saved |
 
-**Canonical checkpoint (owner, 2026-12-07):** `UNSEALED_M2_AFTER_FIXED.rbxl` is the base for all further development. Treat it as immutable: never save over it. Each later milestone starts from a copy (M3: copy it to `UNSEALED_M3_BEFORE.rbxl` and open the copy, or bring the cloud dev place up to it). All earlier checkpoints are kept.
+**Canonical checkpoint (owner, 2026-12-08):** `UNSEALED_M3_AFTER.rbxl` is the base for all further development. M4 starts by copying it to `UNSEALED_M4_BEFORE.rbxl` (read-only) and `UNSEALED_M4_WORKING.rbxl`, then opens the WORKING copy. Every earlier checkpoint stays as it is, and `UNSEALED_M2_AFTER_FIXED.rbxl` and `UNSEALED_M3_BEFORE.rbxl` stay read-only.
+
+**Previous canonical checkpoint (owner, 2026-12-07):** `UNSEALED_M2_AFTER_FIXED.rbxl` was the base until M3. Treat it as immutable: never save over it. Each later milestone starts from a copy (M3: copy it to `UNSEALED_M3_BEFORE.rbxl` and open the copy, or bring the cloud dev place up to it). All earlier checkpoints are kept.
 
 ## Recovery scripts
 `places/recovery/` holds scripts that rebuild Studio-owned content when no `.rbxl` checkpoint exists yet.
 - `M2_Facility_Rebuild.luau` (pre-fix snapshot; it does not include the jamb bevel, so prefer `UNSEALED_M2_AFTER_FIXED.rbxl`): rebuilds `Workspace.Facility` and the M2 Lighting baseline on top of `UNSEALED_M2_BEFORE.rbxl` (see the M2 DEVLOG entry).
 - `M2_JambFix_Patch.luau`: applies the west-door jamb bevel (`WallWest_2` shortened, `WallWest_2_JambBevel` added). Run it after `M2_Facility_Rebuild.luau`, or on a place restored from `UNSEALED_M2_AFTER.rbxl`. It checks the pre-fix state first. Linted, not executed.
 - `M2_build_commands.md`: the M2 Edit-mode build history.
+- `M3_Electrical_Patch.luau`: applies the M3 Studio edits (junction box prompt, lamp renames, `MainBreaker`) to a place
+  restored from `UNSEALED_M2_AFTER_FIXED.rbxl` / `UNSEALED_M3_BEFORE.rbxl`. Guarded against running twice. Linted, not
+  executed: the edits were made live and saved in `UNSEALED_M3_AFTER.rbxl`, so prefer that file.
