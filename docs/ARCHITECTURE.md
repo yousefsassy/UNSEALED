@@ -36,7 +36,7 @@ Rules:
 - **Locations:** services in `src/server/Services/`, controllers in `src/client/Controllers/`, config in `src/shared/Config/`.
   Helper modules that are not services (`src/server/RateLimit`, `src/server/Remote`, `src/client/TouchButton`) are required directly and are not in a Boot list.
 
-### Current module list (M4)
+### Current module list (M5)
 | Boot order | Module | Studio path | Role |
 |---|---|---|---|
 | Server 1 | `CharacterService` | `ServerScriptService.Server.Services.CharacterService` | Stance and Flashlight attributes, WalkSpeed, respawn defaults, `GetAlive` |
@@ -44,16 +44,21 @@ Rules:
 | Server 3 | `InteractionService` | `…Services.InteractionService` | ProximityPrompt → session → validated panel actions; exports `CanReach` |
 | Server 4 | `VaultService` | `…Services.VaultService` | Vault lifecycle, loot roll, reveal, carry and drop (M4) |
 | Server 5 | `TaskService` | `…Services.TaskService` | Electrical task (M3): puzzle state, operator lock, breaker, calls `VaultService.Authorize()` |
+| Server 6 | `ListenerService` | `…Services.ListenerService` | The Listener (M5): senses, navigation, strikes, animation and audio relay; owns the body and the `ListenerCue` relay |
 | Client 1 | `CharacterController` | `StarterPlayer.StarterPlayerScripts.Client.Controllers.CharacterController` | Sprint/crouch input, speed and camera easing, Studio noise readout |
 | Client 2 | `FlashlightController` | `…Controllers.FlashlightController` | Draws own and teammates' lights from attributes |
 | Client 3 | `InteractionController` | `…Controllers.InteractionController` | Terminal panel UI |
 | Client 4 | `ElectricalTaskController` | `…Controllers.ElectricalTaskController` | Junction box panel UI, drawn only from replicated attributes |
 | Client 5 | `VaultController` | `…Controllers.VaultController` | Vault captions and carry line, from `VaultDoor` attributes only |
+| Client 6 | `MovementAudioController` | `…Controllers.MovementAudioController` | Stance footsteps and landing from the `Stance` attribute; removes the default character sounds (M5) |
+| Client 7 | `ListenerAudioController` | `…Controllers.ListenerAudioController` | Critical cue playback (`ListenerCue`) and the Listener creature audio (M5) |
 | helper | `ArtifactRoll` | `ServerScriptService.Server.ArtifactRoll` | Pure weighted roll, spec-tested |
 | helper | `RateLimit`, `Remote` | `ServerScriptService.Server.RateLimit`, `.Remote` | Token bucket; validated RemoteEvent factory |
 | helper | `ElectricalPuzzle` | `ServerScriptService.Server.ElectricalPuzzle` | Pure puzzle logic (generate, patch, reading, solved); server-only so the solution never replicates |
+| helper | `ListenerBrain`, `ListenerAnimation`, `ListenerAudio`, `DropSpot` | `ServerScriptService.Server.*` | Pure Listener rules; server-side clip driver; cue relay (injected fire/clock); artifact drop-spot check. All spec-tested except the animation driver's Instance parts |
+| helper | `CriticalCues`, `AudioBus`, `ListenerSpatial` | `ReplicatedStorage.Shared.CriticalCues`, `…Client.AudioBus`, `…Client.ListenerSpatial` | Pure critical-cue state machine; SoundGroups `Critical`/`Creature`/`Gameplay`; positional creature audio |
 | helper | `TouchButton` | `StarterPlayer.StarterPlayerScripts.Client.TouchButton` | Places CAS touch buttons beside the jump button |
-| config | `Movement`, `Noise`, `Flashlight`, `Interaction`, `ElectricalTask`, `Vault`, `Artifacts` | `ReplicatedStorage.Shared.Config.*` | Tunable data |
+| config | `Movement`, `Noise`, `Flashlight`, `Interaction`, `ElectricalTask`, `Vault`, `Artifacts`, `Listener`, `ListenerAudio`, `PlayerAudio` | `ReplicatedStorage.Shared.Config.*` | Tunable data |
 
 ### Character state (M1)
 - Attributes on the character model, written by the server only: `Stance` (`Walk`/`Crouch`/`Sprint`), `Flashlight` (bool).
@@ -72,10 +77,10 @@ Rules:
   moves a player on purpose must call `NoiseService.Reset(player)` first.
 - **Respawn:** a new root part restarts the track with a 0.5 s grace (None).
 - **Falling:** grounded is a server raycast (the client-reported humanoid state could fake a fall). In the air the take-off tier
-  holds for `AirHoldTime` (0.6 s, a jump), then a long fall is silent. Vertical movement alone makes no footstep noise. Landing noise is not modelled yet (M5).
+  holds for `AirHoldTime` (0.6 s, a jump), then a long fall is silent. Vertical movement alone makes no footstep noise. **Landing (M5):** one `landing` event per fall, from the drop between the highest airborne sample (or take-off) and the landing height: below `Landing.MinDrop` (9) none, Moderate from 9, High from `Landing.HighDrop` (16); crouching does not lower it.
 - **Events:** footsteps above None and discrete sources (`NoiseService.Emit(position, tier, source, player?)`, e.g. the M1
   terminal's "machinery") reach subscribers of `NoiseService.OnNoise(fn)` as `{position, tier, radius, source, player}`.
-  Radii per tier are in `Config/Noise.Tiers`. The Listener (M5) subscribes; nothing else does in M1.
+  Radii per tier are in `Config/Noise.Tiers`. The Listener (M5) subscribes. **Structural (M5):** a fourth tier, heard everywhere (radius `math.huge`), emitted only by `Config/Noise.StructuralSources` (`breaker`, `vault`; `BreakerNoise` and the vault noise were High before M5). Structural events name a location, never a player.
 - Pure logic (`Classify`, `Step`) is unit-tested in `tests/NoiseService.spec.luau`.
 - Studio only: every non-footstep `Emit` increments `workspace.NoiseCount_<source>` (for example `NoiseCount_breaker`).
   Tests count real emissions with it, because `execute_luau` runs in a separate module instance whose `OnNoise`
@@ -150,6 +155,36 @@ Rules:
 - **Template contract** (`ServerStorage.Artifacts.<Model>`): PrimaryPart `Base`; pivot = bottom centre (`Base.PivotOffset`); front = −Z; all parts anchored, no CanCollide/CanTouch; only `Base` CanQuery; disabled Take prompt on `Base.PromptAttachment`.
 - **Studio only:** `ServerStorage` attributes `VaultSeed`, `VaultForceRoll` (1..1000) and BindableFunction `ServerStorage.VaultTest` (`Authorize`, `Trigger`, `Take`, `DropFrom`, `Reset`, `State`).
 
+### Listener (M5)
+Server-authoritative; no client input can influence it. Pure rules in `ListenerBrain` (spec-tested, no Instances, no clock), the world in `ListenerService`. Tuning: `Config/Listener.luau` (provisional values, owner-approved, balancing in M7).
+- **States:** Dormant (asleep at a seeded spawn marker) → Listening (waking 2.5 s, patrol with listening pauses) → Investigating → Hunting → Lost → Listening. It never returns to Dormant before `Reset`.
+- **Senses.** *Hearing* via `NoiseService.OnNoise`: Low is never heard; Dormant hears High and Structural; awake it hears Moderate and up; radius × 0.7 while it moves; Structural ignores distance. Only `footsteps` and `landing` identify a player; machinery, terminals and Structural noise are locations only, so they cannot confirm, warn about or track a player. *Contact*: a touch-range sense (3.5 studs, clear line) that is separate from hearing.
+- **Evidence.** 2 player stimuli within 1.5 s confirm a candidate; stimuli expire after 4 s; a hunt is lost after 6 s without fresh evidence or on reaching a stale last-known position, then searches 12 s. Pursuit uses stimulus positions only: a live player position never enters the brain.
+- **Warning protection.** A warning cue always precedes a hunt by 3 s (`WarningLead`) and a retarget cue precedes the first attack on a retargeted player by 3 s. `Brain.warned[player]` is the earliest an attack on that player may start, per uninterrupted hunt; reacquiring a recorded player never restarts the lead, and a record goes with the hunt, death, safe zone, disconnect or character replacement. Retargets are at least `TargetSwitchLock` (2 s) apart.
+- **Attacks (validated on the server).** Trigger 6 studs; 0.8 s windup; the strike resolves only if the target is still within reach (horizontal 5.5, vertical 4), in the front arc and in line of sight; cooldown 2.5 s; damage 60; 3 s post-kill pause. The safe zone (`FreightElevator` bounds) cancels a windup and ends the hunt. Clip markers and client sounds are cosmetic.
+- **Navigation.** `PathfindingService` with agent 2.5 × 9; waypoints followed every Heartbeat; per-destination stuck recovery (3 retries, then 6 alternative goals, then unreachable). The place-owned `ColumnNavVolume` (`PathfindingModifier` label `ListenerAvoid`, cost 100 via `Config/Listener.PathCosts`) keeps paths off the north junction column. Anchored bodies give up and do not move.
+- **Studio hook:** `ServerStorage.ListenerTest` (Studio only) drives noise and placement for tests.
+- **Reset:** `ListenerService.Reset()` bumps `generation`, destroys the model (its Animator and tracks go with it), draws a new seed, resets the audio relay and spawns one fresh Listener and brain.
+- **Known limits:** `docs/DEVLOG.md` M5 entry and `docs/ROADMAP.md` M7 backlog.
+
+### Listener presentation (M5, #034)
+Animation decisions:
+- `server/ListenerAnimation.luau` plays clips on the server. The Animator is created by the server after spawn, so tracks replicate to every client and no client script is needed. The rig is server-owned (`SetNetworkOwner(nil)`).
+- Presentation only. Attack timing (0.8 s windup), damage, cancel and movement stay in `ListenerService` / `ListenerBrain`. Clip markers (`Strike`, `Footstep`) are cosmetic.
+- One base track at a time (state → clip), with AttackStrike layered at Action2. Tracks are loaded once and switched only when the chosen clip changes (no per-tick restarts). Locomotion rate = `WalkSpeed / authored speed`. Moving vs stationary uses hysteresis (2 / 1 studs/s) on the root's horizontal velocity.
+- Rig: Humanoid movement with a 3×4×2 HRP as the only collider. 15 massless, non-colliding MeshParts on Motor6Ds. Template in `ServerStorage.Entities.Listener`, primitive fallback in `ServerStorage.EntityFallbacks.Listener`. Procedure: `assets/README.md`.
+
+### Listener audio (M5 Phase 5B, #036)
+Presentation only: nothing here reads or writes gameplay state. Tuning: `shared/Config/ListenerAudio.luau` (asset IDs, volumes, attenuation, caps), `shared/Config/PlayerAudio.luau`.
+- **Two paths.** (1) *Critical cues* (Warning, Retarget, Telegraph) are 2D, targeted at the affected player only, and never depend on the Listener being streamed in. (2) *Creature audio* is positional, parented to the Listener root (it dies with streaming-out and is rebuilt on streaming-in): state loops (crossfaded, one at a time), Wake/PostKill one-shots, footsteps and strikes driven by `Footstep`/`Footstep2`/`Strike` animation markers read from the server-owned, replicated Animator tracks (clip identity by AnimationId), plus a primitive-body fallback (stride-based steps).
+- **Relay.** `server/ListenerAudio.luau` (pure, injected fire/clock; spec-tested) turns brain cues into `ReplicatedStorage.Remotes.ListenerCue` (S→C only, no `OnServerEvent`, no client acknowledgement): `(kind: Warning|Retarget|Telegraph|Cancel|Clear, epoch, cueId, serverTime, attackId?)`. `epoch` = ListenerService `generation` (bumps on Reset), `cueId` is monotonic. Created by `Remote.Send(name)`. Clear is sent on Drop, character removal, safe zone and Reset; Cancel when a pending windup is cancelled.
+- **Client.** `shared/CriticalCues.luau` is the pure state machine (stale epoch/id rejected, expiry by `serverTime`, priority replacement, late Telegraph joins at its true position or is dropped near the strike). `Controllers/ListenerAudioController` binds it to Sounds; `ListenerSpatial` owns the creature audio; `AudioBus` owns SoundGroups `Critical`/`Creature`/`Gameplay` under SoundService (Creature ducks to 0.5 while a critical cue plays; Critical is never ducked). The target never hears the positional windup (it has the 2D telegraph); bystanders do.
+- **Player movement audio.** `Controllers/MovementAudioController`: stance footsteps (Character attribute `Stance`; stride 2.6/3.6/4.4 studs, volume 0.05/0.30/0.65) and landing for every character, from the engine's bundled sounds (nothing uploaded). Roblox's default character sounds are **removed here** (script `RbxCharacterSounds` destroyed, its Sounds deleted as they appear): an override script named `RbxCharacterSounds` in StarterPlayerScripts was **not honoured by Studio Play** (the engine reinserted its own), so none is used. Noise stays derived on the server and is never fed by this audio.
+- **Studio hooks** (client, read-only): `ReplicatedStorage.ListenerAudioInspect`, `MovementAudioInspect`. Studio server hook `ServerStorage.ListenerTest` unchanged.
+- **Verified in #037 (two real clients unless noted).** `ListenerCue` has no server handler: it is created only by `Remote.Send` (no `OnServerEvent`); four client `FireServer` calls changed nothing (no Accepted/Rejected counters, brain and relay log unchanged). Retarget: the newly targeted client played Retarget (onset +17 ms); a retarget cancelled a windup in flight (Cancel sent to the old target, no strike, no damage) and the new target's first telegraph came exactly 3.00 s after the retarget cue. Streaming: the engine kept the model streamed in even at 140 studs (StreamingTargetRadius 100), so stream-out was *simulated* by removing the model on one client; the targeted Warning and Telegraph still played there, the creature audio was torn down (0 Sounds), and re-adding the model rebound it with the state-correct loop (Listening: Listen loop only). A model re-added mid-clip treats already-playing tracks as new (a mid-windup restore would restart the bystander windup sound: accepted). Primitive fallback body (swapped in for one Play): no crash, one body, 16 Sounds, wake + loops + distance-stride steps, no windup/strike/PostKill sounds (they need clip markers), targeted cues unaffected.
+- **Timing limit (documented, not changed).** Logical warning time and client-perceived time differ by network latency: with 250 ms added latency about 0.53 s of the 0.8 s windup remained when the Telegraph arrived; with 1 s added latency the Telegraphs were discarded as expired (the Warning still played). No client acknowledgement exists and none is to be added; damage and attack authority are unchanged. High-latency fairness is an M7 item.
+- **Machinery audio: not implemented.** The owner rejected five synthesised revisions by ear (quality) and chose real, licensed recordings later; nothing was uploaded or wired. Intended design when it returns (no code exists): a client controller keyed on replicated state transitions (`JunctionBoxWall.State` to `Powered`, `VaultDoor.State` to `Opening`), positional on the breaker handle and the vault `Disc`, `Gameplay` group, one play per transition, stop on Reset; the vault sound laid out on the 11 s opening timeline (`Config/Vault`) so it starts with no offset. No NoiseService event comes from playback.
+
 ## 4. Planned systems and dependencies (target)
 ```
 RoundService (lifecycle, seed) → MapGenerator[MVP] → TaskService → VaultService → loot roll → InventoryService → ExtractionService → Progression/DataService[MVP]
@@ -182,6 +217,7 @@ Client: CameraController, CharacterController (stance, flashlight), TaskUIContro
 | (ProximityPrompt `Triggered`) | engine → S | player | alive; within prompt distance + 4 studs; line of sight; no other panel open | 3, 1 per player |
 | `ElectricalTask` | C→S | `session: int, action: "Patch" \| "Close", feed: int 0..N, terminal: int 0..N, revision: int ≥ 0` | exact count (5); finite whole integers in range; then in order: current session, `CanReach` (prompt distance + 2, line of sight; failure closes the session), `Close` always allowed, `State == "Wiring"`, sender is the operator, `revision` is current, `ElectricalPuzzle.Patch` (no-change and out-of-range refused). Solved is computed on the server only | 6, 4 |
 | `ElectricalTask` | S→C | `"Open", session, box` · `"Close", session` · `"Powered"` (all clients) | server-built values only | — |
+| `ListenerCue` | S→C | `kind: "Warning" \| "Retarget" \| "Telegraph" \| "Cancel" \| "Clear", epoch: int, cueId: int, serverTime: number, attackId: int?` | server-built values only; no `OnServerEvent` (clients cannot call it); audio is presentation and cannot alter gameplay | — |
 | (Panel / breaker prompt `Triggered`) | engine → S | player | panel: rate, no other panel open, `CanReach` (+2), not locked by another operator. Breaker: rate, `CanReach` (+2), `State == "Ready"` | 3, 1 per player |
 | (Vault door / Take prompt `Triggered`) | engine → S | player | rate, `CanReach` (+2, line of sight); door: `Authorized`; take: `Open`, no holder, alive. M4 adds no remote | 3, 1 per player |
 
@@ -234,6 +270,7 @@ Workspace.Facility                      Folder
   `FrameRing`; `SlideRail`, `ContainmentCollar`, `Placard`; `Lights.CellLight`; `ServerStorage.Artifacts` (6 templates, 5 of
   them custom meshes) and `ServerStorage.ArtifactFallbacks` (5 primitives). Mesh ids: `assets/README.md`. At most one
   artifact (≤ 4 MeshParts, ≤ 1,834 tris) is in Workspace. Scene budgets below were not re-measured in M4.
+- **M5 additions** (rebuild scripts `places/recovery/M5_NavVolume_Patch.luau`, `M5_ListenerRig_Patch.luau`; canonical result `UNSEALED_M5_AFTER.rbxl`): `ServerStorage.Entities.Listener` (15 MeshParts, 15 Motor6Ds, HRP 3×4×2 the only collider, Humanoid R15, HipHeight 2.5; mesh ids and clips in `assets/README.md`), `ServerStorage.EntityFallbacks.Listener` (primitive body), `Workspace.Facility.Rooms.MainCorridor.Props.Junction.ColumnNavVolume`. No Rojo-managed or Lighting change.
 
 ## 8. Testing
 | Level | How |

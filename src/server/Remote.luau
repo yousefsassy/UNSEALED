@@ -1,5 +1,5 @@
 --!strict
--- Validated client-to-server RemoteEvents, created as ReplicatedStorage.Remotes.<name>.
+-- Validated client-to-server RemoteEvents (Listen) and server-to-client ones (Send), created as ReplicatedStorage.Remotes.<name>.
 -- Every request passes, in order: per-player rate limit -> exact argument count -> one validator per argument
 -- -> handler (state, target and distance checks). The handler returns nil to accept or a short reason to reject.
 -- Rejections are warned at most once per second per remote; in Studio the remote also counts Accepted/Rejected
@@ -32,6 +32,15 @@ end
 
 local function count(remote: RemoteEvent, attribute: string)
 	remote:SetAttribute(attribute, ((remote:GetAttribute(attribute) :: number?) or 0) + 1)
+end
+
+-- A server-to-client RemoteEvent (ReplicatedStorage.Remotes.<name>). It has no OnServerEvent handler, so nothing a
+-- client fires at it reaches the server. Callers send only server-built, per-player payloads.
+function Remote.Send(name: string): RemoteEvent
+	local remote = Instance.new("RemoteEvent")
+	remote.Name = name
+	remote.Parent = getFolder()
+	return remote
 end
 
 function Remote.Listen(

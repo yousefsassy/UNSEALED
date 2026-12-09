@@ -120,6 +120,113 @@ return function(t: any)
 		expect.equal(NoiseService.Step(track, BODY, Vector3.new(nan, 0, 0), track.time + DT, true, false), "High")
 	end)
 
+	-- Falls: airborne samples from `height` down to 0 at walking pace, then the landing sample. Returns every
+	-- landing value Step produced (one per sample).
+	local function fall(track: any, height: number, crouching: boolean): { any }
+		local landings = {}
+		local start = track.position
+		NoiseService.Step(track, BODY, start + Vector3.new(0, height, 0), track.time + DT, true, crouching)
+		for i = 1, 4 do
+			local y = height * (1 - i / 4) + 0.5
+			local _, landing =
+				NoiseService.Step(track, BODY, start + Vector3.new(i, y, 0), track.time + DT, false, crouching)
+			table.insert(landings, landing or false)
+		end
+		for i = 1, 3 do
+			local _, landing =
+				NoiseService.Step(track, BODY, start + Vector3.new(4 + i, 0, 0), track.time + DT, true, crouching)
+			table.insert(landings, landing or false)
+		end
+		return landings
+	end
+
+	local function count(landings: { any }): (number, any)
+		local n, tier = 0, nil
+		for _, landing in landings do
+			if landing then
+				n += 1
+				tier = landing
+			end
+		end
+		return n, tier
+	end
+
+	-- An ordinary jump on flat ground (peak about 7 studs) lands silently; repeated jumps never emit.
+	t.test("ordinary jump landing makes no landing event", function()
+		local track = settled()
+		for _ = 1, 3 do
+			local up = track.position + Vector3.new(1, 7, 0)
+			local _, a = NoiseService.Step(track, BODY, up, track.time + DT, false, false)
+			local _, b = NoiseService.Step(track, BODY, up - Vector3.new(-1, 7, 0), track.time + DT, true, false)
+			expect.falsy(a)
+			expect.falsy(b)
+		end
+	end)
+
+	-- A meaningful fall lands exactly once, with its tier from the drop height.
+	t.test("meaningful fall emits exactly one landing", function()
+		local n, tier = count(fall(settled(), Noise.Landing.MinDrop + 1, false))
+		expect.equal(n, 1)
+		expect.equal(tier, "Moderate")
+		n, tier = count(fall(settled(), Noise.Landing.HighDrop + 2, false))
+		expect.equal(n, 1)
+		expect.equal(tier, "High")
+	end)
+
+	-- The root dips below standing height on impact (or is still above it): the drop uses the ground, not the sample.
+	t.test("landing drop is measured to the ground, not the dipped root", function()
+		for _, sampleY in { -3, 1.2 } do
+			local track = settled()
+			local start = track.position
+			NoiseService.Step(track, BODY, start + Vector3.new(0, 15, 0), track.time + DT, false, false)
+			local _, landing = NoiseService.Step(
+				track,
+				BODY,
+				start + Vector3.new(1, sampleY, 0),
+				track.time + DT,
+				true,
+				false,
+				start.Y
+			)
+			expect.equal(landing, "Moderate")
+		end
+	end)
+
+	-- Crouching just before (and during) a significant fall does not suppress its landing.
+	t.test("crouching does not suppress a landing", function()
+		local n, tier = count(fall(settled(), Noise.Landing.HighDrop + 2, true))
+		expect.equal(n, 1)
+		expect.equal(tier, "High")
+	end)
+
+	-- A respawn or Reset (fresh body) mid-fall forgets the fall; a teleport-speed sample is not a fall either.
+	t.test("respawn and teleport cancel a pending landing", function()
+		local track = settled()
+		NoiseService.Step(track, BODY, track.position + Vector3.new(0, 30, 0), track.time + DT, false, false)
+		local other = {}
+		NoiseService.Step(track, other, track.position, track.time + DT, false, false)
+		local _, landing =
+			NoiseService.Step(track, other, track.position - Vector3.new(0, 30, 0), track.time + 1, true, false)
+		expect.falsy(landing)
+		track = settled()
+		NoiseService.Step(track, BODY, track.position + Vector3.new(0, 30, 0), track.time + DT, false, false)
+		NoiseService.Step(track, BODY, track.position + Vector3.new(500, 0, 0), track.time + DT, false, false)
+		_, landing =
+			NoiseService.Step(track, BODY, track.position - Vector3.new(0, 30, 0), track.time + DT, true, false)
+		expect.falsy(landing)
+	end)
+
+	-- Structural is reserved for the listed machinery sources; footsteps, landings and terminals cannot emit it.
+	t.test("only structural sources may emit Structural", function()
+		expect.equal(Noise.Tiers.Structural.Radius, math.huge)
+		for _, source in { "footsteps", "landing", "terminal" } do
+			expect.throws(function()
+				NoiseService.Emit(Vector3.zero, "Structural", source)
+			end)
+		end
+		expect.truthy(Noise.StructuralSources.breaker and Noise.StructuralSources.vault)
+	end)
+
 	-- Emit reaches subscribers with the configured radius, and unsubscribing stops delivery.
 	t.test("emit reaches subscribers and unsubscribe stops it", function()
 		local received = {}

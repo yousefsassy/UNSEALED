@@ -15,3 +15,6 @@ roblox.yml
 # OS
 desktop.ini
 Thumbs.db
+
+# Obsidian local workspace (provisional: ignored for the M5 closure; the vault setup is decided separately)
+.obsidian/

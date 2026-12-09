@@ -16,7 +16,7 @@ return {
 	Slide = { Start = 6.0, Time = 5.0, Offset = Vector3.new(12.5, 0, 0) },
 	-- Seconds after the release at which the mechanism makes machinery noise (NoiseService tier).
 	NoiseAt = { 0, 4.4 },
-	Noise = "High",
+	Noise = "Structural",
 
 	-- Light changes (server tweens; no flashing).
 	EmergencyBrightness = 2.0, -- emergency lights during the opening (Studio value 1.2 is restored at Open)

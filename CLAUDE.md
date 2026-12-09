@@ -45,7 +45,7 @@ Preserve: current milestone, approved decisions, implementation state, exact pat
   - `tests` → `ServerStorage.Tests`
   - `StarterPlayer.CameraMode = LockFirstPerson`
 - Dev place: placeId `123215732655467` (universe `10782099944`). Check it with `list_roblox_studios` before any Studio change.
-- Canonical place checkpoint: `places/UNSEALED_M4_AFTER.rbxl` (read-only). Never save over it or any earlier checkpoint. Each milestone works on a copy (`places/README.md`).
+- Canonical place checkpoint: `places/UNSEALED_M5_AFTER.rbxl` (read-only). Never save over it or any earlier checkpoint. Each milestone works on a copy (`places/README.md`).
 
 ## Code conventions
 - Bootstraps: `src/server/Main.server.luau` and `src/client/Main.client.luau` call `Shared/Boot.luau` with an **explicit ordered list** of ModuleScripts. A module may only require modules listed before it.

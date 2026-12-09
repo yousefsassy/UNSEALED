@@ -33,8 +33,13 @@ Copy `places/` to a second drive or cloud folder now and then; it's not in git.
 | UNSEALED_M4_BEFORE.rbxl | M4 | e5b385a | 2026-12-08 | Byte copy of `UNSEALED_M3_AFTER.rbxl` (141,471 B, SHA-256 `a165335b…4180`), read-only |
 | UNSEALED_M4_WORKING.rbxl | M4 | M4 commit | 2026-12-08 | The editable M4 file (local, PlaceId 0). Do not reuse; copy AFTER instead |
 | UNSEALED_M4_AFTER.rbxl | M4 | M4 commit | 2026-12-08 | **Canonical M4 checkpoint.** Byte copy of WORKING (224,322 B, SHA-256 `1075de6bc7a0e4ada2d82b55d63f526dbdef8bad60863bcc4d5c5c0e2113fabe`, read-only; 769 instances; all chunks decompress). Vault objects, 6 artifact templates (18 mesh ids), 5 primitive fallbacks. No runtime attributes, no Rojo lock |
+| UNSEALED_M5_BEFORE.rbxl | M5 | d480a90 | 2026-12-08 | Byte copy of `UNSEALED_M4_AFTER.rbxl` (224,322 B, SHA-256 `1075de6b…fabe`), read-only |
+| UNSEALED_M5_WORKING.rbxl | M5 | M5 commit | 2026-12-09 | The editable M5 file (local, PlaceId 0). Final save in #036: 379,143 B, SHA-256 `6826bb9d…718adf`. Do not reuse; copy AFTER instead |
+| UNSEALED_M5_AFTER.rbxl | M5 | M5 commit | 2026-12-09 | **Canonical M5 checkpoint.** Byte copy of M5_WORKING, owner-authorised (379,143 B, SHA-256 `6826bb9d35e0d88f95843abd4444f8a2d0a184dc9286f1ac50acc0c0fd718adf`, read-only). Adds `ServerStorage.Entities.Listener` (mesh rig), `EntityFallbacks.Listener`, `ColumnNavVolume`. Verified byte-identical at creation. Git ignores `*.rbxl`; not force-added |
 
-**Canonical checkpoint (owner, 2026-12-08):** `UNSEALED_M4_AFTER.rbxl` is the base for all further development. M5 starts by copying it to `UNSEALED_M5_BEFORE.rbxl` (read-only) and `UNSEALED_M5_WORKING.rbxl`, then opens the WORKING copy. Never save over it or any earlier checkpoint.
+**Canonical checkpoint (owner, 2026-12-09):** `UNSEALED_M5_AFTER.rbxl` is the base for all further development. M6 starts by copying it to `UNSEALED_M6_BEFORE.rbxl` (read-only) and `UNSEALED_M6_WORKING.rbxl`, then opens the WORKING copy. Never save over it or any earlier checkpoint.
+
+**Previous canonical checkpoint (owner, 2026-12-08):** `UNSEALED_M4_AFTER.rbxl` was the base for M5. M5 started by copying it to `UNSEALED_M5_BEFORE.rbxl` (read-only) and `UNSEALED_M5_WORKING.rbxl`. Both stay read-only / unchanged.
 
 **Previous canonical checkpoint (owner, 2026-12-08):** `UNSEALED_M3_AFTER.rbxl` was the base for M4. M4 started by copying it to `UNSEALED_M4_BEFORE.rbxl` (read-only) and `UNSEALED_M4_WORKING.rbxl`, then opened the WORKING copy. Every earlier checkpoint stays as it is, and `UNSEALED_M2_AFTER_FIXED.rbxl` and `UNSEALED_M3_BEFORE.rbxl` stay read-only.
 
@@ -43,6 +48,8 @@ Copy `places/` to a second drive or cloud folder now and then; it's not in git.
 ## Recovery scripts
 - `recovery/M4_Vault_Patch.luau`: rebuilds the M4 Studio content on a place restored from `UNSEALED_M3_AFTER.rbxl` / `UNSEALED_M4_BEFORE.rbxl`. Run once in Edit mode; guarded against running twice; needs access to the owner's mesh assets. **The whole patch has not been run from a clean checkpoint** (its mesh-swap block ran on the live place), so prefer `UNSEALED_M4_AFTER.rbxl`.
 - **Primitive fallback:** if a mesh artifact fails to load or must be rolled back, move `ServerStorage.Artifacts.<Name>` out and `ServerStorage.ArtifactFallbacks.<Name>` into `Artifacts`. No code change.
+- `recovery/M5_NavVolume_Patch.luau`: recreates `ColumnNavVolume` (Edit mode). Run on a disposable copy of M4_AFTER in #037: the object matched production. Prefer `UNSEALED_M5_AFTER.rbxl`.
+- `recovery/M5_ListenerRig_Patch.luau`: rebuilds `ServerStorage.Entities.Listener` from the README procedure. Run on a disposable copy in #037: structure and properties match (clips on the rebuilt rig and the M2 to M4 patches in sequence are Untested, M7).
 `places/recovery/` holds scripts that rebuild Studio-owned content when no `.rbxl` checkpoint exists yet.
 - `M2_Facility_Rebuild.luau` (pre-fix snapshot; it does not include the jamb bevel, so prefer `UNSEALED_M2_AFTER_FIXED.rbxl`): rebuilds `Workspace.Facility` and the M2 Lighting baseline on top of `UNSEALED_M2_BEFORE.rbxl` (see the M2 DEVLOG entry).
 - `M2_JambFix_Patch.luau`: applies the west-door jamb bevel (`WallWest_2` shortened, `WallWest_2_JambBevel` added). Run it after `M2_Facility_Rebuild.luau`, or on a place restored from `UNSEALED_M2_AFTER.rbxl`. It checks the pre-fix state first. Linted, not executed.

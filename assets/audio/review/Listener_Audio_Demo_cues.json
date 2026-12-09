@@ -1,0 +1,176 @@
+[
+ {
+  "at_s": 0.0,
+  "sound": "Listener_Presence_Loop",
+  "volume": 0.18
+ },
+ {
+  "at_s": 16.8,
+  "sound": "Listener_Wake",
+  "volume": 0.55
+ },
+ {
+  "at_s": 20.1,
+  "sound": "Listener_Listen_Loop",
+  "volume": 0.28
+ },
+ {
+  "at_s": 32.9,
+  "sound": "Listener_Warning",
+  "volume": 0.9
+ },
+ {
+  "at_s": 35.5,
+  "sound": "Listener_Retarget",
+  "volume": 0.9
+ },
+ {
+  "at_s": 37.7,
+  "sound": "Listener_Hunt_Loop",
+  "volume": 0.4
+ },
+ {
+  "at_s": 44.9,
+  "sound": "Listener_Footstep_01",
+  "volume": 0.45
+ },
+ {
+  "at_s": 46.02,
+  "sound": "Listener_Footstep_02",
+  "volume": 0.45
+ },
+ {
+  "at_s": 47.14,
+  "sound": "Listener_Footstep_03",
+  "volume": 0.45
+ },
+ {
+  "at_s": 48.26,
+  "sound": "Listener_Footstep_04",
+  "volume": 0.45
+ },
+ {
+  "at_s": 49.38,
+  "sound": "Listener_Footstep_05",
+  "volume": 0.45
+ },
+ {
+  "at_s": 50.5,
+  "sound": "Listener_Footstep_06",
+  "volume": 0.45
+ },
+ {
+  "at_s": 51.62,
+  "sound": "Listener_Windup",
+  "volume": 0.85
+ },
+ {
+  "at_s": 53.22,
+  "sound": "Listener_Strike_01",
+  "volume": 0.75
+ },
+ {
+  "at_s": 54.62,
+  "sound": "Listener_Strike_02",
+  "volume": 0.75
+ },
+ {
+  "at_s": 56.02,
+  "sound": "Listener_Strike_03",
+  "volume": 0.75
+ },
+ {
+  "at_s": 57.42,
+  "sound": "Listener_Lost_Loop",
+  "volume": 0.28
+ },
+ {
+  "at_s": 70.22,
+  "sound": "Listener_PostKill",
+  "volume": 0.45
+ },
+ {
+  "at_s": 75.02,
+  "sound": "Listener_Warning",
+  "volume": 0.9,
+  "sequence": true
+ },
+ {
+  "at_s": 78.22,
+  "sound": "Listener_Hunt_Loop",
+  "volume": 0.4,
+  "sequence": true
+ },
+ {
+  "at_s": 80.02,
+  "sound": "Listener_Windup",
+  "volume": 0.85,
+  "sequence": true
+ },
+ {
+  "at_s": 80.82,
+  "sound": "Listener_Strike_01",
+  "volume": 0.75,
+  "sequence": true
+ },
+ {
+  "at_s": 81.52,
+  "sound": "Listener_PostKill",
+  "volume": 0.45,
+  "sequence": true
+ },
+ {
+  "at_s": 78.22,
+  "sound": "Listener_Footstep_01",
+  "volume": 0.45,
+  "sequence": true
+ },
+ {
+  "at_s": 78.42,
+  "sound": "Listener_Footstep_02",
+  "volume": 0.45,
+  "sequence": true
+ },
+ {
+  "at_s": 78.62,
+  "sound": "Listener_Footstep_03",
+  "volume": 0.45,
+  "sequence": true
+ },
+ {
+  "at_s": 78.82,
+  "sound": "Listener_Footstep_04",
+  "volume": 0.45,
+  "sequence": true
+ },
+ {
+  "at_s": 79.02,
+  "sound": "Listener_Footstep_05",
+  "volume": 0.45,
+  "sequence": true
+ },
+ {
+  "at_s": 79.22,
+  "sound": "Listener_Footstep_06",
+  "volume": 0.45,
+  "sequence": true
+ },
+ {
+  "at_s": 79.42,
+  "sound": "Listener_Footstep_01",
+  "volume": 0.45,
+  "sequence": true
+ },
+ {
+  "at_s": 79.62,
+  "sound": "Listener_Footstep_02",
+  "volume": 0.45,
+  "sequence": true
+ },
+ {
+  "at_s": 79.82,
+  "sound": "Listener_Footstep_03",
+  "volume": 0.45,
+  "sequence": true
+ }
+]

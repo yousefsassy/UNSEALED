@@ -1,0 +1,32 @@
+{
+  "Breaker_Activate": {
+    "duration_s": 4.2,
+    "lufs_momentary_max": -22.0,
+    "lufs_integrated": -26.6,
+    "true_peak_dbtp": -9.99,
+    "clipped_samples": 0,
+    "bands": {
+      "<60": 0.12,
+      "60-250": 0.67,
+      "250-1k": 0.2,
+      "1k-4k": 0.01,
+      ">4k": 0.0
+    },
+    "sha256": "c03abf6197a6892ef30522528a69f07d00e16f216992507c7f9b250b97d9eca6"
+  },
+  "Vault_Open": {
+    "duration_s": 12.6,
+    "lufs_momentary_max": -21.4,
+    "lufs_integrated": -26.4,
+    "true_peak_dbtp": -9.99,
+    "clipped_samples": 0,
+    "bands": {
+      "<60": 0.27,
+      "60-250": 0.53,
+      "250-1k": 0.17,
+      "1k-4k": 0.03,
+      ">4k": 0.0
+    },
+    "sha256": "f4abb8d2c758d65b312ff89105b1be6f08e3f62fb3f007cccd716619fe519d2e"
+  }
+}

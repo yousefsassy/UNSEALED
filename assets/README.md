@@ -172,3 +172,191 @@ The owner authorized uploading the mesh components of Blind Eye, Broken Clock, M
 - **Rebuild:** `places/recovery/M4_Vault_Patch.luau` (offsets and ids).
 - **In-game screenshots:** `docs/screenshots/M4_{BlindEye,BrokenClock,MirrorHeart,FirstSeal}_ingame.jpg` (Eye and Clock from the player's view; Heart and Seal close-ups).
 - **Known look:** in the vault's red light the Mirror Heart's dim red seams almost disappear, and one mirror plate can flare bright. The Seal's carving reads close up but is flat from a few studs. Geometry is correct; this is lighting.
+
+## The Listener ("The Resonant", M5): uploaded and rigged in the place (#034); all 9 clips uploaded (#035)
+Audio (original, procedural; 18 WAVs uploaded in #036, IDs in "Listener audio registry" below): `audio/README.md`. **Status at M5 closure (2026-12-09):** model, texture, rig and all 9 clips uploaded, in the place and owner-accepted; audio accepted by the owner's listening check; machinery WAVs rejected (see the registry note).
+
+- **Files:**
+  - `blender/Listener_Blockout.blend`: the approved #031 blockout. Read-only, never saved over.
+  - `blender/Listener.blend`: the #032 refined model, approved in #033. Unrigged source, never saved over.
+  - `blender/Listener_Rigged.blend` (#033): atlas UVs, baked albedo material, armature, the 6 clips (actions with fake users). Generated, so rebuild it rather than hand-editing the mesh.
+  - `textures/Listener_Albedo.png`: 1024² sRGB colour map, original, made locally.
+  - `export/Listener.fbx`, `export/Listener_Rig.json`, `export/anim/Listener_<Clip>.rbxmx` (+ `Listener_Clips.json`, the same pose data as JSON).
+  - `export/Listener_Textured.fbx` (#034): the same meshes with the albedo embedded (`Listener.fbx` points at a PNG path the importer cannot find). This is the file that was imported.
+- **Scripts:**
+  - `blender/scripts/listener_refine.py` rebuilds `Listener.blend` from the blockout:
+    `blender -b assets/blender/Listener_Blockout.blend --python assets/blender/scripts/listener_refine.py -- assets/blender/Listener.blend`
+  - `blender/scripts/listener_review.py <out> <prefix> views,close,light,fp,poses,stats` writes the renders, the measurements and the temporary pose tests. It never saves.
+  - Phase 4A, run in this order from the repo root (`blender` = `"C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"`):
+    1. `blender -b assets/blender/Listener.blend --python assets/blender/scripts/listener_rig.py -- assets/blender/Listener_Rigged.blend assets/textures/Listener_Albedo.png <review_dir>`: UVs, bake, material, armature. Writes the flat/textured comparison renders.
+    2. `blender -b assets/blender/Listener_Rigged.blend --python assets/blender/scripts/listener_anims.py`: keys the clips and saves in place.
+    3. `blender -b assets/blender/Listener_Rigged.blend --python assets/blender/scripts/listener_anim_review.py -- <out_dir> measure,frames,rig,hero`: never saves.
+    4. `blender -b assets/blender/Listener_Rigged.blend --python assets/blender/scripts/listener_export_rbx.py -- assets/export`: never saves.
+    5. (#034) `blender -b assets/blender/Listener_Rigged.blend --python assets/blender/scripts/listener_export_textured.py -- <abs>/assets/export/Listener_Textured.fbx`: never saves.
+  - Re-running step 2 is deterministic: in #034 the re-export of the 6 uploaded clips gave identical numbers (only XML referents differ). Export to a scratch folder and copy only new clips, so uploaded sources stay byte-identical.
+- **Review sheets:** `docs/screenshots/M5_Listener_refine_*.jpg`.
+- **Size:** 8.36 H, half-width 1.48, shoulders 2.91, depth 2.01 studs. 9,132 tris over 15 rigid segments.
+- **Placement:** every origin is at the bottom centre (0,0,0), front −Y, no rotation or scale.
+
+| Segment (mesh) | Tris | Joint to parent (empty → Motor6D) | Parent |
+|---|---|---|---|
+| `Listener_Pelvis` | 860 | Root (HumanoidRootPart, not modelled) | – |
+| `Listener_Chest` | 3,740 | `Joint_Waist` → `Waist` (0, 0.422, 4.984) | Pelvis |
+| `Listener_Stump` | 608 | `Joint_Neck` → `Neck` (0, 0.415, 7.683) | Chest |
+| `Listener_UpperArm_L/R` | 228 | `Joint_Shoulder_*` → `Left/RightShoulder` (±1.33, 0.02, 7.454) | Chest |
+| `Listener_Forearm_L/R` | 312 / 276 | `Joint_Elbow_*` → `*Elbow` (±1.38, 0.34, 5.594) | UpperArm |
+| `Listener_Hand_L/R` | 492 | `Joint_Wrist_*` → `*Wrist` (±1.34, −0.22, 3.274) | Forearm |
+| `Listener_Thigh_L/R` | 240 | `Joint_Hip_*` → `*Hip` (±0.45, 0, 3.824) | Pelvis |
+| `Listener_Shin_L/R` | 238 | `Joint_Knee_*` → `*Knee` (±0.55, −0.62, 2.674) | Thigh |
+| `Listener_Foot_L/R` | 470 | `Joint_Ankle_*` → `*Ankle` (±0.6, 0.55, 1.254) | Shin |
+
+`L` is the creature's left (Blender +X). Each child segment owns the dark joint ball centred on its pivot.
+
+**Three different transforms (do not mix them up):**
+1. **Export reference:** the shared bottom-centre origin (0,0,0). It only keeps the 15 meshes aligned on import ("Set pivot to scene origin").
+2. **Articulation pivot:** the empties in `Articulation_Reference_NotExported`, in Blender coordinates. Roblox position = (−x, z, y) for the FBX settings above (front −Y → −Z, up Z → Y; a rotation, det +1).
+3. **Motor6D:** after import each MeshPart's `CFrame` sits at its own bounding-box centre, not at the origin. For each joint, build `J = CFrame.new(pivot in Roblox space)` with world-aligned axes, then set `C0 = Part0.CFrame:Inverse() * J` and `C1 = Part1.CFrame:Inverse() * J`, measured from the imported parts. Assigning R15 part names does **not** make an R15 rig, so keep the descriptive names. Roblox treats R15-named parts as an avatar (scaling, default Animate expectations), and this creature has no R15 head or hands.
+
+### Rig (#033, built)
+- **Roblox target:** 15 MeshParts plus the existing `HumanoidRootPart` (3×4×2 at floor +4.5, the only collider), 15 Motor6Ds (`Root` + 14), `Humanoid` (RigType R15, HipHeight 2.5, RequiresNeck **false**: there is no Head) with an `Animator`. `ListenerService` keeps driving the Humanoid with `MoveTo` and pathfinding. Other parts: massless, CanCollide, CanTouch and CanQuery off.
+- **Why it works without R15 names:** a Pose drives the Motor6D whose Part1 has the Pose's name, under the Pose whose name is Part0 (Roblox Pose docs). The names stay descriptive (`Listener_*`), so Roblox never treats the creature as an R15 avatar.
+- **Blender:** armature `Listener_Rig`. Bone `HumanoidRootPart` (head (0,0,2.5), tail (0,0,6.5)) is never keyed. Every other bone has the same name as its mesh, its head on the joint pivot and its tail toward the child. Roll puts local Z toward the front where the bone direction allows. `use_deform` is off, and each mesh is bone-parented with `matrix_parent_inverse` so its rest world matrix is identity. Bone custom properties: `motor6d`, `part0`, `pivot_blender`, `pivot_roblox`. Blender bone parenting is only an authoring convenience: no armature reaches Roblox. The meshes import unrigged and Motor6Ds are built from `Listener_Rig.json`.
+- **Units and axes:** 1 unit = 1 stud. Roblox (x, y, z) = (−x, z, y) in Blender terms (rotation, det +1; front −Y → −Z). The creature's left is Blender +X and Roblox −X.
+- **C0/C1:** each imported MeshPart sits at its mesh bounding-box centre with world axes. For a joint with pivot p (Roblox), J = CFrame.new(p), C0 = Part0.CFrame⁻¹·J, C1 = Part1.CFrame⁻¹·J. The Root pivot is the HRP centre, so Root C0 = identity. Expected values are in `Listener_Rig.json` (`parts`, `joints`). Recompute them from the parts as actually imported, using the same formula.
+- **Pose conversion** (`listener_export_rbx.py`): per frame, S = segment world delta from rest. Δ = S_parent⁻¹·S_child; Pose.CFrame = Motor6D.Transform = J⁻¹·Δ·J, mapped to Roblox axes. It is pure rotation for every joint except Root, which also carries the pelvis bob and drop. One Keyframe per frame, Linear poses, `HumanoidRootPart` pose Weight 0.
+
+| Motor6D | Part0 → Part1 | Pivot (Roblox) |
+|---|---|---|
+| Root | HumanoidRootPart → Pelvis | (0, 4.5, 0) |
+| Waist | Pelvis → Chest | (0, 4.984, 0.422) |
+| Neck | Chest → Stump | (0, 7.683, 0.415) |
+| Left/RightShoulder | Chest → UpperArm_L/R | (∓1.33, 7.454, 0.02) |
+| Left/RightElbow | UpperArm → Forearm | (∓1.38, 5.594, 0.34) |
+| Left/RightWrist | Forearm → Hand | (∓1.34, 3.274, −0.22) |
+| Left/RightHip | Pelvis → Thigh | (∓0.45, 3.824, 0) |
+| Left/RightKnee | Thigh → Shin | (∓0.55, 2.674, −0.62) |
+| Left/RightAnkle | Shin → Foot | (∓0.6, 1.254, 0.55) |
+
+### Texture (#033)
+- One material per mesh, `Listener_SurfaceAppearance_Albedo` (Principled, roughness 0.85, preview only). In Roblox it becomes a `SurfaceAppearance` with **ColorMap only** (no normal, roughness or metalness maps). Keep MeshPart.Material = Limestone for physical properties.
+- UVs: one shared atlas `UVMap` for the 15 meshes. Rasterised check: 0 overlapping pixels, 85.6 px/stud on every mesh, 31 % coverage, ~2.5 px gaps. The island count (~800) is set by the separate shells. 459 sliver faces under 0.0005 stud² are snapped into neighbouring islands.
+- Bake: four Cycles EMIT passes, composited in numpy with fixed seeds (`listener_rig.py` §5). Layers: macro tone and warm/cool drift, brown stains, pale mineral crust biased to convex edges, grain, pits, cavity and AO darkening, darker joints (vertex attribute `joint_prox`), desaturated tendons with fibre streaks. No lights are baked. Unused texels are flat bone grey.
+- Review: `docs/screenshots/M5_Listener_tex_{flat_vs_textured,closeups,hero,atlas_uv}.jpg`.
+
+### Clips (#033)
+Authored by `listener_anims.py` as parameter scripts: upper body by forward kinematics about the pivots, legs by analytic 2-bone IK (feet planted, toe-pivot heel roll). Every frame is keyed linearly at 30 fps. All clips are in place: the HRP bone never moves.
+
+| Clip | Length | Loop | Priority | Notes |
+|---|---|---|---|---|
+| DormantIdle | 4.0 s | yes | Idle | Folded (pelvis −0.55, chest 40°), 0.6° breath, one restrained hand twitch at 2.6 s |
+| Wake | 2.5 s | no | Action | Stump twitch, hips rise before the chest, chest overshoots back, arms lag, stump snaps last; ends in neutral. Marker `Awake` 2.5 |
+| Listen | 3.0 s | yes | Action | Rigid; ribcage yawed 10° and scanning ±3°, 6 Hz tremor in 1.5 s pulses |
+| PatrolWalk | 0.70 s | yes | Movement | Authored at 7 studs/s. Stride 4.90 per cycle, duty 0.60, toe stance travel 2.94, arm swing ±5°. Markers `Footstep`, `Footstep2` |
+| HuntRun | 0.40 s | yes | Movement | Authored at 18 studs/s. Stride 7.2, duty 0.36 (flight phase), pelvis −0.5, total lean ~36°, stump/chest lurch |
+| AttackStrike | 1.5 s | no | Action2 | Windup 0–0.8 (right arm back, chest coils), strike 0.8–0.93, hold, recover. Markers `Strike` 0.8, `Extended` 0.93 (cosmetic only) |
+| InvestigateWalk (#034) | 0.567 s | yes | Movement | Authored at 10 studs/s (InvestigateSpeed). Duty 0.50, stance travel 2.83, chest leads 15°, forearms half raised. Rate 1.10 at 11 |
+| LostSearch (#034) | 3.0 s | yes | Action | Stationary. Abrupt ±18–20° ribcage turns between held scans, stump lags, faint Listen tremor |
+| PostKill (#034) | 3.0 s | no | Action | = PostKillPause. Stoops over the body (pelvis −0.5, chest 38°), listens down with a stump twitch, straightens to neutral |
+
+- **Playback speed:** `track:AdjustSpeed(humanoid.WalkSpeed / authored)`. PatrolWalk: 1.0 at 7, 1.29 at 9, 1.43 at 10, 1.57 at 11 (cycle 0.45 s). HuntRun: 1.0 at 18. Damage and attack timing stay in `ListenerService` (windup 0.8 s), and the markers only drive client cosmetics.
+- **Measured** (`listener_anim_review.py`, every frame; collisions every 2nd frame):
+
+| Clip | Lateral | Front | Rear | Radial (by) | Top |
+|---|---|---|---|---|---|
+| DormantIdle | 1.68 | 2.01 | 0.82 | 2.06 (UpperArm_L) | 6.70 |
+| Wake | 2.14 | 2.38 | 1.16 | 2.41 (Stump) | 8.36 |
+| Listen | 2.00 | 1.82 | 0.95 | 2.42 (Hand_L) | 8.27 |
+| PatrolWalk | 1.62 | 2.36 | 2.29 | 2.44 (Foot_R) | 7.93 |
+| HuntRun | 1.85 | 2.40 | 1.93 | 2.48 (Foot_R) | 7.06 |
+| AttackStrike | 2.81 | **4.99** | 3.04 | 5.17 (Hand_R) | 8.30 |
+| InvestigateWalk | 1.76 | 2.36 | 2.26 | 2.44 (Foot_L) | 7.67 |
+| LostSearch | 2.17 | 2.02 | 0.90 | 2.27 (Hand_L) | 7.94 |
+| PostKill | 1.75 | 2.34 | 0.96 | 2.37 (Stump) | 8.29 |
+
+  - Joint gaps ≤ 2e-6. Floor: lowest point 0.00 in every clip.
+  - Foot slip: 0, except the walk's heel roll (one frame at most 1.6 studs/s, mean 0.004 studs per frame).
+  - Intersections: 0, except one walk frame where the hip-socket rim grazes the thigh ball 0.323 from the pivot (threshold 0.32).
+  - #034 clips: leg reach ≤0.93, 0 intersections, LostSearch/PostKill feet slip 0; InvestigateWalk heel-roll slip mean 0.007 studs per frame.
+- **Review media:** `docs/screenshots/M5_Listener_anim_<Clip>.gif` (3/4 + side; locomotion floor scrolls at the gameplay speed), `M5_Listener_anim_sheet_<Clip>.jpg`, `M5_Listener_rig_hierarchy.jpg`.
+
+### Roblox compatibility (#033)
+- **Import path:** the FBX imports as 15 plain MeshParts (the M4 path, Rig Type "No Rig"). Motor6Ds are then built by script from `Listener_Rig.json`. The importer's Custom-rig and FBX-animation paths are not used: they were not tested, and testing them needs an upload.
+- **Animations:** `.rbxmx` KeyframeSequences (Insert from File). Local preview: `AnimationClipProvider:RegisterAnimationClip` in Studio only. These temporary ids do not work in a published multiplayer game, so each clip needs an Animation upload.
+- **Verified:** offline, the joint formula with the exported C0/C1/Poses matches Blender within 2.6e-5 studs (6 clips × 3 times × 15 parts). In Studio Edit mode, on a temporary model (destroyed, never saved), the Animator wrote every Pose into the matching Motor6D.Transform within 1e-5 studs.
+- **Untested:** the rig in Play mode with real MeshParts (Edit mode does not move parts); Animation Editor opening the `.rbxmx`; SurfaceAppearance in the facility lights; clip blending; replication.
+- **Upload needed later (owner approval):** 15 meshes (one FBX import), 1 image (`Listener_Albedo.png`), 6 animations. FBX import note: the FBX references `Listener_Albedo.png` by file name, so the importer may offer to upload it with the meshes.
+
+| Material (Blender, #032 flat preview, replaced by the atlas in Listener_Rigged.blend) | Roblox Material | Color (RGB) | Where |
+|---|---|---|---|
+| `Listener_Limestone_BoneGrey` | Limestone | 102, 99, 92 | Bone |
+| `Listener_Slate_MineralDark` | Slate | 40, 39, 38 | Joint balls, spine and neck cores, nails and toe tips, rib heads, callus, broken faces, ground pads |
+| `Listener_Leather_Tendon` | Leather | 88, 77, 73 | Strings, neck fibres |
+
+The Blender materials are flat colours, with no procedural noise. They preview what per-part Material + Color can show; the Roblox material textures add their own surface detail, which Blender does not render.
+
+**Roblox material strategy: (B) built in #033** (atlas and albedo above):
+- **(A) Per-part:** split every segment by material. This gives 32 MeshParts, because each limb segment becomes bone + dark ball. It needs no textures and no image upload.
+- **(B, recommended) Baked:** 15 MeshParts and one shared 1024² `SurfaceAppearance` ColorMap, baked from the three flat colours plus ambient occlusion. That halves the part count, darkens recesses and keeps the joints dark. It needs one image upload (owner go-ahead).
+- **UV layout:** repacked in #033 (see Texture).
+- **Not available:** vertex colours were not relied on (unverified in Roblox), and procedural Blender shaders do not transfer through FBX.
+
+### Roblox import and asset registry (#034)
+Uploaded by the owner's account through Studio UI (owner-authorised in #034; the local place has PlaceId 0, so no Open Cloud). Every asset: owner user **9225283024** (OmekKahba1), private, not for sale, no Robux spent. Checked with `MarketplaceService:GetProductInfo` (AssetTypeId 4 Mesh, 1 Image, 24 Animation). The importer created no Model or package asset. No duplicates.
+
+| Asset | Type | Asset ID | Source |
+|---|---|---|---|
+| Listener_Chest | Mesh | 80285488577477 | `export/Listener_Textured.fbx` |
+| Listener_Pelvis | Mesh | 111816033993914 | 〃 |
+| Listener_Stump | Mesh | 130125340079210 | 〃 |
+| Listener_UpperArm_L / _R | Mesh | 100877699799369 / 76405634224872 | 〃 |
+| Listener_Forearm_L / _R | Mesh | 102396499348203 / 113378665563996 | 〃 |
+| Listener_Hand_L / _R | Mesh | 101895135445448 / 88432845513243 | 〃 |
+| Listener_Thigh_L / _R | Mesh | 107857733547237 / 71473656740047 | 〃 |
+| Listener_Shin_L / _R | Mesh | 119769084136163 / 130847545824574 | 〃 |
+| Listener_Foot_L / _R | Mesh | 93975954428205 / 86146162648789 | 〃 |
+| Albedo (uploaded as `base_color_texture`) | Image 1024² | 86019833973499 | `textures/Listener_Albedo.png`, embedded in the FBX |
+| DormantIdle | Animation | 73926342601010 | `export/anim/Listener_DormantIdle.rbxmx` |
+| Wake | Animation | 136430036891493 | `export/anim/Listener_Wake.rbxmx` |
+| Listen | Animation | 134598650392977 | `export/anim/Listener_Listen.rbxmx` |
+| PatrolWalk | Animation | 122229447735779 | `export/anim/Listener_PatrolWalk.rbxmx` |
+| HuntRun | Animation | 71006116882243 | `export/anim/Listener_HuntRun.rbxmx` |
+| AttackStrike | Animation | 125302290583651 | `export/anim/Listener_AttackStrike.rbxmx` |
+| InvestigateWalk (#035) | Animation | 75928787435731 | `export/anim/Listener_InvestigateWalk.rbxmx` |
+| LostSearch (#035) | Animation | 79945146586916 | `export/anim/Listener_LostSearch.rbxmx` |
+| PostKill (#035) | Animation | 72601594605023 | `export/anim/Listener_PostKill.rbxmx` |
+
+- **3D Importer settings:** Import as model only (Rig Type none), Creator = Me, not a package, Anchored, Set pivot to scene origin, Forward Front, Up Top, Stud ×1, merge meshes off. Importer preview: 2.95 × 8.36 × 2.01, 9,132 polygons, 15 meshes, no warnings.
+- **Animation upload:** Explorer → right-click the KeyframeSequence → Save to Roblox → Creator Me, off sale → Save. Upload only after the clip's local Play check.
+- **#035 uploads:** before upload, a fresh headless re-export was byte-identical to the repo files, and a Play check on the real rig matched the Blender selftest within 0.0006 studs / 0.07°. The KeyframeSequences were synced temporarily from `tests/_AnimTmp/` (removed afterwards). Owner, type and sale status were checked as above.
+- **Material (#035):** Plastic is kept. Limestone over the same TextureID atlas differed from Plastic by only 0.05–0.11 mean luma in identical shots (`docs/screenshots/M5_Listener_material_plastic_vs_limestone.jpg`), so the material has no visible effect here.
+- **Texture:** applied as `MeshPart.TextureID` on all 15 (the importer's path; no SurfaceAppearance).
+
+### Rig assembly procedure (#034, place: `ServerStorage.Entities.Listener`)
+Place-owned (not Rojo). Re-do in Edit mode only if the template is lost and no checkpoint has it.
+**Scripted (#037):** `places/recovery/M5_ListenerRig_Patch.luau` does steps 1-4 (meshes by ID through `AssetService:CreateMeshPartAsync`, the `Listener_Rig.json` positions and pivots, HRP, Humanoid, 15 Motor6Ds). Run on a disposable copy of `UNSEALED_M4_AFTER.rbxl` (no `Entities` folder there; the script makes it): structure and properties matched the production rig; part positions are the JSON's 5 decimals, so Motor6D C0/C1 differ from production by up to 1.1e-5 studs. **Step 5 (Play check of the clips on the rebuilt copy) was not run.**
+1. Import `export/Listener_Textured.fbx` with the settings above (or insert the 15 meshes by ID). Keep part offsets: they must match `Listener_Rig.json` `parts` within 1e-5.
+2. Clone the placeholder's `HumanoidRootPart` (3×4×2, Transparency 1, CanCollide on, PivotOffset (0, −4.5, 0) so the model pivot is the floor) and `Humanoid` (RigType R15, HipHeight 2.5, RequiresNeck false). Set it as PrimaryPart. No `Animator` in the template: `ListenerAnimation.Attach` creates it on the server after spawn.
+3. Every MeshPart: Anchored false, Massless true, CanCollide, CanTouch and CanQuery false, CollisionFidelity Default (as built), CastShadow on, Material Plastic (as imported), PivotOffset = minus its position (the importer's pivot), TextureID = the albedo. HRP: SmoothPlastic, CanTouch false. Humanoid DisplayDistanceType None.
+4. For each joint in `Listener_Rig.json` `joints`: Motor6D named `motor6d`, Part0/Part1 as listed, parented to Part1, `J = CFrame.new(pivot)` positioned relative to the assembled pose, `C0 = Part0.CFrame:Inverse() * J`, `C1 = Part1.CFrame:Inverse() * J`, computed from the parts as imported. Root: HRP → Listener_Pelvis, pivot = HRP centre, C0 = identity.
+5. Check in Play: one collider (HRP), assembly mass = HRP only, HRP bottom 2.5 above the floor, feet on the floor, network owner nil (server), every clip reproduces `Listener_Rig.json` `selftest` within 0.001 studs.
+6. Fallback: the primitive placeholder lives at `ServerStorage.EntityFallbacks.Listener`. To revert, swap it back into `ServerStorage.Entities`. Since #035, `ListenerAnimation.Attach` loads no clips for a body without a `Listener_Pelvis` Motor6D (one warning; no Animator). Tested in Play: the brain still woke and investigated.
+
+### Listener audio registry (Phase 5B, #036)
+The 18 original WAVs of `assets/audio/listener/` (SHA-256 list: `assets/audio/listener_sha256.txt`, unchanged by this phase) were uploaded on 2026-12-09 through Studio's Content Manager importer (rights certification, fee 0 Robux, no Open Cloud, nothing published; the local place has PlaceId 0). Every asset: owner user **9225283024** (OmekKahba1), private, one upload each (no duplicates). The same IDs are in `src/shared/Config/ListenerAudio.luau` (recoverable from the repo).
+
+| File | Asset ID |
+|---|---|
+| Listener_Presence_Loop | 84418336755064 |
+| Listener_Wake | 94731647387671 |
+| Listener_Listen_Loop | 92154304952496 |
+| Listener_Warning | 137756081707806 |
+| Listener_Retarget | 73391584238972 |
+| Listener_Hunt_Loop | 108229416185166 |
+| Listener_Footstep_01 … 06 | 120525242714278 / 138919300753799 / 138792337348133 / 120400307068625 / 118053825837744 / 80318853885125 |
+| Listener_Windup | 77108745217351 |
+| Listener_Strike_01 … 03 | 129904296644304 / 140109892477193 / 100130385025404 |
+| Listener_Lost_Loop | 129628264956772 |
+| Listener_PostKill | 78759074499740 |
+
+- Permissions: private assets of the owner's account; no per-experience grant was changed (CLAUDE.md rule 5). They play in local Studio under this account. **Before any publish the owner must grant the experience access** (deployment prerequisite, `docs/ROADMAP.md`; the same check applies to the meshes, image and animations) (and a different account or group owner would need a re-upload).
+- **Rejected, not approved for upload:** `assets/audio/machinery/Breaker_Activate.wav`, `Vault_Open.wav` (synthesised by `assets/audio/scripts/machinery_sfx.py`, hashes in `machinery_sha256.txt`). The owner rejected them by ear; real licensed recordings replace them in M7. Kept as research and source only. Not uploaded: player stance footsteps and landing reuse engine sounds (`rbxasset://sounds/action_footsteps_plastic.mp3`, `action_jump_land.mp3`).

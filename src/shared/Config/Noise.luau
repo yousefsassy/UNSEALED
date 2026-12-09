@@ -21,11 +21,21 @@ return {
 	-- After a respawn or a server teleport, samples are ignored this long while the root settles.
 	SpawnGrace = 0.5,
 
+	-- Landing (M5): studs between the highest airborne root sample (or the take-off point) and the standing height on the landing ground.
+	-- Below MinDrop is an ordinary landing (a jump on flat ground, a step): no event. Default JumpHeight is 7.2.
+	-- Crouching does not lower a landing. One event per landing, source "landing", attributed to the player.
+	Landing = { MinDrop = 9, HighDrop = 16 },
+
+	-- Structural (M5): facility-wide machinery heard everywhere, independent of distance. Only these sources may
+	-- emit it; footsteps, landings and terminals never can. Structural events reveal their fixed source position only.
+	StructuralSources = { breaker = true, vault = true },
+
 	-- Level: ordering for comparisons. Radius: how far the noise carries (studs), for The Listener (M5).
 	Tiers = {
 		None = { Level = 0, Radius = 0 },
 		Low = { Level = 1, Radius = 10 },
 		Moderate = { Level = 2, Radius = 28 },
 		High = { Level = 3, Radius = 60 },
+		Structural = { Level = 4, Radius = math.huge },
 	},
 }

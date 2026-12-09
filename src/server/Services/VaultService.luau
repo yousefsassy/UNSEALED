@@ -22,6 +22,7 @@ local TweenService = game:GetService("TweenService")
 local Artifacts = require(ReplicatedStorage.Shared.Config.Artifacts)
 local Vault = require(ReplicatedStorage.Shared.Config.Vault)
 local ArtifactRoll = require(script.Parent.Parent.ArtifactRoll)
+local DropSpot = require(script.Parent.Parent.DropSpot)
 local RateLimit = require(script.Parent.Parent.RateLimit)
 local CharacterService = require(script.Parent.CharacterService)
 local InteractionService = require(script.Parent.InteractionService)
@@ -170,34 +171,6 @@ local function restoreCollision(token: number)
 	end
 end
 
-local dropRay = RaycastParams.new()
-dropRay.FilterType = Enum.RaycastFilterType.Exclude
-dropRay.RespectCanCollide = true
-local dropBox = OverlapParams.new()
-dropBox.FilterType = Enum.RaycastFilterType.Exclude
-dropBox.RespectCanCollide = true
-
--- A floor spot below origin where the artifact can rest and be recovered: a facility floor (Shell part, facing up)
--- with a clear standing box above it. nil when there is none.
-local function dropSpot(origin: Vector3): CFrame?
-	local exclude = characters()
-	dropRay.FilterDescendantsInstances = exclude
-	local hit = workspace:Raycast(origin, Vector3.new(0, -Vault.Drop.RayLength, 0), dropRay)
-	if not hit or hit.Normal.Y < Vault.Drop.MinNormalY then
-		return nil
-	end
-	local shell = hit.Instance:FindFirstAncestor("Shell")
-	if not shell or not shell:IsDescendantOf(rooms) then
-		return nil
-	end
-	dropBox.FilterDescendantsInstances = exclude
-	local box = CFrame.new(hit.Position + Vector3.new(0, Vault.Drop.Clearance.Y / 2 + 0.05, 0))
-	if #workspace:GetPartBoundsInBox(box, Vault.Drop.Clearance, dropBox) > 0 then
-		return nil
-	end
-	return CFrame.new(hit.Position)
-end
-
 local function writePlacard(lines: { string })
 	for i, label in placardLines do
 		label.Text = lines[i] or ""
@@ -219,7 +192,7 @@ local function drop(player: Player)
 	if holder ~= player or not artifact or not artifactPrompt then
 		return
 	end
-	local spot = lastSpot and dropSpot(lastSpot)
+	local spot = lastSpot and DropSpot(rooms, lastSpot)
 	clearHolder()
 	artifact:PivotTo(spot or pedestalSpot)
 	artifact.Parent = props
@@ -525,7 +498,7 @@ function VaultService.Start()
 		local carrier = holder
 		if carrier then
 			local _, _, root = CharacterService.GetAlive(carrier)
-			if root and dropSpot(root.Position) then
+			if root and DropSpot(rooms, root.Position) then
 				lastSpot = root.Position
 			end
 		end

@@ -26,7 +26,7 @@ return {
 	ResyncTimeout = 1,
 
 	-- Restoring power is machinery noise (NoiseService tier).
-	BreakerNoise = "High",
+	BreakerNoise = "Structural",
 	-- Power-on feedback: the lever swings up, the power-room tube drops out once, then returns brighter.
 	LeverUpAngle = -0.5, -- radians about the hinge's X axis; -(pi - 0.5) is the authored down pose
 	LeverSwingTime = 0.25,

@@ -12,6 +12,74 @@ Entry template:
 
 ---
 
+## 2026-12-09: M5 The Listener (Done; owner accepted)
+
+Phase history (prompts #025, #027 to #037, with per-phase measurements) is archived in `docs/archive/M5_PHASE_LOG.md`; this entry is the consolidated record. Closed in #038.
+
+**Done**
+- **Server-authoritative Listener AI** (`ListenerBrain` pure rules, `ListenerService` senses, strikes and navigation): Dormant, Listening, Investigating, Hunting, Lost. Hearing and evidence accumulation (2 player stimuli within 1.5 s confirm; stimuli expire after 4 s), patrol, investigation, hunt, loss (6 s without evidence), retargeting with a 2 s switch lock. Contract and tuning: `ARCHITECTURE` §3 "Listener", `Config/Listener.luau`.
+- **Structural noise tier** (breaker, vault; heard everywhere, only those two sources may emit it) and landing noise (Moderate from a 9-stud drop, High from 16). Crouching and standing still are never heard.
+- **Warning protection and attack validation:** a warning record per hunt (earliest attack = warning + 3 s for the first target and for a retargeted newcomer), 0.8 s windup, server-checked reach, front arc and line, cooldown, safe zone (freight elevator), character and death handling. Damage 60.
+- **Navigation:** a place-owned `PathfindingModifier` volume (`ListenerAvoid`, cost 100) keeps paths off the north junction column; per-destination stuck recovery. 32/32 test routes arrive (before: 3.6 to 10.0 s with recoveries to the west and north approaches; after: 1.1 to 3.7 s with none).
+- **Original Blender creature "The Resonant":** 9,132 triangles, 15 visual MeshParts, one original 1024x1024 albedo atlas, a custom rigid 15-bone rig (15 Motor6Ds in the template; HRP 3x4x2 the only collider), and **9 animation clips** (DormantIdle, Wake, Listen, PatrolWalk, HuntRun, AttackStrike, InvestigateWalk, LostSearch, PostKill). Primitive body kept as `ServerStorage.EntityFallbacks.Listener`.
+- **18 original Listener sounds** (procedural WAVs, `assets/audio/scripts/listener_sfx.py`), uploaded private under the owner account. **Targeted warning and attack audio:** Warning, Retarget and Telegraph are 2D and sent only to the affected player through the S-to-C `ListenerCue` event; creature audio is positional on the Listener. **Stance-dependent player movement audio** (crouch, walk, sprint footsteps and landing from engine sounds; default character sounds removed).
+- Asset IDs, ownership, source paths and upload records: `assets/README.md` (Listener sections and "Listener audio registry"). Audio design and measurements: `assets/audio/README.md`.
+
+**Files**
+- New `src/`: `server/{ListenerBrain,ListenerAnimation,ListenerAudio,DropSpot}.luau`, `server/Services/ListenerService.luau`, `shared/{CriticalCues}.luau`, `shared/Config/{Listener,ListenerAudio,PlayerAudio}.luau`, `client/{AudioBus,ListenerSpatial}.luau`, `client/Controllers/{ListenerAudioController,MovementAudioController}.luau`.
+- Changed: `Main.server`/`Main.client` boot lists, `Remote.luau` (`Remote.Send`), `NoiseService`, `VaultService`, `Config/{Noise,Vault,ElectricalTask}` (breaker and vault noise High to Structural), `default.project.json`.
+- Tests: `tests/{ListenerBrain,ListenerAnimation,ListenerAudio,CriticalCues,DropSpot}.spec.luau`, `NoiseService.spec.luau` extended.
+- Assets (local sources, exports and recovery): `assets/blender/{Listener_Blockout,Listener,Listener_Rigged}.blend` and `scripts/`, `assets/export/` (FBX, `Listener_Rig.json`, `anim/*.rbxmx`), `assets/textures/Listener_Albedo.png`, `assets/audio/` (README, 18 WAVs, review media, scripts), `places/recovery/{M5_NavVolume_Patch,M5_ListenerRig_Patch}.luau`, review media in `docs/screenshots/M5_Listener_*`.
+- Docs: ARCHITECTURE, ROADMAP, CURRENT_MILESTONE, `assets/README.md`, `assets/audio/README.md`, `places/README.md`, `.gitignore`.
+
+**Studio changes** (`UNSEALED_M5_WORKING`, final checkpoint `UNSEALED_M5_AFTER.rbxl`): `ServerStorage.Entities.Listener` (production rig), `ServerStorage.EntityFallbacks.Listener`, `Workspace.Facility.Rooms.MainCorridor.Props.Junction.ColumnNavVolume`. No other geometry or Lighting change.
+
+**Decisions** (owner unless noted)
+- Original silhouette (blockout approved #032, detailed model approved #033); triangle budget raised to 10,000 in total.
+- Plastic material kept; albedo atlas only (no other maps).
+- Critical cues are targeted and server-timed; no client acknowledgement and no new client-to-server remote.
+- Machinery (breaker, vault) audio: five synthesised revisions rejected by ear; **real licensed recordings in M7** (approved deferral, 2026-12-09). Synthesised WAVs kept as rejected research.
+- Warning lead 3 s, windup 0.8 s, gameplay values are provisional until human balancing (M7).
+- Rojo-managed code is edited as files only; place content only through Studio.
+
+**Tests** (simulated = hooks and injected input; networked = real server with 2 local clients; manual = a human played)
+
+| # | Test | Result | Evidence |
+|---|---|---|---|
+| 1 | Unit specs | Passed (simulated) | 100/100 in Play on the Server (reran in #037, no `src/` change since) |
+| 2 | Selene, StyLua, `rojo build` | Passed | 0/0/0, clean, OK (re-run at closure) |
+| 3 | ROADMAP 1: reacts to sprint and machinery, not crouch or still | Passed | Simulated noise with real movement, solo; networked 2 clients |
+| 4 | ROADMAP 2: warning at least 3 s before a hunt or retargeted attack | Passed | 3.00 s logical lead measured live (solo and networked). Client-perceived lead depends on latency (below) |
+| 5 | ROADMAP 3: loses target in the configured time | Passed | Solo and networked |
+| 6 | ROADMAP 4: no death without a warning | Passed for observed deaths | Solo, 2 clients, retarget, respawn, safe zone. 3 to 4 players, late join: Untested |
+| 7 | Two-client Listener, audio, retarget (Level01) | Passed (networked) | Warning and Telegraph reached only the targeted player; a genuine retarget cancelled P1's windup (no strike) and gave P2 a telegraph 3.00 s later; both clients saw the same state and clip transitions within about 0.25 s; Reset clean (1 Listener, 1 Animator) |
+| 8 | Latency simulation | Documented | +0.25 s: Warning +0.25 s, Telegraph +0.27 s (0.53 s of windup left); +1.0 s: Warning played, both Telegraphs discarded as expired. Unchanged by design |
+| 9 | Streaming-out of the Listener | Simulated only | The engine did not stream it out at 140 studs; the model was removed on one client: creature audio torn down and rebound, Warning and Telegraph independent |
+| 10 | Primitive fallback body | Passed (simulated) | No crash, 1 body, brain and strikes unaffected; no marker-driven sounds |
+| 11 | Movement audio after death and respawn | Passed | Only the controller's Sounds, no default character sounds |
+| 12 | `ListenerCue` is not client-callable | Passed | No server handler; 4 client `FireServer` calls changed nothing |
+| 13 | Recovery patches | Partly | `M5_NavVolume_Patch` and `M5_ListenerRig_Patch` run on a disposable copy of M4_AFTER: structure matches. Clips on the rebuilt rig, and the M2 to M4 patches in sequence: Untested |
+| 14 | Breaker and vault audio playback | Untested | Not built (rejected, deferred to M7) |
+| 15 | Owner manual listening check | Manual (owner, headphones) | All five passed: warning clearly audible; windup distinguishable from the warning; crouch, walk and sprint distinct; ambience does not overwhelm critical warnings; overall volume acceptable for the slice |
+| 16 | Owner visual and general gameplay review | Manual (owner) | Accepted |
+| 17 | 3 to 4 clients, late join, mobile | Untested | M7 (3 to 4 clients, late join), MVP (mobile) |
+
+Resources, two-client runs: Studio RAM 1.7 to 3.0 GB per process with 10 to 14 GB free of 31.9, CPU 6 to 11 %, GPU memory 2.8 to 3.8 of 12 GB, at most 58 C. Server 56 fps heartbeat.
+
+**Known issues (unresolved defects and limits)**
+- Intermittent new-hunt failure: 1 unexplained in the #030 full run, 0 in about 14 later starts. Not reproduced, not fixed.
+- Minor clipping of the Listener's arms against walls at a few spots (visual parts do not collide). Facility is near-dark before power, so the creature is hard to see there.
+- Windup audio restarts for a bystander if the creature is restored mid-windup. Engine landing sounds are placeholders. Noise in the first 0.1 s after `Reset` is judged from the world origin (check in M6).
+- A warned player reacquired late in a long hunt can be attacked after the windup alone (as specified); teammates trading attention can keep strikes landing on one of them; a player being removed can be struck in the ~0.2 s before removal.
+- Stale boot warning `ContentId 203785492 ... Asset type does not match`.
+- **Deferred:** M7 and MVP backlog in `docs/ROADMAP.md` ("M7 backlog from M5", "MVP backlog from M5"). **Deployment prerequisite:** grant the published experience access to the private audio assets and verify all other private asset permissions.
+
+**Dependencies:** none added.
+
+**Next:** M6, Extraction and round loop (planning phase; no M6 checkpoint created yet).
+
+---
+
 ## 2026-12-08: M4 Vault and artifacts (Done; owner approved)
 
 **Done**
