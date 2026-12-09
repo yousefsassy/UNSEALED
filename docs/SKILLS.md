@@ -10,7 +10,7 @@ Inventory taken 2026-12-07:
 ## Relevant skills
 | Area | Skill / tool | Purpose here |
 |---|---|---|
-| Roblox facts | `fwjelaa-lookup` agent (router: `fwjelaa:fwjelaa`) | Quick facts and gotchas without loading the 1,400-note vault |
+| Roblox facts | `fwjelaa-lookup` agent (router: `fwjelaa:fwjelaa`) | Quick facts and gotchas without loading the 1,400-note vault. Location and reviewed search commands: `docs/EXTERNAL_REFERENCES.md` |
 | API docs | `rbx-docs-search` | Confirm any engine API before using it |
 | Gameplay systems | `fwjelaa:fwjelaa-system-builder` + `fwjelaa:quality-score` | Custom services: task, vault, Listener, extraction, instability, director |
 | Module library | `fwjelaa:fwjelaa-systems` | *Candidate* modules (Net, RateLimit, Signal, Odds, PlayerData, test Runner). Policy below. |

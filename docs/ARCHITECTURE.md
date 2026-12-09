@@ -6,7 +6,7 @@ Status: M4. Player, interaction, electrical task and vault systems exist (sectio
 | Owner | What | Protected by |
 |---|---|---|
 | Git + Rojo | `src/`, `tests/`, `default.project.json`, `rokit.toml`, lint configs, docs | git commits |
-| Studio place (placeId `123215732655467`) | Workspace geometry, Lighting, `ServerStorage.RoomTemplates`, `ServerStorage.Entities`, `ReplicatedStorage.Assets`, sounds, meshes | `.rbxl` checkpoints in `places/` plus cloud version history |
+| Studio place (local `.rbxl` per milestone, `places/README.md`; the old cloud place `123215732655467` is outdated) | Workspace geometry, Lighting, `ServerStorage.RoomTemplates`, `ServerStorage.Entities`, `ReplicatedStorage.Assets`, sounds, meshes | `.rbxl` checkpoints in `places/` plus cloud version history |
 
 Rules:
 - Never edit Rojo-managed scripts through Studio MCP; Rojo would overwrite the change.

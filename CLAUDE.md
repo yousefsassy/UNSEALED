@@ -4,16 +4,17 @@ Cinematic co-op (1–4) first-person horror extraction game for Roblox, written 
 The owner sets the creative direction. Implement that vision and don't change it. Specs live in `docs/`. Keep this file short.
 
 ## Session workflow
-- **Start:** read this file, `docs/CURRENT_MILESTONE.md`, the last entry in `docs/DEVLOG.md`, the current milestone in `docs/ROADMAP.md`, and that milestone's row in `docs/SKILLS.md`.
-- Read only the docs and files the task touches. Never re-analyse `references/`; use `docs/VISUAL_DIRECTION.md`.
+- **Start (Tier 1):** this file, the task, `docs/CURRENT_MILESTONE.md` and `docs/INDEX.md`. Before implementing, also read the current milestone's criteria in `docs/ROADMAP.md` and its row in `docs/SKILLS.md`.
+- **Tier 2:** only the doc sections, code and decisions the task touches. Find them through `docs/INDEX.md` and read by heading, not whole files. **Tier 3:** DEVLOG, `docs/archive/`, the fwjelaa vault and official docs, only when needed. Never re-analyse `references/`; use `docs/VISUAL_DIRECTION.md`.
+- **Authority:** owner instructions > this file > UNSEALED docs > verified code, assets and runtime > official docs > fwjelaa notes > agent suggestions. Report a conflict between a requirement and the implementation; never resolve it silently (`docs/INDEX.md`).
 - **Skills:** before implementing a feature, load only the skills `docs/SKILLS.md` lists for this milestone or task. Never load all of them.
 - **Precedence:** project rules here override any skill or plugin default (style, UI kit, scope, terse-mode hooks). The milestone defines the scope.
 - **During:** keep `docs/CURRENT_MILESTONE.md` short and current: approved decisions, completed work, exact test results, modified files, active checkpoint and the next unfinished task. Update it after each approval, decision or finished step. It is the persistent handoff.
-- **End:** reduce `docs/CURRENT_MILESTONE.md` to a summary plus a DEVLOG pointer, or archive it. Then add a DEVLOG entry (done, files, decisions, tests as Passed/Failed/Untested/Manual, issues, next task), update the ROADMAP status, and give a handoff summary.
+- **End:** reduce `docs/CURRENT_MILESTONE.md` to a summary plus a DEVLOG pointer, or archive it. Then add a DEVLOG entry (done, files, decisions, tests as Passed/Failed/Untested/Manual, issues, next task), add owner decisions to `docs/DECISIONS.md`, update the ROADMAP status, and give a handoff summary.
 
 ## Context and usage
-- Prefer a focused session per independent phase. At a natural stopping point, prefer a fresh session with a documented handoff; use compaction when ongoing debugging needs the conversation.
-- Around 60–80% context usage, prepare the handoff at the next natural stopping point.
+- **Session boundaries:** start a fresh session, with a documented handoff, for each substantial new phase. Keep bounded corrections in the same session. Update `docs/CURRENT_MILESTONE.md` before context runs out (around 60–80% usage, at the next natural stopping point). Compact only when ongoing debugging needs the conversation.
+- Don't rerun full test matrices when the affected functionality is unchanged. Rerun what the change touches and report what was not rerun.
 - Keep this file concise and load detailed docs selectively. Avoid redundant tests, large tool outputs, repeated screenshots and unneeded file reads.
 - Use the least expensive model and effort that fits the task.
 - Never trade security, backup integrity or required testing for tokens.
@@ -22,7 +23,7 @@ The owner sets the creative direction. Implement that vision and don't change it
 Preserve: current milestone, approved decisions, implementation state, exact paths, checkpoint integrity, completed and outstanding tests, known defects, approval gates and the next unfinished task. Discard redundant logs, obsolete plans and repeated tool outputs. `docs/CURRENT_MILESTONE.md` is the persistent handoff.
 
 ## Rules
-1. Implement one milestone per session. Work in small, testable steps. Get approval before adding mechanics that aren't in `docs/GDD.md`.
+1. Work on one milestone at a time, never mixing milestones, in small, testable steps. Get approval before adding mechanics that aren't in `docs/GDD.md`.
 2. Inspect existing code before you change it. Keep working systems and unrelated files as they are.
 3. Add no dependencies and no third-party modules without the owner's approval. `fwjelaa` modules are candidates only (see `docs/SKILLS.md`).
 4. Never claim a Studio test passed unless it ran. Give manual Studio steps when you can't automate a check.
@@ -44,7 +45,7 @@ Preserve: current milestone, approved decisions, implementation state, exact pat
   - `src/client` → `StarterPlayer.StarterPlayerScripts.Client`
   - `tests` → `ServerStorage.Tests`
   - `StarterPlayer.CameraMode = LockFirstPerson`
-- Dev place: placeId `123215732655467` (universe `10782099944`). Check it with `list_roblox_studios` before any Studio change.
+- **Studio place (owner, 2026-12-09): local `.rbxl` development.** Work in `places/UNSEALED_<milestone>_WORKING.rbxl` (PlaceId 0), copied from the previous canonical AFTER, with BEFORE/AFTER checkpoints (`places/README.md`). The published dev place (`123215732655467`, universe `10782099944`) is outdated: never use it as the working environment, and never publish or cloud-save. Check the open file with `list_roblox_studios` before any Studio change.
 - Canonical place checkpoint: `places/UNSEALED_M5_AFTER.rbxl` (read-only). Never save over it or any earlier checkpoint. Each milestone works on a copy (`places/README.md`).
 
 ## Code conventions
@@ -76,6 +77,9 @@ stylua --check src tests       # format check (stylua src tests to fix)
 - Every milestone's acceptance criteria are in `docs/ROADMAP.md`.
 
 ## Docs
+- `docs/INDEX.md`: knowledge index (topic → source), authority, reading tiers, note conventions
+- `docs/DECISIONS.md`: owner decision register
+- `docs/EXTERNAL_REFERENCES.md`: fwjelaa vault location and reviewed search commands
 - `docs/GDD.md`: design (Slice / MVP / Later)
 - `docs/ARCHITECTURE.md`: runtime, services, remotes, security, budgets
 - `docs/ROADMAP.md`: milestones and acceptance criteria

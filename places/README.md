@@ -3,7 +3,7 @@
 Git protects code only. Geometry, lighting, room templates, entity models and other Studio-owned objects live in the
 place, so they are protected by `.rbxl` checkpoints stored here (git-ignored: binary and large).
 
-**Dev place:** "roblox game", placeId `123215732655467`, universeId `10782099944` (cloud place, never published by Claude).
+**Working environment (owner, 2026-12-09):** local `.rbxl` files (PlaceId 0), one `UNSEALED_<milestone>_WORKING.rbxl` per milestone copied from the previous AFTER. The old cloud dev place ("roblox game", placeId `123215732655467`, universeId `10782099944`) is **outdated**: do not use it, publish to it or cloud-save. The "Download a Copy" steps below date from M0–M2, when that cloud place was in use.
 
 ## How to take a checkpoint
 1. Stop any playtest. In Studio: **File → Download a Copy…** (keeps Studio attached to the cloud place).

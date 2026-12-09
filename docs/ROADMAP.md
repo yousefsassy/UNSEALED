@@ -1,6 +1,6 @@
 # UNSEALED — Roadmap
 
-Each milestone is done in one fresh session. Status values: Not started / In progress / Done / Blocked.
+One milestone at a time, in focused fresh sessions (one per substantial phase; see CLAUDE.md). Status values: Not started / In progress / Done / Blocked.
 
 **Platform priority (owner, 2026-12-07):** the vertical slice (M0–M7) targets desktop. Mobile testing and optimization move to the MVP and do not block M1–M7. Existing mobile controls are kept. Multiplayer, security and desktop performance testing stay mandatory.
 

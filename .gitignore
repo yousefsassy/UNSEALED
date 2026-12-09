@@ -16,5 +16,5 @@ roblox.yml
 desktop.ini
 Thumbs.db
 
-# Obsidian local workspace (provisional: ignored for the M5 closure; the vault setup is decided separately)
+# Obsidian local config and workspace state (#039: kept untracked; the docs need no plugins or shared settings)
 .obsidian/

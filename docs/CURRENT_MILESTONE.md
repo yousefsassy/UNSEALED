@@ -16,4 +16,4 @@ Consolidated record: `docs/DEVLOG.md`, M5 entry. Contract: `docs/ARCHITECTURE.md
 Details: `docs/DEVLOG.md`, M4 entry. Open from M4: late-join sync (Untested, M7), 4-player (M7), mobile (MVP), M4 recovery patch never run from a clean checkpoint, M7 visual backlog (ROADMAP), M2/M3 owner visual reviews. Artifact effects unimplemented.
 
 ## Active: M6 Extraction and round loop: ready for the planning phase
-Not started. No `UNSEALED_M6_BEFORE` / `UNSEALED_M6_WORKING` yet. Carry into M6 planning: noise in the first 0.1 s after `Reset` is judged from the world origin (check at round reset); the Listener `Reset` and the audio `Reset` path are covered by M5 tests; Obsidian knowledge infrastructure is handled separately (Prompt #039).
+Not started. No `UNSEALED_M6_BEFORE` / `UNSEALED_M6_WORKING` yet. Carry into M6 planning: noise in the first 0.1 s after `Reset` is judged from the world origin (check at round reset); the Listener `Reset` and the audio `Reset` path are covered by M5 tests; knowledge infrastructure (#039) added `docs/INDEX.md`, `docs/DECISIONS.md`, `docs/EXTERNAL_REFERENCES.md` and the start brief `docs/M6_HANDOFF.md` (awaiting owner review, uncommitted).
