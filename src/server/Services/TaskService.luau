@@ -3,7 +3,9 @@
 -- Server-authoritative; see docs/ARCHITECTURE.md "Electrical task" for the full contract.
 --   Task  JunctionBoxWall.State: Wiring -> Ready -> Powered (forward only).
 --   Vault: the breaker calls VaultService.Authorize() in the same step as Powered (VaultService owns VaultDoor.State).
--- The seed and solution stay in this module (private seed from an unseeded Random, logged on the server).
+-- The seed and solution stay on the server. Reset(seed) (RoundService, from the expedition seed) builds each
+-- expedition's puzzle and restores the breaker, lever, tube and lamps; work from before a reset (the power-on
+-- dropout) is generation-guarded. The revision keeps counting across resets, so an old request is always stale.
 -- Studio only: ServerStorage attribute ElectricalSeed overrides the seed, ElectricalSolution exposes the solution
 -- for tests (ServerStorage never replicates).
 -- Panel sessions: one panel per player (Player attribute OpenPanel). While Wiring, the first opener becomes the
@@ -57,6 +59,9 @@ local hinge: Attachment
 local switchgearLamps: { BasePart } = {}
 local tube: SurfaceLight
 local remote: RemoteEvent
+local generation = 0
+local leverTween: Tween? = nil
+local originals: { [Instance]: { [string]: any } } = {} -- Studio values captured at Init, restored by Reset
 local triggerLimit = RateLimit.new(ElectricalTask.TriggerRate.Burst, ElectricalTask.TriggerRate.PerSecond)
 
 local function child(parent: Instance, name: string): Instance
@@ -148,8 +153,9 @@ local function onPanelTriggered(player: Player)
 	if open ~= nil then
 		return refuse(panelPrompt, "otherpanel")
 	end
-	if not InteractionService.CanReach(player, box, ElectricalTask.DistanceSlack) then
-		return refuse(panelPrompt, "reach")
+	local reachable, why = InteractionService.CanReach(player, box, ElectricalTask.DistanceSlack)
+	if not reachable then
+		return refuse(panelPrompt, why :: string)
 	end
 	if state == "Wiring" and operator ~= nil then
 		return refuse(panelPrompt, "inuse")
@@ -164,18 +170,26 @@ local function onPanelTriggered(player: Player)
 	remote:FireClient(player, "Open", lastSession, box)
 end
 
-local function powerOnEffects()
+local function powerOnEffects(token: number)
 	local up = CFrame.new(hinge.WorldPosition)
 		* CFrame.Angles(ElectricalTask.LeverUpAngle, 0, 0)
 		* CFrame.new(0, handle.Size.Y / 2, 0)
-	TweenService:Create(handle, TweenInfo.new(ElectricalTask.LeverSwingTime, Enum.EasingStyle.Quad), { CFrame = up })
-		:Play()
+	local swing = TweenService:Create(
+		handle,
+		TweenInfo.new(ElectricalTask.LeverSwingTime, Enum.EasingStyle.Quad),
+		{ CFrame = up }
+	)
+	leverTween = swing
+	swing:Play()
 	for _, lamp in switchgearLamps do
 		lamp.Color = ElectricalTask.Green
 	end
 	-- One controlled dropout of the power-room tube, then it returns brighter. No repeated flashing.
 	tube.Enabled = false
 	task.wait(ElectricalTask.TubeOffTime)
+	if token ~= generation then
+		return -- reset during the dropout: Reset already restored the tube
+	end
 	tube.Brightness = ElectricalTask.TubeBrightness
 	tube.Enabled = true
 end
@@ -184,8 +198,9 @@ local function onBreakerTriggered(player: Player)
 	if not triggerLimit:Allow(player) then
 		return refuse(breakerPrompt, "rate")
 	end
-	if not InteractionService.CanReach(player, breaker, ElectricalTask.DistanceSlack) then
-		return refuse(breakerPrompt, "reach")
+	local reachable, why = InteractionService.CanReach(player, breaker, ElectricalTask.DistanceSlack)
+	if not reachable then
+		return refuse(breakerPrompt, why :: string)
 	end
 	if state ~= "Ready" then
 		return refuse(breakerPrompt, "state")
@@ -198,7 +213,7 @@ local function onBreakerTriggered(player: Player)
 	NoiseService.Emit(hinge.WorldPosition, ElectricalTask.BreakerNoise :: NoiseService.Tier, "breaker", player)
 	print(`[Task] power restored by {player.UserId}; vault Authorized`)
 	remote:FireAllClients("Powered")
-	task.spawn(powerOnEffects)
+	task.spawn(powerOnEffects, generation)
 end
 
 local function onRequest(
@@ -212,9 +227,10 @@ local function onRequest(
 	if sessions[player] ~= session then
 		return "session"
 	end
-	if not InteractionService.CanReach(player, box, ElectricalTask.DistanceSlack) then
+	local reachable, why = InteractionService.CanReach(player, box, ElectricalTask.DistanceSlack)
+	if not reachable then
 		close(player, true)
-		return "reach"
+		return why
 	end
 	if action == "Close" then
 		close(player, false)
@@ -242,12 +258,42 @@ local function onRequest(
 	return nil
 end
 
-local function seed(): number
-	local override = ServerStorage:GetAttribute("ElectricalSeed")
-	if IS_STUDIO and type(override) == "number" then
-		return override
+local function remember(instance: Instance, properties: { string })
+	local values = {}
+	for _, property in properties do
+		values[property] = (instance :: any)[property]
 	end
-	return Random.new():NextInteger(1, MAX_ID - 1)
+	originals[instance] = values
+end
+
+-- Server-only, never yields. A new puzzle from `seed` (the Studio ElectricalSeed override wins), state Wiring, no
+-- operator, every panel closed, and the breaker, lever, tube and lamps back to their Studio values.
+function TaskService.Reset(seed: number)
+	generation += 1
+	for player in sessions do
+		close(player, true)
+	end
+	operator = nil
+	if leverTween then
+		leverTween:Cancel()
+		leverTween = nil
+	end
+	for instance, values in originals do
+		for property, value in values do
+			(instance :: any)[property] = value
+		end
+	end
+	local override = ServerStorage:GetAttribute("ElectricalSeed")
+	local puzzleSeed = if IS_STUDIO and type(override) == "number" then override else seed
+	puzzle = ElectricalPuzzle.Generate(Random.new(puzzleSeed), N, ElectricalTask.KnownPairs)
+	patch = ElectricalPuzzle.NewPatch(N)
+	state = "Wiring"
+	print(`[Task] electrical puzzle seed {puzzleSeed}`)
+	if IS_STUDIO then
+		ServerStorage:SetAttribute("ElectricalSolution", ElectricalPuzzle.Encode(puzzle.solution))
+	end
+	box:SetAttribute("Known", ElectricalPuzzle.EncodeKnown(puzzle))
+	publish()
 end
 
 function TaskService.Init()
@@ -273,16 +319,13 @@ function TaskService.Init()
 		end
 	end
 	tube = path("Facility", "Rooms", "PowerRoom", "Lights", "CeilingTubeDim", "Lens", "SurfaceLight") :: SurfaceLight
-
-	local expeditionSeed = seed()
-	puzzle = ElectricalPuzzle.Generate(Random.new(expeditionSeed), N, ElectricalTask.KnownPairs)
-	patch = ElectricalPuzzle.NewPatch(N)
-	print(`[Task] electrical puzzle seed {expeditionSeed}`)
-	if IS_STUDIO then
-		ServerStorage:SetAttribute("ElectricalSolution", ElectricalPuzzle.Encode(puzzle.solution))
+	remember(handle, { "CFrame" })
+	remember(tube, { "Enabled", "Brightness" })
+	remember(breakerPrompt, { "Enabled" })
+	for _, lamp in switchgearLamps do
+		remember(lamp, { "Color" })
 	end
-	box:SetAttribute("Known", ElectricalPuzzle.EncodeKnown(puzzle))
-	publish()
+	-- The first puzzle comes from RoundService's boot reset (Reset), from the expedition seed.
 
 	remote = Remote.Listen("ElectricalTask", ElectricalTask.RequestRate, {
 		isInteger(1, MAX_ID),

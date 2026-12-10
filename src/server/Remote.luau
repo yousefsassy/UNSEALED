@@ -3,7 +3,8 @@
 -- Every request passes, in order: per-player rate limit -> exact argument count -> one validator per argument
 -- -> handler (state, target and distance checks). The handler returns nil to accept or a short reason to reject.
 -- Rejections are warned at most once per second per remote; in Studio the remote also counts Accepted/Rejected
--- and keeps LastRejection as attributes, so tests can read them.
+-- and keeps LastRejection as attributes, so tests can read them. An unreliable remote (cosmetic streams only) is
+-- checked the same way but never warns: late and reordered packets are normal there.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -47,9 +48,11 @@ function Remote.Listen(
 	name: string,
 	rate: Rate,
 	validators: { Validator },
-	handler: (Player, ...any) -> string?
+	handler: (Player, ...any) -> string?,
+	unreliable: boolean?
 ): RemoteEvent
-	local remote = Instance.new("RemoteEvent")
+	-- Both classes share the API used here.
+	local remote = Instance.new(if unreliable then "UnreliableRemoteEvent" else "RemoteEvent") :: RemoteEvent
 	remote.Name = name
 	remote.Parent = getFolder()
 
@@ -62,7 +65,7 @@ function Remote.Listen(
 			remote:SetAttribute("LastRejection", reason)
 		end
 		local now = os.clock()
-		if now - lastWarn >= 1 then
+		if not unreliable and now - lastWarn >= 1 then
 			lastWarn = now
 			warn(`[Remote] {name} rejected from {player.UserId}: {reason}`)
 		end

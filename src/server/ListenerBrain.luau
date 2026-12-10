@@ -35,13 +35,14 @@ local function flat(v: Vector3): Vector3
 	return Vector3.new(v.X, 0, v.Z)
 end
 
-function Brain.new(config: any, rng: Random, patrol: { PatrolPoint })
+-- `position` is where the body stands at creation (default: origin), so hearing is judged from there at once.
+function Brain.new(config: any, rng: Random, patrol: { PatrolPoint }, position: Vector3?)
 	return {
 		config = config,
 		rng = rng,
 		patrol = patrol,
 		state = "Dormant" :: State,
-		position = Vector3.zero,
+		position = position or Vector3.zero,
 		moving = false,
 		waking = false,
 		wakeUntil = 0,

@@ -13,4 +13,5 @@ Boot("Client", {
 	script.Parent:WaitForChild("Controllers"):WaitForChild("VaultController"),
 	script.Parent:WaitForChild("Controllers"):WaitForChild("MovementAudioController"),
 	script.Parent:WaitForChild("Controllers"):WaitForChild("ListenerAudioController"),
+	script.Parent:WaitForChild("Controllers"):WaitForChild("RoundController"),
 })

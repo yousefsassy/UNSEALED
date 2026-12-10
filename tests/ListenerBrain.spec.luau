@@ -103,6 +103,16 @@ return function(t: any)
 		expect.falsy(Brain.Hear(a, event("Low", "landing", {}, Vector3.zero), 0))
 	end)
 
+	-- M6: a brain created where its body stands judges hearing from there at once (not from the world origin).
+	t.test("a new brain hears from its starting position before its first tick", function()
+		local start = Vector3.new(0, -100, 500)
+		local placed = Brain.new(Config, Random.new(7), PATROL, start)
+		expect.equal(placed.position, start)
+		expect.truthy(Brain.Hear(placed, event("High", "footsteps", {}, start + NEAR), 0))
+		-- The same noise is out of range for a brain judged from the origin (the old behaviour).
+		expect.falsy(Brain.Hear(newBrain(), event("High", "footsteps", {}, start + NEAR), 0))
+	end)
+
 	t.test("moving shrinks hearing to 0.7 of the radius", function()
 		local b = awake()
 		local at = Vector3.new(Noise.Tiers.Moderate.Radius * 0.85, 0, 0)

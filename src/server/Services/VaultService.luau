@@ -11,6 +11,9 @@
 -- respawns or leaves, the same artifact drops at their last valid floor spot, else back on the pedestal.
 -- Replicated (VaultDoor attributes, server-written): State, Artifact (id, from Open), Holder.
 -- Server-only: the seed, the rolled artifact before Open, the timeline and the drop samples.
+-- Each expedition's loot seed comes from RoundService (Reset(seed), derived from the expedition seed).
+-- Prompts are gated by InteractionService.CanReach, so only an acting agent (RoundState) can open or take.
+-- Extraction (RoundService) calls Secure(): the carried artifact has left, so it can never drop back into the world.
 -- Studio only: ServerStorage attributes VaultSeed (seed) and VaultForceRoll (1..total) override the roll, and the
 -- BindableFunction ServerStorage.VaultTest drives tests. Neither exists outside Studio.
 local Players = game:GetService("Players")
@@ -72,6 +75,8 @@ local artifactPrompt: ProximityPrompt? = nil
 local holder: Player? = nil
 local holderConnections: { RBXScriptConnection } = {}
 local lastSpot: Vector3? = nil
+local secured = false -- extracted this expedition: no drop until Reset
+local halted = false -- Results began: the vault is frozen (no timeline, no drop) until Reset
 local timeline: RBXScriptConnection? = nil
 local tweens: { Tween } = {}
 local triggerLimit = RateLimit.new(Vault.TriggerRate.Burst, Vault.TriggerRate.PerSecond)
@@ -189,13 +194,16 @@ end
 
 -- Puts the carried artifact back into the world. Idempotent: only the current carrier's first call does anything.
 local function drop(player: Player)
-	if holder ~= player or not artifact or not artifactPrompt then
+	if secured or halted or holder ~= player or not artifact or not artifactPrompt then
 		return
 	end
 	local spot = lastSpot and DropSpot(rooms, lastSpot)
 	clearHolder()
 	artifact:PivotTo(spot or pedestalSpot)
 	artifact.Parent = props
+	-- The carrier's body lies beside the drop until the reset and would hide the prompt from about half the angles (the
+	-- engine's sight check hits bodies). CanReach still checks sight on the server, ignoring characters only.
+	artifactPrompt.RequiresLineOfSight = false
 	artifactPrompt.Enabled = true
 	print(`[Vault] artifact dropped by {player.UserId} at {if spot then "last floor spot" else "pedestal"}`)
 end
@@ -208,8 +216,9 @@ local function onTake(player: Player)
 	if not triggerLimit:Allow(player) then
 		return refuse(prompt, "rate")
 	end
-	if not InteractionService.CanReach(player, artifact, Vault.DistanceSlack) then
-		return refuse(prompt, "reach")
+	local reachable, why = InteractionService.CanReach(player, artifact, Vault.DistanceSlack)
+	if not reachable then
+		return refuse(prompt, why :: string)
 	end
 	if state ~= "Open" or holder ~= nil or artifact.Parent == nil then
 		return refuse(prompt, "state")
@@ -318,8 +327,9 @@ local function onDoorTriggered(player: Player)
 	if not triggerLimit:Allow(player) then
 		return refuse(doorPrompt, "rate")
 	end
-	if not InteractionService.CanReach(player, door, Vault.DistanceSlack) then
-		return refuse(doorPrompt, "reach")
+	local reachable, why = InteractionService.CanReach(player, door, Vault.DistanceSlack)
+	if not reachable then
+		return refuse(doorPrompt, why :: string)
 	end
 	if state ~= "Authorized" then
 		return refuse(doorPrompt, "state")
@@ -335,11 +345,11 @@ local function onDoorTriggered(player: Player)
 	print(`[Vault] released by {player.UserId}; roll {number}/{TOTAL} -> {chosen.Id}`)
 end
 
-local function newSeed(): number
+local function lootSeed(seed: number): number
 	local override = ServerStorage:GetAttribute("VaultSeed")
-	local seed = if IS_STUDIO and type(override) == "number" then override else Random.new():NextInteger(1, MAX_SEED)
-	print(`[Vault] loot seed {seed}`)
-	return seed
+	local value = if IS_STUDIO and type(override) == "number" then override else seed
+	print(`[Vault] loot seed {value}`)
+	return value
 end
 
 -- Locked -> Authorized (main breaker). Any other state: no change.
@@ -354,11 +364,29 @@ function VaultService.GetHolder(): Player?
 	return holder
 end
 
--- Server-only. Returns the vault to Locked with a new seed: cancels the timeline, tweens, the collision check and
--- the carrier's drop callbacks, destroys the artifact and restores every Studio value. Production resets must go
--- through M6 RoundService, which resets TaskService in the same step (the breaker re-authorizes the vault).
-function VaultService.Reset()
-	generation += 1
+function VaultService.GetState(): State
+	return state
+end
+
+-- Extraction (RoundService, non-yielding): the carrier's artifact left with the lift. Returns what was carried, or nil
+-- when nobody carries it. Holder and Artifact stay as they are for the results; only Reset clears them.
+function VaultService.Secure(): (Player?, Artifact?)
+	if not holder or not rolled or state ~= "Open" then
+		return nil, nil
+	end
+	secured = true
+	for _, connection in holderConnections do
+		connection:Disconnect()
+	end
+	table.clear(holderConnections)
+	return holder, rolled
+end
+
+-- Results (RoundService): the expedition is over, so the opening timeline and the light tweens stop where they are:
+-- no reveal (no loot shown or replicated), no noise, and no drop (a carrier's Died or CharacterRemoving that arrives
+-- after Results began leaves the artifact where it is). Reset restores every value afterwards. Never yields.
+function VaultService.Halt()
+	halted = true
 	if timeline then
 		timeline:Disconnect()
 		timeline = nil
@@ -367,11 +395,23 @@ function VaultService.Reset()
 		running:Cancel()
 	end
 	table.clear(tweens)
+end
+
+-- Server-only, never yields. Returns the vault to Locked with the loot seed `seed`: cancels the timeline, tweens,
+-- the collision check and the carrier's drop callbacks, destroys the artifact and restores every Studio value.
+-- Production resets go through RoundService, which resets TaskService in the same step (the breaker re-authorizes
+-- the vault) and removes characters only after this has run.
+function VaultService.Reset(seed: number)
+	generation += 1
+	VaultService.Halt()
+	-- Artifact before Holder: clients read Holder -> 0 with no artifact as a reset, not a drop (no false caption).
+	door:SetAttribute("Artifact", nil)
 	clearHolder()
 	if artifact then
 		artifact:Destroy()
 	end
 	artifact, artifactPrompt, rolled = nil, nil, nil
+	secured, halted = false, false
 	for part, cframe in originals do
 		part.CFrame = cframe
 	end
@@ -379,8 +419,7 @@ function VaultService.Reset()
 		restore(instance)
 	end
 	writePlacard({ "CONTAINMENT C-07", "STATUS: SEALED" })
-	door:SetAttribute("Artifact", nil)
-	rng = Random.new(newSeed())
+	rng = Random.new(lootSeed(seed))
 	setState("Locked")
 end
 
@@ -446,8 +485,7 @@ function VaultService.Init()
 	remember(statusLamp, { "Color" })
 
 	door:SetAttribute("Holder", 0)
-	rng = Random.new(newSeed())
-	setState("Locked")
+	setState("Locked") -- the loot seed comes with RoundService's boot reset (Reset)
 	doorPrompt.Triggered:Connect(onDoorTriggered)
 	Players.PlayerRemoving:Connect(function(player: Player)
 		drop(player)
@@ -468,8 +506,8 @@ function VaultService.Init()
 				end
 			elseif command == "Authorize" then
 				VaultService.Authorize()
-			elseif command == "Reset" then
-				VaultService.Reset()
+			elseif command == "Reset" then -- a vault-only reset for tests; rounds reset through RoundService
+				VaultService.Reset(Random.new():NextInteger(1, MAX_SEED))
 			elseif command == "DropFrom" then -- arg: Vector3, used as the carrier's last sample
 				local carrier = holder
 				if carrier then
@@ -481,6 +519,8 @@ function VaultService.Init()
 				State = state,
 				Holder = if holder then holder.UserId else 0,
 				Rolled = if rolled then rolled.Id else nil,
+				Secured = secured,
+				Halted = halted,
 				ArtifactInWorld = artifact ~= nil and artifact.Parent ~= nil,
 				ArtifactPivot = if artifact then artifact:GetPivot().Position else nil,
 				Timeline = timeline ~= nil,

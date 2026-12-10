@@ -12,6 +12,8 @@
 -- Animation: ListenerAnimation (server Animator, cosmetic only), updated after navigation each tick.
 -- Audio: ListenerAudio relays the warning, retarget, telegraph and cancel cues to the one player each concerns
 -- (ReplicatedStorage.Remotes.ListenerCue, server to client only). The positional creature audio is client-side.
+-- Round (M6): it senses, moves and strikes only during Expedition, and only acting agents (RoundState.CanAct) can be
+-- heard, touched, attended to or struck. Reset(seed) (RoundService) respawns it Dormant from the expedition seed.
 -- Studio only: ServerStorage attribute ListenerSeed (seed override) and BindableFunction ServerStorage.ListenerTest.
 local Players = game:GetService("Players")
 local PathfindingService = game:GetService("PathfindingService")
@@ -26,6 +28,7 @@ local CharacterService = require(script.Parent.CharacterService)
 local Listener = require(ReplicatedStorage.Shared.Config.Listener)
 local NoiseService = require(script.Parent.NoiseService)
 local Remote = require(script.Parent.Parent.Remote)
+local RoundState = require(script.Parent.Parent.RoundState)
 
 local IS_STUDIO = RunService:IsStudio()
 local MAX_SEED = 2 ^ 31 - 1
@@ -62,6 +65,7 @@ local strikeLog: { any } = {}
 
 local safeBounds: BasePart
 local markers: Instance
+local template: Model
 local patrol: { Brain.PatrolPoint } = {}
 
 local losParams = RaycastParams.new()
@@ -114,9 +118,9 @@ local function clearLine(a: Vector3, b: Vector3): boolean
 	return workspace:Raycast(a, b - a, losParams) == nil
 end
 
-local function newSeed(): number
+local function listenerSeed(given: number): number
 	local override = ServerStorage:GetAttribute("ListenerSeed")
-	local value = if IS_STUDIO and type(override) == "number" then override else Random.new():NextInteger(1, MAX_SEED)
+	local value = if IS_STUDIO and type(override) == "number" then override else given
 	print(`[Listener] seed {value}`)
 	return value
 end
@@ -307,7 +311,13 @@ local function resolve(b: Brain.Brain, attack: Brain.Attack, now: number): strin
 		return "stale"
 	end
 	local character, targetHumanoid, targetRoot = CharacterService.GetAlive(player)
-	if not character or character ~= bound.character or not targetHumanoid or not targetRoot then
+	if
+		not RoundState.CanAct(player)
+		or not character
+		or character ~= bound.character
+		or not targetHumanoid
+		or not targetRoot
+	then
 		return "invalid"
 	end
 	if ListenerService.InSafeZone(targetRoot.Position) or ListenerService.InSafeZone(r.Position) then
@@ -333,7 +343,7 @@ local function resolve(b: Brain.Brain, attack: Brain.Attack, now: number): strin
 	return "hit"
 end
 
--- Players the brain is attending to lose its attention when they are dead, gone or in the safe zone.
+-- Players the brain is attending to lose its attention when they are dead, gone, not acting agents or in the safe zone.
 local function protect(b: Brain.Brain, now: number)
 	local attending: { [Player]: true } = {}
 	if b.target then
@@ -351,7 +361,12 @@ local function protect(b: Brain.Brain, now: number)
 	end
 	for player in attending do
 		local _, _, targetRoot = CharacterService.GetAlive(player)
-		if not targetRoot or not player.Parent or ListenerService.InSafeZone(targetRoot.Position) then
+		if
+			not targetRoot
+			or not player.Parent
+			or not RoundState.CanAct(player)
+			or ListenerService.InSafeZone(targetRoot.Position)
+		then
 			Brain.Drop(b, player, now)
 			if player.Parent then
 				ListenerAudio.Clear(relay, player)
@@ -377,7 +392,7 @@ local function contact(b: Brain.Brain, now: number)
 	local r = root :: BasePart
 	for _, player in Players:GetPlayers() do
 		local _, _, targetRoot = CharacterService.GetAlive(player)
-		if not targetRoot or ListenerService.InSafeZone(targetRoot.Position) then
+		if not targetRoot or not RoundState.CanAct(player) or ListenerService.InSafeZone(targetRoot.Position) then
 			continue
 		end
 		local offset = targetRoot.Position - r.Position
@@ -394,6 +409,12 @@ end
 local function step(now: number)
 	local b, m, h, r = brain, model, humanoid, root
 	if not b or not m or not h or not r or not m.Parent then
+		return
+	end
+	if not RoundState.Active() then
+		if nav.goal or nav.waypoints or nav.computing then
+			stop() -- outside Expedition it holds still: no senses, no path, no strike
+		end
 		return
 	end
 	b.position = r.Position
@@ -435,7 +456,6 @@ local function step(now: number)
 end
 
 local function spawnEntity()
-	local template = ServerStorage:WaitForChild("Entities"):WaitForChild(Listener.Template) :: Model
 	local spawnRng = Random.new(seed)
 	spawnName = Listener.SpawnPool[spawnRng:NextInteger(1, #Listener.SpawnPool)]
 	local marker = markers:FindFirstChild(spawnName)
@@ -454,13 +474,13 @@ local function spawnEntity()
 	r:SetNetworkOwner(nil)
 	model, humanoid, root = entity, h, r
 	anim = ListenerAnimation.Attach(h, Listener)
-	brain = Brain.new(Listener, Random.new(seed + 1), patrol)
+	brain = Brain.new(Listener, Random.new(seed + 1), patrol, r.Position) -- hears from here at once, not the origin
 	print(`[Listener] spawned at {spawnName}`)
 end
 
--- Server-only. Cancels paths, attacks, timers and stale callbacks, then respawns Dormant with a new seed.
--- M6 RoundService calls this as part of the coordinated round reset.
-function ListenerService.Reset()
+-- Server-only, never yields. Cancels paths, attacks, timers and stale callbacks, then respawns Dormant from `given`
+-- (the Studio ListenerSeed override wins). RoundService calls this as part of the coordinated round reset.
+function ListenerService.Reset(given: number)
 	generation += 1
 	nav = newNav()
 	brain, attackCharacter = nil, nil
@@ -470,7 +490,7 @@ function ListenerService.Reset()
 		model:Destroy()
 	end
 	model, humanoid, root, anim = nil, nil, nil, nil -- the tracks went with the model's Animator
-	seed = newSeed()
+	seed = listenerSeed(given)
 	ListenerAudio.Reset(relay, generation, Players:GetPlayers())
 	spawnEntity()
 end
@@ -501,6 +521,7 @@ local function snapshot(): any
 		Paused = b.paused,
 		Attack = if b.attack then { Id = b.attack.id, StrikeAt = b.attack.strikeAt } else nil,
 		Position = if root then root.Position else nil,
+		BrainPosition = b.position,
 		Velocity = if root then root.AssemblyLinearVelocity.Magnitude else nil,
 		NavComputing = nav.computing,
 		NavWaypoints = if nav.waypoints then #nav.waypoints else 0,
@@ -529,6 +550,7 @@ function ListenerService.Init()
 	end)
 	local facility = workspace:WaitForChild("Facility")
 	markers = facility:WaitForChild("Markers"):WaitForChild("EntitySpawnPoints")
+	template = ServerStorage:WaitForChild("Entities"):WaitForChild(Listener.Template) :: Model
 	local rooms = facility:WaitForChild("Rooms")
 	for _, room in rooms:GetChildren() do
 		local bounds = room:IsA("Model") and room.PrimaryPart
@@ -552,7 +574,13 @@ function ListenerService.Init()
 	-- One subscription for the server's lifetime; it always feeds the current brain.
 	NoiseService.OnNoise(function(event: NoiseService.NoiseEvent)
 		local b = brain
-		if b and not ListenerService.InSafeZone(event.position) then
+		local source = event.player
+		if
+			b
+			and RoundState.Active()
+			and (source == nil or RoundState.CanAct(source))
+			and not ListenerService.InSafeZone(event.position)
+		then
 			Brain.Hear(b, event :: any, os.clock())
 		end
 	end)
@@ -567,8 +595,8 @@ function ListenerService.Init()
 		local hook = Instance.new("BindableFunction")
 		hook.Name = "ListenerTest"
 		hook.OnInvoke = function(command: string, arg: any): any
-			if command == "Reset" then
-				ListenerService.Reset()
+			if command == "Reset" then -- a Listener-only reset for tests; rounds reset through RoundService
+				ListenerService.Reset(Random.new():NextInteger(1, MAX_SEED))
 			elseif command == "Emit" then -- arg: { position, tier, source, player? }; through the real NoiseService
 				NoiseService.Emit(arg.position, arg.tier, arg.source, arg.player)
 			elseif command == "Place" then -- arg: Vector3 floor point; Studio test placement only
@@ -598,8 +626,7 @@ function ListenerService.Start()
 	for _, player in Players:GetPlayers() do
 		watchCharacter(player)
 	end
-	seed = newSeed()
-	spawnEntity()
+	-- The first Listener spawns with RoundService's boot reset (Reset), from the expedition seed.
 	RunService.Heartbeat:Connect(follow)
 	while true do
 		task.wait(Listener.TickInterval)

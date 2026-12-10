@@ -9,7 +9,9 @@
 -- Actions: "Activate" counts Activations on the target and emits machinery noise; "Close" ends the session.
 -- One panel per player: the server-owned Player attribute OpenPanel names the open panel ("Interaction" here,
 -- "Electrical" in TaskService); a trigger is refused while another panel is open.
--- CanReach (alive, in prompt range, server line of sight) is shared with TaskService.
+-- CanReach (an acting agent per RoundState, alive, in prompt range, server line of sight) is shared with TaskService
+-- and VaultService, so every prompt and panel action is refused outside Expedition and for non-participants.
+-- Reset (RoundService): closes every session and clears the targets' Activations counts.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -17,6 +19,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Interaction = require(ReplicatedStorage.Shared.Config.Interaction)
 local RateLimit = require(script.Parent.Parent.RateLimit)
 local Remote = require(script.Parent.Parent.Remote)
+local RoundState = require(script.Parent.Parent.RoundState)
 local CharacterService = require(script.Parent.CharacterService)
 local NoiseService = require(script.Parent.NoiseService)
 
@@ -71,20 +74,28 @@ local function inSight(character: Model, root: BasePart, target: Instance, posit
 	return hit == nil or hit.Instance:IsDescendantOf(target)
 end
 
--- True when the player is alive, within the prompt's activation distance (+ slack) of target and, if the prompt
--- requires it, in line of sight. slack defaults to Config.Interaction.DistanceSlack.
-local function canReach(player: Player, target: Instance, slack: number?): boolean
+-- True when the player may act this expedition (RoundState.CanAct), is alive, within the prompt's activation
+-- distance (+ slack) of target and in line of sight. Sight is always checked here, whatever the prompt's
+-- RequiresLineOfSight says: that property only drives the engine's client check, which bodies block. slack defaults to
+-- Config.Interaction.DistanceSlack. When false, also why: "inactive" (not an acting agent) or "reach".
+local function canReach(player: Player, target: Instance, slack: number?): (boolean, string?)
+	if not RoundState.CanAct(player) then
+		return false, "inactive"
+	end
 	local character, _, root = CharacterService.GetAlive(player)
 	local prompt = getPrompt(target)
 	local position = prompt and promptPosition(prompt)
 	if not character or not root or not prompt or not position or not target:IsDescendantOf(workspace) then
-		return false
+		return false, "reach"
 	end
 	local reach = prompt.MaxActivationDistance + (slack or Interaction.DistanceSlack)
 	if (root.Position - position).Magnitude > reach then
-		return false
+		return false, "reach"
 	end
-	return not prompt.RequiresLineOfSight or inSight(character, root, target, position)
+	if not inSight(character, root, target, position) then
+		return false, "reach"
+	end
+	return true, nil
 end
 InteractionService.CanReach = canReach
 
@@ -110,13 +121,25 @@ local function onTriggered(target: Instance, player: Player)
 	if open ~= nil and open ~= "Interaction" then
 		return -- another panel (electrical task) is open
 	end
-	if not canReach(player, target) then
-		warn(`[Interaction] trigger of {target:GetFullName()} by {player.UserId} rejected: out of reach`)
+	local ok, why = canReach(player, target)
+	if not ok then
+		local text = if why == "inactive" then "not an acting agent" else "out of reach"
+		warn(`[Interaction] trigger of {target:GetFullName()} by {player.UserId} rejected: {text}`)
 		return
 	end
 	sessions[player] = target
 	player:SetAttribute("OpenPanel", "Interaction")
 	remote:FireClient(player, "Open", target)
+end
+
+-- Server-only, never yields (RoundService reset): closes every open panel and zeroes the Activations counts.
+function InteractionService.Reset()
+	for player in sessions do
+		close(player)
+	end
+	for _, target in CollectionService:GetTagged(Interaction.Tag) do
+		target:SetAttribute("Activations", nil)
+	end
 end
 
 local wired: { [Instance]: RBXScriptConnection } = {}
@@ -140,9 +163,10 @@ function InteractionService.Init()
 			if sessions[player] ~= target then
 				return "nosession"
 			end
-			if not canReach(player, target) then
+			local ok, why = canReach(player, target)
+			if not ok then
 				close(player)
-				return "reach"
+				return why
 			end
 			if action == "Close" then
 				sessions[player] = nil

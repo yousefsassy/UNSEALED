@@ -1,7 +1,8 @@
 --!strict
 -- Draws every character's flashlight from its server-set "Flashlight" attribute.
--- Own light: a local part that follows the camera. Toggle predicts locally for responsiveness;
--- the attribute wins once the server answers (or after PredictionTimeout if it rejected the request).
+-- Own light: a local part that follows the camera. Toggle predicts locally for responsiveness, only while the own
+-- character is alive (dead or characterless: no request, no prediction); the attribute wins once the server answers
+-- (or after PredictionTimeout if it rejected the request). Losing the character drops any prediction.
 -- Teammates' lights: a local SpotLight on their Head. F / touch button sends SetFlashlight to the server.
 local ContextActionService = game:GetService("ContextActionService")
 local Players = game:GetService("Players")
@@ -42,8 +43,14 @@ local function serverState(): boolean
 	return character ~= nil and character:GetAttribute("Flashlight") == true
 end
 
+local function alive(): boolean
+	local character = player.Character
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	return humanoid ~= nil and humanoid.Health > 0
+end
+
 local function onToggle(_: string, state: Enum.UserInputState): Enum.ContextActionResult
-	if state == Enum.UserInputState.Begin then
+	if state == Enum.UserInputState.Begin and alive() then
 		local want = not ownLight.Enabled
 		predicted, predictedUntil = want, os.clock() + Flashlight.PredictionTimeout
 		remote:FireServer(want)
@@ -58,7 +65,7 @@ local function step()
 	end
 	rig.CFrame = camera.CFrame * Flashlight.LocalOffset
 	local actual = serverState()
-	if predicted ~= nil and (predicted == actual or os.clock() > predictedUntil) then
+	if predicted ~= nil and (predicted == actual or os.clock() > predictedUntil or not alive()) then
 		predicted = nil
 	end
 	local on = if predicted ~= nil then predicted else actual
@@ -120,6 +127,9 @@ function FlashlightController.Init()
 	ownLight = makeLight(rig, Flashlight.LocalShadows)
 
 	player.CharacterAdded:Connect(function()
+		predicted = nil
+	end)
+	player.CharacterRemoving:Connect(function()
 		predicted = nil
 	end)
 	Players.PlayerAdded:Connect(watchPlayer)

@@ -12,6 +12,47 @@ Entry template:
 
 ---
 
+## 2026-12-10: M6 Extraction and round loop (implementation complete and frozen; final owner acceptance pending)
+
+Consolidated record of #040 to #051. Phase history and measurements: [archive/M6_PHASE_LOG](archive/M6_PHASE_LOG.md). This is not a closure entry: the open conditions are in [CURRENT_MILESTONE](CURRENT_MILESTONE.md).
+
+**Done**
+- **Round lifecycle:** one server-owned state machine (admission, spawning, expedition, results, reset), final death, wipe and abandonment, one expedition seed with derived subsystem seeds, and a coordinated non-yielding reset of every gameplay service.
+- **Gameplay gate:** only living participants of the current expedition can interact, carry, make noise or be hunted.
+- **Freight-lift extraction:** lever, eligibility, 5 s countdown with cancellation, and an artifact that cannot drop back once extracted.
+- **Presentation:** preparation card, deployment line, lift lighting, signal-lost cut, results fade, debrief dossier and audio isolation.
+- **Spectating:** dead and waiting players see a living agent's true first-person view, locked (#049), through one validated unreliable remote that carries angles only.
+
+**Files**
+- New `src/`: `server/{Expedition,RoundState}.luau`, `server/Services/{RoundService,SpectatorService}.luau`, `client/SpectatorView.luau`, `client/Controllers/RoundController.luau`, `shared/{Debrief,Spectate}.luau`, `shared/Config/{Round,SpectatorView}.luau`.
+- Changed: both boot lists, `Remote`, `ListenerBrain`, `InteractionService`, `ListenerService`, `TaskService`, `VaultService`, `AudioBus`, `ElectricalTaskController`, `FlashlightController`, `Config/ListenerAudio`, `default.project.json` (`CharacterAutoLoads = false`).
+- Tests: new `tests/{Debrief,Expedition,Spectate}.spec.luau`; `ListenerBrain.spec` extended.
+
+**Studio changes** (`UNSEALED_M6_WORKING`): the `LiftLever` prompt (`places/recovery/M6_LiftLever_Patch.luau`) and `Players.CharacterAutoLoads = false`. No other geometry or Lighting change. Hashes: [places/README](../places/README.md).
+
+**Decisions:** the M6 entries in [DECISIONS](DECISIONS.md).
+
+**Tests**
+| Check | Result | Evidence |
+|---|---|---|
+| Unit specs | Passed, 140/140 | Simulated, final code (#049) |
+| Selene, StyLua, `rojo build` | Passed | Re-run in #051 |
+| Full loop, solo and two clients | Passed on the #046 build | Real networked for two clients; injected keys, teleported traversal |
+| Three expeditions in a row, two clients | Passed on the #046 build; **Untested on the final code** | Real networked |
+| Online playtest of the #048 build | Passed | Manual (owner, two people) |
+| Locked spectator view | Passed locally; **Untested online** | Two real clients, scripted look, simulated setup |
+| Private version 7 | Passed: scripts and non-code fingerprint equal M6_WORKING | Read back after reopening (#050) |
+| Natural duration (5–8 min) | **Untested** | The recorded 97–157 s runs skipped the walking |
+| Same-user rejoin, 3–4 clients, gamepad, touch | Untested | See ROADMAP |
+
+**Known issues:** [ROADMAP](ROADMAP.md) "M6 known limitations" and "M7 backlog from M6". Earlier M7 and MVP deferrals are unchanged.
+
+**Dependencies:** none added.
+
+**Next:** the owner's deferred test of version 7, then M6 closure. M7 brief: [M7_HANDOFF](M7_HANDOFF.md).
+
+---
+
 ## 2026-12-09: M5 The Listener (Done; owner accepted)
 
 Phase history (prompts #025, #027 to #037, with per-phase measurements) is archived in `docs/archive/M5_PHASE_LOG.md`; this entry is the consolidated record. Closed in #038.

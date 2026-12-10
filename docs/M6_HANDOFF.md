@@ -1,14 +1,16 @@
 # M5 → M6 handoff
 
+**Historical (M6 start).** The current brief is [M7_HANDOFF](M7_HANDOFF.md).
+
 A start brief for a fresh M6 conversation, prepared on 2026-12-09 (#039) from the repo docs. It summarises those docs and links to them. If this file and a source disagree, the source wins ([INDEX](INDEX.md), "Authority"). It does not design M6.
 
 ## 1. Baseline
-- **Git:** branch `main`, HEAD `9d06390`, "feat: complete M5 Listener AI, creature animation and audio" (2026-12-09). The knowledge-infrastructure docs (#039/#039B) are a separate docs-only commit on top; this baseline is the M5 closure commit.
+- **Git:** branch `main`, HEAD `9d06390`, "feat: complete M5 Listener AI, creature animation and audio" (2026-12-09). The knowledge-infrastructure docs (#039/#039B), including this file, are the docs-only commit `d4c9eb3` on top. That is the current HEAD; the code baseline is the M5 closure commit.
 - **Canonical place:** `places/UNSEALED_M5_AFTER.rbxl`, 379,143 bytes, SHA-256 `6826bb9d35e0d88f95843abd4444f8a2d0a184dc9286f1ac50acc0c0fd718adf`, read-only. Size and hash were re-verified in #039. Never save over it or any earlier checkpoint ([places/README](../places/README.md)).
 - **Tests:** 100/100 automated unit specs Passed at M5 closure (simulated, #037); `src/` and `tests/` have not changed since. Selene, StyLua and `rojo build` were re-run in #038. Separately, solo and two-client live Studio checks were run in M5 (real networked evidence; qualifications in ROADMAP "Acceptance criteria › M5").
 - **Owner acceptance:** the owner accepted M5's visual and general gameplay quality and passed the 5-point manual listening check (audio).
 - **Environment:** local `.rbxl` development (owner, 2026-12-09). The published dev place is outdated and not used.
-- **M6:** not started. `UNSEALED_M6_BEFORE` and `UNSEALED_M6_WORKING` don't exist yet.
+- **M6:** not started when this was written. That is superseded: for the current state see [CURRENT_MILESTONE](CURRENT_MILESTONE.md), where P0 has created both checkpoints.
 - Nothing has been published, pushed or cloud-saved.
 
 ## 2. Completed milestones ([ROADMAP](ROADMAP.md))

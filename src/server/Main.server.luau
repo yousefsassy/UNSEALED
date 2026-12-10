@@ -12,4 +12,6 @@ Boot("Server", {
 	script.Parent.Services.VaultService,
 	script.Parent.Services.TaskService,
 	script.Parent.Services.ListenerService,
+	script.Parent.Services.RoundService,
+	script.Parent.Services.SpectatorService,
 })

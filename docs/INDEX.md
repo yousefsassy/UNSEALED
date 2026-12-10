@@ -26,14 +26,15 @@ Read by heading: run `grep -n '^#' <file>`, then read that section's line range.
 |---|---|
 | What we are building; slice vs MVP vs Later | [GDD](GDD.md) (§1 Vision, §3 Core loop, §11 Multiplayer and progression) |
 | Milestone status and acceptance criteria | [ROADMAP](ROADMAP.md) (table; "Acceptance criteria") |
-| Bugs, deferred work, M7 and MVP backlog, publish prerequisites | [ROADMAP](ROADMAP.md) ("M7 visual polish backlog", "M7 backlog from M5", "MVP backlog from M5", "Deployment prerequisite") |
+| Bugs, deferred work, M7 and MVP backlog, publish prerequisites | [ROADMAP](ROADMAP.md) ("M7 visual polish backlog", "M7 backlog from M5", "M7 backlog from M6", "M6 known limitations", "MVP backlog from M5", "Deployment prerequisite") |
 | Current phase, next task, open tests | [CURRENT_MILESTONE](CURRENT_MILESTONE.md) |
 | Ownership, Rojo mapping, boot order, module list | [ARCHITECTURE](ARCHITECTURE.md) §1–3 ("Current module list") |
 | Remotes and their validation | [ARCHITECTURE](ARCHITECTURE.md) §5 ("Remote registry") |
 | Noise, flashlight, interaction, electrical task, vault | [ARCHITECTURE](ARCHITECTURE.md) §3 subsections |
 | Listener rules, warning guarantees, `Reset` | [ARCHITECTURE](ARCHITECTURE.md) §3 "Listener (M5)"; [ROADMAP](ROADMAP.md) "Acceptance criteria › M5" |
 | Listener animation and audio contract | [ARCHITECTURE](ARCHITECTURE.md) §3 "Listener presentation", "Listener audio" |
-| Planned services (RoundService, ExtractionService…) | [ARCHITECTURE](ARCHITECTURE.md) §4 (target, not designed) |
+| Round lifecycle, extraction, results, spectating | [ARCHITECTURE](ARCHITECTURE.md) §3 "Round lifecycle (M6)" |
+| Planned services (MVP) | [ARCHITECTURE](ARCHITECTURE.md) §4 (target, not designed) |
 | Facility rooms and names (incl. `FreightElevator`) | [ARCHITECTURE](ARCHITECTURE.md) §7 "Facility" |
 | Seeds and randomness | [ARCHITECTURE](ARCHITECTURE.md) §6 |
 | Tests, harnesses, Studio hooks | [ARCHITECTURE](ARCHITECTURE.md) §8; [tests/README](../tests/README.md) |
@@ -47,7 +48,8 @@ Read by heading: run `grep -n '^#' <file>`, then read that section's line range.
 | Owner decisions | [DECISIONS](DECISIONS.md) |
 | Why and when something happened | [DEVLOG](DEVLOG.md) (newest first, one entry per milestone); `docs/archive/` |
 | External Roblox knowledge (fwjelaa vault) | [EXTERNAL_REFERENCES](EXTERNAL_REFERENCES.md) |
-| M6 start brief | [M6_HANDOFF](M6_HANDOFF.md) |
+| M7 start brief and open M6 conditions | [M7_HANDOFF](M7_HANDOFF.md) |
+| M6 start brief (historical) | [M6_HANDOFF](M6_HANDOFF.md) |
 
 ## Note conventions
 - **One fact, one home.** Write a fact in the doc that owns it (table above) and link to it from everywhere else.

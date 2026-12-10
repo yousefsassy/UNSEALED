@@ -12,6 +12,9 @@ return {
 	Groups = { Critical = 1, Creature = 1, Gameplay = 1 },
 	-- While a critical cue plays, the creature group drops to this volume (0.5 = -6 dB).
 	Duck = { Volume = 0.5, Attack = 0.05, Release = 0.3 },
+	-- While the debrief shows (Results, M6 P4), every project group fades to Volume over Fade s (with the fade to
+	-- black) and returns over Release s when the next expedition is prepared.
+	Isolate = { Volume = 0, Fade = 2, Release = 1.5 },
 
 	-- Targeted player-facing cues: 2D, only the affected player. Length is the file length (the bus never reads it from the
 	-- Sound, so its behaviour is the same before the asset loads). Priority: a newer cue of equal or higher priority

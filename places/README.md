@@ -17,6 +17,12 @@ place, so they are protected by `.rbxl` checkpoints stored here (git-ignored: bi
 acceptance tests pass. A git commit plus its AFTER `.rbxl` together restore the full project state.
 Copy `places/` to a second drive or cloud folder now and then; it's not in git.
 
+## Before uploading a test build (owner-authorised only)
+A `.rbxl` holds the scripts from its last save, not the repo's. A playtest place uploaded from `UNSEALED_M6_WORKING.rbxl` while it held the #043 code ran without the debrief and spectating (#047). The file was last synced and saved in #050; check it again after later code changes.
+1. Work on a copy of the WORKING file. Run `rojo serve`, connect the plugin and accept the changes.
+2. Check that `ReplicatedStorage.Shared` has `Debrief` and `Spectate`, and that reconnecting Rojo shows no pending changes. Then disconnect.
+3. Upload that copy. Never connect Rojo to a collaborative place by accident: the plugin there looks for the default port.
+
 ## Checkpoints
 | File | Milestone | Git commit | Date | Notes |
 |---|---|---|---|---|
@@ -36,6 +42,8 @@ Copy `places/` to a second drive or cloud folder now and then; it's not in git.
 | UNSEALED_M5_BEFORE.rbxl | M5 | d480a90 | 2026-12-08 | Byte copy of `UNSEALED_M4_AFTER.rbxl` (224,322 B, SHA-256 `1075de6b…fabe`), read-only |
 | UNSEALED_M5_WORKING.rbxl | M5 | M5 commit | 2026-12-09 | The editable M5 file (local, PlaceId 0). Final save in #036: 379,143 B, SHA-256 `6826bb9d…718adf`. Do not reuse; copy AFTER instead |
 | UNSEALED_M5_AFTER.rbxl | M5 | M5 commit | 2026-12-09 | **Canonical M5 checkpoint.** Byte copy of M5_WORKING, owner-authorised (379,143 B, SHA-256 `6826bb9d35e0d88f95843abd4444f8a2d0a184dc9286f1ac50acc0c0fd718adf`, read-only). Adds `ServerStorage.Entities.Listener` (mesh rig), `EntityFallbacks.Listener`, `ColumnNavVolume`. Verified byte-identical at creation. Git ignores `*.rbxl`; not force-added |
+| UNSEALED_M6_BEFORE.rbxl | M6 | d4c9eb3 | 2026-12-09 | Byte copy of `UNSEALED_M5_AFTER.rbxl` (379,143 B, SHA-256 `6826bb9d…718adf`), read-only. Re-verified unchanged in #043 |
+| UNSEALED_M6_WORKING.rbxl | M6 | M6 implementation commit (#051) | 2026-12-10 | **Current verified candidate, frozen until the owner accepts M6 (no M6_AFTER yet).** The editable M6 file (local, PlaceId 0). First save in #043 (owner-authorised): 393,984 B, SHA-256 `cf3edeb7ba3abf022a05b5158c6bc6070af5025c73c15f2622fde38395b8bc62`. Adds the `LiftLever` prompt; stores `Players.CharacterAutoLoads = false`. Decoded after the save: prompt present, no runtime attributes or test objects. Second save in #048 (owner-authorised, Rojo code sync only): 404,083 B, SHA-256 `b0ae8b47d32523abc7e8f79fca927211e4fe7a9ea2a17af4db225e02c1e8349e`. Third save in #050 (owner-authorised, Rojo code sync only, adds #049): 408,026 B, SHA-256 `b1a72034e7bc89e848f240c724e433fa94880e220fae1781d47d3dd6b1a247f7`; hash re-verified in #051 |
 
 **Canonical checkpoint (owner, 2026-12-09):** `UNSEALED_M5_AFTER.rbxl` is the base for all further development. M6 starts by copying it to `UNSEALED_M6_BEFORE.rbxl` (read-only) and `UNSEALED_M6_WORKING.rbxl`, then opens the WORKING copy. Never save over it or any earlier checkpoint.
 
@@ -50,6 +58,7 @@ Copy `places/` to a second drive or cloud folder now and then; it's not in git.
 - **Primitive fallback:** if a mesh artifact fails to load or must be rolled back, move `ServerStorage.Artifacts.<Name>` out and `ServerStorage.ArtifactFallbacks.<Name>` into `Artifacts`. No code change.
 - `recovery/M5_NavVolume_Patch.luau`: recreates `ColumnNavVolume` (Edit mode). Run on a disposable copy of M4_AFTER in #037: the object matched production. Prefer `UNSEALED_M5_AFTER.rbxl`.
 - `recovery/M5_ListenerRig_Patch.luau`: rebuilds `ServerStorage.Entities.Listener` from the README procedure. Run on a disposable copy in #037: structure and properties match (clips on the rebuilt rig and the M2 to M4 patches in sequence are Untested, M7).
+- `recovery/M6_LiftLever_Patch.luau`: adds the `LiftLever` PromptAttachment and ProximityPrompt (Pull / FREIGHT LIFT, 1 s hold) on a place restored from `UNSEALED_M5_AFTER.rbxl` / `UNSEALED_M6_BEFORE.rbxl`. Edit mode, guarded against running twice. Run once on M6_WORKING in #043 (that run is the production object).
 `places/recovery/` holds scripts that rebuild Studio-owned content when no `.rbxl` checkpoint exists yet.
 - `M2_Facility_Rebuild.luau` (pre-fix snapshot; it does not include the jamb bevel, so prefer `UNSEALED_M2_AFTER_FIXED.rbxl`): rebuilds `Workspace.Facility` and the M2 Lighting baseline on top of `UNSEALED_M2_BEFORE.rbxl` (see the M2 DEVLOG entry).
 - `M2_JambFix_Patch.luau`: applies the west-door jamb bevel (`WallWest_2` shortened, `WallWest_2_JambBevel` added). Run it after `M2_Facility_Rebuild.luau`, or on a place restored from `UNSEALED_M2_AFTER.rbxl`. It checks the pre-fix state first. Linted, not executed.

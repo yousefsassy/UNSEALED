@@ -49,6 +49,7 @@ local needle: Frame
 local ammeterValue: TextLabel
 local status: TextLabel
 local caption: TextLabel
+local captionToken = 0
 
 local box: Instance? = nil
 local session = 0
@@ -320,11 +321,21 @@ local function show(id: number, target: Instance)
 	panel.Visible = true
 end
 
+-- Each caption gets a token, so an older caption's timer never hides a newer one.
 local function showCaption()
+	captionToken += 1
+	local token = captionToken
 	caption.Visible = true
 	task.delay(ElectricalTask.CaptionTime, function()
-		caption.Visible = false
+		if token == captionToken then
+			caption.Visible = false
+		end
 	end)
+end
+
+local function hideCaption()
+	captionToken += 1
+	caption.Visible = false
 end
 
 local function build()
@@ -526,6 +537,7 @@ function ElectricalTaskController.Start()
 			hide()
 		end
 	end)
+	workspace:GetAttributeChangedSignal("Expedition"):Connect(hideCaption) -- a new expedition: power is off again
 end
 
 return ElectricalTaskController

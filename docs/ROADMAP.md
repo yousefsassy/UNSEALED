@@ -14,7 +14,7 @@ One milestone at a time, in focused fresh sessions (one per substantial phase; s
 | M3 | Electrical restoration task | Server-validated wire-routing puzzle and breaker; authorizes the vault | **Done** on 2026-12-08: all 3 criteria passed (solo and 2-player); owner approved. Canonical checkpoint `UNSEALED_M3_AFTER.rbxl`. Truly simultaneous breaker activation is Untested. 4-player test Deferred to M7; mobile Deferred to MVP. Puzzle completion time (30–60 s) is a playtest target, not yet measured with new players (DEVLOG). |
 | M4 | Vault and artifact roll | Vault state machine, cinematic opening, loot roll and specs, reveal, pickup | **Done** on 2026-12-08: all 4 criteria passed (solo and 2-player); owner approved, including the 5 custom artifact models. Canonical checkpoint `UNSEALED_M4_AFTER.rbxl`. Artifact effects are not implemented. Late-client sync **Untested**, deferred to M7; 4-player Deferred to M7; mobile Deferred to MVP (DEVLOG). |
 | M5 | The Listener | NoiseService, Listener states (Dormant, Listening, Investigating, Hunting, Lost), warning cues, counterplay | **Done** on 2026-12-09: all 4 criteria satisfied (solo and 2-client; qualifications in the M5 acceptance list below); owner accepted the visual and general gameplay quality and passed the 5-point manual listening check. Canonical checkpoint `UNSEALED_M5_AFTER.rbxl`. Breaker and vault machinery audio deferred to M7. DEVLOG M5 entry. |
-| M6 | Extraction and round loop | Freight-elevator extraction, results screen, spectate-on-death, round reset. **Vertical slice complete.** | **Next** (planning not started) |
+| M6 | Extraction and round loop | Freight-elevator extraction, results screen, spectate-on-death, round reset. **Vertical slice complete.** | **In progress: implementation complete and frozen on 2026-12-10 (#051), final owner acceptance pending.** 140/140 specs passed; the owner accepted the #048 build online and the locked spectator view (#049) on local evidence; private version 7 verified (#050). Open: that view online (deferred by the owner), natural duration, three expeditions in a row on the final code, final acceptance. No M6_AFTER before it ([CURRENT_MILESTONE](CURRENT_MILESTONE.md)). |
 | M7 | Slice polish and review | Audio/lighting pass, desktop performance, solo and 2-player playtests, full 4-player test (stable test environment; includes the deferred M2–M4 checks), late-join vault sync (M4), the visual backlog below, go/no-go | Not started |
 | M8+ | MVP track | Mobile testing and optimization (deferred from the slice), generator, instability, 2 more tasks, 2 more entities, 6 artifacts, 3 vault types, Director v1, downed/rescue, Remote Operator, DataService, HQ and teleport, intro | Not started |
 
@@ -78,9 +78,10 @@ One milestone at a time, in focused fresh sessions (one per substantial phase; s
 - No death happens without a warning first. **Satisfied for the deaths observed** in tested scenarios (solo, 2 clients, retarget, respawn, safe zone). Not proven for 3–4 players, late join or high latency (M7).
 
 ### M6
-- The full loop works solo and with 2 players: spawn → task → vault → artifact → extraction → results → reset.
-- A run takes about 5–8 min.
-- 3 rounds in a row run without errors.
+Evidence: [DEVLOG](DEVLOG.md), M6 entry, and [archive/M6_PHASE_LOG](archive/M6_PHASE_LOG.md) (#046–#050). The owner accepted the #048 build and deferred the final online test of version 7 (#051). M6 is not closed.
+- The full loop works solo and with 2 players: spawn → task → vault → artifact → extraction → results → reset. **Verified with injected input and teleported traversal.** Two people also played it online, and accepted it on the #048 build.
+- A run takes about 5–8 min. **Unmeasured:** the recorded 97–157 s runs skipped the walking.
+- 3 rounds in a row run without errors. **Verified on the #046 build only**, with two real clients in one server (success, wipe, success). **Outstanding on the final code:** the last #046 fixes, #047 and #049 came later.
 
 ## M7 backlog from M5 (not implemented; owner approved deferral 2026-12-09)
 - Realistic breaker and vault machinery sounds from real, owner-picked, licensed recordings (the synthesised WAVs were rejected).
@@ -97,8 +98,28 @@ One milestone at a time, in focused fresh sessions (one per substantial phase; s
 - Full sequential replay of the M2 to M5 recovery patches from a clean checkpoint (only `M5_NavVolume_Patch` and `M5_ListenerRig_Patch` were run, on a copy of M4_AFTER).
 - Stale boot warning `ContentId 203785492 ... Asset type does not match` (present since M0; not project-related as far as checked).
 
+## M7 backlog from M6 (not implemented; owner deferred 2026-12-10, #050)
+- Teammate flashlight vertical orientation: another player's beam is drawn from the head along the body's heading and ignores where that player looks up or down. Teammates see it level, and a spectator sees it ahead instead of at the centre of the view.
+
+## M6 known limitations (open; to resolve in later M6 phases or M7)
+Resolved in #043: the admission slot of a departed player, the misleading non-participant refusal reason, two resets and seeds on first join, and the unsaved `CharacterAutoLoads` in M6_WORKING.
+Resolved in #045 (P4): Results anchoring, audio isolation, the vault timeline revealing during Results, and the debrief presentation of extracted agents.
+Resolved in #046 (P5): movement input in Results, the spectator countdown, the no-target blackout, artifact drops after Results begins, the weak-key audit (`accepted` is now strong; `departing` stays weak on purpose), late join during an expedition (streaming and camera), the dropped artifact's prompt hidden by the body, and narrow-window truncation.
+Resolved in #047: a spectator's camera and hearing cutting back to the own corpse during the Results fade.
+Resolved in #049: the spectator's free look (the view is now the agent's own) and the eye point ignoring the agent's crouch.
+- Locked spectator view (#049): the view runs about 0.2–0.3 s behind the agent (local test). The flashlight beam does not follow the agent's pitch (see "M7 backlog from M6"). A modified client can send false angles for itself; only its spectators' view is affected.
+- An artifact dropped by a carrier's death just before Results (a legitimate expedition drop) lies in the world under the debrief until the reset.
+- The dropped artifact's prompt can show through a thin wall within its range; the server refuses the Take.
+- Not runtime-tested: a same-user rejoin during an expedition (the Studio test API gives each added client a new user). The living non-participant gate was runtime-tested for the vault door, Take, the lift lever, noise and the `Interaction` remote; the terminal, junction-box and breaker prompt triggers share the same `CanReach` gate but were not triggered by a non-participant.
+- Lift lever (P2): the physical E-hold through the engine prompt works with injected key input (#046); a hold by a human is still **Manual**. The 1 s hold is client presentation and is not timed by the server, like the breaker and vault holds. Standing pressed against `LiftControlBox` (about 1 stud away) hides the prompt, because the box blocks the engine's line of sight; one step back shows it.
+- Extracted agents keep `Agent = Alive` during Results; the personnel outcome is in the replicated `Results` record, which the debrief shows.
+- Spectating (P3): switching between several living targets was spec-tested only; two clients give one target at most (live multi-target check in M7). Gamepad L1/R1 and the touch buttons are **Untested** (desktop keyboard only; mobile is MVP). With no target, the camera keeps its last (possibly destroyed) subject behind the blackout, because the engine ignores a nil subject. Spectators hear from the target's position.
+- Input uses `ContextActionService` like every controller; the current Roblox guidance prefers the Input Action System, which needs the `PlayerScriptsUseInputActionSystem` Workspace setting (a global change, not authorised). Candidate for M7/MVP review.
+- Studio test processes that vanished in #043–#045: the development PC has no pagefile, and Windows logged memory exhaustion with Studio crash records at several of those times (#046). Matching each drop to a session is inferred. One test client also failed to load Roblox's own top bar, so the reset button could not be disabled there; a reset would count as a death. A movement cheat could reach the cage, because characters are client-owned; nothing persistent can be gained in the slice.
+
 ## MVP backlog from M5
 - Mobile testing and optimization (the slice targets desktop).
 
 ## Deployment prerequisite (before any publish; owner action)
+- Set `Players.MaxPlayers = 4` (the place still has the default, 60). M6 caps the roster at 4 and makes extra players wait, but a full server should not admit a fifth player at all.
 - Grant the published experience access to the private audio assets (18 Listener WAVs, owner account) and verify the permissions of every other private asset: 15 Listener meshes and the albedo image, 9 animations, M4 artifact meshes.
