@@ -1,0 +1,302 @@
+[
+ {
+  "id": "FE_01",
+  "file": "M7P1_FE_01_FreightElevator_edit_unpowered_noflash.jpg",
+  "room": "FreightElevator",
+  "desc": "spawn/entry looking toward MainCorridor",
+  "cam": [
+   0,
+   -95,
+   22
+  ],
+  "look": [
+   0,
+   -95,
+   -20
+  ],
+  "size": "1920x1020",
+  "near_black_le10": 88.7,
+  "near_black_le20": 98.5,
+  "mean_luma": 2.7
+ },
+ {
+  "id": "FE_02",
+  "file": "M7P1_FE_02_FreightElevator_edit_unpowered_noflash.jpg",
+  "room": "FreightElevator",
+  "desc": "LiftLever and lift control box",
+  "cam": [
+   0,
+   -95,
+   14
+  ],
+  "look": [
+   -8.2,
+   -94,
+   3
+  ],
+  "size": "1920x1020",
+  "near_black_le10": 86.5,
+  "near_black_le20": 96.5,
+  "mean_luma": 3.4
+ },
+ {
+  "id": "FE_03",
+  "file": "M7P1_FE_03_FreightElevator_edit_unpowered_noflash.jpg",
+  "room": "FreightElevator",
+  "desc": "lift cage / extraction point from the corridor side",
+  "cam": [
+   0,
+   -95,
+   -10
+  ],
+  "look": [
+   0,
+   -95,
+   20
+  ],
+  "size": "1920x1020",
+  "near_black_le10": 85.6,
+  "near_black_le20": 97.7,
+  "mean_luma": 3.5
+ },
+ {
+  "id": "MC_01",
+  "file": "M7P1_MC_01_MainCorridor_edit_unpowered_noflash.jpg",
+  "room": "MainCorridor",
+  "desc": "from the lift end looking north",
+  "cam": [
+   0,
+   -95,
+   -18
+  ],
+  "look": [
+   0,
+   -95,
+   -80
+  ],
+  "size": "1920x1020",
+  "near_black_le10": 98.2,
+  "near_black_le20": 99.3,
+  "mean_luma": 0.9
+ },
+ {
+  "id": "MC_02",
+  "file": "M7P1_MC_02_MainCorridor_edit_unpowered_noflash.jpg",
+  "room": "MainCorridor",
+  "desc": "from the north end looking back toward the lift",
+  "cam": [
+   0,
+   -95,
+   -97
+  ],
+  "look": [
+   0,
+   -95,
+   -20
+  ],
+  "size": "1920x1020",
+  "near_black_le10": 46.4,
+  "near_black_le20": 71.1,
+  "mean_luma": 15.3
+ },
+ {
+  "id": "PR_01",
+  "file": "M7P1_PR_01_PowerRoom_edit_unpowered_noflash.jpg",
+  "room": "PowerRoom",
+  "desc": "entry from the corridor, looking west",
+  "cam": [
+   -18,
+   -95,
+   -88
+  ],
+  "look": [
+   -60,
+   -95,
+   -85
+  ],
+  "size": "1920x1020",
+  "near_black_le10": 99.1,
+  "near_black_le20": 99.9,
+  "mean_luma": 0.3
+ },
+ {
+  "id": "PR_02",
+  "file": "M7P1_PR_02_PowerRoom_edit_unpowered_noflash.jpg",
+  "room": "PowerRoom",
+  "desc": "junction box wall panel (objective)",
+  "cam": [
+   -55,
+   -95,
+   -91
+  ],
+  "look": [
+   -68.9,
+   -95.5,
+   -91
+  ],
+  "size": "1920x1020",
+  "near_black_le10": 86.2,
+  "near_black_le20": 95.2,
+  "mean_luma": 3.3
+ },
+ {
+  "id": "PR_03",
+  "file": "M7P1_PR_03_PowerRoom_edit_unpowered_noflash.jpg",
+  "room": "PowerRoom",
+  "desc": "MainBreaker approach, first attempt (camera is against a pillar; not usable)",
+  "cam": [
+   -58,
+   -95,
+   -84
+  ],
+  "look": [
+   -66.6,
+   -95.5,
+   -77.7
+  ],
+  "size": "1920x1020",
+  "near_black_le10": 40.9,
+  "near_black_le20": 64.2,
+  "mean_luma": 14.2
+ },
+ {
+  "id": "PR_03b",
+  "file": "M7P1_PR_03b_PowerRoom_edit_unpowered_noflash.jpg",
+  "room": "PowerRoom",
+  "desc": "MainBreaker approach from the south face (breaker not clearly visible; pillar left)",
+  "cam": [
+   -66.6,
+   -95.5,
+   -85
+  ],
+  "look": [
+   -66.6,
+   -95.8,
+   -77.5
+  ],
+  "size": "1920x1020",
+  "near_black_le10": 86.0,
+  "near_black_le20": 98.6,
+  "mean_luma": 3.1
+ },
+ {
+  "id": "ST_01",
+  "file": "M7P1_ST_01_ServiceTunnel_edit_unpowered_noflash.jpg",
+  "room": "ServiceTunnel",
+  "desc": "from the east end looking west",
+  "cam": [
+   -24,
+   -97,
+   -128
+  ],
+  "look": [
+   -60,
+   -97,
+   -135
+  ],
+  "size": "1920x1020",
+  "near_black_le10": 100.0,
+  "near_black_le20": 100.0,
+  "mean_luma": 0.3
+ },
+ {
+  "id": "ST_02",
+  "file": "M7P1_ST_02_ServiceTunnel_edit_unpowered_noflash.jpg",
+  "room": "ServiceTunnel",
+  "desc": "from the north end looking south",
+  "cam": [
+   -58,
+   -97,
+   -112
+  ],
+  "look": [
+   -45,
+   -97,
+   -145
+  ],
+  "size": "1920x1020",
+  "near_black_le10": 99.3,
+  "near_black_le20": 99.8,
+  "mean_luma": 0.4
+ },
+ {
+  "id": "SA_01",
+  "file": "M7P1_SA_01_SecurityAntechamber_edit_unpowered_noflash.jpg",
+  "room": "SecurityAntechamber",
+  "desc": "entry looking toward the vault",
+  "cam": [
+   0,
+   -95,
+   -103
+  ],
+  "look": [
+   0,
+   -95,
+   -148
+  ],
+  "size": "1920x1020",
+  "near_black_le10": 98.9,
+  "near_black_le20": 98.9,
+  "mean_luma": 0.5
+ },
+ {
+  "id": "SA_02",
+  "file": "M7P1_SA_02_SecurityAntechamber_edit_unpowered_noflash.jpg",
+  "room": "SecurityAntechamber",
+  "desc": "SecurityTerminal (objective)",
+  "cam": [
+   8,
+   -96,
+   -128
+  ],
+  "look": [
+   15.6,
+   -97.2,
+   -128
+  ],
+  "size": "1920x1020",
+  "near_black_le10": 79.7,
+  "near_black_le20": 92.9,
+  "mean_luma": 7.3
+ },
+ {
+  "id": "VC_01",
+  "file": "M7P1_VC_01_VaultChamber_edit_unpowered_noflash.jpg",
+  "room": "VaultChamber",
+  "desc": "entry looking toward the vault door",
+  "cam": [
+   0,
+   -95,
+   -152
+  ],
+  "look": [
+   0,
+   -95,
+   -195
+  ],
+  "size": "1920x1020",
+  "near_black_le10": 93.1,
+  "near_black_le20": 97.0,
+  "mean_luma": 2.1
+ },
+ {
+  "id": "VC_02",
+  "file": "M7P1_VC_02_VaultChamber_edit_unpowered_noflash.jpg",
+  "room": "VaultChamber",
+  "desc": "vault door close view (objective)",
+  "cam": [
+   0,
+   -95,
+   -184
+  ],
+  "look": [
+   0,
+   -93,
+   -198
+  ],
+  "size": "1920x1020",
+  "near_black_le10": 92.1,
+  "near_black_le20": 98.7,
+  "mean_luma": 2.7
+ }
+]
