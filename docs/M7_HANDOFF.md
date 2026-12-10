@@ -9,10 +9,10 @@ M6 is feature-complete and frozen, but the owner deferred the final playtest. Fo
 3. Three expeditions in a row on the final code.
 4. The owner's final M6 acceptance.
 
-Until then there is no `UNSEALED_M6_AFTER.rbxl`, so M7 has no canonical base. **Do not start M7 work, change M6_WORKING or create M7 checkpoints** unless the owner closes M6 or explicitly decides to start anyway. If the playtest finds a defect, fix it as M6 work first.
+Until then there is no `UNSEALED_M6_AFTER.rbxl`, so M7 has no canonical base. ~~Do not start M7 work, change M6_WORKING or create M7 checkpoints~~ **Superseded (owner, #054, 2026-12-10): M7-P1 started from the provisional frozen M6 candidate; M7_BEFORE/M7_WORKING exist; M6 is still not accepted.** Do not change M6_WORKING. If the playtest finds a defect, fix it as M6 work first.
 
 ## 2. Baseline
-- **Code:** branch `main`, the commit "feat: complete M6 extraction, round lifecycle and spectating". Build identity: 61 scripts, `2562:efef5245`. Method: one line per script in `src/` and `tests/`, `<path without extension> <bytes>:<adler32>` with LF line endings, sorted and joined with LF; the identity is the `<bytes>:<adler32>` of that text.
+- **Code:** branch `main`, the commit "feat: complete M6 extraction, round lifecycle and spectating". Build identity: 61 scripts, `2562:efef5245`. Method: one line per script in `src/` and `tests/`, `<path without extension> <bytes>:<adler32>` with LF line endings, sorted and joined with LF; the identity is the `<bytes>:<adler32>` of that text. **Correction (#055):** the recipe above is incomplete. The original script (`ck.py`, session scratchpad) names each script **without its `.server` / `.client` suffix** (`src/server/Main.server.luau` becomes `src/server/Main`), then sorts and strips the lines. With that rule the repo reproduces `2562:efef5245` (61 scripts); with the suffix kept it gives `2576:a7d257b7`. Newlines are normalised from CRLF to LF, hashes are `zlib.adler32` of the UTF-8 joined text. The #054 mismatch was therefore a naming-rule difference, not a change in the code.
 - **Places:** hashes and roles in [places/README](../places/README.md) "Checkpoints". M6_WORKING is the candidate; M5_AFTER is still the canonical checkpoint.
 - **Tests:** 140/140 specs. Evidence and its limits: [DEVLOG](DEVLOG.md), M6 entry.
 - **Private test place:** version 7, and version 8 with identical content ([CURRENT_MILESTONE](CURRENT_MILESTONE.md) "Frozen candidate"). Use Team Test, not the Play button. Upload steps: [places/README](../places/README.md) "Before uploading a test build". Each update needs the owner's go-ahead.
@@ -36,5 +36,5 @@ Not M7: mobile (MVP) and the "Deployment prerequisite" (owner action before any 
 ## 5. Needs the owner
 - 3 or 4 clients. The development PC has no pagefile, and Windows logged memory exhaustion around earlier test crashes ([ROADMAP](ROADMAP.md) "M6 known limitations").
 - Real, licensed machinery recordings; the synthesised sounds were rejected.
-- A private Git remote; none exists, so the history is only on this PC. Place files are not in Git either.
+- Backups: a private remote exists (`yousefsassy/UNSEALED`, HEAD == origin/main in #054), but place files and screenshots are not in Git; they need an off-PC copy the owner chooses.
 - Standing approval boundaries: [CLAUDE.md](../CLAUDE.md) "Rules".

@@ -101,6 +101,17 @@ Evidence: [DEVLOG](DEVLOG.md), M6 entry, and [archive/M6_PHASE_LOG](archive/M6_P
 ## M7 backlog from M6 (not implemented; owner deferred 2026-12-10, #050)
 - Teammate flashlight vertical orientation: another player's beam is drawn from the head along the body's heading and ignores where that player looks up or down. Teammates see it level, and a spectator sees it ahead instead of at the centre of the view.
 
+## M7-P1 findings carried to P2 (#054 / #055; all unconfirmed, none is a verified defect)
+Priority order. No new production-adjacent test hooks are authorised: P2 first evaluates existing service interfaces, isolated specs, controlled harnesses and multiplayer scenarios; a hook needs a separate design proposal and owner approval. If the vault door proves defective in M6, it follows the separately approved M6 repair process.
+1. **Real E hold at the vault door did not open it in P1** (injected key input, 1.9 s holds from about 6 and 10 studs, agent teleported; the same door opened through the `VaultTest` hook, and the 1.5 s hold has not been tried naturally). Highest P2 priority. Reproduce through natural gameplay before proposing any repair; not a confirmed defect.
+2. **C1 late join at `Opening` and `Taken`**: untested. `Open` passed (door, artifact, light brightness and placard equal on a late client; hook-driven). See also "Four-player and late-join testing" above.
+3. **C2 non-participant refusal** at terminal, junction box and breaker: not run (no living non-participant was available; no hooks exist). Server refusals are recorded as `LastRejection`/`Rejected` prompt attributes in Studio.
+4. **C3 competing breaker requests**: not run. Deterministic competing-request coverage (two eligible requests in one frame against `onBreakerTriggered`) is preferred over simultaneous human key presses.
+5. **Lua heap growth of about 7 MB across five resets** (872.9 to 879.8 MB, Studio, solo; instance counts stayed flat at 59,607): a question, not a confirmed leak.
+6. **Nine unparented instances attributed to ListenerService** by `GetUnparentedInstancesAsync`: ownership and lifecycle unverified; not a confirmed leak.
+7. **Remaining performance measurements**: standalone-client FPS and frame times, GPU time, 2-player network traffic, spectating and a Listener pathfinding cost beyond the server heartbeat samples. The unfocused-Studio idle figure (about 5 FPS, 200 ms frames) is invalid for gameplay performance comparison.
+8. Stale `ContentId 203785492` warning: low priority (already listed under "M7 backlog from M5").
+
 ## M6 known limitations (open; to resolve in later M6 phases or M7)
 Resolved in #043: the admission slot of a departed player, the misleading non-participant refusal reason, two resets and seeds on first join, and the unsaved `CharacterAutoLoads` in M6_WORKING.
 Resolved in #045 (P4): Results anchoring, audio isolation, the vault timeline revealing during Results, and the debrief presentation of extracted agents.

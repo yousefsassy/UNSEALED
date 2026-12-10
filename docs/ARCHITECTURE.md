@@ -357,4 +357,11 @@ Results are reported as Passed, Failed, Untested or Requires Manual Verification
 | MeshParts / textures / decals / particles | 0 in M2 | 0 / 0 / 0 / 0 |
 
 Triangles and draw calls come from `SceneAnalysisService:GetTriangleCompositionAsync()` (view-dependent) at eye height.
+
+**Current Facility, measured in M7-P1 #054 (M7_WORKING, Studio, solo; the M2 column above stays historical):** 414 parts, 546 instances, 24 lights (6 shadow-casting). Provisional new targets are set in M7 P2+.
+Classification of the #054 measurements:
+- **Usable as baseline evidence:** triangles 416–3,152 and draw calls 9–16 per view (solo, eye height, `GetTriangleCompositionAsync`); Facility counts; server heartbeat 0.03–0.11 ms (hunt max 0.24 ms); reset time 4.6–5.2 s.
+- **Invalid for gameplay comparison:** the idle frame time of about 200 ms (5 FPS), taken in an unfocused Studio window.
+- **Unmeasured:** standalone-client FPS and frame times, GPU time, 2-player network traffic.
+- **Stable counts vs the open question:** instance count stayed flat across 5 resets, but Lua heap rose about 7 MB (872.9 to 879.8 MB) and `GetUnparentedInstancesAsync` listed 9 instances under ListenerService. Neither is confirmed as a leak (see ROADMAP "M7-P1 findings carried to P2").
 Memory from `Stats:GetTotalMemoryUsageMb()` is ~3,000 MB in a Studio playtest, which includes the Studio editor, so it is not a client budget figure.
