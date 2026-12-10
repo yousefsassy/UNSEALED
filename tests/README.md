@@ -14,3 +14,34 @@ return require(game.ServerStorage.Tests.Run)("Noise")   -- specs whose name cont
 ```
 
 Results print as `[PASS]` / `[FAIL]` lines and a `[SUMMARY]`; the call returns `{ run, passed, failed }`.
+
+## Client regression check: removed characters are released (MovementAudioController)
+
+Client controllers have no spec (specs run on the server, and no production test hook is added for them). This check
+runs during solo Play, without changing the place. Evidence is simulated (reset hook).
+
+1. **Client:** inject a runtime probe that keeps a weak-keyed set of every local character, **in the game's Lua VM**.
+   A table kept in `execute_luau`'s own VM does not work: that VM's wrappers are not kept alive by game references.
+   ```lua
+   local probe = Instance.new("LocalScript")
+   probe.Name = "LeakProbe"
+   probe.Source = [[
+   local reg, seen, P = setmetatable({}, { __mode = "k" }), 0, game.Players.LocalPlayer
+   local function add(c) if c and not reg[c] then reg[c] = true; seen += 1 end end
+   add(P.Character); P.CharacterAdded:Connect(add)
+   local bf = Instance.new("BindableFunction"); bf.Name = "LeakProbeQuery"
+   bf.OnInvoke = function()
+   	for i = 1, 40 do local junk = table.create(20000, i); junk = nil; task.wait(0.1) end -- let the GC finish cycles
+   	local alive, live = 0, 0
+   	for c in reg do alive += 1; if c:IsDescendantOf(workspace) then live += 1 end end
+   	return { seen = seen, alive = alive, removedRetained = alive - live }
+   end
+   bf.Parent = game.ReplicatedStorage
+   ]]
+   probe.Parent = game.Players.LocalPlayer.PlayerScripts
+   ```
+2. **Server:** 10 times: `ServerStorage.RoundTest:Invoke("Reset")`, then wait until `workspace.Phase == "Expedition"`
+   and the player has a character. Include at least one cycle where the character dies (`Humanoid.Health = 0`) first.
+3. **Client:** `ReplicatedStorage.LeakProbeQuery:Invoke()` and `ReplicatedStorage.MovementAudioInspect:Invoke()`.
+   Pass: `removedRetained` is 0 (right after a death cycle one body can remain until the next cycle, which releases it)
+   and `owned` is 1. The unrepaired M6 code kept every removed character (10 of 10).

@@ -27,6 +27,9 @@ type Tracked = {
 local MovementAudioController = {}
 
 local tracked: { [Model]: Tracked } = {}
+-- Connections on a character, held until it leaves the workspace. A character the server destroys only loses its
+-- parent here, so connections left in place keep it (and their closures) alive on this client.
+local owned: { [Model]: { RBXScriptConnection } } = {}
 local rng = Random.new()
 local counts = { steps = 0, landings = 0 }
 
@@ -74,6 +77,18 @@ local function untrack(character: Model)
 	end
 end
 
+-- Ends tracking and releases the character. Safe to call more than once.
+local function release(character: Model)
+	untrack(character)
+	local connections = owned[character]
+	if connections then
+		owned[character] = nil
+		for _, connection in connections do
+			connection:Disconnect()
+		end
+	end
+end
+
 local function track(character: Model)
 	local humanoid = character:WaitForChild("Humanoid", 10)
 	local root = character:WaitForChild("HumanoidRootPart", 10)
@@ -83,11 +98,10 @@ local function track(character: Model)
 	then
 		return
 	end
-	untrack(character)
+	release(character)
 	for _, child in root:GetChildren() do
 		dropDefault(child)
 	end
-	root.ChildAdded:Connect(dropDefault)
 	tracked[character] = {
 		character = character,
 		humanoid = humanoid,
@@ -98,14 +112,17 @@ local function track(character: Model)
 		airborne = false,
 		fall = 0,
 	}
-	humanoid.Died:Connect(function()
-		untrack(character)
-	end)
-	character.AncestryChanged:Connect(function()
-		if not character:IsDescendantOf(workspace) then
-			untrack(character) -- respawned, removed, or streamed out
-		end
-	end)
+	owned[character] = {
+		root.ChildAdded:Connect(dropDefault),
+		humanoid.Died:Connect(function()
+			untrack(character) -- audio stops; default sounds are still dropped until the character leaves
+		end),
+		character.AncestryChanged:Connect(function()
+			if not character:IsDescendantOf(workspace) then
+				release(character) -- respawned, removed, or streamed out
+			end
+		end),
+	}
 end
 
 local function landed(t: Tracked, fallSpeed: number)
@@ -187,11 +204,14 @@ end
 
 -- Test and measurement access (Studio). Reads state only.
 function MovementAudioController.Inspect(): any
-	local characters = 0
+	local characters, holders = 0, 0
 	for _ in tracked do
 		characters += 1
 	end
-	return { characters = characters, steps = counts.steps, landings = counts.landings }
+	for _ in owned do
+		holders += 1
+	end
+	return { characters = characters, owned = holders, steps = counts.steps, landings = counts.landings }
 end
 
 return MovementAudioController
