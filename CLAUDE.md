@@ -15,9 +15,18 @@ The owner sets the creative direction. Implement that vision and don't change it
 ## Context and usage
 - **Session boundaries:** start a fresh session, with a documented handoff, for each substantial new phase. Keep bounded corrections in the same session. Update `docs/CURRENT_MILESTONE.md` before context runs out (around 60–80% usage, at the next natural stopping point). Compact only when ongoing debugging needs the conversation.
 - Don't rerun full test matrices when the affected functionality is unchanged. Rerun what the change touches and report what was not rerun.
-- Keep this file concise and load detailed docs selectively. Avoid redundant tests, large tool outputs, repeated screenshots and unneeded file reads.
-- Use the least expensive model and effort that fits the task.
+- Keep this file concise and load detailed docs selectively.
 - Never trade security, backup integrity or required testing for tokens.
+
+## Token Efficiency and Tool Usage
+Applies to every tool (Blender, Studio MCP, terminal, Obsidian, browser). It never overrides permission boundaries (Rules 5–6, Ownership boundaries) and never lowers artistic quality, correctness, security or required QA. When a check needs more, spend more and say why.
+- **Blender:** model through headless Blender Python (`blender.exe -b` with repo scripts in `assets/blender/scripts/`) as the primary workflow. Use Blender MCP for live-scene inspection or visual checks, not as the build path. Build and edit in one batched script per step; return a compact structured result, never print scene dumps.
+- **Batching:** combine related MCP operations (`multi_edit`, one `execute_luau` or `execute_blender_code` call that does several steps) instead of many single calls. Don't poll or repeat a call whose answer is unchanged.
+- **Validate before looking:** check programmatically first (bounds, tri/part counts, UVs, materials, attributes, assertions, console output, unit specs). Take visual inspections only for what code can't judge (silhouette, lighting, composition).
+- **Screenshots:** 768 px on the long edge is a flexible default, not a hard limit (`look` `max_size`, a render or capture size). Go higher whenever the check needs it (fine texture, text legibility, detailed inspection, final artistic review), ideally only for the crop that needs it.
+- **Visual budget:** 2–4 inspections per asset is a flexible default, not a hard limit. Make each one a batched multi-angle preview (a contact sheet or one render pass), not one capture per angle. Final artistic reviews and detailed inspections may exceed it when justified; note why in `docs/CURRENT_MILESTONE.md`.
+- **Output and reads:** ask for concise, filtered output (`search`, `limit`, `head_limit`, narrow queries). Retrieve Obsidian/fwjelaa notes by targeted search, not whole notes or the whole vault. Don't re-read unchanged files, dump the whole scene or game tree, or rerun regressions the change doesn't touch (see above).
+- **Model and effort:** use the cheapest model and lowest reasoning effort that fits the task. Raise them for architecture, security, multiplayer or hard debugging, and for subjective art decisions that need care.
 
 ## Compact instructions
 Preserve: current milestone, approved decisions, implementation state, exact paths, checkpoint integrity, completed and outstanding tests, known defects, approval gates and the next unfinished task. Discard redundant logs, obsolete plans and repeated tool outputs. `docs/CURRENT_MILESTONE.md` is the persistent handoff.
@@ -70,7 +79,7 @@ stylua --check src tests       # format check (stylua src tests to fix)
 - Run unit specs from `ServerStorage.Tests`. For multi-client tests, write manual steps (Test → Clients and Servers).
 - **Multiplayer (owner, 2026-12-07):** a 2-player local Studio test (Clients and Servers, reduced graphics quality) is the default check during the slice. Watch CPU, RAM and GPU memory; stop if usage or stability is concerning.
 - Never launch 3 or 4 clients without the owner's explicit approval. A full 4-player test is still required before the slice is release-ready. The game stays designed for 1–4 players.
-- **Tools:** prefer file tools, the terminal, Rojo, reusable scripted tests and Studio MCP. Reuse existing harnesses (`tests/Run.luau`, Studio-only hooks such as `ServerStorage.VaultTest`) and drive client or server directly instead of navigating UI. Use Computer Use only when other tools can't do it reliably (local place saves, Studio UI). Don't build new test frameworks without a need.
+- **Tools:** prefer file tools, the terminal, Rojo, reusable scripted tests and Studio MCP. Reuse existing harnesses (`tests/Run.luau`, Studio-only hooks such as `ServerStorage.VaultTest`) and drive client or server directly instead of navigating UI. Use Computer Use only when other tools can't do it reliably (local place saves, Studio UI). See Token Efficiency and Tool Usage. Don't build new test frameworks without a need.
 - **Reporting:** concise assertions and failure details. Label evidence as simulated (hooks, injected input), real networked (Clients and Servers) or manual (a human played). Never report an unperformed test as Passed, and never skip a required test or permission.
 - Leave subjective gameplay and visual-quality judgement to the owner when available.
 - Do not modify Windows settings.
