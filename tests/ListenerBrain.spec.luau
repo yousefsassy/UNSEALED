@@ -152,6 +152,36 @@ return function(t: any)
 		expect.equal(seen.hunt, 1)
 	end)
 
+	-- M7-P2A: the #030 "warned, no hunt within 15 s" run. While evidence keeps arriving the hunt must follow, whatever
+	-- the patrol seed, the sampling phase, a bystander or machinery; so such a run means the evidence stopped.
+	t.test("a warned player who stays audible is always hunted right after the lead", function()
+		for seed = 1, 100 do
+			local rng = Random.new(seed)
+			local b = Brain.new(Config, Random.new(seed), PATROL)
+			b.state, b.nextPauseAt = "Listening", rng:NextNumber(0, 10)
+			local p, bystander = {}, {}
+			local nextStep, offset = rng:NextNumber(0, Noise.SampleInterval), rng:NextInteger(0, 9)
+			local warnedAt: number? = nil
+			local huntAt = run(b, 0, 10, function(now)
+				while nextStep <= now do
+					step(b, p, nextStep)
+					nextStep += Noise.SampleInterval
+				end
+				if warnedAt and (math.round(now * 10) + offset) % 10 == 0 then
+					step(b, bystander, now)
+					Brain.Hear(b, event("Structural", "vault", nil, Vector3.new(0, 0, -190)), now)
+				end
+				if b.warning and not warnedAt then
+					warnedAt = b.warning.time
+				end
+			end, hunting)
+			expect.truthy(warnedAt and huntAt)
+			expect.equal(b.target, p)
+			local lead = (huntAt :: number) - (warnedAt :: number)
+			expect.truthy(lead >= Config.WarningLead - 1e-6 and lead <= Config.WarningLead + 0.2)
+		end
+	end)
+
 	t.test("a player who goes quiet after the warning is never hunted", function()
 		local b = awake()
 		b.position = NEAR -- standing at the noise, so the arrival search runs
