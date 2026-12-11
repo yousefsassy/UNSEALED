@@ -53,3 +53,7 @@ P1 accepted by the owner with carried-forward investigations. M6 is still not ac
 - **Two-client limit:** 13.0 GB commit free at rest, about 4.9 GB for server + one client, about 2.5 GB for the next, so about 5.6 GB would be left, under the 6 GB stop line. Restarting the Studio editor or closing other apps first should make room.
 
 **Next:** owner decides on the leak repair (M6 repair process) and P2B scope; then run C1, two-player C3 and the teammate flashlight check with enough memory.
+
+## M7 reconciliation gate (#058, 2026-12-11) — STOPPED here
+Main: `33041fe` P2A tests, `e7d6b04` repair cherry-pick of `bc6ab50` (movement audio connections released). M7 identity `2606:4b206165`, 62 scripts; 146/146 specs, Selene and StyLua clean. `UNSEALED_M7_WORKING.rbxl`: 409,537 B, `a4f26cc3…a4ea0e3`, 62 scripts. Repaired M6 candidate `UNSEALED_M6_REPAIR_WORKING.rbxl` (`a6a6fee1…b8b020`) read-only, provisional, not accepted; frozen M6_WORKING untouched; online build still original M6. M6 not accepted, P2 not complete.
+**Remaining P2B / multiplayer validation (each needs separate owner authorisation):** FlashlightController teammate-character retention (suspected); movement audio for teammates and spectators; C1 late join at Opening and Taken; C2 non-participant refusal during Expedition; C3 two players competing; genuine human vault interaction; Warning, Retarget and Telegraph captions; non-directional visual warning cues; spectator flashlight vertical orientation; latency fairness measurements; repaired-M6 online acceptance.
