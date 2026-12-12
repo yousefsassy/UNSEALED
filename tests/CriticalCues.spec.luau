@@ -158,4 +158,49 @@ return function(t: any)
 	t.test("an unknown kind is rejected", function()
 		expect.equal(receive(fresh(), 1, "Roar", 0, 1, 1).rejected, "unknown kind")
 	end)
+
+	-- Showing drives the caption and visual twin: it must follow the audible voice exactly.
+	t.test("showing follows the audible cue and ends with it", function()
+		local s = fresh()
+		expect.equal(Cues.Showing(s, 1), nil)
+		receive(s, 10, "Warning", 0, 1, 10)
+		local kind, endsAt = Cues.Showing(s, 10.5)
+		expect.equal(kind, "Warning")
+		expect.equal(endsAt, 10 + Audio.Critical.Warning.length)
+		expect.equal(Cues.Showing(s, 10 + Audio.Critical.Warning.length), nil)
+		receive(s, 20, "Telegraph", 0, 2, 19.5, 7) -- 0.5 s late: shown only for the windup that remains
+		local _, telegraphEnds = Cues.Showing(s, 20)
+		expect.equal(telegraphEnds, 20 + Audio.Critical.Telegraph.length - 0.5)
+	end)
+
+	t.test("showing switches on replacement, waits with the voice, and stops on cancel, clear and reset", function()
+		local s = fresh()
+		receive(s, 10, "Warning", 0, 1, 10)
+		receive(s, 10.2, "Telegraph", 0, 2, 10.2, 3)
+		expect.equal(Cues.Showing(s, 10.3), "Telegraph") -- replaced, never two at once
+		receive(s, 10.4, "Retarget", 0, 3, 10.4) -- lower priority: waits, not shown
+		expect.equal(Cues.Showing(s, 10.5), "Telegraph")
+		Cues.Tick(s, 11.1, 11.1)
+		expect.equal(Cues.Showing(s, 11.1), "Retarget") -- shown only once it is heard
+		receive(s, 11.2, "Clear", 0, 0, 11.2)
+		expect.equal(Cues.Showing(s, 11.2), nil)
+		receive(s, 12, "Telegraph", 0, 4, 12, 5)
+		receive(s, 12.1, "Cancel", 0, 0, 12.1, 5)
+		expect.equal(Cues.Showing(s, 12.1), nil)
+		receive(s, 13, "Warning", 0, 5, 13)
+		receive(s, 13.1, "Clear", 1, 0, 13.1) -- a Reset (new epoch) voids it
+		expect.equal(Cues.Showing(s, 13.1), nil)
+	end)
+
+	t.test("rejected cues are never shown", function()
+		local s = fresh()
+		receive(s, 10, "Warning", 0, 1, 10 - Audio.Critical.Warning.expiry - 0.1) -- expired on arrival
+		expect.equal(Cues.Showing(s, 10), nil)
+		receive(s, 11, "Telegraph", 0, 2, 11 - Audio.Critical.Telegraph.length, 1) -- strike already due
+		expect.equal(Cues.Showing(s, 11), nil)
+		receive(s, 12, "Warning", 0, 3, 12)
+		receive(s, 12.1, "Clear", 0, 0, 12.1)
+		receive(s, 12.2, "Warning", 0, 3, 12.2) -- duplicate id
+		expect.equal(Cues.Showing(s, 12.2), nil)
+	end)
 end

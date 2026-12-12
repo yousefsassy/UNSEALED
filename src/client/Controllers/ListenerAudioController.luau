@@ -4,9 +4,10 @@
 --      play 2D through the Critical sound group, independent of whether the Listener is streamed in. The rules (one voice,
 --      priority, expiry, duplicates, epochs, cancel) are src/shared/CriticalCues.luau.
 --   2. Positional creature audio (src/client/ListenerSpatial.luau) from replicated state.
+-- The critical cues' caption and visual twin (src/client/ListenerCueTwin.luau) follow the audible cue every frame.
 -- Nothing is sent back: the server never waits for playback, and damage timing is untouched.
 -- The critical sounds are created and preloaded at start; a cue that arrives before its asset has loaded still plays as
--- soon as it loads (the visual twin is a later UI task). Load results and cue timings are kept for Studio tests.
+-- soon as it loads (its caption and visual twin show at once). Load results and cue timings are kept for Studio tests.
 local ContentProvider = game:GetService("ContentProvider")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -15,6 +16,7 @@ local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 
 local AudioBus = require(script.Parent.Parent:WaitForChild("AudioBus"))
+local ListenerCueTwin = require(script.Parent.Parent:WaitForChild("ListenerCueTwin"))
 local ListenerSpatial = require(script.Parent.Parent:WaitForChild("ListenerSpatial"))
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"):WaitForChild("ListenerAudio"))
@@ -130,6 +132,7 @@ local function clearLocal(reason: string)
 	local result =
 		CriticalCues.Receive(state, os.clock(), workspace:GetServerTimeNow(), "Clear", state.epoch, 0, 0, nil)
 	stopAll(true)
+	ListenerCueTwin.Show(nil, nil)
 	record({ kind = "LocalClear", reason = reason, at = os.clock(), stopped = result.stop })
 end
 
@@ -164,8 +167,9 @@ local function step(_: number)
 			pendingOnset[kind] = nil
 		end
 	end
-	local active = state.active
-	local telegraph = active ~= nil and active.kind == "Telegraph" and active.endsAt > now
+	local showing, endsAt = CriticalCues.Showing(state, now)
+	ListenerCueTwin.Show(showing, endsAt)
+	local telegraph = showing == "Telegraph"
 	if telegraph ~= telegraphOn then
 		telegraphOn = telegraph -- the positional windup stays silent for the player who hears the 2D one
 		ListenerSpatial.SetTelegraphActive(telegraph)
@@ -208,6 +212,7 @@ function ListenerAudioController.Start()
 		task.spawn(watchCharacter, player.Character)
 	end
 	ListenerSpatial.Start()
+	ListenerCueTwin.Start()
 	if RunService:IsStudio() then
 		-- Client-local, read-only: lets a Studio test read this module's live state (a fresh require would not).
 		local hook = Instance.new("BindableFunction")
@@ -234,6 +239,7 @@ function ListenerAudioController.Inspect(): any
 		lastId = state and state.lastId,
 		ducked = AudioBus.Creature.Volume,
 		spatial = ListenerSpatial.Inspect(),
+		twin = ListenerCueTwin.Inspect(),
 	}
 end
 

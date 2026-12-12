@@ -85,4 +85,31 @@ return {
 	-- Active positional one-shots (wake, windup, strike, post-kill, footsteps) allowed at once per Listener.
 	MaxOneShots = 3,
 	MaxFootsteps = 2,
+
+	-- Accessibility twin of the three critical cues (M7-P2B, src/client/ListenerCueTwin.luau): a caption and a
+	-- non-directional screen-edge glow, shown only while the cue sound itself plays (CriticalCues.Showing). Captions
+	-- describe the sound, never the creature's state, intent or position. Provisional wording, colours and defaults.
+	-- Each half is switched on its own by a key; the choice lasts for the session (no persistence).
+	Twin = {
+		CaptionsOn = true,
+		VisualOn = true,
+		CaptionsKey = Enum.KeyCode.K,
+		VisualKey = Enum.KeyCode.V,
+		Captions = {
+			Warning = "[ A TAUT, DISSONANT STING ]",
+			Retarget = "[ A FALLING STING ]",
+			Telegraph = "[ RATCHETING CLICKS ]", -- short: the windup is 0.8 s
+		},
+		-- Edge glow opacity at the screen edge (0..1), fading to nothing inward. Warning and Retarget ease in to `peak`
+		-- (they are the same voice, as in the audio); the Telegraph tightens from `start` to `peak` across the windup it
+		-- has left. One rise and one fade per cue: it never pulses. Colours: VISUAL_DIRECTION sodium amber, emergency red.
+		Edge = {
+			Warning = { color = Color3.fromHex("E8A64A"), start = 0, peak = 0.35 },
+			Retarget = { color = Color3.fromHex("E8A64A"), start = 0, peak = 0.35 },
+			Telegraph = { color = Color3.fromHex("E0201C"), start = 0.2, peak = 0.55 },
+		},
+		FadeIn = 0.2,
+		FadeOut = 0.15,
+		HintTime = 2.5, -- a toggle's confirmation stays this long (it also shows between expeditions)
+	},
 }

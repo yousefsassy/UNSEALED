@@ -166,6 +166,16 @@ function CriticalCues.Tick(s: State, now: number, serverNow: number): Result
 	return { stop = false, play = play }
 end
 
+-- The cue currently audible (kind and local end time), or nil. The windup silencing and the accessibility twin (caption
+-- and visual warning) both follow it, so they can never show more, longer or other than the sound plays.
+function CriticalCues.Showing(s: State, now: number): (string?, number?)
+	local active = s.active
+	if active and active.endsAt > now then
+		return active.kind, active.endsAt
+	end
+	return nil, nil
+end
+
 -- True while a cue is playing or waiting (drives ducking and whether Tick needs calling).
 function CriticalCues.Busy(s: State, now: number): boolean
 	local active = s.active
