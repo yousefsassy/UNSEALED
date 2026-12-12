@@ -23,6 +23,9 @@ local ownLight: SpotLight
 local rig: Part
 local predicted: boolean? = nil
 local predictedUntil = 0
+-- Connections on a teammate's character, held until it leaves the workspace. A character the server destroys only
+-- loses its parent here, so connections left in place keep it (and their closures) alive on this client.
+local owned: { [Model]: { RBXScriptConnection } } = {}
 
 local function makeLight(parent: Instance, shadows: boolean): SpotLight
 	local light = Instance.new("SpotLight")
@@ -74,8 +77,20 @@ local function step()
 	end
 end
 
+-- Releases a teammate character's connections. Safe to call more than once.
+local function release(character: Model)
+	local connections = owned[character]
+	if connections then
+		owned[character] = nil
+		for _, connection in connections do
+			connection:Disconnect()
+		end
+	end
+end
+
 -- Teammates: keep a head light in step with the character's attribute.
 local function watchCharacter(character: Model)
+	release(character) -- watching again never doubles the listeners
 	local function refresh()
 		local head = character:FindFirstChild("Head")
 		if not head or not head:IsA("BasePart") then
@@ -95,12 +110,19 @@ local function watchCharacter(character: Model)
 			light.Enabled = character:GetAttribute("Flashlight") == true
 		end
 	end
-	character:GetAttributeChangedSignal("Flashlight"):Connect(refresh)
-	character.ChildAdded:Connect(function(child: Instance)
-		if child.Name == "Head" then
-			refresh()
-		end
-	end)
+	owned[character] = {
+		character:GetAttributeChangedSignal("Flashlight"):Connect(refresh),
+		character.ChildAdded:Connect(function(child: Instance)
+			if child.Name == "Head" then
+				refresh()
+			end
+		end),
+		character.AncestryChanged:Connect(function()
+			if not character:IsDescendantOf(workspace) then
+				release(character) -- respawned, removed, departed or streamed out
+			end
+		end),
+	}
 	refresh()
 end
 
