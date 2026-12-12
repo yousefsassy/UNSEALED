@@ -12,9 +12,11 @@ Entry template:
 
 ---
 
-## 2026-12-10: M6 Extraction and round loop (implementation complete and frozen; final owner acceptance pending)
+## 2026-12-10: M6 Extraction and round loop (Done 2026-12-12; owner accepted REPAIR2)
 
-Consolidated record of #040 to #051. Phase history and measurements: [archive/M6_PHASE_LOG](archive/M6_PHASE_LOG.md). This is not a closure entry: the open conditions are in [CURRENT_MILESTONE](CURRENT_MILESTONE.md).
+Consolidated record of #040 to #051, closed in #065. Phase history and measurements: [archive/M6_PHASE_LOG](archive/M6_PHASE_LOG.md).
+
+**Closure (#065, 2026-12-12):** the owner accepted **M6 REPAIR2** (frozen M6 + `bc6ab50` movement-audio and `2c2dadb` teammate-flashlight connection repairs; 61 / `2562:03d15212`; private test place version 10, #064). Evidence types: the owner reports completing a human playtest (manual, owner report); the owner supplied no per-expedition record, timings or Output logs, so none are recorded here. Reported natural duration about **one minute**; the 5–8 min target is deferred to future content and the expedition is not padded ([DECISIONS](DECISIONS.md)). Canonical checkpoint `places/UNSEALED_M6_AFTER.rbxl`, a byte copy of REPAIR2 ([places/README](../places/README.md)). M6 keeps its locked first-person spectator view; the third-person camera is M7. The table below is the pre-closure evidence and stays as it was.
 
 **Done**
 - **Round lifecycle:** one server-owned state machine (admission, spawning, expedition, results, reset), final death, wipe and abandonment, one expedition seed with derived subsystem seeds, and a coordinated non-yielding reset of every gameplay service.
@@ -727,3 +729,21 @@ Every telegraph played (late join at its true position, so the sound ends at the
 **Demo note:** the first owner demo showed nothing for a while (a screenshot step used higher cue ids, so later demo cues were rejected as duplicates); it was restarted before approval.
 **Checkpoints:** M7_WORKING saved: 415,081 B, `49e7d7d8aa189ac97260c8d4a482dc6c51be6b5739f95df65075c0af1e32dc88`, 63 / `2648:0a806faf` (supersedes the unchanged-checkpoint note above). M5_AFTER, M6_WORKING, M6_REPAIR2, M7_BEFORE unchanged.
 **Next:** M6 acceptance preparation; P3 when authorised.
+
+## #064 — Repaired M6 private test upload (2026-12-12) — STOPPED at the M6 acceptance gate
+**Done:** baselines and checkpoint hashes verified; REPAIR2 copy opened from the scratchpad and its 61 scripts matched worktree `2c2dadb` one by one. Synced that worktree only (`rojo serve` port 34999) into the private test place: patch was `FlashlightController`, `MovementAudioController` and the in-session DataModel name. Disconnected, saved (Team Create cloud save, not published).
+**Passed:** before upload v9 = `2562:efef5245`, non-code fingerprint `166915:b70bbd64` equal in v9 and REPAIR2; universe PRIVATE (Open Cloud), only the owner in the session. After reopen: v10, `2562:03d15212`, no Rojo lock; non-code fingerprint unchanged before the save; version list shows only v4 published.
+**Untested:** Team Test of v10, asset access for testers (no asset change), all human acceptance conditions.
+**Not run:** specs, Selene, StyLua (no code change).
+**Files:** `docs/M6_ACCEPTANCE_PLAYTEST.md` (new), `docs/CURRENT_MILESTONE.md`, this entry. Uncommitted. Protected checkpoints unchanged; M7 not uploaded.
+**Next:** owner playtest, then the acceptance decision (M6_AFTER needs separate authorisation).
+
+## #065 — Official M6 closure and M7-P3 creative direction (2026-12-12) — STOPPED at the P3 creative-direction gate
+**Done:** recorded the owner's M6 REPAIR2 acceptance and the duration decision (DECISIONS, ROADMAP, GDD §1, playtest sheet outcome); created `places/UNSEALED_M6_AFTER.rbxl` as a byte copy of REPAIR2 and set it read-only; verified the M7 baseline; built room contact sheets from the 35 P1 captures; wrote the P3 creative, lighting and Blender proposal (uncommitted draft, awaiting approval).
+**Decisions (owner):** M6 accepted on REPAIR2; duration follows content, 5–8 min deferred, no artificial lengthening. No P3 artistic decision taken.
+**Tests / verification:**
+- Passed: REPAIR2 and M6_AFTER both 408,337 B, SHA-256 `f21ee19d…0538`, `cmp` identical, both read-only. Repo at `2c2dadb` (worktree `C:/Projects/UNSEALED_m6_flashlight`) → 61 / `2562:03d15212`; main `c84176b` (= origin/main by `ls-remote`) → 63 / `2648:0a806faf`; `src/` and `tests/` unchanged since `c84176b`. M5_AFTER, M6_BEFORE, M6_WORKING, M6_REPAIR, M7_BEFORE, M7_WORKING hashes equal their recorded values.
+- Not re-decoded: script identity inside the `.rbxl` files (Studio saves zstd chunks; no decoder installed, none added). Carried by the SHA-256 matches to the earlier Studio checks.
+- Not run: specs, Selene, StyLua (no code change; last 152/152 in #063). No Studio session.
+**Files:** `CLAUDE.md` (canonical checkpoint line), `docs/{DECISIONS,ROADMAP,GDD,M7_HANDOFF,M6_ACCEPTANCE_PLAYTEST,CURRENT_MILESTONE,DEVLOG}.md`, `places/README.md`. Uncommitted, awaiting approval: `docs/M7_P3_PROPOSAL.md`, `docs/screenshots/M7_P3_review/`.
+**Next:** owner and planning director review of the P3 proposal; P3-A lighting pass only after approval.

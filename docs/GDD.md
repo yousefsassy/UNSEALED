@@ -7,7 +7,7 @@ Owner decisions are marked ✅. Anything marked TBD needs the owner. Do not inve
 - **Tagline:** *Some things were never meant to be opened.*
 - **Genre:** cinematic survival horror, co-op extraction, roguelike exploration, psychological and supernatural horror, randomized artifact discovery.
 - **Platform:** Roblox. Written in Luau, played in first person, for 1–4 players per expedition.
-- **Session length:** 15–25 min for the full game, 10–15 min for the MVP, about 5–8 min for the slice.
+- **Session length:** 15–25 min for the full game, 10–15 min for the MVP, about 5–8 min for the slice. *The slice target is deferred (owner, 2026-12-12, #065): the current slice runs about one minute at a natural pace, and duration should follow from meaningful content, never from padding ([DECISIONS](DECISIONS.md)).*
 - **Players:** accessible to new Roblox players, with enough depth, mastery and progression for veterans.
 - **Core emotion:** fear against curiosity. Players should be terrified *and* excited to open the next vault.
 - **Not:** a generic SCP clone, a string of jumpscares, or simulator aesthetics.

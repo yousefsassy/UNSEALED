@@ -15,35 +15,27 @@ Consolidated record: `docs/DEVLOG.md`, M5 entry. Contract: `docs/ARCHITECTURE.md
 ## M4 Vault and artifacts: Done (2026-12-08, owner approved)
 Details: `docs/DEVLOG.md`, M4 entry. Open from M4: late-join sync (Untested, M7), 4-player (M7), mobile (MVP), M4 recovery patch never run from a clean checkpoint, M7 visual backlog (ROADMAP), M2/M3 owner visual reviews. Artifact effects unimplemented.
 
-## Active: M6 Extraction and round loop: implementation complete and frozen (#051), final owner acceptance pending
-Consolidated record: [DEVLOG](DEVLOG.md), M6 entry. Contract: [ARCHITECTURE](ARCHITECTURE.md) §3 "Round lifecycle (M6)". Decisions: the M6 entries in [DECISIONS](DECISIONS.md). Per-phase notes: [archive/M6_PHASE_LOG](archive/M6_PHASE_LOG.md). Next milestone brief: [M7_HANDOFF](M7_HANDOFF.md).
+## M6 Extraction and round loop: Done (2026-12-12, owner accepted REPAIR2, #065)
+Consolidated record: [DEVLOG](DEVLOG.md), M6 entry (closure) and #065. Decisions: the M6 entries in [DECISIONS](DECISIONS.md). Per-phase notes: [archive/M6_PHASE_LOG](archive/M6_PHASE_LOG.md).
+- **Accepted build:** REPAIR2, 61 / `2562:03d15212` (frozen M6 + `bc6ab50` + `2c2dadb`), private test place version 10 (#064). Owner reports a completed human playtest; no record, timings or logs supplied, so none are claimed.
+- **Duration:** about one minute at a natural pace (owner report). The 5–8 min target is deferred to future content; the expedition is not padded.
+- **Checkpoint:** `places/UNSEALED_M6_AFTER.rbxl` (canonical, read-only), byte copy of `UNSEALED_M6_REPAIR2_WORKING.rbxl`, 408,337 B, `f21ee19d…0538`. Earlier candidates, both repair branches and worktrees kept. M6 keeps first-person spectating; third person is M7.
 
-**Frozen candidate**
-- Build identity: 61 scripts, combined content checksum `2562:efef5245`, equal in the repo, M6_WORKING and private version 7. No gameplay change without a new owner decision.
-- Place: `places/UNSEALED_M6_WORKING.rbxl`, 408,026 B, SHA-256 `b1a72034e7bc89e848f240c724e433fa94880e220fae1781d47d3dd6b1a247f7`. It is the current verified candidate: keep it unchanged until acceptance. **No M6_AFTER yet.** M5_AFTER and M6_BEFORE unchanged (`6826bb9d…718adf`, read-only).
-- Private test place `93935497467699` (universe `10783181175`): version 7 verified in #050. In #051 the place was at version 8, saved about 6 minutes after version 7 with the same scripts and non-code fingerprint. Probably a Team Create autosave when the #050 check window closed (inferred), so the number can rise again without a change: **identify the build by its checksum, not the version**. Version 6 (#048 build) is the rollback.
-- Tests: 140/140 specs Passed (#049; no `src/` or `tests/` change since). Selene, StyLua and `rojo build` re-run in #051.
-- Git (corrected in #054): M6 implementation committed in #051 (`f592f6c`). The private remote `https://github.com/yousefsassy/UNSEALED.git` exists and HEAD == origin/main (verified #054). The earlier "no remote, push blocked" statement is obsolete.
+## Active: M7-P3 creative direction (#065, 2026-12-12) — STOPPED at the P3 creative-direction approval gate
+- **Baseline (verified #065):** main `c84176b` = origin/main; 63 / `2648:0a806faf`; 152/152 specs (#063, not re-run: no code change); M7_WORKING 415,081 B `49e7d7d8…dc88` (unchanged). Protected checkpoints unchanged.
+- **Proposal (Proposed, not approved; uncommitted draft):** [M7_P3_PROPOSAL](M7_P3_PROPOSAL.md): six-room audit, unified direction, lighting plan, PowerRoom Blender pilot, revised kit, sequence and open decisions. Review sheets: `docs/screenshots/M7_P3_review/` (true pixels, plus labelled diagnostic lifts).
+- **Not done (by instruction):** no lighting change, no production mesh, no upload, no Studio session.
+- **Next:** owner and planning director decisions on the proposal's open questions; then P3-A (lighting pass, PowerRoom first) on authorisation.
 
-**Outstanding acceptance conditions (M6 stays open until the owner settles them)**
-1. Locked spectator view online, judged by eye (version 7). Deferred by the owner (#051).
-2. Natural expedition duration: unmeasured (goal 5–8 min).
-3. Three expeditions in a row on the final code: the three-expedition run was on the #046 build, before its last fixes, #047 and #049.
-4. The owner's final M6 acceptance.
-
-One two-person session can settle 1–3: three expeditions in a row in **Team Test** (the Play button is expected to start the published version 4, which is the old #043 code), one of them timed at a natural pace and one with a death, so that a player spectates.
-
-**Next:** that session, then closure with separate authorisation (M6_AFTER, ROADMAP status, DEVLOG result).
-
-## Active: M7 P2 closed (#063, 2026-12-12) — STOPPED at the P2 closure gate
+## M7 P2 closed (#063, 2026-12-12, history)
 Record: [DEVLOG](DEVLOG.md) #062, #063. P2 **implementation** is complete; this is not M6 or M7 acceptance. The M7 sections below are history; where their "Open" lines differ, this section wins.
 - **Implemented:** correctness repairs (movement audio, teammate flashlight connections), third-person spectator camera (owner approved, #060), Listener caption and edge-glow cues with K/V toggles, including the caption moving above the open junction-box panel (planning director and owner approved).
 - **Passed:** 152/152 specs (re-run after the placement fix); caption clear of the junction panel at 1280×720; C2 non-participant refusal in Expedition; C3 two-player breaker competition; teammate engine stream-out and re-entry (flashlight and footsteps).
 - **Outstanding:** reduced motion seen on screen (code only); human E hold at the vault door; live multi-target spectator switching (3 players); 4-player test; realistic bidirectional latency and jitter (P5).
 - **Documented limitations:** 300 ms telegraph margin neither confirmed fair nor unfair; viewports under 720 px high are untested.
 - **M7_WORKING:** 415,081 B, `49e7d7d8…dc88`, 63 / `2648:0a806faf`. Protected checkpoints unchanged.
-- **Owner decisions pending:** M6 acceptance (separate gate, above).
-- **Next:** M6 acceptance preparation; P3 (lighting before Blender) when authorised.
+- **Owner decisions pending:** none from P2 (M6 accepted in #065).
+- **Next:** superseded by the P3 section above.
 
 ## M7-P1 setup and baseline (#054, 2026-12-10, history)
 **Authorisation (owner, #054):** M7 development starts from the *provisional* frozen M6 candidate. M6 is **not accepted**; no M6_AFTER exists and the four outstanding M6 conditions above stand. The M6 human playtest must happen before an M7 upload replaces the frozen online build. P1 only; P2+ need separate approval.

@@ -3,6 +3,8 @@
 A start brief for a fresh M7 conversation, prepared on 2026-12-10 (#051). It links to the sources and does not design M7. If this file and a source disagree, the source wins ([INDEX](INDEX.md), "Authority").
 
 ## 1. Gate: M6 is not accepted yet
+**Superseded (owner, #065, 2026-12-12): M6 is accepted on REPAIR2 and `UNSEALED_M6_AFTER.rbxl` exists ([DECISIONS](DECISIONS.md)). The section below is history.**
+
 M6 is feature-complete and frozen, but the owner deferred the final playtest. Four conditions are open; [CURRENT_MILESTONE](CURRENT_MILESTONE.md) "Outstanding acceptance conditions" is their home:
 1. The locked spectator view online, judged by eye (private version 7).
 2. Natural expedition duration (goal 5–8 min), never measured.
