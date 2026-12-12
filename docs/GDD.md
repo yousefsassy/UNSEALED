@@ -99,7 +99,7 @@ Instability is a shared level that rises when vaults open and anomalies are rele
 - **[Slice]:** opening the vault directly alerts the Listener. No instability meter yet.
 
 ## 7. Entities
-Each entity needs distinct behaviour, recognisable warning signs, consistent rules, learnable countermeasures, and its own audio and visual identity. It must not rely mainly on jumpscares. Silhouette rule: show entities against light, never in close detail.
+Each entity needs distinct behaviour, recognisable warning signs, consistent rules, learnable countermeasures, and its own audio and visual identity. Sound detection is the Listener's rule, not a game-wide one ([DECISIONS](DECISIONS.md), 2026-12-12). It must not rely mainly on jumpscares. Silhouette rule: show entities against light, never in close detail.
 
 | Entity | Behaviour | Tag |
 |---|---|---|

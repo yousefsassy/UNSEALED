@@ -35,13 +35,23 @@ One two-person session can settle 1–3: three expeditions in a row in **Team Te
 
 **Next:** that session, then closure with separate authorisation (M6_AFTER, ROADMAP status, DEVLOG result).
 
-## Active: M7-P1 setup and baseline (#054, 2026-12-10), awaiting the owner's P1 exit approval
+## Active: M7 P2 closed (#063, 2026-12-12) — STOPPED at the P2 closure gate
+Record: [DEVLOG](DEVLOG.md) #062, #063. P2 **implementation** is complete; this is not M6 or M7 acceptance. The M7 sections below are history; where their "Open" lines differ, this section wins.
+- **Implemented:** correctness repairs (movement audio, teammate flashlight connections), third-person spectator camera (owner approved, #060), Listener caption and edge-glow cues with K/V toggles, including the caption moving above the open junction-box panel (planning director and owner approved).
+- **Passed:** 152/152 specs (re-run after the placement fix); caption clear of the junction panel at 1280×720; C2 non-participant refusal in Expedition; C3 two-player breaker competition; teammate engine stream-out and re-entry (flashlight and footsteps).
+- **Outstanding:** reduced motion seen on screen (code only); human E hold at the vault door; live multi-target spectator switching (3 players); 4-player test; realistic bidirectional latency and jitter (P5).
+- **Documented limitations:** 300 ms telegraph margin neither confirmed fair nor unfair; viewports under 720 px high are untested.
+- **M7_WORKING:** 415,081 B, `49e7d7d8…dc88`, 63 / `2648:0a806faf`. Protected checkpoints unchanged.
+- **Owner decisions pending:** M6 acceptance (separate gate, above).
+- **Next:** M6 acceptance preparation; P3 (lighting before Blender) when authorised.
+
+## M7-P1 setup and baseline (#054, 2026-12-10, history)
 **Authorisation (owner, #054):** M7 development starts from the *provisional* frozen M6 candidate. M6 is **not accepted**; no M6_AFTER exists and the four outstanding M6 conditions above stand. The M6 human playtest must happen before an M7 upload replaces the frozen online build. P1 only; P2+ need separate approval.
 **M7 phases (planning guidance, approved):** P1 setup and baseline; P2 correctness, fairness, cue accessibility; P3 environment art, Blender production, lighting (lighting before Blender; duration investigated before substantial art); P4 audio; P5 final validation and closure. The nine-piece Blender kit is the initial scope, expandable only after the PowerRoom pilot and with separate approval. Built-in materials by default. Near-black % is diagnostic, never an acceptance gate.
 **Checkpoints (all verified #054):** `UNSEALED_M6_WORKING.rbxl` now read-only and unchanged; `UNSEALED_M7_BEFORE.rbxl` (read-only) and `UNSEALED_M7_WORKING.rbxl` (writable) are byte copies, 408,026 B, SHA-256 `b1a72034…a247f7`. M5_AFTER, M6_BEFORE unchanged. No M6_AFTER / M7_AFTER.
 **Evidence:** `docs/screenshots/M7_P1_baseline/` (Edit and Play captures plus `manifest.json`); results and the exit report are in the #054 hand-over. #055 closeout: build identity recipe recovered (suffix rule, see M7_HANDOFF §2), full Selene/StyLua clean, P2 carry-forward list in ROADMAP "M7-P1 findings carried to P2". P1 exit conditionally approved; P2 not started.
 
-## Active: M7-P2A correctness investigation (#056, 2026-12-10), report delivered; P2B and all repairs need approval
+## M7-P2A correctness investigation (#056, 2026-12-10, history)
 P1 accepted by the owner with carried-forward investigations. M6 is still not accepted. P2A changed tests and this note only; nothing was saved to a place, committed or pushed.
 - **Vault E hold (P1):** reproduced, not a vault defect. Attempt 1 was out of range (10.6 studs, limit 8). Attempt 2 was too short: in unfocused Studio (about 5 FPS) the 1.5 s hold took 4.4 s of real time. A long enough E hold opened the door after real progression (injected input; Listener kept away by hook). A human hold is still **Manual**.
 - **C1 late join at Opening / Taken:** **Blocked** (memory). Only simulated: a client controller started in each state drew the right text.
@@ -75,3 +85,11 @@ Record: [DEVLOG](DEVLOG.md) #060, #061.
 - **Open validation:** teammate stream-out and re-entry (light not re-watched after stream-in; not tested); player departure with the fix checked once, in M7 only (not on REPAIR2); 3-4 players; C2 in Expedition and two-player C3.
 - **M6 acceptance still open (owner, four conditions, listed above):** online view judged by eye, natural duration, three expeditions in a row on the final code, final acceptance. The online build is still the original M6: testing REPAIR2 online needs an upload authorisation.
 **Next:** owner decides on the accessibility implementation phase (needs separate approval).
+
+## #062 — M7-P2B Listener cue accessibility and latency fairness (2026-12-12) — STOPPED at the P2B review gate
+Record: [DEVLOG](DEVLOG.md) #062; contract: [ARCHITECTURE](ARCHITECTURE.md) §3 "Listener audio" (Accessibility twin, Reaction windows). Sound-based detection is the Listener's mechanic, not a game-wide principle (DECISIONS).
+- **Implemented (uncommitted):** `src/client/ListenerCueTwin.luau` (caption + non-directional edge glow, K/V toggles, both on by default, not saved), driven by new `CriticalCues.Showing`; `ListenerAudioController`, `Config/ListenerAudio.Twin`, +3 specs. No server, remote or timing change.
+- **Tests:** 152/152 specs (solo), Selene 0, StyLua clean; twin behaviour, toggles, reset, death, Results clearing Passed (simulated, solo); teammate and spectator boundaries Passed (real 2-client, real Listener path). Latency at +0/100/200/300 ms server→client: telegraph window about 0.96/0.88/0.77/0.47 s, warning lead ≥ 2.6 s.
+- **M7_WORKING saved:** 414,960 B, `fbf6b146…a31d`, 63 / `2648:5d6b6ff7`. Protected checkpoints unchanged.
+- **Open:** owner review of wording, glow, defaults and the latency findings (a timing correction needs approval); symmetric-latency effect on escape not simulated; C2 in Expedition, two-player C3, streaming re-entry.
+**Next:** owner P2B review.
