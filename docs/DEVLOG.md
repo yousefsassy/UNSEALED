@@ -676,3 +676,10 @@ Not tested: multi-client playtest (not needed for M0); mobile layout (no UI yet)
 **Issues:** Studio was closed between the review and the pre-commit check (clean close, no crash event); the Rojo plugin needed a manual Connect.
 **Next:** owner review of the M6 repair; M7 reconciliation of `2c2dadb` needs separate approval.
 
+## #061 — Flashlight repair acceptance and M7 reconciliation (2026-12-12)
+**Done:** baselines verified (main 570c828, repair 2c2dadb on bc6ab50, checkpoint hashes). Repair diff is the lifecycle fix only. REPAIR2 set read-only. #060 docs committed (`da14b6c`); `2c2dadb` cherry-picked as `257317d` with no conflict (SpectatorView owns the watched light's orientation; FlashlightController only sets it at creation). Synced main into M7_WORKING through Rojo, validated, saved, verified after reopening.
+**Decision:** planning director accepted the repair; REPAIR2 is the provisional M6 acceptance candidate (M6 not accepted).
+**Tests** (real 2-client unless noted): 149/149 specs; Selene 0; StyLua clean (the cherry-picked file's CRLF checkout converted to LF, as in #058). Teammate light on/off living and while spectating; spectator beam pitch 30° = survivor camera 30°; one attachment; respawn: own subject, 0.64 from head, head hidden, FOV 70, LockCenter, teammate light back on its usual offset; departure (LeaveTest): departed character not retained (weak-reference probe, 1 departure), server 0 errors. Two client errors were a mistyped probe of mine (child name), not the game. Retention experiment not repeated.
+**Untested:** teammate stream-out/re-entry; departure on REPAIR2; 3-4 players; C2/C3.
+**Checkpoints:** M7_WORKING 411,961 B `122f6128…daef`, 62 / `2607:88c16103`. M5_AFTER, M6_BEFORE, M6_WORKING, M6_REPAIR, REPAIR2, M7_BEFORE unchanged and read-only. No push, upload, publish, M6_AFTER or M7_AFTER.
+**Next:** accessibility implementation needs separate approval.
