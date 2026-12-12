@@ -12,9 +12,9 @@
 --   Lift departing, and a successful Results -> the freight lift's own lights shift to sodium amber (local tweens of
 --     the Studio-owned lights); anything else restores the values they had before the shift
 -- Death is final for an expedition, so the standard reset-character button is disabled.
--- Spectating (P3; rules in Shared/Spectate): the camera's subject is the target's Humanoid, so the PlayerModule's
--- LockFirstPerson camera gives the target's eye position and its transparency controller hides the target's head and
--- accessories; SpectatorView then locks the view to the target's own (#049). Q/E, gamepad L1/R1 and two touch buttons cycle living participants. Bindings
+-- Spectating (P3; rules in Shared/Spectate): the camera's subject is the target's Humanoid; SpectatorView then shows
+-- the target from a third-person camera that follows the target's own view direction (#049, third person M7 #059).
+-- Q/E, gamepad L1/R1 and two touch buttons cycle living participants. Bindings
 -- exist only while spectating; leaving it unbinds them. Whenever the player is not spectating, the camera belongs to
 -- the own living character: set here, because the engine does not hand it over on every client (look()).
 -- Project Sounds are heard from CurrentCamera (the SoundService default), so hearing follows the watched agent too.

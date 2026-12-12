@@ -101,4 +101,25 @@ function Spectate.View(track: Track, dt: number, delay: number): (number?, numbe
 	return samples[1].yaw, samples[1].pitch
 end
 
+-- Third-person follow camera (M7 #059). Exponential easing: the same total movement however the time is split into
+-- frames, and never past the goal.
+function Spectate.Ease(current: number, goal: number, rate: number, dt: number): number
+	return current + (goal - current) * (1 - math.exp(-rate * dt))
+end
+
+-- Eases an angle the short way round; the result may leave ±pi, which CFrame angles accept.
+function Spectate.EaseAngle(current: number, goal: number, rate: number, dt: number): number
+	local turn = (goal - current + math.pi) % (2 * math.pi) - math.pi
+	return current + turn * (1 - math.exp(-rate * dt))
+end
+
+-- The camera boom length: geometry closer than the current length takes effect at once (the camera never enters
+-- it); more room lets the boom ease back out. allowed: the free length this frame, already capped at the wanted one.
+function Spectate.Boom(current: number, allowed: number, rate: number, dt: number): number
+	if allowed <= current then
+		return allowed
+	end
+	return Spectate.Ease(current, allowed, rate, dt)
+end
+
 return Spectate

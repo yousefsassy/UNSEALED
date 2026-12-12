@@ -173,4 +173,42 @@ return function(t: any)
 		expect.truthy(still < 60 * 17 * 0.02) -- fewer than 2% of frames hold
 		expect.truthy(lag < 0.35)
 	end)
+
+	t.test("follow camera easing: frame-rate independent and never past the goal", function()
+		local function run(frames: number): number
+			local value = 0
+			for _ = 1, frames do
+				value = Spectate.Ease(value, 10, 6, 1 / frames)
+			end
+			return value
+		end
+		local at30, at60, at240 = run(30), run(60), run(240)
+		expect.truthy(math.abs(at30 - at60) < 1e-6 and math.abs(at60 - at240) < 1e-6)
+		expect.truthy(math.abs(at60 - 10 * (1 - math.exp(-6))) < 1e-6)
+		expect.equal(Spectate.Ease(3, 7, 12, 0), 3)
+		expect.truthy(Spectate.Ease(3, 7, 12, 5) <= 7)
+		expect.truthy(Spectate.Ease(7, 3, 12, 5) >= 3)
+	end)
+
+	t.test("follow camera yaw eases the short way across a half turn", function()
+		local from, goal = math.pi - 0.1, -math.pi + 0.1 -- 0.2 apart through the back
+		local eased = Spectate.EaseAngle(from, goal, 1000, 1)
+		local miss = (eased - goal + math.pi) % (2 * math.pi) - math.pi
+		expect.truthy(math.abs(miss) < 1e-6)
+		local partway = Spectate.EaseAngle(from, goal, 1, 0.1)
+		expect.truthy(partway > from and partway < from + 0.2) -- moved forward through pi, not back through 0
+	end)
+
+	t.test("camera boom: an obstruction shortens it at once, room lets it ease back without overshoot", function()
+		expect.equal(Spectate.Boom(6, 2.5, 3, 1 / 60), 2.5) -- a wall: the camera never enters it
+		expect.equal(Spectate.Boom(6, 6, 3, 1 / 60), 6)
+		local boom, last = 1, 1
+		for _ = 1, 600 do
+			boom = Spectate.Boom(boom, 6, 3, 1 / 60)
+			expect.truthy(boom >= last and boom <= 6) -- grows steadily, never past the free length
+			last = boom
+		end
+		expect.truthy(boom > 5.99)
+		expect.truthy(Spectate.Boom(1, 6, 3, 1 / 60) < 1.3) -- no snap outwards: about 5% of the gap per frame at 60 FPS
+	end)
 end
