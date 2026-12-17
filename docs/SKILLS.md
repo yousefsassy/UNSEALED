@@ -51,7 +51,7 @@ Inventory taken 2026-12-07:
 | M4 | `fwjelaa-system-builder`, `rbx-unit-test`, `cinematic-scene-direction`, `fwjelaa-vfx`; `fwjelaa-systems` (Odds) for the candidate review |
 | M5 | `fwjelaa-system-builder`, `fwjelaa-sfx`, `rbx-debug`; `make-anim` if a rig is ready; `fwjelaa-blender-modeling` only if the Listener model is made (silhouette approved first) |
 | M6 | `fwjelaa-system-builder`, `rbx-network-simulator`, `fwjelaa-anti-exploit-review` / `/fwjelaa:audit` |
-| M7 | `rbx-perf-profiling`, `fwjelaa-performance-audit`, `scope-auditor` / `red-team` / council (`rbx-device-simulator-lua` moves to the MVP) |
+| M7 | `rbx-perf-profiling`, `fwjelaa-performance-audit`, `scope-auditor` / `red-team` / council (`rbx-device-simulator-lua` moves to the MVP). **P3 environment art (owner Q12, #066; all already available, nothing installed):** lighting passes `rbx-scene-analysis` and `fwjelaa-worldbuilding` (critique and layout checks, not `make-map` building); Blender kit (P3-B/C) `fwjelaa-blender-modeling` and `fwjelaa-asset-import`; performance checks stay `rbx-perf-profiling` / `fwjelaa-performance-audit`. |
 
 ## Third-party module policy (fwjelaa-systems and others)
 Modules are **candidates, not approved dependencies**. Nothing is vendored in M0. Before adopting one:
@@ -65,7 +65,7 @@ If adopted, the module is copied into the repo, pinned, and credited in a NOTICE
 
 ## Known conflicts and cautions
 1. **fwjelaa PostToolUse hook** runs a Luau checker on every Write/Edit. Its findings are advisory and overlap with Selene. Fix the real issues it finds.
-2. **make-map and make-anim are installed twice**, once as user skills and once in fwjelaa. The files are byte-identical. Use the `fwjelaa:` names.
+2. **make-map and make-anim are installed twice**, once as user skills and once in fwjelaa. Instructions match, but the user copies hold local additions (`make-anim/config.json`, extra lines in `anims/_r15.py`, `make-map/assets.json`; #HC02). Use the `fwjelaa:` names.
 3. **Caveman hooks** inject a task contract. They classified the M0 planning prompt as a "bugfix", which was wrong. The milestone defines the scope, and terse modes must never drop docs, tests or test-status reporting.
 4. **ponytail** (minimal-change) matches "no overengineering". Explicit project requirements still win.
 5. **Paid generators** (Studio `generate_*`, Blender `generate_3d`/`generate_image`/`generate_video`) need the owner's approval each time.

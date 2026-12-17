@@ -1,0 +1,86 @@
+[
+ {
+  "file": "play/C_V1b_unpowered_noflash.jpg",
+  "size": "1475x764",
+  "near_black_le10": 93.0,
+  "near_black_le20": 97.5,
+  "mean_luma": 2.4
+ },
+ {
+  "file": "play/D_V1b_unpowered_noflash.jpg",
+  "size": "1475x764",
+  "near_black_le10": 80.2,
+  "near_black_le20": 91.5,
+  "mean_luma": 6.2
+ },
+ {
+  "file": "play/C_V4_machinery_unpowered_noflash.jpg",
+  "size": "1475x764",
+  "near_black_le10": 80.7,
+  "near_black_le20": 92.1,
+  "mean_luma": 5.1
+ },
+ {
+  "file": "play/D_V4_machinery_unpowered_noflash.jpg",
+  "size": "1475x764",
+  "near_black_le10": 61.0,
+  "near_black_le20": 76.2,
+  "mean_luma": 11.9
+ },
+ {
+  "file": "play/C_V2_junction_unpowered_noflash.jpg",
+  "size": "1475x764",
+  "near_black_le10": 77.6,
+  "near_black_le20": 90.3,
+  "mean_luma": 6.6
+ },
+ {
+  "file": "play/D_V2_junction_unpowered_noflash.jpg",
+  "size": "1475x764",
+  "near_black_le10": 44.7,
+  "near_black_le20": 59.1,
+  "mean_luma": 19.1
+ },
+ {
+  "file": "play/C_V3_breaker_unpowered_noflash.jpg",
+  "size": "1475x764",
+  "near_black_le10": 53.1,
+  "near_black_le20": 77.2,
+  "mean_luma": 11.4
+ },
+ {
+  "file": "play/D_V3_breaker_unpowered_noflash.jpg",
+  "size": "1475x764",
+  "near_black_le10": 17.5,
+  "near_black_le20": 40.5,
+  "mean_luma": 26.6
+ },
+ {
+  "file": "play/C_V1b_powered_noflash.jpg",
+  "size": "1475x764",
+  "near_black_le10": 83.2,
+  "near_black_le20": 92.4,
+  "mean_luma": 4.7
+ },
+ {
+  "file": "play/D_V1b_powered_noflash.jpg",
+  "size": "1475x764",
+  "near_black_le10": 65.3,
+  "near_black_le20": 79.0,
+  "mean_luma": 11.2
+ },
+ {
+  "file": "play/C_V1b_unpowered_flash.jpg",
+  "size": "1475x764",
+  "near_black_le10": 87.8,
+  "near_black_le20": 92.7,
+  "mean_luma": 5.5
+ },
+ {
+  "file": "play/D_V1b_unpowered_flash.jpg",
+  "size": "1475x764",
+  "near_black_le10": 78.0,
+  "near_black_le20": 87.3,
+  "mean_luma": 9.2
+ }
+]

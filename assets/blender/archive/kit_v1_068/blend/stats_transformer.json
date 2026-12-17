@@ -1,0 +1,57 @@
+[
+ {
+  "asset": "Kit_Transformer",
+  "meshes": 4,
+  "tris": 2432,
+  "budget": 2600,
+  "bounds_min": [
+   -3.0,
+   -1.77,
+   0.0
+  ],
+  "bounds_max": [
+   3.0,
+   1.77,
+   7.1
+  ],
+  "size": [
+   6.0,
+   3.54,
+   7.1
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_Transformer_Trim",
+    "tris": 1168,
+    "uv_studs_per_unit": 4.026,
+    "roblox": "Metal #2A2D2F"
+   },
+   {
+    "name": "Kit_Transformer_Body",
+    "tris": 788,
+    "uv_studs_per_unit": 4.015,
+    "roblox": "Metal #4C5848"
+   },
+   {
+    "name": "Kit_Transformer_Face",
+    "tris": 56,
+    "uv_studs_per_unit": 4.006,
+    "roblox": "SmoothPlastic #C8C4B4"
+   },
+   {
+    "name": "Kit_Transformer_Porcelain",
+    "tris": 420,
+    "uv_studs_per_unit": 4.076,
+    "roblox": "SmoothPlastic #6E4C36"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 69804,
+  "fbx": "assets/export/kit/Kit_Transformer.fbx",
+  "fbx_check": {
+   "meshes": 4,
+   "problems": []
+  }
+ }
+]

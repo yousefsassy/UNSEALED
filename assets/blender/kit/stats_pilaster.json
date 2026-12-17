@@ -1,0 +1,51 @@
+[
+ {
+  "asset": "Kit_Pilaster_16",
+  "meshes": 3,
+  "tris": 224,
+  "budget": 260,
+  "bounds_min": [
+   -1.15,
+   -1.15,
+   0.0
+  ],
+  "bounds_max": [
+   1.15,
+   0.0,
+   16.0
+  ],
+  "size": [
+   2.3,
+   1.15,
+   16.0
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_Pilaster_16_Shoe",
+    "tris": 36,
+    "uv_studs_per_unit": 4.0,
+    "roblox": "Metal #2A2D2F"
+   },
+   {
+    "name": "Kit_Pilaster_16_Band",
+    "tris": 44,
+    "uv_studs_per_unit": 4.018,
+    "roblox": "Concrete #3B5242"
+   },
+   {
+    "name": "Kit_Pilaster_16_Shaft",
+    "tris": 144,
+    "uv_studs_per_unit": 4.032,
+    "roblox": "Concrete #4B5154"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 26604,
+  "fbx": "assets/export/kit/Kit_Pilaster_16.fbx",
+  "fbx_check": {
+   "meshes": 3,
+   "problems": []
+  }
+ }
+]

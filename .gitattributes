@@ -1,0 +1,2 @@
+# StyLua expects LF; without this, core.autocrlf=true checks Luau files out as CRLF.
+*.luau text eol=lf

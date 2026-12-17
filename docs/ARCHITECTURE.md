@@ -365,7 +365,7 @@ Results are reported as Passed, Failed, Untested or Requires Manual Verification
 
 Triangles and draw calls come from `SceneAnalysisService:GetTriangleCompositionAsync()` (view-dependent) at eye height.
 
-**Current Facility, measured in M7-P1 #054 (M7_WORKING, Studio, solo; the M2 column above stays historical):** 414 parts, 546 instances, 24 lights (6 shadow-casting). Provisional new targets are set in M7 P2+.
+**Current Facility, measured in M7-P1 #054 (M7_WORKING, Studio, solo; the M2 column above stays historical):** 414 parts, 546 instances, 24 lights (6 shadow-casting). Provisional new targets are set in M7 P2+. **After the PowerRoom lighting pilot (#066, provisional):** 419 parts, 555 instances, 26 lights (7 shadow-casting; PowerRoom 6 / 2). The two new PowerRoom lamps are Studio-owned and read by no service; see [M7_P3_PROPOSAL](M7_P3_PROPOSAL.md) §10. **Option D (#066B, provisional):** 420 parts, 27 lights (7 shadow-casting; PowerRoom 7 / 2); the new `TubeSpillFill` is a static, non-shadow bounce approximation read by no service, and TaskService still drives only the tube's `Enabled` and `Brightness` (§11).
 Classification of the #054 measurements:
 - **Usable as baseline evidence:** triangles 416–3,152 and draw calls 9–16 per view (solo, eye height, `GetTriangleCompositionAsync`); Facility counts; server heartbeat 0.03–0.11 ms (hunt max 0.24 ms); reset time 4.6–5.2 s.
 - **Invalid for gameplay comparison:** the idle frame time of about 200 ms (5 FPS), taken in an unfocused Studio window.

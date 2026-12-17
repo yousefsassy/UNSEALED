@@ -747,3 +747,94 @@ Every telegraph played (late join at its true position, so the sound ends at the
 - Not run: specs, Selene, StyLua (no code change; last 152/152 in #063). No Studio session.
 **Files:** `CLAUDE.md` (canonical checkpoint line), `docs/{DECISIONS,ROADMAP,GDD,M7_HANDOFF,M6_ACCEPTANCE_PLAYTEST,CURRENT_MILESTONE,DEVLOG}.md`, `places/README.md`. Uncommitted, awaiting approval: `docs/M7_P3_PROPOSAL.md`, `docs/screenshots/M7_P3_review/`.
 **Next:** owner and planning director review of the P3 proposal; P3-A lighting pass only after approval.
+
+## #066 — M7-P3 PowerRoom lighting pilot (2026-12-12) — STOPPED at the PowerRoom lighting approval gate
+**Done:** recorded the provisional P3 approval (Q1–Q5, Q11, Q12 and constraints); reviewed the six new owner references and indexed them (VISUAL_DIRECTION §7, source unknown, cautions noted); inspected the live PowerRoom; captured the baseline including the missing breaker view; evaluated A (baseline), B (restrained) and C (atmospheric); implemented C in the PowerRoom only; verified it; saved M7_WORKING. Detail: [M7_P3_PROPOSAL](M7_P3_PROPOSAL.md) §10.
+**Cause of the darkness (verified live):** the tube is 15.8 studs above the floor at Range 18 (power-on 0.8 → 1.4 lit no surface); the breaker is outside the TaskLamp cone; dark albedo multiplies both. The breaker is hidden behind transformer 1 from the doorway (geometry).
+**Studio changes:** PowerRoom shell, switchgear and transformer colours; tube 0.65 / R 26 / `#98B6C6`; new `Lights.SwitchgearWorkLamp` (shadowed) and `Lights.TunnelDoorLamp`. No global Lighting, other room, material, geometry or code change.
+**Decisions (owner):** see DECISIONS 2026-12-12 "M7-P3 creative direction provisionally approved". Pilot values are provisional.
+**Tests:**
+- Passed (simulated): real power transition (tube out +0.53 s, back +0.20 s at 1.40 / R 26; switchgear and ready lamps green); panel and breaker prompts with the new lamps.
+- Passed: fingerprints of the five other rooms, Lighting, Markers, `ServerStorage.Entities` and PowerRoom geometry equal to the pre-pilot copy; 63 embedded scripts = repo `2648:0a806faf`; budgets 26 lights / 7 shadowed (PowerRoom 6 / 2).
+- Limited: 60.0 FPS for A and C at the doorway (frame cap, unfocused Studio, Automatic quality); triangles, draw calls and GPU time not measured.
+- Not run: specs, Selene, StyLua (no source change; last 152/152 in #063); multiplayer and lifecycle (unaffected); dedicated Listener regression.
+**Known issues:** pre-existing panel text "SWITCHGEAR, NORTH WALL" against `WallSouth` (`ElectricalTaskController.luau:222`), not changed; pre-existing `ContentId 203785492` boot warning; the passage is lighter than the MainCorridor junction (seam); `rbx-perf-profiling` and `fwjelaa-performance-audit` were not loaded (frame cap made profiling uninformative).
+**Files:** `places/UNSEALED_M7_WORKING.rbxl` (415,514 B, `c735213e…2f0b`), new `places/UNSEALED_M7_P3A_BEFORE.rbxl` (read-only, `49e7d7d8…dc88`); `docs/{M7_P3_PROPOSAL,VISUAL_DIRECTION,DECISIONS,SKILLS,ARCHITECTURE,ROADMAP,CURRENT_MILESTONE,DEVLOG}.md`, `places/README.md`, `docs/screenshots/M7_P3_powerroom_lighting_pilot/`. Uncommitted. Protected checkpoints unchanged.
+**Next:** owner review of the sheets and decisions P1–P6; then the other five rooms on separate approval.
+
+## #066B — M7-P3 PowerRoom lighting refinement, Option D (2026-12-15) — STOPPED at the visual approval gate
+**Done:** the owner reviewed SHEET_1/SHEET_2 and accepted C as an intermediate improvement only (not the facility-wide standard; walls, ceilings, machinery and room boundaries disappeared). Verified M7_WORKING against #066 (`c735213e…2f0b`); preserved C as read-only `places/UNSEALED_M7_P3C_CANDIDATE.rbxl`; diagnosed the dark vertical surfaces; built D on C; validated it; captured a C-vs-D sheet; saved D into M7_WORKING. Detail: [M7_P3_PROPOSAL](M7_P3_PROPOSAL.md) §11.
+**Cause (verified live):** no light faced a wall (tube SurfaceLight cone 120° from a thin lens just under the ceiling; TaskLamp 75° on the floor); walls got only `Lighting.Ambient`, and `#40464A` is about 5 % linear reflectance. Atmosphere is not a factor (Density 0 test); Ambient is the only wall fill; global settings were tested in Edit, restored exactly and not changed.
+**Studio changes:** tube Angle 120 → 180, Range 26 → 36; TaskLamp Angle 75 → 110; new non-shadow `Lights.TubeSpillFill` PointLight 0.35 / 20 / `#9FB3BF` under the tube (invisible, non-colliding emitter). Palette, other lamps, geometry, code and global Lighting unchanged.
+**Decisions (owner):** DECISIONS 2026-12-15 "PowerRoom C is intermediate only". D values provisional.
+**Tests:**
+- Passed (simulated): real power transition with D (tube out, back after 0.20 s at 1.40 with R 36 / A 180 kept; switchgear and ready lamps green); panel and breaker prompts.
+- Passed: Workspace/ServerStorage/Lighting fingerprint of the saved file equals the C candidate minus the three deltas (748 entries, `fa56832a`); 63 scripts; budgets 27 / 7 (PowerRoom 7 / 2); protected checkpoints unchanged.
+- Limited: D 59.8 FPS (worst 19.0 ms) against C 60.0 (18.6 ms), frame cap, Automatic quality; GPU time not measured.
+- Not run: specs, Selene, StyLua (no source change); multiplayer; dedicated Listener regression; human look.
+**Known issues:** the spill does not follow the 0.2 s tube dropout (no code drives it); the TaskLamp pool is less concentrated; far ceiling corners stay black; the first breaker hold of the test driver did not register (prompt not yet shown). The Studio window was maximized through Computer Use to restore the 1475×764 viewport.
+**Files:** `places/UNSEALED_M7_WORKING.rbxl` (415,637 B, `a302dd81…a18c`), new `places/UNSEALED_M7_P3C_CANDIDATE.rbxl` (read-only, `c735213e…2f0b`); `docs/{M7_P3_PROPOSAL,DECISIONS,ROADMAP,CURRENT_MILESTONE,DEVLOG}.md`, `places/README.md`, `docs/screenshots/M7_P3_powerroom_lighting_D/`. Uncommitted.
+**Next:** owner visual approval of D (§11.6: D1, D2, Q6, Q13; §10.9 P2–P5 still open); no other room relit.
+
+## #067 — M7-P3 facility lighting rollout (2026-12-15/16) — STOPPED at the facility-lighting approval gate
+**Done:** resumed after a Studio update (MCP working; plugin-version warning). Relit MainCorridor, ServiceTunnel, SecurityAntechamber, FreightElevator and VaultChamber; shells to the P2 palette; new LampBend, TerminalLamp and CageLamp (no shadows); WallEastA CastShadow off. Tuned live from the drafted plan: VC emergency 0.35→0.6 and key light kept at 2.8 / 120° (0.35 lost the architecture), bend lamp 0.7→1.2, terminal lamp tilted 30°. PowerRoom D unchanged. Details: [M7_P3_PROPOSAL](M7_P3_PROPOSAL.md) §12.
+**Files:** `places/UNSEALED_M7_WORKING.rbxl` (416,572 B, `e3286b56…16c5`, scripts `2648:0a806faf`); `docs/screenshots/M7_P3_facility_lighting/{after/,SHEET_*.jpg}`; docs M7_P3_PROPOSAL §12, DECISIONS, CURRENT_MILESTONE, ROADMAP, places/README (P3D row), this entry.
+**Decisions:** owner D1, D2, P2–P5, Q6, Q13 and the WallEastA authorisation (DECISIONS 2026-12-16).
+**Tests:**
+- Passed (simulated, solo Play, Level 8): vault Locked → Authorized → Opening → Open → Taken light transitions; lift departure amber on all five lift lights and restore after extraction; flashlight restored in ST leg A; no-flash leakage 0.08/255 mean; console free of script errors.
+- Passed: fingerprint vs P3D (geometry 420 parts, props 280, other 113, global Lighting, PowerRoom identical); embedded scripts = repo `2648:0a806faf`; budgets 30 / 7.
+- Limited: GPU 1.9–2.4 ms, CPU 1.9–2.2 ms per frame at the 60 FPS cap; new lights within noise; one machine, solo.
+- Untested: 2-client, Listener regression, low-end hardware, human look. Not run: specs, Selene, StyLua (no source change).
+**Known issues:** `MC_01_flash` AFTER missing; second opening frame at t≈8.5 s; WallEastA is a workaround for an unexplained engine shadow artifact; P3D left open read-only in Studio; `Config/Vault.luau` comment still says the Studio emergency value is 1.2 (now 0.6; comment only, not changed).
+**Next:** owner visual approval (§12.6 F1–F3); then the Blender production items in §12.5.
+
+## #068 — M7-P3 Blender pilot: PowerRoom asset batch and mockup (2026-12-16) — STOPPED at the artistic review gate
+**Done:** owner approved F1–F3 and made the two UNSEALED concept images the primary art references. Built 17 kit assets (6 families, 32 meshes) with headless Blender and gated each one: watertight, normals, one material and one UV map per mesh, bounds, FBX re-import. Measured the PowerRoom read-only from the approved checkpoint in Studio (79 parts, 8 lights, 2 prompts). Assembled the kit on the measured graybox and converted the Roblox lights. One light scale (1.00) and one ambient strength (0.19) were fitted to the four Option D captures (means plus lit regions), with a graybox-only CorrodedMetal correction. Rendered V1b/V2/V3/V4 as D | graybox | kit. Checked clearances, doorways, prompt approaches, objective visibility, interpenetration, cost and screen coverage. Evaluated the four over-budget assets (no detail removed). Saved `PowerRoom_Mockup.blend` and opened it in a visible Blender window. Report: [M7_P3_PROPOSAL](M7_P3_PROPOSAL.md) §13.
+**Files:** `assets/blender/scripts/kit_lib.py`, `kit_build.py`, `kit_sheet.py`, `kit_overview.py`, `kit_mockup.py`, `kit_mockup_post.py`; `assets/blender/kit/` (Kit_<Family>.blend ×6, Kit_Pilot_Overview.blend, PowerRoom_Mockup.blend, powerroom_measured.json, stats_*.json, mockup_report.json); `assets/export/kit/` (17 FBX); `docs/screenshots/M7_P3_kit_pilot/` (sheets, views, mockup); docs: M7_P3_PROPOSAL §13, assets/README kit section, VISUAL_DIRECTION §7, DECISIONS (F1–F3), ROADMAP, CURRENT_MILESTONE, this entry. No place, `src/` or test change; nothing uploaded or committed.
+**Decisions:** owner F1–F3 and the concept-image references (DECISIONS 2026-12-16 #068). Open: R1–R9 (§13.9).
+**Tests:**
+- Passed (Blender, programmatic): all 17 asset gates and FBX re-imports; doorways clear; objective visibility from V1b–V4 unchanged or better; prompt sight lines 362/366 (panel) and 174/180 (breaker; graybox 172). The lost cells stand inside pilaster footprints.
+- Failed (needs a decision): the 6 pilasters and the NW pipe drop sit in walkable space without colliders; the kept Ø0.6 wall pipe runs through the N pilasters. Pilot totals of 131 MeshParts and 31,272 tris are about 2× the §6 targets.
+- Calibration: graybox mean luma within +10 to +15 % of the D captures; lit regions within about ±20 % (exceptions in §13.2).
+- Untested: everything in Roblox (no upload or integration), in-engine performance, powered and flashlight states, the human look. Not run: specs, Selene, StyLua (no source change).
+**Known issues:** the §6 per-piece budgets are lower than the build gates for several pieces (pilaster 60 against 492, and others): reported in §13.6, not resolved. UV scale still to confirm in Studio. The kit's painted transformer removes the rust accent the graybox shows in Roblox (§13.7). Studio's checkpoint was opened and closed without saving (hash `e3286b56…16c5` re-verified).
+**Next:** the owner's artistic review and R1–R9; upload and integration only with separate authorisation.
+
+## #068B — M7-P3 PowerRoom kit refinement R2 (2026-12-16) — STOPPED at the artistic approval gate
+**Done:** owner approved the #068 direction and kit as a foundation and authorised one refinement pass. Archived the #068 kit, exports, scripts and mockup (`assets/blender/archive/kit_v1_068/`, hash manifest). Built an original junction-box housing over the Panel block (`Kit_JunctionBox`), repainted the transformer paler with selective CorrodedMetal wear on the skid and hardware, added restrained per-cabinet tints, a lighter pier concrete and a band colour proposal. Optimised the flange (752 → 236), pilaster (shallow 0.16 pier with corbel, 492 → 224) and bracket (400 → 184), added an 8-stud tray, replaced plain pipe and conduit runs with native Cylinder Parts, folded two low-value meshes. Removed the NW pipe drop; moved the kept Ø1 WallPipe Part 0.15 off the wall and 0.2 down. Rebuilt the mockup with the #068 calibration, added powered and flashlight frames, a camera-clearance check, comparison sheets, a neutral overview and three hero views. Opened `PowerRoom_Mockup_R2.blend` in a new Blender window. Report: [M7_P3_PROPOSAL](M7_P3_PROPOSAL.md) §14.
+**Files:** `assets/blender/scripts/kit_lib.py`, `kit_build.py`, `kit_mockup.py`, `kit_mockup_post.py`, `kit_overview.py`; `assets/blender/kit/` (family blends, `Kit_Junctionbox.blend`, `Kit_Overview_R2.blend`, `PowerRoom_Mockup_R2.blend`, `stats_*.json`, `mockup_report_R2.json`); `assets/export/kit/` (19 FBX); `assets/blender/archive/kit_v1_068/`; `docs/screenshots/M7_P3_kit_refine/`; docs: M7_P3_PROPOSAL §14, assets/README kit section, ROADMAP, CURRENT_MILESTONE, this entry. No place, `src/` or test change; nothing uploaded or committed.
+**Decisions:** owner #068B brief (refinement scope). Open: R1–R9 as restated in §14.8 (R2–R4 proposed resolved).
+**Tests:**
+- Passed (Blender, programmatic): 19 asset gates and FBX re-imports; camera clearance for pilasters and junction box; interpenetration 0 unintended; doorways clear; prompt sight lines 360/366 panel, 176/180 breaker; objective visibility no loss; v1 archive manifest; all 27 place hashes unchanged.
+- Measured: 92 MeshParts (was 131), 23,816 tris (was 31,272), 45 instances + 16 native Parts.
+- Untested: everything in Roblox (upload, integration, material appearance, UV scale, CorrodedMetal tint response, performance); human look. Not run: specs, Selene, StyLua (no source change).
+**Known issues:** Blender flashlight falloff under-lights distant surfaces (V1b); visual-only items a camera can still reach (switchgear canopies, T2 bushings, conduits, tunnel-door lamp; as in #068 or the graybox); 92 MeshParts and 23.8k tris still above the pilot targets; the Ø0.6 pipe stays unsupported.
+**Next:** owner artistic approval and R1–R9; upload and integration only with R9 authorisation.
+
+## #HC01 — Project health check and documentation cleanup (2026-12-17)
+**Done:** documentation only. CURRENT_MILESTONE reduced to the active #069 handoff, carry-overs and open items; #054–#068B and M4–M6 notes moved verbatim to [archive/M7_PHASE_LOG](archive/M7_PHASE_LOG.md). Small de-duplication and pointer fixes in CLAUDE.md, INDEX, DECISIONS (two dead source links) and M7_HANDOFF. No milestone change.
+**Tests:** Selene 0 warnings; `stylua --check src tests` fails on CRLF working copies only (passes with `--line-endings Windows`); Markdown link check. Not run: specs, Studio, Blender.
+**Backup:** pre-edit docs and a hash manifest in `C:\Projects\UNSEALED_maintenance_backups\HC01` (outside the repo).
+
+## #HC02 — Final maintenance and context deduplication (2026-12-17)
+**Done:** VISUAL_DIRECTION concrete base corrected to the approved `#40464A` (#067); generated `assets/blender/scripts/__pycache__/` removed and ignored; `.gitattributes` added (`*.luau text eol=lf`; seven existing CRLF working copies not rewritten); one stale sentence in SKILLS corrected. MCP, skill and hook duplication inspected read-only; no configuration changed. #069 not resumed.
+**Tests:** file-hash comparison and Markdown link check. Not run: specs, Selene, StyLua, Studio, Blender.
+
+## #HC03 — Context and integration optimisation (2026-12-17)
+- **Done:** MCP, startup-hook and skill audit. `.claude/settings.local.json` (local, git-ignored) now denies Claude Docs, claude-artifacts and claude-in-chrome: 0 calls in 56 project transcripts. Rollback: delete the `deny` array; backup `~/.claude/backups/unsealed-settings.local.json.hc03`.
+- **Tests:** Passed: settings JSON parses; the denied tools left the running session's tool list. Untested: fresh-session `/context` saving, and whether the server instructions are also dropped.
+- **Not changed:** CLAUDE.md, global configuration, plugins, skills, source, places, Blender assets, recovery scripts. #069 state intact.
+
+## #069 — M7-P3 PowerRoom kit Roblox integration (2026-12-17) — technical integration approved, final art not approved
+**Done:** (session 1, interrupted) private upload of 14 FBX / 31 meshes and the place patch generation; the patch applied in Edit; the flashlight Level-8 diagnosis; integrated and hero captures. (Session 2) re-verified the state left behind (Studio still in Play, patch applied, temp module present, nothing saved). Same-session performance A/B (revert and re-apply). Gameplay checks: Listener traversal, player pathfinding, round reset. 2-player test: replication and spectator camera. A spectator/first-person sweep and captures. A 108-entry placement and material check. Comparison sheets. Cleanup and one save of M7_WORKING. Details: [M7_P3_PROPOSAL](M7_P3_PROPOSAL.md) §15.
+**Files:** place `places/UNSEALED_M7_WORKING.rbxl` (422,841 B, `9d078a9a…17e9`); `places/recovery/M7_PowerRoomKit_Patch.luau`, `M7_KitCaptureHelpers.luau`; `assets/blender/scripts/kit_roblox_layout.py`, `kit_roblox_patch.py`; `assets/blender/kit/powerroom_kit_layout.json`, `roblox_asset_manifest.json`; `docs/screenshots/M7_P3_integration/` (baseline, integrated, flashlight_diag, spectator, 5 sheets); docs: M7_P3_PROPOSAL §15, assets/README, places/README, DECISIONS, ROADMAP, CURRENT_MILESTONE, this entry. No `src/` or test change; no commit.
+**Decisions:** owner R1–R9 (#069), recorded in DECISIONS.
+**Tests:**
+- Passed (engine): 108/108 layout entries match; 31 mesh IDs = manifest; patch idempotent, revert exact; scripts 63 `2648:0a806faf` = repo; 26 other checkpoint files unchanged; both 2-player clients replicate 92 MeshParts; spectator camera positions match the formula.
+- Passed (engine, simulated input): Listener traversal without stuck events; player pathfinding through both doorways and around the transformers; round reset; power-on, vault, artifact drop and retrieval (session 1 log).
+- Measured: tris/draws and frame, CPU, GPU and memory A/B (§15.2); 60 FPS cap held.
+- Failed / defect: spectator camera inside the tunnel-door lamp at the 60° pitch limit (pre-existing; the graybox lamp was in the same place).
+- Untested / Manual: human look and playtest; 3–4 players; first load on a cold cache; mobile (deferred). Not run: specs, Selene, StyLua (no source change).
+**Known issues:** band dominance, bright clean JunctionBox, bright CorrodedMetal rust, flatter lighting than the mockup (§15.3); the flashlight is barely visible at Level 8 (engine quality level); a conduit strip in spectator view.
+**Closeout (owner):** technical integration approved; final artistic quality not approved; G2–G6 stay open. Preserved as the read-only `places/UNSEALED_M7_P3_KIT_INTEGRATED.rbxl` (`cmp`-identical to M7_WORKING, `9d078a9a…17e9`). Local commit only, no push.
+**Next:** #070, a dedicated artistic direction and material pipeline review, before any further environment production.

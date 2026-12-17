@@ -1,0 +1,150 @@
+[
+ {
+  "asset": "Kit_Pipe_Straight",
+  "meshes": 1,
+  "tris": 60,
+  "budget": 100,
+  "bounds_min": [
+   0.0,
+   -0.5,
+   -0.5
+  ],
+  "bounds_max": [
+   4.0,
+   0.5,
+   0.5
+  ],
+  "size": [
+   4.0,
+   1.0,
+   1.0
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_Pipe_Straight_Pipe",
+    "tris": 60,
+    "uv_studs_per_unit": 4.179,
+    "roblox": "Metal #5E6468"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 16396,
+  "fbx": "assets/export/kit/Kit_Pipe_Straight.fbx",
+  "fbx_check": {
+   "meshes": 1,
+   "problems": []
+  }
+ },
+ {
+  "asset": "Kit_Pipe_Elbow90",
+  "meshes": 1,
+  "tris": 284,
+  "budget": 320,
+  "bounds_min": [
+   0.0,
+   -0.5,
+   -0.5
+  ],
+  "bounds_max": [
+   2.0,
+   1.5,
+   0.5
+  ],
+  "size": [
+   2.0,
+   2.0,
+   1.0
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_Pipe_Elbow90_Pipe",
+    "tris": 284,
+    "uv_studs_per_unit": 4.251,
+    "roblox": "Metal #5E6468"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 21676,
+  "fbx": "assets/export/kit/Kit_Pipe_Elbow90.fbx",
+  "fbx_check": {
+   "meshes": 1,
+   "problems": []
+  }
+ },
+ {
+  "asset": "Kit_Pipe_FlangeJoint",
+  "meshes": 1,
+  "tris": 236,
+  "budget": 260,
+  "bounds_min": [
+   -0.28,
+   -0.86,
+   -0.86
+  ],
+  "bounds_max": [
+   0.28,
+   0.86,
+   0.86
+  ],
+  "size": [
+   0.56,
+   1.72,
+   1.72
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_Pipe_FlangeJoint_Flange",
+    "tris": 236,
+    "uv_studs_per_unit": 4.12,
+    "roblox": "Metal #5E6468"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 20668,
+  "fbx": "assets/export/kit/Kit_Pipe_FlangeJoint.fbx",
+  "fbx_check": {
+   "meshes": 1,
+   "problems": []
+  }
+ },
+ {
+  "asset": "Kit_Pipe_Bracket",
+  "meshes": 1,
+  "tris": 184,
+  "budget": 220,
+  "bounds_min": [
+   -0.25,
+   -1.61,
+   -1.05
+  ],
+  "bounds_max": [
+   0.25,
+   0.0,
+   0.59
+  ],
+  "size": [
+   0.5,
+   1.61,
+   1.64
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_Pipe_Bracket_Bracket",
+    "tris": 184,
+    "uv_studs_per_unit": 4.138,
+    "roblox": "Metal #2A2D2F"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 19596,
+  "fbx": "assets/export/kit/Kit_Pipe_Bracket.fbx",
+  "fbx_check": {
+   "meshes": 1,
+   "problems": []
+  }
+ }
+]

@@ -1,0 +1,88 @@
+[
+ {
+  "asset": "Kit_Lamp_Cage",
+  "meshes": 2,
+  "tris": 580,
+  "budget": 600,
+  "bounds_min": [
+   -0.42,
+   -0.63,
+   -0.42
+  ],
+  "bounds_max": [
+   0.42,
+   0.0,
+   0.77
+  ],
+  "size": [
+   0.84,
+   0.63,
+   1.19
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_Lamp_Cage_Housing",
+    "tris": 492,
+    "uv_studs_per_unit": 4.166,
+    "roblox": "Metal #2A2D2F"
+   },
+   {
+    "name": "Kit_Lamp_Cage_Lens",
+    "tris": 88,
+    "uv_studs_per_unit": 4.146,
+    "roblox": "Neon #C9D2D6"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 33292,
+  "fbx": "assets/export/kit/Kit_Lamp_Cage.fbx",
+  "fbx_check": {
+   "meshes": 2,
+   "problems": []
+  }
+ },
+ {
+  "asset": "Kit_Lamp_Fluorescent",
+  "meshes": 2,
+  "tris": 296,
+  "budget": 500,
+  "bounds_min": [
+   -2.02,
+   -0.35,
+   -0.43
+  ],
+  "bounds_max": [
+   2.02,
+   0.35,
+   0.0
+  ],
+  "size": [
+   4.04,
+   0.7,
+   0.43
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_Lamp_Fluorescent_Housing",
+    "tris": 252,
+    "uv_studs_per_unit": 4.081,
+    "roblox": "Metal #4C5848"
+   },
+   {
+    "name": "Kit_Lamp_Fluorescent_Lens",
+    "tris": 44,
+    "uv_studs_per_unit": 4.128,
+    "roblox": "Neon #C9D2D6"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 23676,
+  "fbx": "assets/export/kit/Kit_Lamp_Fluorescent.fbx",
+  "fbx_check": {
+   "meshes": 2,
+   "problems": []
+  }
+ }
+]

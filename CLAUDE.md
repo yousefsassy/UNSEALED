@@ -5,17 +5,15 @@ The owner sets the creative direction. Implement that vision and don't change it
 
 ## Session workflow
 - **Start (Tier 1):** this file, the task, `docs/CURRENT_MILESTONE.md` and `docs/INDEX.md`. Before implementing, also read the current milestone's criteria in `docs/ROADMAP.md` and its row in `docs/SKILLS.md`.
-- **Tier 2:** only the doc sections, code and decisions the task touches. Find them through `docs/INDEX.md` and read by heading, not whole files. **Tier 3:** DEVLOG, `docs/archive/`, the fwjelaa vault and official docs, only when needed. Never re-analyse `references/`; use `docs/VISUAL_DIRECTION.md`.
+- **Tier 2:** only the doc sections, code and decisions the task touches. Find them through `docs/INDEX.md` and read by heading, not whole files. **Tier 3:** DEVLOG, `docs/archive/`, `places/recovery/`, the fwjelaa vault and official docs, only when needed. Never re-analyse `references/`; use `docs/VISUAL_DIRECTION.md`.
 - **Authority:** owner instructions > this file > UNSEALED docs > verified code, assets and runtime > official docs > fwjelaa notes > agent suggestions. Report a conflict between a requirement and the implementation; never resolve it silently (`docs/INDEX.md`).
 - **Skills:** before implementing a feature, load only the skills `docs/SKILLS.md` lists for this milestone or task. Never load all of them.
 - **Precedence:** project rules here override any skill or plugin default (style, UI kit, scope, terse-mode hooks). The milestone defines the scope.
-- **During:** keep `docs/CURRENT_MILESTONE.md` short and current: approved decisions, completed work, exact test results, modified files, active checkpoint and the next unfinished task. Update it after each approval, decision or finished step. It is the persistent handoff.
+- **During:** keep `docs/CURRENT_MILESTONE.md` short and current: approved decisions, completed work, exact test results, modified files, active checkpoint and the next unfinished task. Update it after each approval, decision or finished step. It is the persistent handoff. It holds only the active phase and open items: when a phase closes, move its detail to `docs/archive/`.
 - **End:** reduce `docs/CURRENT_MILESTONE.md` to a summary plus a DEVLOG pointer, or archive it. Then add a DEVLOG entry (done, files, decisions, tests as Passed/Failed/Untested/Manual, issues, next task), add owner decisions to `docs/DECISIONS.md`, update the ROADMAP status, and give a handoff summary.
 
 ## Context and usage
 - **Session boundaries:** start a fresh session, with a documented handoff, for each substantial new phase. Keep bounded corrections in the same session. Update `docs/CURRENT_MILESTONE.md` before context runs out (around 60–80% usage, at the next natural stopping point). Compact only when ongoing debugging needs the conversation.
-- Don't rerun full test matrices when the affected functionality is unchanged. Rerun what the change touches and report what was not rerun.
-- Keep this file concise and load detailed docs selectively.
 - Never trade security, backup integrity or required testing for tokens.
 
 ## Token Efficiency and Tool Usage
@@ -25,7 +23,7 @@ Applies to every tool (Blender, Studio MCP, terminal, Obsidian, browser). It nev
 - **Validate before looking:** check programmatically first (bounds, tri/part counts, UVs, materials, attributes, assertions, console output, unit specs). Take visual inspections only for what code can't judge (silhouette, lighting, composition).
 - **Screenshots:** 768 px on the long edge is a flexible default, not a hard limit (`look` `max_size`, a render or capture size). Go higher whenever the check needs it (fine texture, text legibility, detailed inspection, final artistic review), ideally only for the crop that needs it.
 - **Visual budget:** 2–4 inspections per asset is a flexible default, not a hard limit. Make each one a batched multi-angle preview (a contact sheet or one render pass), not one capture per angle. Final artistic reviews and detailed inspections may exceed it when justified; note why in `docs/CURRENT_MILESTONE.md`.
-- **Output and reads:** ask for concise, filtered output (`search`, `limit`, `head_limit`, narrow queries). Retrieve Obsidian/fwjelaa notes by targeted search, not whole notes or the whole vault. Don't re-read unchanged files, dump the whole scene or game tree, or rerun regressions the change doesn't touch (see above).
+- **Output and reads:** ask for concise, filtered output (`search`, `limit`, `head_limit`, narrow queries). Retrieve Obsidian/fwjelaa notes by targeted search, not whole notes or the whole vault. Don't re-read unchanged files or dump the whole scene or game tree. Don't rerun full test matrices for unchanged functionality: rerun what the change touches and report what was not rerun.
 - **Model and effort:** use the cheapest model and lowest reasoning effort that fits the task. Raise them for architecture, security, multiplayer or hard debugging, and for subjective art decisions that need care.
 
 ## Compact instructions

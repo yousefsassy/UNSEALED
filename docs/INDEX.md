@@ -15,11 +15,7 @@ When sources disagree, the higher one wins. If the implementation conflicts with
 External references never override UNSEALED's architecture, creative direction, security rules or approval gates.
 
 ## Reading tiers
-- **Tier 1, every session:** CLAUDE.md, the task, CURRENT_MILESTONE and this index.
-- **Tier 2, only what the task touches:** the active milestone's ROADMAP criteria and SKILLS row (before implementing), the relevant GDD or ARCHITECTURE section, the code and asset files, and relevant [DECISIONS](DECISIONS.md).
-- **Tier 3, on demand:** DEVLOG, `docs/archive/`, `places/recovery/`, the fwjelaa vault and official docs.
-
-Read by heading: run `grep -n '^#' <file>`, then read that section's line range. Large files: DEVLOG (~9k words), `places/recovery/M2_build_commands.md` (~10k), `assets/README.md` (~5k), ARCHITECTURE (~5k). Never re-analyse `references/`.
+Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this index is Tier 1. Read by heading: `grep -n '^#' <file>`, then that section's line range. Large files (words): DEVLOG (~15k), M7_P3_PROPOSAL (~13k), `places/recovery/M2_build_commands.md` (~10k), ARCHITECTURE (~9k), `assets/README.md` (~6k). Never re-analyse `references/`.
 
 ## Where to find it
 | Question | Source (section) |
@@ -46,10 +42,12 @@ Read by heading: run `grep -n '^#' <file>`, then read that section's line range.
 | Checkpoints, canonical place file, hashes, recovery scripts | [places/README](../places/README.md) ("Checkpoints", "Recovery scripts") |
 | Which skills to load | [SKILLS](SKILLS.md) ("Per-milestone map") |
 | Owner decisions | [DECISIONS](DECISIONS.md) |
-| Why and when something happened | [DEVLOG](DEVLOG.md) (newest first, one entry per milestone); `docs/archive/` |
+| Why and when something happened | [DEVLOG](DEVLOG.md) (milestone entries newest first; M7 per-prompt entries, #058 on, appended at the end, oldest first); `docs/archive/` |
 | External Roblox knowledge (fwjelaa vault) | [EXTERNAL_REFERENCES](EXTERNAL_REFERENCES.md) |
-| M7 start brief and open M6 conditions | [M7_HANDOFF](M7_HANDOFF.md) |
-| M6 start brief (historical) | [M6_HANDOFF](M6_HANDOFF.md) |
+| M7-P3 direction, lighting values, Blender pilot reports | [M7_P3_PROPOSAL](M7_P3_PROPOSAL.md) (§12 facility lighting, §14 kit R2) |
+| Finished M7 phase notes (#054–#068B) | [archive/M7_PHASE_LOG](archive/M7_PHASE_LOG.md) |
+| Build identity recipe (`<count>` / `<bytes>:<adler32>`) | [M7_HANDOFF](M7_HANDOFF.md) §2 |
+| M6/M7 start briefs and M6 playtest sheet (historical) | [M6_HANDOFF](M6_HANDOFF.md), [M7_HANDOFF](M7_HANDOFF.md), [M6_ACCEPTANCE_PLAYTEST](M6_ACCEPTANCE_PLAYTEST.md) |
 
 ## Note conventions
 - **One fact, one home.** Write a fact in the doc that owns it (table above) and link to it from everywhere else.

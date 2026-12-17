@@ -1,0 +1,4217 @@
+{
+ "source": "assets/blender/kit/PowerRoom_Mockup_R2.blend (#068B R2, approved for integration in #069)",
+ "meshes": {
+  "Kit_BreakerSurround_Hasp": {
+   "asset": "Kit_BreakerSurround",
+   "part": "Hasp",
+   "tris": 108,
+   "size": [
+    0.224,
+    0.462,
+    0.107
+   ],
+   "centre": [
+    0.86,
+    0.169,
+    -0.0685
+   ]
+  },
+  "Kit_BreakerSurround_Label": {
+   "asset": "Kit_BreakerSurround",
+   "part": "Label",
+   "tris": 12,
+   "size": [
+    0.9,
+    0.16,
+    0.015
+   ],
+   "centre": [
+    0.0,
+    -1.2,
+    -0.035
+   ]
+  },
+  "Kit_BreakerSurround_Surround": {
+   "asset": "Kit_BreakerSurround",
+   "part": "Surround",
+   "tris": 44,
+   "size": [
+    1.5,
+    2.1,
+    0.03
+   ],
+   "centre": [
+    0.0,
+    0.0,
+    -0.015
+   ]
+  },
+  "Kit_Lamp_Cage_Housing": {
+   "asset": "Kit_Lamp_Cage",
+   "part": "Housing",
+   "tris": 492,
+   "size": [
+    0.84,
+    1.19,
+    0.63
+   ],
+   "centre": [
+    0.0,
+    0.175,
+    -0.315
+   ]
+  },
+  "Kit_Lamp_Cage_Lens": {
+   "asset": "Kit_Lamp_Cage",
+   "part": "Lens",
+   "tris": 88,
+   "size": [
+    0.58,
+    0.58,
+    0.32
+   ],
+   "centre": [
+    0.0,
+    0.0,
+    -0.38
+   ]
+  },
+  "Kit_Pipe_FlangeJoint_Flange": {
+   "asset": "Kit_Pipe_FlangeJoint",
+   "part": "Flange",
+   "tris": 236,
+   "size": [
+    0.56,
+    1.72,
+    1.72
+   ],
+   "centre": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Kit_Lamp_Fluorescent_Housing": {
+   "asset": "Kit_Lamp_Fluorescent",
+   "part": "Housing",
+   "tris": 252,
+   "size": [
+    4.04,
+    0.38,
+    0.7
+   ],
+   "centre": [
+    0.0,
+    -0.19,
+    0.0
+   ]
+  },
+  "Kit_Lamp_Fluorescent_Lens": {
+   "asset": "Kit_Lamp_Fluorescent",
+   "part": "Lens",
+   "tris": 44,
+   "size": [
+    3.8,
+    0.13,
+    0.5
+   ],
+   "centre": [
+    0.0,
+    -0.365,
+    0.0
+   ]
+  },
+  "Kit_JunctionBox_Body": {
+   "asset": "Kit_JunctionBox",
+   "part": "Body",
+   "tris": 316,
+   "size": [
+    8.6,
+    7.4,
+    1.5
+   ],
+   "centre": [
+    0.0,
+    0.2,
+    -0.75
+   ]
+  },
+  "Kit_JunctionBox_Labels": {
+   "asset": "Kit_JunctionBox",
+   "part": "Labels",
+   "tris": 96,
+   "size": [
+    5.5,
+    2.63,
+    0.038
+   ],
+   "centre": [
+    0.0,
+    1.965,
+    -1.021
+   ]
+  },
+  "Kit_JunctionBox_Trim": {
+   "asset": "Kit_JunctionBox",
+   "part": "Trim",
+   "tris": 924,
+   "size": [
+    8.64,
+    7.48,
+    1.46
+   ],
+   "centre": [
+    0.0,
+    0.32,
+    -0.73
+   ]
+  },
+  "Kit_JunctionBox_Warning": {
+   "asset": "Kit_JunctionBox",
+   "part": "Warning",
+   "tris": 12,
+   "size": [
+    0.7,
+    0.5,
+    0.012
+   ],
+   "centre": [
+    -2.0,
+    -0.6,
+    -1.025
+   ]
+  },
+  "Kit_Pilaster_16_Band": {
+   "asset": "Kit_Pilaster_16",
+   "part": "Band",
+   "tris": 44,
+   "size": [
+    2.0,
+    3.55,
+    0.16
+   ],
+   "centre": [
+    0.0,
+    2.225,
+    -0.08
+   ]
+  },
+  "Kit_Pilaster_16_Shaft": {
+   "asset": "Kit_Pilaster_16",
+   "part": "Shaft",
+   "tris": 144,
+   "size": [
+    2.3,
+    12.0,
+    1.15
+   ],
+   "centre": [
+    0.0,
+    10.0,
+    -0.575
+   ]
+  },
+  "Kit_Pilaster_16_Shoe": {
+   "asset": "Kit_Pilaster_16",
+   "part": "Shoe",
+   "tris": 36,
+   "size": [
+    2.12,
+    0.45,
+    0.19
+   ],
+   "centre": [
+    0.0,
+    0.225,
+    -0.095
+   ]
+  },
+  "Kit_Pipe_Bracket_Bracket": {
+   "asset": "Kit_Pipe_Bracket",
+   "part": "Bracket",
+   "tris": 184,
+   "size": [
+    0.5,
+    1.64,
+    1.61
+   ],
+   "centre": [
+    0.0,
+    -0.23,
+    -0.805
+   ]
+  },
+  "Kit_Switchgear_Body": {
+   "asset": "Kit_Switchgear",
+   "part": "Body",
+   "tris": 448,
+   "size": [
+    3.3,
+    6.7,
+    1.548
+   ],
+   "centre": [
+    0.0,
+    3.65,
+    -0.054
+   ]
+  },
+  "Kit_Switchgear_Face": {
+   "asset": "Kit_Switchgear",
+   "part": "Face",
+   "tris": 112,
+   "size": [
+    1.83,
+    1.68,
+    0.0355
+   ],
+   "centre": [
+    -0.055,
+    5.56,
+    -0.7572
+   ]
+  },
+  "Kit_Switchgear_Trim": {
+   "asset": "Kit_Switchgear",
+   "part": "Trim",
+   "tris": 1016,
+   "size": [
+    3.24,
+    7.43,
+    1.575
+   ],
+   "centre": [
+    0.0,
+    3.715,
+    -0.0875
+   ]
+  },
+  "Kit_Transformer_Body": {
+   "asset": "Kit_Transformer",
+   "part": "Body",
+   "tris": 788,
+   "size": [
+    4.99,
+    5.37,
+    3.54
+   ],
+   "centre": [
+    0.135,
+    3.135,
+    0.0
+   ]
+  },
+  "Kit_Transformer_Face": {
+   "asset": "Kit_Transformer",
+   "part": "Face",
+   "tris": 56,
+   "size": [
+    0.08,
+    1.4,
+    1.1
+   ],
+   "centre": [
+    -2.255,
+    4.0,
+    -0.15
+   ]
+  },
+  "Kit_Transformer_Porcelain": {
+   "asset": "Kit_Transformer",
+   "part": "Porcelain",
+   "tris": 420,
+   "size": [
+    2.92,
+    1.2,
+    0.52
+   ],
+   "centre": [
+    0.0,
+    6.22,
+    -0.3
+   ]
+  },
+  "Kit_Transformer_Wear": {
+   "asset": "Kit_Transformer",
+   "part": "Wear",
+   "tris": 1168,
+   "size": [
+    6.0,
+    7.1,
+    2.98
+   ],
+   "centre": [
+    0.0,
+    3.55,
+    0.0
+   ]
+  },
+  "Kit_CableTray_WallBracket_Bracket": {
+   "asset": "Kit_CableTray_WallBracket",
+   "part": "Bracket",
+   "tris": 140,
+   "size": [
+    0.3,
+    1.1,
+    1.45
+   ],
+   "centre": [
+    0.0,
+    -0.2,
+    -0.725
+   ]
+  },
+  "Kit_CableTray_Hanger_Hanger": {
+   "asset": "Kit_CableTray_Hanger",
+   "part": "Hanger",
+   "tris": 212,
+   "size": [
+    0.3,
+    1.825,
+    1.74
+   ],
+   "centre": [
+    0.0,
+    -0.9125,
+    0.0
+   ]
+  },
+  "Kit_CableTray_Straight8_Cables": {
+   "asset": "Kit_CableTray_Straight8",
+   "part": "Cables",
+   "tris": 160,
+   "size": [
+    8.0,
+    0.2412,
+    0.765
+   ],
+   "centre": [
+    -4.0,
+    -0.12,
+    -0.0525
+   ]
+  },
+  "Kit_CableTray_Straight8_Tray": {
+   "asset": "Kit_CableTray_Straight8",
+   "part": "Tray",
+   "tris": 168,
+   "size": [
+    8.0,
+    0.3,
+    1.2
+   ],
+   "centre": [
+    -4.0,
+    -0.15,
+    0.0
+   ]
+  },
+  "Kit_CableTray_Straight_Cables": {
+   "asset": "Kit_CableTray_Straight",
+   "part": "Cables",
+   "tris": 160,
+   "size": [
+    4.0,
+    0.2412,
+    0.765
+   ],
+   "centre": [
+    -2.0,
+    -0.12,
+    -0.0525
+   ]
+  },
+  "Kit_CableTray_Straight_Tray": {
+   "asset": "Kit_CableTray_Straight",
+   "part": "Tray",
+   "tris": 120,
+   "size": [
+    4.0,
+    0.3,
+    1.2
+   ],
+   "centre": [
+    -2.0,
+    -0.15,
+    0.0
+   ]
+  },
+  "Kit_CableTray_Bend90_Cables": {
+   "asset": "Kit_CableTray_Bend90",
+   "part": "Cables",
+   "tris": 640,
+   "size": [
+    1.635,
+    0.2412,
+    1.635
+   ],
+   "centre": [
+    -0.8175,
+    -0.12,
+    0.3825
+   ]
+  },
+  "Kit_CableTray_Bend90_Tray": {
+   "asset": "Kit_CableTray_Bend90",
+   "part": "Tray",
+   "tris": 456,
+   "size": [
+    1.8,
+    0.3,
+    1.8
+   ],
+   "centre": [
+    -0.9,
+    -0.15,
+    0.3
+   ]
+  }
+ },
+ "instances": {
+  "BreakerSurround": {
+   "asset": "Kit_BreakerSurround",
+   "pivot": [
+    -66.6,
+    -96.0,
+    -77.44,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "CageLamp_PassageLamp": {
+   "asset": "Kit_Lamp_Cage",
+   "pivot": [
+    -27.0,
+    -91.0,
+    -88.93,
+    -1.0,
+    0.0,
+    -0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "CageLamp_SwitchgearWorkLamp": {
+   "asset": "Kit_Lamp_Cage",
+   "pivot": [
+    -65.5896,
+    -88.4554,
+    -83.5376,
+    -0.987441,
+    0.102725,
+    -0.120036,
+    -0.0,
+    0.759767,
+    0.650195,
+    0.157991,
+    0.642029,
+    -0.750225
+   ]
+  },
+  "CageLamp_TaskLamp": {
+   "asset": "Kit_Lamp_Cage",
+   "pivot": [
+    -63.8317,
+    -86.0162,
+    -91.0,
+    -0.0,
+    -0.860129,
+    0.510076,
+    0.0,
+    0.510076,
+    0.860129,
+    -1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  "CageLamp_TunnelDoorLamp": {
+   "asset": "Kit_Lamp_Cage",
+   "pivot": [
+    -56.9831,
+    -89.6577,
+    -105.3253,
+    -0.979086,
+    0.12469,
+    -0.160757,
+    -0.0,
+    0.79017,
+    0.612887,
+    0.203447,
+    0.60007,
+    -0.773645
+   ]
+  },
+  "Flange_-47.6": {
+   "asset": "Kit_Pipe_FlangeJoint",
+   "pivot": [
+    -47.6,
+    -87.6,
+    -105.05,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Flange_-59.6": {
+   "asset": "Kit_Pipe_FlangeJoint",
+   "pivot": [
+    -59.6,
+    -87.6,
+    -105.05,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Flange_-67.6": {
+   "asset": "Kit_Pipe_FlangeJoint",
+   "pivot": [
+    -67.6,
+    -87.6,
+    -105.05,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Flange_WallW": {
+   "asset": "Kit_Pipe_FlangeJoint",
+   "pivot": [
+    -69.86,
+    -87.6,
+    -105.05,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Fluorescent_-89": {
+   "asset": "Kit_Lamp_Fluorescent",
+   "pivot": [
+    -55.0,
+    -84.0,
+    -89.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Fluorescent_-93": {
+   "asset": "Kit_Lamp_Fluorescent",
+   "pivot": [
+    -55.0,
+    -84.0,
+    -93.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "JunctionBox": {
+   "asset": "Kit_JunctionBox",
+   "pivot": [
+    -70.0,
+    -95.5,
+    -91.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Pilaster_E-100": {
+   "asset": "Kit_Pilaster_16",
+   "pivot": [
+    -40.0,
+    -100.0,
+    -100.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Pilaster_E-91": {
+   "asset": "Kit_Pilaster_16",
+   "pivot": [
+    -40.0,
+    -100.0,
+    -91.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Pilaster_N-51": {
+   "asset": "Kit_Pilaster_16",
+   "pivot": [
+    -51.0,
+    -100.0,
+    -106.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "Pilaster_N-63": {
+   "asset": "Kit_Pilaster_16",
+   "pivot": [
+    -63.0,
+    -100.0,
+    -106.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "Pilaster_W-84.5": {
+   "asset": "Kit_Pilaster_16",
+   "pivot": [
+    -70.0,
+    -100.0,
+    -84.5,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Pilaster_W-97.5": {
+   "asset": "Kit_Pilaster_16",
+   "pivot": [
+    -70.0,
+    -100.0,
+    -97.5,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "PipeBracket_-45.5": {
+   "asset": "Kit_Pipe_Bracket",
+   "pivot": [
+    -45.5,
+    -87.6,
+    -106.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "PipeBracket_-56": {
+   "asset": "Kit_Pipe_Bracket",
+   "pivot": [
+    -56.0,
+    -87.6,
+    -106.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "PipeBracket_-66": {
+   "asset": "Kit_Pipe_Bracket",
+   "pivot": [
+    -66.0,
+    -87.6,
+    -106.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "Switchgear_1": {
+   "asset": "Kit_Switchgear",
+   "pivot": [
+    -66.0,
+    -100.0,
+    -76.7,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Switchgear_2": {
+   "asset": "Kit_Switchgear",
+   "pivot": [
+    -62.6,
+    -100.0,
+    -76.7,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Switchgear_3": {
+   "asset": "Kit_Switchgear",
+   "pivot": [
+    -52.0,
+    -100.0,
+    -76.7,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Switchgear_4": {
+   "asset": "Kit_Switchgear",
+   "pivot": [
+    -48.6,
+    -100.0,
+    -76.7,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Transformer_1": {
+   "asset": "Kit_Transformer",
+   "pivot": [
+    -60.0,
+    -100.0,
+    -80.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Transformer_2": {
+   "asset": "Kit_Transformer",
+   "pivot": [
+    -48.0,
+    -100.0,
+    -100.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "TrayBracket_-50.5": {
+   "asset": "Kit_CableTray_WallBracket",
+   "pivot": [
+    -50.5,
+    -85.61,
+    -76.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "TrayBracket_-58": {
+   "asset": "Kit_CableTray_WallBracket",
+   "pivot": [
+    -58.0,
+    -85.61,
+    -76.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "TrayBracket_-65.5": {
+   "asset": "Kit_CableTray_WallBracket",
+   "pivot": [
+    -65.5,
+    -85.61,
+    -76.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "TrayHanger_-42": {
+   "asset": "Kit_CableTray_Hanger",
+   "pivot": [
+    -42.0,
+    -84.0,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "TrayHanger_-50": {
+   "asset": "Kit_CableTray_Hanger",
+   "pivot": [
+    -50.0,
+    -84.0,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "TrayHanger_-58": {
+   "asset": "Kit_CableTray_Hanger",
+   "pivot": [
+    -58.0,
+    -84.0,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "TrayHanger_-66": {
+   "asset": "Kit_CableTray_Hanger",
+   "pivot": [
+    -66.0,
+    -84.0,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "TrayHanger_North": {
+   "asset": "Kit_CableTray_Hanger",
+   "pivot": [
+    -46.1,
+    -84.0,
+    -84.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "TrayMain_0": {
+   "asset": "Kit_CableTray_Straight8",
+   "pivot": [
+    -40.3,
+    -85.25,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "TrayMain_1": {
+   "asset": "Kit_CableTray_Straight8",
+   "pivot": [
+    -48.3,
+    -85.25,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "TrayMain_2": {
+   "asset": "Kit_CableTray_Straight8",
+   "pivot": [
+    -56.3,
+    -85.25,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "TrayMain_3": {
+   "asset": "Kit_CableTray_Straight",
+   "pivot": [
+    -64.3,
+    -85.25,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "TrayNorth_0": {
+   "asset": "Kit_CableTray_Straight8",
+   "pivot": [
+    -46.1,
+    -85.25,
+    -77.95,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "TrayNorth_1": {
+   "asset": "Kit_CableTray_Straight",
+   "pivot": [
+    -46.1,
+    -85.25,
+    -86.25,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "TraySouth_0": {
+   "asset": "Kit_CableTray_Straight8",
+   "pivot": [
+    -67.3,
+    -85.25,
+    -76.75,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "TraySouth_1": {
+   "asset": "Kit_CableTray_Straight8",
+   "pivot": [
+    -59.3,
+    -85.25,
+    -76.75,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "TraySouth_2": {
+   "asset": "Kit_CableTray_Straight",
+   "pivot": [
+    -51.3,
+    -85.25,
+    -76.75,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  "TraySouth_Bend": {
+   "asset": "Kit_CableTray_Bend90",
+   "pivot": [
+    -47.3,
+    -85.25,
+    -76.75,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  }
+ },
+ "meshparts": [
+  {
+   "name": "BreakerSurround_Hasp",
+   "instance": "BreakerSurround",
+   "mesh": "Kit_BreakerSurround_Hasp",
+   "cframe": [
+    -65.74,
+    -95.831,
+    -77.5085,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    0.224,
+    0.462,
+    0.107
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "BreakerSurround_Label",
+   "instance": "BreakerSurround",
+   "mesh": "Kit_BreakerSurround_Label",
+   "cframe": [
+    -66.6,
+    -97.2,
+    -77.475,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    0.9,
+    0.16,
+    0.015
+   ],
+   "material": "SmoothPlastic",
+   "color": "#C8C4B4",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "BreakerSurround_Surround",
+   "instance": "BreakerSurround",
+   "mesh": "Kit_BreakerSurround_Surround",
+   "cframe": [
+    -66.6,
+    -96.0,
+    -77.455,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    1.5,
+    2.1,
+    0.03
+   ],
+   "material": "Metal",
+   "color": "#9C7A2C",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "CageLamp_PassageLamp_Housing",
+   "instance": "CageLamp_PassageLamp",
+   "mesh": "Kit_Lamp_Cage_Housing",
+   "cframe": [
+    -27.0,
+    -90.825,
+    -88.615,
+    -1.0,
+    0.0,
+    -0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    0.84,
+    1.19,
+    0.63
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "CageLamp_PassageLamp_Lens",
+   "instance": "CageLamp_PassageLamp",
+   "mesh": "Kit_Lamp_Cage_Lens",
+   "cframe": [
+    -27.0,
+    -91.0,
+    -88.55,
+    -1.0,
+    0.0,
+    -0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    0.58,
+    0.58,
+    0.32
+   ],
+   "material": "Neon",
+   "color": "#BE762C",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "CageLamp_SwitchgearWorkLamp_Housing",
+   "instance": "CageLamp_SwitchgearWorkLamp",
+   "mesh": "Kit_Lamp_Cage_Housing",
+   "cframe": [
+    -65.5338,
+    -88.5273,
+    -83.1889,
+    -0.987441,
+    0.102725,
+    -0.120036,
+    -0.0,
+    0.759767,
+    0.650195,
+    0.157991,
+    0.642029,
+    -0.750225
+   ],
+   "size": [
+    0.84,
+    1.19,
+    0.63
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "CageLamp_SwitchgearWorkLamp_Lens",
+   "instance": "CageLamp_SwitchgearWorkLamp",
+   "mesh": "Kit_Lamp_Cage_Lens",
+   "cframe": [
+    -65.544,
+    -88.7025,
+    -83.2525,
+    -0.987441,
+    0.102725,
+    -0.120036,
+    -0.0,
+    0.759767,
+    0.650195,
+    0.157991,
+    0.642029,
+    -0.750225
+   ],
+   "size": [
+    0.58,
+    0.58,
+    0.32
+   ],
+   "material": "Neon",
+   "color": "#BE762C",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "CageLamp_TaskLamp_Housing",
+   "instance": "CageLamp_TaskLamp",
+   "mesh": "Kit_Lamp_Cage_Housing",
+   "cframe": [
+    -64.1429,
+    -86.1978,
+    -91.0,
+    -0.0,
+    -0.860129,
+    0.510076,
+    0.0,
+    0.510076,
+    0.860129,
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "size": [
+    0.84,
+    1.19,
+    0.63
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "CageLamp_TaskLamp_Lens",
+   "instance": "CageLamp_TaskLamp",
+   "mesh": "Kit_Lamp_Cage_Lens",
+   "cframe": [
+    -64.0255,
+    -86.343,
+    -91.0,
+    -0.0,
+    -0.860129,
+    0.510076,
+    0.0,
+    0.510076,
+    0.860129,
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "size": [
+    0.58,
+    0.58,
+    0.32
+   ],
+   "material": "Neon",
+   "color": "#BE762C",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "CageLamp_TunnelDoorLamp_Housing",
+   "instance": "CageLamp_TunnelDoorLamp",
+   "mesh": "Kit_Lamp_Cage_Housing",
+   "cframe": [
+    -56.9106,
+    -89.7125,
+    -104.9766,
+    -0.979086,
+    0.12469,
+    -0.160757,
+    -0.0,
+    0.79017,
+    0.612887,
+    0.203447,
+    0.60007,
+    -0.773645
+   ],
+   "size": [
+    0.84,
+    1.19,
+    0.63
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "CageLamp_TunnelDoorLamp_Lens",
+   "instance": "CageLamp_TunnelDoorLamp",
+   "mesh": "Kit_Lamp_Cage_Lens",
+   "cframe": [
+    -56.922,
+    -89.8906,
+    -105.0313,
+    -0.979086,
+    0.12469,
+    -0.160757,
+    -0.0,
+    0.79017,
+    0.612887,
+    0.203447,
+    0.60007,
+    -0.773645
+   ],
+   "size": [
+    0.58,
+    0.58,
+    0.32
+   ],
+   "material": "Neon",
+   "color": "#AA9678",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Flange_-47.6_Flange",
+   "instance": "Flange_-47.6",
+   "mesh": "Kit_Pipe_FlangeJoint_Flange",
+   "cframe": [
+    -47.6,
+    -87.6,
+    -105.05,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    0.56,
+    1.72,
+    1.72
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Flange_-59.6_Flange",
+   "instance": "Flange_-59.6",
+   "mesh": "Kit_Pipe_FlangeJoint_Flange",
+   "cframe": [
+    -59.6,
+    -87.6,
+    -105.05,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    0.56,
+    1.72,
+    1.72
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Flange_-67.6_Flange",
+   "instance": "Flange_-67.6",
+   "mesh": "Kit_Pipe_FlangeJoint_Flange",
+   "cframe": [
+    -67.6,
+    -87.6,
+    -105.05,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    0.56,
+    1.72,
+    1.72
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Flange_WallW_Flange",
+   "instance": "Flange_WallW",
+   "mesh": "Kit_Pipe_FlangeJoint_Flange",
+   "cframe": [
+    -69.86,
+    -87.6,
+    -105.05,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    0.56,
+    1.72,
+    1.72
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Fluorescent_-89_Housing",
+   "instance": "Fluorescent_-89",
+   "mesh": "Kit_Lamp_Fluorescent_Housing",
+   "cframe": [
+    -55.0,
+    -84.19,
+    -89.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    4.04,
+    0.38,
+    0.7
+   ],
+   "material": "Metal",
+   "color": "#4C5848",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Fluorescent_-89_Lens",
+   "instance": "Fluorescent_-89",
+   "mesh": "Kit_Lamp_Fluorescent_Lens",
+   "cframe": [
+    -55.0,
+    -84.365,
+    -89.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    3.8,
+    0.13,
+    0.5
+   ],
+   "material": "Neon",
+   "color": "#5C7682",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Fluorescent_-93_Housing",
+   "instance": "Fluorescent_-93",
+   "mesh": "Kit_Lamp_Fluorescent_Housing",
+   "cframe": [
+    -55.0,
+    -84.19,
+    -93.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    4.04,
+    0.38,
+    0.7
+   ],
+   "material": "Metal",
+   "color": "#4C5848",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Fluorescent_-93_Lens",
+   "instance": "Fluorescent_-93",
+   "mesh": "Kit_Lamp_Fluorescent_Lens",
+   "cframe": [
+    -55.0,
+    -84.365,
+    -93.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    3.8,
+    0.13,
+    0.5
+   ],
+   "material": "Neon",
+   "color": "#5C7682",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "JunctionBox_Body",
+   "instance": "JunctionBox",
+   "mesh": "Kit_JunctionBox_Body",
+   "cframe": [
+    -69.25,
+    -95.3,
+    -91.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    8.6,
+    7.4,
+    1.5
+   ],
+   "material": "Metal",
+   "color": "#74766F",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "JunctionBox_Labels",
+   "instance": "JunctionBox",
+   "mesh": "Kit_JunctionBox_Labels",
+   "cframe": [
+    -68.979,
+    -93.535,
+    -91.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    5.5,
+    2.63,
+    0.038
+   ],
+   "material": "SmoothPlastic",
+   "color": "#C8C4B4",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "JunctionBox_Trim",
+   "instance": "JunctionBox",
+   "mesh": "Kit_JunctionBox_Trim",
+   "cframe": [
+    -69.27,
+    -95.18,
+    -91.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    8.64,
+    7.48,
+    1.46
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "JunctionBox_Warning",
+   "instance": "JunctionBox",
+   "mesh": "Kit_JunctionBox_Warning",
+   "cframe": [
+    -68.975,
+    -96.1,
+    -93.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.7,
+    0.5,
+    0.012
+   ],
+   "material": "Metal",
+   "color": "#9C7A2C",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_E-100_Band",
+   "instance": "Pilaster_E-100",
+   "mesh": "Kit_Pilaster_16_Band",
+   "cframe": [
+    -40.08,
+    -97.775,
+    -100.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.0,
+    3.55,
+    0.16
+   ],
+   "material": "Concrete",
+   "color": "#3B5242",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_E-100_Shaft",
+   "instance": "Pilaster_E-100",
+   "mesh": "Kit_Pilaster_16_Shaft",
+   "cframe": [
+    -40.575,
+    -90.0,
+    -100.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.3,
+    12.0,
+    1.15
+   ],
+   "material": "Concrete",
+   "color": "#4B5154",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_E-100_Shoe",
+   "instance": "Pilaster_E-100",
+   "mesh": "Kit_Pilaster_16_Shoe",
+   "cframe": [
+    -40.095,
+    -99.775,
+    -100.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.12,
+    0.45,
+    0.19
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_E-91_Band",
+   "instance": "Pilaster_E-91",
+   "mesh": "Kit_Pilaster_16_Band",
+   "cframe": [
+    -40.08,
+    -97.775,
+    -91.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.0,
+    3.55,
+    0.16
+   ],
+   "material": "Concrete",
+   "color": "#3B5242",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_E-91_Shaft",
+   "instance": "Pilaster_E-91",
+   "mesh": "Kit_Pilaster_16_Shaft",
+   "cframe": [
+    -40.575,
+    -90.0,
+    -91.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.3,
+    12.0,
+    1.15
+   ],
+   "material": "Concrete",
+   "color": "#4B5154",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_E-91_Shoe",
+   "instance": "Pilaster_E-91",
+   "mesh": "Kit_Pilaster_16_Shoe",
+   "cframe": [
+    -40.095,
+    -99.775,
+    -91.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.12,
+    0.45,
+    0.19
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_N-51_Band",
+   "instance": "Pilaster_N-51",
+   "mesh": "Kit_Pilaster_16_Band",
+   "cframe": [
+    -51.0,
+    -97.775,
+    -105.92,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    2.0,
+    3.55,
+    0.16
+   ],
+   "material": "Concrete",
+   "color": "#3B5242",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_N-51_Shaft",
+   "instance": "Pilaster_N-51",
+   "mesh": "Kit_Pilaster_16_Shaft",
+   "cframe": [
+    -51.0,
+    -90.0,
+    -105.425,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    2.3,
+    12.0,
+    1.15
+   ],
+   "material": "Concrete",
+   "color": "#4B5154",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_N-51_Shoe",
+   "instance": "Pilaster_N-51",
+   "mesh": "Kit_Pilaster_16_Shoe",
+   "cframe": [
+    -51.0,
+    -99.775,
+    -105.905,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    2.12,
+    0.45,
+    0.19
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_N-63_Band",
+   "instance": "Pilaster_N-63",
+   "mesh": "Kit_Pilaster_16_Band",
+   "cframe": [
+    -63.0,
+    -97.775,
+    -105.92,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    2.0,
+    3.55,
+    0.16
+   ],
+   "material": "Concrete",
+   "color": "#3B5242",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_N-63_Shaft",
+   "instance": "Pilaster_N-63",
+   "mesh": "Kit_Pilaster_16_Shaft",
+   "cframe": [
+    -63.0,
+    -90.0,
+    -105.425,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    2.3,
+    12.0,
+    1.15
+   ],
+   "material": "Concrete",
+   "color": "#4B5154",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_N-63_Shoe",
+   "instance": "Pilaster_N-63",
+   "mesh": "Kit_Pilaster_16_Shoe",
+   "cframe": [
+    -63.0,
+    -99.775,
+    -105.905,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    2.12,
+    0.45,
+    0.19
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_W-84.5_Band",
+   "instance": "Pilaster_W-84.5",
+   "mesh": "Kit_Pilaster_16_Band",
+   "cframe": [
+    -69.92,
+    -97.775,
+    -84.5,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.0,
+    3.55,
+    0.16
+   ],
+   "material": "Concrete",
+   "color": "#3B5242",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_W-84.5_Shaft",
+   "instance": "Pilaster_W-84.5",
+   "mesh": "Kit_Pilaster_16_Shaft",
+   "cframe": [
+    -69.425,
+    -90.0,
+    -84.5,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.3,
+    12.0,
+    1.15
+   ],
+   "material": "Concrete",
+   "color": "#4B5154",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_W-84.5_Shoe",
+   "instance": "Pilaster_W-84.5",
+   "mesh": "Kit_Pilaster_16_Shoe",
+   "cframe": [
+    -69.905,
+    -99.775,
+    -84.5,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.12,
+    0.45,
+    0.19
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_W-97.5_Band",
+   "instance": "Pilaster_W-97.5",
+   "mesh": "Kit_Pilaster_16_Band",
+   "cframe": [
+    -69.92,
+    -97.775,
+    -97.5,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.0,
+    3.55,
+    0.16
+   ],
+   "material": "Concrete",
+   "color": "#3B5242",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_W-97.5_Shaft",
+   "instance": "Pilaster_W-97.5",
+   "mesh": "Kit_Pilaster_16_Shaft",
+   "cframe": [
+    -69.425,
+    -90.0,
+    -97.5,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.3,
+    12.0,
+    1.15
+   ],
+   "material": "Concrete",
+   "color": "#4B5154",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Pilaster_W-97.5_Shoe",
+   "instance": "Pilaster_W-97.5",
+   "mesh": "Kit_Pilaster_16_Shoe",
+   "cframe": [
+    -69.905,
+    -99.775,
+    -97.5,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.12,
+    0.45,
+    0.19
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "PipeBracket_-45.5_Bracket",
+   "instance": "PipeBracket_-45.5",
+   "mesh": "Kit_Pipe_Bracket_Bracket",
+   "cframe": [
+    -45.5,
+    -87.83,
+    -105.195,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    0.5,
+    1.64,
+    1.61
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "PipeBracket_-56_Bracket",
+   "instance": "PipeBracket_-56",
+   "mesh": "Kit_Pipe_Bracket_Bracket",
+   "cframe": [
+    -56.0,
+    -87.83,
+    -105.195,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    0.5,
+    1.64,
+    1.61
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "PipeBracket_-66_Bracket",
+   "instance": "PipeBracket_-66",
+   "mesh": "Kit_Pipe_Bracket_Bracket",
+   "cframe": [
+    -66.0,
+    -87.83,
+    -105.195,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    0.5,
+    1.64,
+    1.61
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Switchgear_1_Body",
+   "instance": "Switchgear_1",
+   "mesh": "Kit_Switchgear_Body",
+   "cframe": [
+    -66.0,
+    -96.35,
+    -76.754,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    3.3,
+    6.7,
+    1.548
+   ],
+   "material": "Metal",
+   "color": "#4C5848",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Switchgear_1_Face",
+   "instance": "Switchgear_1",
+   "mesh": "Kit_Switchgear_Face",
+   "cframe": [
+    -66.055,
+    -94.44,
+    -77.4572,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    1.83,
+    1.68,
+    0.0355
+   ],
+   "material": "SmoothPlastic",
+   "color": "#C8C4B4",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Switchgear_1_Trim",
+   "instance": "Switchgear_1",
+   "mesh": "Kit_Switchgear_Trim",
+   "cframe": [
+    -66.0,
+    -96.285,
+    -76.7875,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    3.24,
+    7.43,
+    1.575
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Switchgear_2_Body",
+   "instance": "Switchgear_2",
+   "mesh": "Kit_Switchgear_Body",
+   "cframe": [
+    -62.6,
+    -96.35,
+    -76.754,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    3.3,
+    6.7,
+    1.548
+   ],
+   "material": "Metal",
+   "color": "#505B49",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Switchgear_2_Face",
+   "instance": "Switchgear_2",
+   "mesh": "Kit_Switchgear_Face",
+   "cframe": [
+    -62.655,
+    -94.44,
+    -77.4572,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    1.83,
+    1.68,
+    0.0355
+   ],
+   "material": "SmoothPlastic",
+   "color": "#C8C4B4",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Switchgear_2_Trim",
+   "instance": "Switchgear_2",
+   "mesh": "Kit_Switchgear_Trim",
+   "cframe": [
+    -62.6,
+    -96.285,
+    -76.7875,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    3.24,
+    7.43,
+    1.575
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Switchgear_3_Body",
+   "instance": "Switchgear_3",
+   "mesh": "Kit_Switchgear_Body",
+   "cframe": [
+    -52.0,
+    -96.35,
+    -76.754,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    3.3,
+    6.7,
+    1.548
+   ],
+   "material": "Metal",
+   "color": "#4A5547",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Switchgear_3_Face",
+   "instance": "Switchgear_3",
+   "mesh": "Kit_Switchgear_Face",
+   "cframe": [
+    -52.055,
+    -94.44,
+    -77.4572,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    1.83,
+    1.68,
+    0.0355
+   ],
+   "material": "SmoothPlastic",
+   "color": "#C8C4B4",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Switchgear_3_Trim",
+   "instance": "Switchgear_3",
+   "mesh": "Kit_Switchgear_Trim",
+   "cframe": [
+    -52.0,
+    -96.285,
+    -76.7875,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    3.24,
+    7.43,
+    1.575
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Switchgear_4_Body",
+   "instance": "Switchgear_4",
+   "mesh": "Kit_Switchgear_Body",
+   "cframe": [
+    -48.6,
+    -96.35,
+    -76.754,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    3.3,
+    6.7,
+    1.548
+   ],
+   "material": "Metal",
+   "color": "#4E5848",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Switchgear_4_Face",
+   "instance": "Switchgear_4",
+   "mesh": "Kit_Switchgear_Face",
+   "cframe": [
+    -48.655,
+    -94.44,
+    -77.4572,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    1.83,
+    1.68,
+    0.0355
+   ],
+   "material": "SmoothPlastic",
+   "color": "#C8C4B4",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Switchgear_4_Trim",
+   "instance": "Switchgear_4",
+   "mesh": "Kit_Switchgear_Trim",
+   "cframe": [
+    -48.6,
+    -96.285,
+    -76.7875,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    3.24,
+    7.43,
+    1.575
+   ],
+   "material": "Metal",
+   "color": "#2A2D2F",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Transformer_1_Body",
+   "instance": "Transformer_1",
+   "mesh": "Kit_Transformer_Body",
+   "cframe": [
+    -59.865,
+    -96.865,
+    -80.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    4.99,
+    5.37,
+    3.54
+   ],
+   "material": "Metal",
+   "color": "#68725F",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Transformer_1_Face",
+   "instance": "Transformer_1",
+   "mesh": "Kit_Transformer_Face",
+   "cframe": [
+    -62.255,
+    -96.0,
+    -80.15,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    0.08,
+    1.4,
+    1.1
+   ],
+   "material": "SmoothPlastic",
+   "color": "#C8C4B4",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Transformer_1_Porcelain",
+   "instance": "Transformer_1",
+   "mesh": "Kit_Transformer_Porcelain",
+   "cframe": [
+    -60.0,
+    -93.78,
+    -80.3,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    2.92,
+    1.2,
+    0.52
+   ],
+   "material": "SmoothPlastic",
+   "color": "#6E4C36",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Transformer_1_Wear",
+   "instance": "Transformer_1",
+   "mesh": "Kit_Transformer_Wear",
+   "cframe": [
+    -60.0,
+    -96.45,
+    -80.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    6.0,
+    7.1,
+    2.98
+   ],
+   "material": "CorrodedMetal",
+   "color": "#2F2A24",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Transformer_2_Body",
+   "instance": "Transformer_2",
+   "mesh": "Kit_Transformer_Body",
+   "cframe": [
+    -48.0,
+    -96.865,
+    -99.865,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    4.99,
+    5.37,
+    3.54
+   ],
+   "material": "Metal",
+   "color": "#68725F",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Transformer_2_Face",
+   "instance": "Transformer_2",
+   "mesh": "Kit_Transformer_Face",
+   "cframe": [
+    -47.85,
+    -96.0,
+    -102.255,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.08,
+    1.4,
+    1.1
+   ],
+   "material": "SmoothPlastic",
+   "color": "#C8C4B4",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Transformer_2_Porcelain",
+   "instance": "Transformer_2",
+   "mesh": "Kit_Transformer_Porcelain",
+   "cframe": [
+    -47.7,
+    -93.78,
+    -100.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    2.92,
+    1.2,
+    0.52
+   ],
+   "material": "SmoothPlastic",
+   "color": "#6E4C36",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "Transformer_2_Wear",
+   "instance": "Transformer_2",
+   "mesh": "Kit_Transformer_Wear",
+   "cframe": [
+    -48.0,
+    -96.45,
+    -100.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    6.0,
+    7.1,
+    2.98
+   ],
+   "material": "CorrodedMetal",
+   "color": "#2F2A24",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TrayBracket_-50.5_Bracket",
+   "instance": "TrayBracket_-50.5",
+   "mesh": "Kit_CableTray_WallBracket_Bracket",
+   "cframe": [
+    -50.5,
+    -85.81,
+    -76.725,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    0.3,
+    1.1,
+    1.45
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TrayBracket_-58_Bracket",
+   "instance": "TrayBracket_-58",
+   "mesh": "Kit_CableTray_WallBracket_Bracket",
+   "cframe": [
+    -58.0,
+    -85.81,
+    -76.725,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    0.3,
+    1.1,
+    1.45
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TrayBracket_-65.5_Bracket",
+   "instance": "TrayBracket_-65.5",
+   "mesh": "Kit_CableTray_WallBracket_Bracket",
+   "cframe": [
+    -65.5,
+    -85.81,
+    -76.725,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    0.3,
+    1.1,
+    1.45
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TrayHanger_-42_Hanger",
+   "instance": "TrayHanger_-42",
+   "mesh": "Kit_CableTray_Hanger_Hanger",
+   "cframe": [
+    -42.0,
+    -84.9125,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    0.3,
+    1.825,
+    1.74
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TrayHanger_-50_Hanger",
+   "instance": "TrayHanger_-50",
+   "mesh": "Kit_CableTray_Hanger_Hanger",
+   "cframe": [
+    -50.0,
+    -84.9125,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    0.3,
+    1.825,
+    1.74
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TrayHanger_-58_Hanger",
+   "instance": "TrayHanger_-58",
+   "mesh": "Kit_CableTray_Hanger_Hanger",
+   "cframe": [
+    -58.0,
+    -84.9125,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    0.3,
+    1.825,
+    1.74
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TrayHanger_-66_Hanger",
+   "instance": "TrayHanger_-66",
+   "mesh": "Kit_CableTray_Hanger_Hanger",
+   "cframe": [
+    -66.0,
+    -84.9125,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    0.3,
+    1.825,
+    1.74
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TrayHanger_North_Hanger",
+   "instance": "TrayHanger_North",
+   "mesh": "Kit_CableTray_Hanger_Hanger",
+   "cframe": [
+    -46.1,
+    -84.9125,
+    -84.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.3,
+    1.825,
+    1.74
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": false,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TrayMain_0_Cables",
+   "instance": "TrayMain_0",
+   "mesh": "Kit_CableTray_Straight8_Cables",
+   "cframe": [
+    -44.3,
+    -85.37,
+    -91.0525,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    8.0,
+    0.2412,
+    0.765
+   ],
+   "material": "Rubber",
+   "color": "#1C1D1E",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TrayMain_0_Tray",
+   "instance": "TrayMain_0",
+   "mesh": "Kit_CableTray_Straight8_Tray",
+   "cframe": [
+    -44.3,
+    -85.4,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    8.0,
+    0.3,
+    1.2
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TrayMain_1_Cables",
+   "instance": "TrayMain_1",
+   "mesh": "Kit_CableTray_Straight8_Cables",
+   "cframe": [
+    -52.3,
+    -85.37,
+    -91.0525,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    8.0,
+    0.2412,
+    0.765
+   ],
+   "material": "Rubber",
+   "color": "#1C1D1E",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TrayMain_1_Tray",
+   "instance": "TrayMain_1",
+   "mesh": "Kit_CableTray_Straight8_Tray",
+   "cframe": [
+    -52.3,
+    -85.4,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    8.0,
+    0.3,
+    1.2
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TrayMain_2_Cables",
+   "instance": "TrayMain_2",
+   "mesh": "Kit_CableTray_Straight8_Cables",
+   "cframe": [
+    -60.3,
+    -85.37,
+    -91.0525,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    8.0,
+    0.2412,
+    0.765
+   ],
+   "material": "Rubber",
+   "color": "#1C1D1E",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TrayMain_2_Tray",
+   "instance": "TrayMain_2",
+   "mesh": "Kit_CableTray_Straight8_Tray",
+   "cframe": [
+    -60.3,
+    -85.4,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    8.0,
+    0.3,
+    1.2
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TrayMain_3_Cables",
+   "instance": "TrayMain_3",
+   "mesh": "Kit_CableTray_Straight_Cables",
+   "cframe": [
+    -66.15,
+    -85.37,
+    -91.0525,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    3.7,
+    0.2412,
+    0.765
+   ],
+   "material": "Rubber",
+   "color": "#1C1D1E",
+   "cast_shadow": true,
+   "length_scale": 0.925
+  },
+  {
+   "name": "TrayMain_3_Tray",
+   "instance": "TrayMain_3",
+   "mesh": "Kit_CableTray_Straight_Tray",
+   "cframe": [
+    -66.15,
+    -85.4,
+    -91.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "size": [
+    3.7,
+    0.3,
+    1.2
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": true,
+   "length_scale": 0.925
+  },
+  {
+   "name": "TrayNorth_0_Cables",
+   "instance": "TrayNorth_0",
+   "mesh": "Kit_CableTray_Straight8_Cables",
+   "cframe": [
+    -46.0475,
+    -85.37,
+    -82.1,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    8.3,
+    0.2412,
+    0.765
+   ],
+   "material": "Rubber",
+   "color": "#1C1D1E",
+   "cast_shadow": true,
+   "length_scale": 1.0375
+  },
+  {
+   "name": "TrayNorth_0_Tray",
+   "instance": "TrayNorth_0",
+   "mesh": "Kit_CableTray_Straight8_Tray",
+   "cframe": [
+    -46.1,
+    -85.4,
+    -82.1,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    8.3,
+    0.3,
+    1.2
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": true,
+   "length_scale": 1.0375
+  },
+  {
+   "name": "TrayNorth_1_Cables",
+   "instance": "TrayNorth_1",
+   "mesh": "Kit_CableTray_Straight_Cables",
+   "cframe": [
+    -46.0475,
+    -85.37,
+    -88.325,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    4.15,
+    0.2412,
+    0.765
+   ],
+   "material": "Rubber",
+   "color": "#1C1D1E",
+   "cast_shadow": true,
+   "length_scale": 1.0375
+  },
+  {
+   "name": "TrayNorth_1_Tray",
+   "instance": "TrayNorth_1",
+   "mesh": "Kit_CableTray_Straight_Tray",
+   "cframe": [
+    -46.1,
+    -85.4,
+    -88.325,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    4.15,
+    0.3,
+    1.2
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": true,
+   "length_scale": 1.0375
+  },
+  {
+   "name": "TraySouth_0_Cables",
+   "instance": "TraySouth_0",
+   "mesh": "Kit_CableTray_Straight8_Cables",
+   "cframe": [
+    -63.3,
+    -85.37,
+    -76.6975,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    8.0,
+    0.2412,
+    0.765
+   ],
+   "material": "Rubber",
+   "color": "#1C1D1E",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TraySouth_0_Tray",
+   "instance": "TraySouth_0",
+   "mesh": "Kit_CableTray_Straight8_Tray",
+   "cframe": [
+    -63.3,
+    -85.4,
+    -76.75,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    8.0,
+    0.3,
+    1.2
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TraySouth_1_Cables",
+   "instance": "TraySouth_1",
+   "mesh": "Kit_CableTray_Straight8_Cables",
+   "cframe": [
+    -55.3,
+    -85.37,
+    -76.6975,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    8.0,
+    0.2412,
+    0.765
+   ],
+   "material": "Rubber",
+   "color": "#1C1D1E",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TraySouth_1_Tray",
+   "instance": "TraySouth_1",
+   "mesh": "Kit_CableTray_Straight8_Tray",
+   "cframe": [
+    -55.3,
+    -85.4,
+    -76.75,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    8.0,
+    0.3,
+    1.2
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TraySouth_2_Cables",
+   "instance": "TraySouth_2",
+   "mesh": "Kit_CableTray_Straight_Cables",
+   "cframe": [
+    -49.3,
+    -85.37,
+    -76.6975,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    4.0,
+    0.2412,
+    0.765
+   ],
+   "material": "Rubber",
+   "color": "#1C1D1E",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TraySouth_2_Tray",
+   "instance": "TraySouth_2",
+   "mesh": "Kit_CableTray_Straight_Tray",
+   "cframe": [
+    -49.3,
+    -85.4,
+    -76.75,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    4.0,
+    0.3,
+    1.2
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TraySouth_Bend_Cables",
+   "instance": "TraySouth_Bend",
+   "mesh": "Kit_CableTray_Bend90_Cables",
+   "cframe": [
+    -46.4825,
+    -85.37,
+    -77.1325,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    1.635,
+    0.2412,
+    1.635
+   ],
+   "material": "Rubber",
+   "color": "#1C1D1E",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  },
+  {
+   "name": "TraySouth_Bend_Tray",
+   "instance": "TraySouth_Bend",
+   "mesh": "Kit_CableTray_Bend90_Tray",
+   "cframe": [
+    -46.4,
+    -85.4,
+    -77.05,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    0.0,
+    -1.0
+   ],
+   "size": [
+    1.8,
+    0.3,
+    1.8
+   ],
+   "material": "Metal",
+   "color": "#5E6468",
+   "cast_shadow": true,
+   "length_scale": 1.0
+  }
+ ],
+ "parts": [
+  {
+   "name": "Band_E1",
+   "shape": "Block",
+   "cframe": [
+    -40.025,
+    -98.0,
+    -97.5,
+    1.0,
+    -0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "size": [
+    0.05,
+    4.0,
+    17.0
+   ],
+   "material": "Concrete",
+   "color": "#3B5242"
+  },
+  {
+   "name": "Band_E2",
+   "shape": "Block",
+   "cframe": [
+    -40.025,
+    -98.0,
+    -77.5,
+    1.0,
+    -0.0,
+    0.0,
+    -0.0,
+    1.0,
+    0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "size": [
+    0.05,
+    4.0,
+    3.0
+   ],
+   "material": "Concrete",
+   "color": "#3B5242"
+  },
+  {
+   "name": "Band_N1",
+   "shape": "Block",
+   "cframe": [
+    -65.5,
+    -98.0,
+    -105.975,
+    1.0,
+    -0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "size": [
+    9.0,
+    4.0,
+    0.05
+   ],
+   "material": "Concrete",
+   "color": "#3B5242"
+  },
+  {
+   "name": "Band_N2",
+   "shape": "Block",
+   "cframe": [
+    -46.5,
+    -98.0,
+    -105.975,
+    1.0,
+    -0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "size": [
+    13.0,
+    4.0,
+    0.05
+   ],
+   "material": "Concrete",
+   "color": "#3B5242"
+  },
+  {
+   "name": "Band_S",
+   "shape": "Block",
+   "cframe": [
+    -55.0,
+    -98.0,
+    -76.025,
+    1.0,
+    -0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "size": [
+    30.0,
+    4.0,
+    0.05
+   ],
+   "material": "Concrete",
+   "color": "#3B5242"
+  },
+  {
+   "name": "Band_W",
+   "shape": "Block",
+   "cframe": [
+    -69.975,
+    -98.0,
+    -91.0,
+    1.0,
+    -0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "size": [
+    0.05,
+    4.0,
+    30.0
+   ],
+   "material": "Concrete",
+   "color": "#3B5242"
+  },
+  {
+   "name": "Conduit_Cab1",
+   "shape": "Cylinder",
+   "cframe": [
+    -66.55,
+    -89.06,
+    -76.5,
+    -0.0,
+    -1.0,
+    -0.0,
+    1.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "size": [
+    7.02,
+    0.3,
+    0.3
+   ],
+   "material": "Metal",
+   "color": "#5E6468"
+  },
+  {
+   "name": "Conduit_Cab2",
+   "shape": "Cylinder",
+   "cframe": [
+    -63.15,
+    -89.06,
+    -76.5,
+    -0.0,
+    -1.0,
+    -0.0,
+    1.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "size": [
+    7.02,
+    0.3,
+    0.3
+   ],
+   "material": "Metal",
+   "color": "#5E6468"
+  },
+  {
+   "name": "Conduit_Cab3",
+   "shape": "Cylinder",
+   "cframe": [
+    -52.55,
+    -89.06,
+    -76.5,
+    -0.0,
+    -1.0,
+    -0.0,
+    1.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "size": [
+    7.02,
+    0.3,
+    0.3
+   ],
+   "material": "Metal",
+   "color": "#5E6468"
+  },
+  {
+   "name": "Conduit_Cab4",
+   "shape": "Cylinder",
+   "cframe": [
+    -49.15,
+    -89.06,
+    -76.5,
+    -0.0,
+    -1.0,
+    -0.0,
+    1.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "size": [
+    7.02,
+    0.3,
+    0.3
+   ],
+   "material": "Metal",
+   "color": "#5E6468"
+  },
+  {
+   "name": "Conduit_Junction-89.1",
+   "shape": "Cylinder",
+   "cframe": [
+    -69.6,
+    -87.75,
+    -89.1,
+    -0.0,
+    -1.0,
+    -0.0,
+    1.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "size": [
+    7.5,
+    0.3,
+    0.3
+   ],
+   "material": "Metal",
+   "color": "#5E6468"
+  },
+  {
+   "name": "Conduit_Junction-90.4",
+   "shape": "Cylinder",
+   "cframe": [
+    -69.6,
+    -87.75,
+    -90.4,
+    -0.0,
+    -1.0,
+    -0.0,
+    1.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "size": [
+    7.5,
+    0.3,
+    0.3
+   ],
+   "material": "Metal",
+   "color": "#5E6468"
+  },
+  {
+   "name": "Conduit_Junction-91.7",
+   "shape": "Cylinder",
+   "cframe": [
+    -69.6,
+    -87.75,
+    -91.7,
+    -0.0,
+    -1.0,
+    -0.0,
+    1.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "size": [
+    7.5,
+    0.3,
+    0.3
+   ],
+   "material": "Metal",
+   "color": "#5E6468"
+  },
+  {
+   "name": "Conduit_Junction-93",
+   "shape": "Cylinder",
+   "cframe": [
+    -69.6,
+    -87.75,
+    -93.0,
+    -0.0,
+    -1.0,
+    -0.0,
+    1.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "size": [
+    7.5,
+    0.3,
+    0.3
+   ],
+   "material": "Metal",
+   "color": "#5E6468"
+  },
+  {
+   "name": "Conduit_TunnelLamp",
+   "shape": "Cylinder",
+   "cframe": [
+    -56.9831,
+    -89.1577,
+    -105.6627,
+    0.0,
+    -0.0,
+    -1.0,
+    0.0,
+    1.0,
+    -0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.675,
+    0.3,
+    0.3
+   ],
+   "material": "Metal",
+   "color": "#5E6468"
+  },
+  {
+   "name": "PipeRun_WallPipe",
+   "shape": "Cylinder",
+   "cframe": [
+    -55.0,
+    -87.6,
+    -105.05,
+    1.0,
+    -0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "size": [
+    30.0,
+    1.0,
+    1.0
+   ],
+   "material": "Metal",
+   "color": "#5E6468"
+  }
+ ]
+}

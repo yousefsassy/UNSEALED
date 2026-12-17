@@ -1,0 +1,400 @@
+{
+ "summary": "Roblox mesh assets of the refined PowerRoom kit (R2, #068B), uploaded in #069 (owner authorisation R9). One upload per mesh, no duplicates.",
+ "uploaded": "2026-12-17",
+ "session": "#069",
+ "kit_version": "R2 (#068B)",
+ "owner": {
+  "type": "User",
+  "id": 9225283024,
+  "name": "OmekKahba1"
+ },
+ "status": "private, not for sale, not a package; AssetTypeId 4 (Mesh); checked with MarketplaceService:GetProductInfo",
+ "route": "Studio 3D Importer (Creator Me, Upload to Roblox, Import only as model, Set pivot to scene origin, Forward Front, Up Top, Stud x1, merge meshes off) into the local place UNSEALED_M7_WORKING.rbxl (PlaceId 0); no Open Cloud, nothing published",
+ "validation": "Every imported MeshPart matched powerroom_kit_layout.json meshes (size and offset from the asset pivot) with max difference 0.0000 stud and identity rotation",
+ "not_uploaded": [
+  "Kit_Pipe_Straight",
+  "Kit_Pipe_Elbow90",
+  "Kit_Conduit_Straight",
+  "Kit_Conduit_Elbow90",
+  "Kit_Conduit_Box"
+ ],
+ "assets": {
+  "Kit_BreakerSurround": {
+   "fbx": "assets/export/kit/Kit_BreakerSurround.fbx",
+   "fbx_sha256": "e9a27885e6c5007c1a90e360df9528120a441fd5c8b1af612ad5c703d3a8066c",
+   "fbx_bytes": 26012,
+   "meshes": {
+    "Hasp": {
+     "mesh_id": 108087007854701,
+     "tris": 108,
+     "size": [
+      0.224,
+      0.462,
+      0.107
+     ]
+    },
+    "Label": {
+     "mesh_id": 128885231482426,
+     "tris": 12,
+     "size": [
+      0.9,
+      0.16,
+      0.015
+     ]
+    },
+    "Surround": {
+     "mesh_id": 93389277360569,
+     "tris": 44,
+     "size": [
+      1.5,
+      2.1,
+      0.03
+     ]
+    }
+   }
+  },
+  "Kit_CableTray_Bend90": {
+   "fbx": "assets/export/kit/Kit_CableTray_Bend90.fbx",
+   "fbx_sha256": "b2c86a69048fdad275b9f511f292151bb8c5e62f206a84fdc0e3613d17b028e1",
+   "fbx_bytes": 43900,
+   "meshes": {
+    "Cables": {
+     "mesh_id": 84922607468335,
+     "tris": 640,
+     "size": [
+      1.635,
+      0.2412,
+      1.635
+     ]
+    },
+    "Tray": {
+     "mesh_id": 139682247554451,
+     "tris": 456,
+     "size": [
+      1.8,
+      0.3,
+      1.8
+     ]
+    }
+   }
+  },
+  "Kit_CableTray_Hanger": {
+   "fbx": "assets/export/kit/Kit_CableTray_Hanger.fbx",
+   "fbx_sha256": "7f9dc855c505a0568ae3736ef17b394281966d23fc88bde34d2aa225d85f65d1",
+   "fbx_bytes": 19132,
+   "meshes": {
+    "Hanger": {
+     "mesh_id": 106505867564081,
+     "tris": 212,
+     "size": [
+      0.3,
+      1.825,
+      1.74
+     ]
+    }
+   }
+  },
+  "Kit_CableTray_Straight": {
+   "fbx": "assets/export/kit/Kit_CableTray_Straight.fbx",
+   "fbx_sha256": "86316c8ac503d3d9e80ba643d5fe2ea7ec012aa95da033d345acfe413bcd1ce5",
+   "fbx_bytes": 23788,
+   "meshes": {
+    "Cables": {
+     "mesh_id": 94614820419099,
+     "tris": 160,
+     "size": [
+      4.0,
+      0.2412,
+      0.765
+     ]
+    },
+    "Tray": {
+     "mesh_id": 130355951121016,
+     "tris": 120,
+     "size": [
+      4.0,
+      0.3,
+      1.2
+     ]
+    }
+   }
+  },
+  "Kit_CableTray_Straight8": {
+   "fbx": "assets/export/kit/Kit_CableTray_Straight8.fbx",
+   "fbx_sha256": "ae1a60bcbf6122d3f2dfb22ff7d432c0f293e1b8b0794a3b15cf8acb3c6f5e76",
+   "fbx_bytes": 24620,
+   "meshes": {
+    "Cables": {
+     "mesh_id": 109472839414998,
+     "tris": 160,
+     "size": [
+      8.0,
+      0.2412,
+      0.765
+     ]
+    },
+    "Tray": {
+     "mesh_id": 94537245342464,
+     "tris": 168,
+     "size": [
+      8.0,
+      0.3,
+      1.2
+     ]
+    }
+   }
+  },
+  "Kit_CableTray_WallBracket": {
+   "fbx": "assets/export/kit/Kit_CableTray_WallBracket.fbx",
+   "fbx_sha256": "6fab6d7b2ea06b5776e0f78bf7f4421b536f50353f00decb3d4b87cd06537a1b",
+   "fbx_bytes": 18300,
+   "meshes": {
+    "Bracket": {
+     "mesh_id": 85722816215766,
+     "tris": 140,
+     "size": [
+      0.3,
+      1.1,
+      1.45
+     ]
+    }
+   }
+  },
+  "Kit_JunctionBox": {
+   "fbx": "assets/export/kit/Kit_JunctionBox.fbx",
+   "fbx_sha256": "0780e1543b9993ff5a3d10a88bc64c21d2f52cf15a37b85b4487dceaf03e8609",
+   "fbx_bytes": 51260,
+   "meshes": {
+    "Body": {
+     "mesh_id": 133232248348871,
+     "tris": 316,
+     "size": [
+      8.6,
+      7.4,
+      1.5
+     ]
+    },
+    "Labels": {
+     "mesh_id": 91390758731845,
+     "tris": 96,
+     "size": [
+      5.5,
+      2.63,
+      0.038
+     ]
+    },
+    "Trim": {
+     "mesh_id": 123184836247739,
+     "tris": 924,
+     "size": [
+      8.64,
+      7.48,
+      1.46
+     ]
+    },
+    "Warning": {
+     "mesh_id": 91475480322799,
+     "tris": 12,
+     "size": [
+      0.7,
+      0.5,
+      0.012
+     ]
+    }
+   }
+  },
+  "Kit_Lamp_Cage": {
+   "fbx": "assets/export/kit/Kit_Lamp_Cage.fbx",
+   "fbx_sha256": "b935b88d314561be6ca8423f7a911bb5216853c4e2510d9827b7ee582f5c0653",
+   "fbx_bytes": 33292,
+   "meshes": {
+    "Housing": {
+     "mesh_id": 91874216722839,
+     "tris": 492,
+     "size": [
+      0.84,
+      1.19,
+      0.63
+     ]
+    },
+    "Lens": {
+     "mesh_id": 99558929799798,
+     "tris": 88,
+     "size": [
+      0.58,
+      0.58,
+      0.32
+     ]
+    }
+   }
+  },
+  "Kit_Lamp_Fluorescent": {
+   "fbx": "assets/export/kit/Kit_Lamp_Fluorescent.fbx",
+   "fbx_sha256": "e2bdc6c9dbd1f6f00d637ae481fecb6d4c4a89656923ee422e3430b9e94ab309",
+   "fbx_bytes": 23676,
+   "meshes": {
+    "Housing": {
+     "mesh_id": 95446786764543,
+     "tris": 252,
+     "size": [
+      4.04,
+      0.38,
+      0.7
+     ]
+    },
+    "Lens": {
+     "mesh_id": 90072641755711,
+     "tris": 44,
+     "size": [
+      3.8,
+      0.13,
+      0.5
+     ]
+    }
+   }
+  },
+  "Kit_Pilaster_16": {
+   "fbx": "assets/export/kit/Kit_Pilaster_16.fbx",
+   "fbx_sha256": "5256c4d1cfda8b301d331ddc5061ddacad7e0013319d5f139fbb89287a3b49c5",
+   "fbx_bytes": 26604,
+   "meshes": {
+    "Band": {
+     "mesh_id": 110633834369395,
+     "tris": 44,
+     "size": [
+      2.0,
+      3.55,
+      0.16
+     ]
+    },
+    "Shaft": {
+     "mesh_id": 139822031018786,
+     "tris": 144,
+     "size": [
+      2.3,
+      12.0,
+      1.15
+     ]
+    },
+    "Shoe": {
+     "mesh_id": 86665902204106,
+     "tris": 36,
+     "size": [
+      2.12,
+      0.45,
+      0.19
+     ]
+    }
+   }
+  },
+  "Kit_Pipe_Bracket": {
+   "fbx": "assets/export/kit/Kit_Pipe_Bracket.fbx",
+   "fbx_sha256": "9e4aa22a7d3baaafb2c36189e68dfd087b53cc627364aa98f0cb008341041851",
+   "fbx_bytes": 19596,
+   "meshes": {
+    "Bracket": {
+     "mesh_id": 115923176152315,
+     "tris": 184,
+     "size": [
+      0.5,
+      1.64,
+      1.61
+     ]
+    }
+   }
+  },
+  "Kit_Pipe_FlangeJoint": {
+   "fbx": "assets/export/kit/Kit_Pipe_FlangeJoint.fbx",
+   "fbx_sha256": "4e2bc380a368980d99089fa3393ca0cee198d29e4e4a7f61e8b4ee40f6b6c8e6",
+   "fbx_bytes": 20668,
+   "meshes": {
+    "Flange": {
+     "mesh_id": 89002368421022,
+     "tris": 236,
+     "size": [
+      0.56,
+      1.72,
+      1.72
+     ]
+    }
+   }
+  },
+  "Kit_Switchgear": {
+   "fbx": "assets/export/kit/Kit_Switchgear.fbx",
+   "fbx_sha256": "ffb7b07c486aa9e4cf375b444b458034470196ad33b965848def1d6837892688",
+   "fbx_bytes": 51580,
+   "meshes": {
+    "Body": {
+     "mesh_id": 99585621431179,
+     "tris": 448,
+     "size": [
+      3.3,
+      6.7,
+      1.548
+     ]
+    },
+    "Face": {
+     "mesh_id": 95071211286679,
+     "tris": 112,
+     "size": [
+      1.83,
+      1.68,
+      0.0355
+     ]
+    },
+    "Trim": {
+     "mesh_id": 126726704581730,
+     "tris": 1016,
+     "size": [
+      3.24,
+      7.43,
+      1.575
+     ]
+    }
+   }
+  },
+  "Kit_Transformer": {
+   "fbx": "assets/export/kit/Kit_Transformer.fbx",
+   "fbx_sha256": "5b197619abed9ea44691f57b689d0b5178748bfae360ecb9518486b988bc5a05",
+   "fbx_bytes": 69804,
+   "meshes": {
+    "Body": {
+     "mesh_id": 81154128547873,
+     "tris": 788,
+     "size": [
+      4.99,
+      5.37,
+      3.54
+     ]
+    },
+    "Face": {
+     "mesh_id": 83286100522579,
+     "tris": 56,
+     "size": [
+      0.08,
+      1.4,
+      1.1
+     ]
+    },
+    "Porcelain": {
+     "mesh_id": 72012592792606,
+     "tris": 420,
+     "size": [
+      2.92,
+      1.2,
+      0.52
+     ]
+    },
+    "Wear": {
+     "mesh_id": 136720340450345,
+     "tris": 1168,
+     "size": [
+      6.0,
+      7.1,
+      2.98
+     ]
+    }
+   }
+  }
+ }
+}

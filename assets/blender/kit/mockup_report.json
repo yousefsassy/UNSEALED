@@ -1,0 +1,690 @@
+{
+ "fit": {
+  "light_scale": 0.9999999999999999,
+  "ambient_strength": 0.18946457081379983,
+  "log_cost": 0.8297879512071014
+ },
+ "views": {
+  "V1b": {
+   "D_capture_mean_luma": 6.2,
+   "graybox": {
+    "mean_luma": 6.8,
+    "near_black_le10": 78.0,
+    "near_black_le20": 90.6
+   },
+   "kit": {
+    "mean_luma": 6.8,
+    "near_black_le10": 79.1,
+    "near_black_le20": 90.8
+   }
+  },
+  "V2": {
+   "D_capture_mean_luma": 19.1,
+   "graybox": {
+    "mean_luma": 21.1,
+    "near_black_le10": 34.6,
+    "near_black_le20": 52.5
+   },
+   "kit": {
+    "mean_luma": 18.9,
+    "near_black_le10": 37.8,
+    "near_black_le20": 56.6
+   }
+  },
+  "V3": {
+   "D_capture_mean_luma": 26.6,
+   "graybox": {
+    "mean_luma": 30.7,
+    "near_black_le10": 7.1,
+    "near_black_le20": 37.7
+   },
+   "kit": {
+    "mean_luma": 16.0,
+    "near_black_le10": 26.9,
+    "near_black_le20": 64.7
+   }
+  },
+  "V4": {
+   "D_capture_mean_luma": 11.9,
+   "graybox": {
+    "mean_luma": 13.1,
+    "near_black_le10": 55.4,
+    "near_black_le20": 70.7
+   },
+   "kit": {
+    "mean_luma": 13.1,
+    "near_black_le10": 54.0,
+    "near_black_le20": 70.3
+   }
+  }
+ },
+ "note": "BLENDER MOCKUP - not Roblox gameplay; regions marked * (CorrodedMetal) are not fitted",
+ "calibration_regions_D_vs_graybox": {
+  "V1b": {
+   "_mean": [
+    6.2,
+    6.8
+   ],
+   "panel": [
+    29.0,
+    24.1
+   ],
+   "floor": [
+    10.2,
+    9.8
+   ],
+   "T1*": [
+    21.3,
+    12.2
+   ]
+  },
+  "V2": {
+   "_mean": [
+    19.1,
+    21.1
+   ],
+   "panel": [
+    27.8,
+    21.5
+   ],
+   "wall_above": [
+    11.3,
+    24.6
+   ],
+   "floor_pool": [
+    44.5,
+    33.4
+   ],
+   "T1*": [
+    39.2,
+    46.7
+   ]
+  },
+  "V3": {
+   "_mean": [
+    26.6,
+    30.7
+   ],
+   "cabinet": [
+    21.0,
+    17.5
+   ],
+   "right_wall": [
+    18.2,
+    22.3
+   ],
+   "floor": [
+    20.9,
+    16.2
+   ],
+   "T1*": [
+    43.0,
+    53.7
+   ]
+  },
+  "V4": {
+   "_mean": [
+    11.9,
+    13.1
+   ],
+   "panel": [
+    31.0,
+    25.9
+   ],
+   "floor": [
+    23.5,
+    23.0
+   ],
+   "T1*": [
+    24.3,
+    15.0
+   ]
+  }
+ },
+ "walk_cells": 3219,
+ "kit_in_character_space": {
+  "Band_E1": {
+   "cells": 19,
+   "max_depth": 0.05
+  },
+  "Band_E2": {
+   "cells": 5,
+   "max_depth": 0.05
+  },
+  "Band_N1": {
+   "cells": 7,
+   "max_depth": 0.05
+  },
+  "Band_N2": {
+   "cells": 17,
+   "max_depth": 0.05
+  },
+  "Band_S": {
+   "cells": 21,
+   "max_depth": 0.05
+  },
+  "Band_W": {
+   "cells": 19,
+   "max_depth": 0.05
+  },
+  "Flange_Floor": {
+   "cells": 19,
+   "max_depth": 0.96
+  },
+  "Pilaster_E-100": {
+   "cells": 21,
+   "max_depth": 1.0
+  },
+  "Pilaster_E-91": {
+   "cells": 21,
+   "max_depth": 1.0
+  },
+  "Pilaster_N-51": {
+   "cells": 21,
+   "max_depth": 1.0
+  },
+  "Pilaster_N-63": {
+   "cells": 21,
+   "max_depth": 1.0
+  },
+  "Pilaster_W-84.5": {
+   "cells": 20,
+   "max_depth": 1.0
+  },
+  "Pilaster_W-97.5": {
+   "cells": 20,
+   "max_depth": 1.0
+  },
+  "Pipe_Drop1": {
+   "cells": 13,
+   "max_depth": 0.92
+  },
+  "Pipe_Drop2": {
+   "cells": 13,
+   "max_depth": 0.92
+  },
+  "Switchgear_1": {
+   "cells": 2,
+   "max_depth": 0.02
+  },
+  "Switchgear_2": {
+   "cells": 1,
+   "max_depth": 0.03
+  },
+  "Switchgear_3": {
+   "cells": 2,
+   "max_depth": 0.02
+  },
+  "Switchgear_4": {
+   "cells": 2,
+   "max_depth": 0.04
+  }
+ },
+ "kit_in_open_air_below_y-90_samples": {
+  "CageLamp_TunnelDoorLamp": 1,
+  "Conduit_Cab1": 16,
+  "Conduit_Cab2": 15,
+  "Conduit_Cab3": 16,
+  "Conduit_Cab4": 15,
+  "Conduit_Junction-89.1_0": 4,
+  "Conduit_Junction-90.4_0": 4,
+  "Conduit_Junction-91.7_0": 4,
+  "Conduit_Junction-93_0": 6,
+  "Flange_Drop": 26,
+  "Flange_Floor": 16,
+  "Pilaster_E-100": 148,
+  "Pilaster_E-91": 148,
+  "Pilaster_N-51": 148,
+  "Pilaster_N-63": 148,
+  "Pilaster_W-84.5": 148,
+  "Pilaster_W-97.5": 148,
+  "Pipe_Drop0": 41,
+  "Pipe_Drop1": 62,
+  "Pipe_Drop2": 45,
+  "Switchgear_1": 32,
+  "Switchgear_2": 4,
+  "Switchgear_3": 32,
+  "Switchgear_4": 4,
+  "Transformer_2": 24
+ },
+ "doors": {
+  "East": [
+   "Band_E1",
+   "Band_E2"
+  ],
+  "North": [
+   "Band_N1",
+   "Band_N2",
+   "CageLamp_TunnelDoorLamp",
+   "Conduit_TunnelLamp"
+  ]
+ },
+ "prompts": {
+  "JunctionBoxWall.Panel": {
+   "cells_in_reach": 366,
+   "clear_sight_graybox": 366,
+   "clear_sight_kit": 362,
+   "cells_lost_to_kit": 4,
+   "lost_examples": [
+    [
+     -69.0,
+     -97.5
+    ],
+    [
+     -69.0,
+     -97.0
+    ],
+    [
+     -69.0,
+     -85.0
+    ],
+    [
+     -69.0,
+     -84.5
+    ]
+   ],
+   "note": "Roblox prompt LOS only queries colliders; kit meshes are CanQuery off, so this is visual occlusion only"
+  },
+  "MainBreaker.Plate": {
+   "cells_in_reach": 180,
+   "clear_sight_graybox": 172,
+   "clear_sight_kit": 174,
+   "cells_lost_to_kit": 2,
+   "lost_examples": [
+    [
+     -69.0,
+     -84.5
+    ],
+    [
+     -69.0,
+     -84.0
+    ]
+   ],
+   "note": "Roblox prompt LOS only queries colliders; kit meshes are CanQuery off, so this is visual occlusion only"
+  }
+ },
+ "objective_visibility": {
+  "V1b": {
+   "JunctionPanel": {
+    "points_in_frame": 25,
+    "visible_graybox": 25,
+    "visible_kit": 25
+   },
+   "BreakerPlate": {
+    "points_in_frame": 9,
+    "visible_graybox": 0,
+    "visible_kit": 0
+   },
+   "ReadyLamp": {
+    "points_in_frame": 1,
+    "visible_graybox": 0,
+    "visible_kit": 0
+   },
+   "SwitchgearLamps": {
+    "points_in_frame": 4,
+    "visible_graybox": 2,
+    "visible_kit": 2
+   },
+   "JunctionLamps": {
+    "points_in_frame": 6,
+    "visible_graybox": 6,
+    "visible_kit": 6
+   }
+  },
+  "V2": {
+   "JunctionPanel": {
+    "points_in_frame": 25,
+    "visible_graybox": 25,
+    "visible_kit": 25
+   },
+   "BreakerPlate": {
+    "points_in_frame": 9,
+    "visible_graybox": 2,
+    "visible_kit": 7
+   },
+   "ReadyLamp": {
+    "points_in_frame": 1,
+    "visible_graybox": 0,
+    "visible_kit": 1
+   },
+   "JunctionLamps": {
+    "points_in_frame": 6,
+    "visible_graybox": 6,
+    "visible_kit": 6
+   }
+  },
+  "V3": {
+   "BreakerPlate": {
+    "points_in_frame": 9,
+    "visible_graybox": 7,
+    "visible_kit": 7
+   },
+   "ReadyLamp": {
+    "points_in_frame": 1,
+    "visible_graybox": 1,
+    "visible_kit": 1
+   },
+   "SwitchgearLamps": {
+    "points_in_frame": 2,
+    "visible_graybox": 1,
+    "visible_kit": 2
+   }
+  },
+  "V4": {
+   "JunctionPanel": {
+    "points_in_frame": 25,
+    "visible_graybox": 25,
+    "visible_kit": 25
+   },
+   "BreakerPlate": {
+    "points_in_frame": 9,
+    "visible_graybox": 0,
+    "visible_kit": 0
+   },
+   "ReadyLamp": {
+    "points_in_frame": 1,
+    "visible_graybox": 0,
+    "visible_kit": 0
+   },
+   "SwitchgearLamps": {
+    "points_in_frame": 4,
+    "visible_graybox": 2,
+    "visible_kit": 3
+   },
+   "JunctionLamps": {
+    "points_in_frame": 6,
+    "visible_graybox": 6,
+    "visible_kit": 6
+   }
+  }
+ },
+ "interpenetration_unintended": [
+  {
+   "a": "Pilaster_N-63",
+   "b": "Props.WallPipe.001",
+   "tri_pairs": 48,
+   "intended": false
+  },
+  {
+   "a": "Pilaster_N-51",
+   "b": "Props.WallPipe.001",
+   "tri_pairs": 48,
+   "intended": false
+  }
+ ],
+ "interpenetration_intended_count": 20,
+ "cost": {
+  "assets": {
+   "Kit_Switchgear": {
+    "instances": 4,
+    "meshparts": 16,
+    "tris_each": 1576,
+    "build_gate": 1800,
+    "proposal_s6": 1200,
+    "tris_total": 6304,
+    "over_s6_total": 1504
+   },
+   "Kit_BreakerSurround": {
+    "instances": 1,
+    "meshparts": 3,
+    "tris_each": 164,
+    "build_gate": 300,
+    "proposal_s6": null,
+    "tris_total": 164
+   },
+   "Kit_Transformer": {
+    "instances": 2,
+    "meshparts": 8,
+    "tris_each": 2432,
+    "build_gate": 2600,
+    "proposal_s6": 2000,
+    "tris_total": 4864,
+    "over_s6_total": 864
+   },
+   "Kit_Pilaster_16": {
+    "instances": 6,
+    "meshparts": 18,
+    "tris_each": 492,
+    "build_gate": 700,
+    "proposal_s6": 60,
+    "tris_total": 2952,
+    "over_s6_total": 2592
+   },
+   "Kit_CableTray_Straight": {
+    "instances": 15,
+    "meshparts": 30,
+    "tris_each": 280,
+    "build_gate": 600,
+    "proposal_s6": 150,
+    "tris_total": 4200,
+    "over_s6_total": 1950
+   },
+   "Kit_CableTray_Hanger": {
+    "instances": 5,
+    "meshparts": 5,
+    "tris_each": 212,
+    "build_gate": 220,
+    "proposal_s6": null,
+    "tris_total": 1060
+   },
+   "Kit_CableTray_Bend90": {
+    "instances": 1,
+    "meshparts": 2,
+    "tris_each": 1096,
+    "build_gate": 1100,
+    "proposal_s6": null,
+    "tris_total": 1096
+   },
+   "Kit_CableTray_WallBracket": {
+    "instances": 3,
+    "meshparts": 3,
+    "tris_each": 140,
+    "build_gate": 200,
+    "proposal_s6": null,
+    "tris_total": 420
+   },
+   "Kit_Conduit_Straight": {
+    "instances": 13,
+    "meshparts": 13,
+    "tris_each": 112,
+    "build_gate": 120,
+    "proposal_s6": null,
+    "tris_total": 1456
+   },
+   "Kit_Pipe_Straight": {
+    "instances": 10,
+    "meshparts": 10,
+    "tris_each": 60,
+    "build_gate": 100,
+    "proposal_s6": 48,
+    "tris_total": 600,
+    "over_s6_total": 120
+   },
+   "Kit_Pipe_Elbow90": {
+    "instances": 1,
+    "meshparts": 1,
+    "tris_each": 284,
+    "build_gate": 320,
+    "proposal_s6": 200,
+    "tris_total": 284,
+    "over_s6_total": 84
+   },
+   "Kit_Pipe_FlangeJoint": {
+    "instances": 5,
+    "meshparts": 5,
+    "tris_each": 752,
+    "build_gate": 760,
+    "proposal_s6": 150,
+    "tris_total": 3760,
+    "over_s6_total": 3010
+   },
+   "Kit_Pipe_Bracket": {
+    "instances": 3,
+    "meshparts": 3,
+    "tris_each": 400,
+    "build_gate": 400,
+    "proposal_s6": 150,
+    "tris_total": 1200,
+    "over_s6_total": 750
+   },
+   "Kit_Lamp_Cage": {
+    "instances": 4,
+    "meshparts": 8,
+    "tris_each": 580,
+    "build_gate": 600,
+    "proposal_s6": 440,
+    "tris_total": 2320,
+    "over_s6_total": 560
+   },
+   "Kit_Lamp_Fluorescent": {
+    "instances": 2,
+    "meshparts": 6,
+    "tris_each": 296,
+    "build_gate": 500,
+    "proposal_s6": 212,
+    "tris_total": 592,
+    "over_s6_total": 168
+   }
+  },
+  "instances": 75,
+  "meshparts": 131,
+  "tris": 31272,
+  "unique_meshes": 30,
+  "unique_mesh_material_pairs": 31,
+  "graybox_parts_replaced": 28,
+  "partlevel_band_parts": 6,
+  "proposal_pilot_target": "60-90 MeshParts, <= 15k added tris (\u00a76)"
+ },
+ "screen_coverage_pct": {
+  "Kit_CableTray_Hanger": {
+   "V1b": 0.09,
+   "V4": 0.06
+  },
+  "Kit_CableTray_Straight": {
+   "V1b": 1.26,
+   "V4": 1.36
+  },
+  "Kit_CableTray_WallBracket": {
+   "V1b": 0.07,
+   "V4": 0.07
+  },
+  "Kit_Conduit_Straight": {
+   "V1b": 0.99,
+   "V2": 1.39,
+   "V3": 0.59,
+   "V4": 1.08
+  },
+  "Kit_Lamp_Cage": {
+   "V1b": 0.06,
+   "V2": 0.13,
+   "V4": 0.07
+  },
+  "Kit_Lamp_Fluorescent": {
+   "V1b": 0.24
+  },
+  "Kit_Pilaster_16": {
+   "V1b": 2.4,
+   "V2": 9.01,
+   "V3": 19.44,
+   "V4": 5.48
+  },
+  "Kit_Pipe_Bracket": {
+   "V1b": 0.04,
+   "V2": 0.19
+  },
+  "Kit_Pipe_Elbow90": {
+   "V1b": 0.02,
+   "V2": 0.3
+  },
+  "Kit_Pipe_FlangeJoint": {
+   "V1b": 0.11,
+   "V2": 0.61
+  },
+  "Kit_Pipe_Straight": {
+   "V1b": 0.46,
+   "V2": 2.07
+  },
+  "Kit_Switchgear": {
+   "V1b": 6.59,
+   "V2": 3.63,
+   "V3": 10.7,
+   "V4": 4.39
+  },
+  "Kit_Transformer": {
+   "V1b": 1.48,
+   "V2": 0.44,
+   "V3": 23.43,
+   "V4": 1.53
+  },
+  "Kit_BreakerSurround": {
+   "V2": 0.22,
+   "V3": 0.25,
+   "V4": 0.0
+  },
+  "Kit_CableTray_Bend90": {
+   "V4": 0.16
+  }
+ },
+ "nearest_view": {
+  "Kit_Switchgear": {
+   "nearest_view_distance": 10.3,
+   "px_per_stud": 53.0
+  },
+  "Kit_BreakerSurround": {
+   "nearest_view_distance": 10.0,
+   "px_per_stud": 54.6
+  },
+  "Kit_Transformer": {
+   "nearest_view_distance": 6.7,
+   "px_per_stud": 81.5
+  },
+  "Kit_Pilaster_16": {
+   "nearest_view_distance": 5.3,
+   "px_per_stud": 102.9
+  },
+  "Kit_CableTray_Straight": {
+   "nearest_view_distance": 10.1,
+   "px_per_stud": 54.3
+  },
+  "Kit_CableTray_Hanger": {
+   "nearest_view_distance": 10.9,
+   "px_per_stud": 50.2
+  },
+  "Kit_CableTray_Bend90": {
+   "nearest_view_distance": 16.7,
+   "px_per_stud": 32.7
+  },
+  "Kit_CableTray_WallBracket": {
+   "nearest_view_distance": 14.2,
+   "px_per_stud": 38.4
+  },
+  "Kit_Conduit_Straight": {
+   "nearest_view_distance": 8.4,
+   "px_per_stud": 64.8
+  },
+  "Kit_Pipe_Straight": {
+   "nearest_view_distance": 11.1,
+   "px_per_stud": 49.3
+  },
+  "Kit_Pipe_Elbow90": {
+   "nearest_view_distance": 19.6,
+   "px_per_stud": 27.8
+  },
+  "Kit_Pipe_FlangeJoint": {
+   "nearest_view_distance": 11.9,
+   "px_per_stud": 45.8
+  },
+  "Kit_Pipe_Bracket": {
+   "nearest_view_distance": 11.5,
+   "px_per_stud": 47.4
+  },
+  "Kit_Lamp_Cage": {
+   "nearest_view_distance": 8.1,
+   "px_per_stud": 67.2
+  },
+  "Kit_Lamp_Fluorescent": {
+   "nearest_view_distance": 11.4,
+   "px_per_stud": 48.0
+  }
+ }
+}

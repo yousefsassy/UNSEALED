@@ -1,0 +1,273 @@
+[
+ {
+  "asset": "Kit_CableTray_Straight",
+  "meshes": 2,
+  "tris": 280,
+  "budget": 600,
+  "bounds_min": [
+   0.0,
+   -0.6,
+   -0.3
+  ],
+  "bounds_max": [
+   4.0,
+   0.6,
+   0.001
+  ],
+  "size": [
+   4.0,
+   1.2,
+   0.301
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_CableTray_Straight_Tray",
+    "tris": 120,
+    "uv_studs_per_unit": 4.0,
+    "roblox": "Metal #5E6468"
+   },
+   {
+    "name": "Kit_CableTray_Straight_Cables",
+    "tris": 160,
+    "uv_studs_per_unit": 4.189,
+    "roblox": "Rubber #1C1D1E"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 23788,
+  "fbx": "assets/export/kit/Kit_CableTray_Straight.fbx",
+  "fbx_check": {
+   "meshes": 2,
+   "problems": []
+  }
+ },
+ {
+  "asset": "Kit_CableTray_Bend90",
+  "meshes": 2,
+  "tris": 1096,
+  "budget": 1100,
+  "bounds_min": [
+   0.0,
+   -0.6,
+   -0.3
+  ],
+  "bounds_max": [
+   1.8,
+   1.2,
+   0.001
+  ],
+  "size": [
+   1.8,
+   1.8,
+   0.301
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_CableTray_Bend90_Tray",
+    "tris": 456,
+    "uv_studs_per_unit": 4.11,
+    "roblox": "Metal #5E6468"
+   },
+   {
+    "name": "Kit_CableTray_Bend90_Cables",
+    "tris": 640,
+    "uv_studs_per_unit": 4.315,
+    "roblox": "Rubber #1C1D1E"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 43900,
+  "fbx": "assets/export/kit/Kit_CableTray_Bend90.fbx",
+  "fbx_check": {
+   "meshes": 2,
+   "problems": []
+  }
+ },
+ {
+  "asset": "Kit_CableTray_Hanger",
+  "meshes": 1,
+  "tris": 212,
+  "budget": 220,
+  "bounds_min": [
+   -0.15,
+   -0.87,
+   -1.825
+  ],
+  "bounds_max": [
+   0.15,
+   0.87,
+   0.0
+  ],
+  "size": [
+   0.3,
+   1.74,
+   1.825
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_CableTray_Hanger_Hanger",
+    "tris": 212,
+    "uv_studs_per_unit": 4.103,
+    "roblox": "Metal #5E6468"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 19132,
+  "fbx": "assets/export/kit/Kit_CableTray_Hanger.fbx",
+  "fbx_check": {
+   "meshes": 1,
+   "problems": []
+  }
+ },
+ {
+  "asset": "Kit_CableTray_WallBracket",
+  "meshes": 1,
+  "tris": 140,
+  "budget": 200,
+  "bounds_min": [
+   -0.15,
+   -1.45,
+   -0.75
+  ],
+  "bounds_max": [
+   0.15,
+   0.0,
+   0.35
+  ],
+  "size": [
+   0.3,
+   1.45,
+   1.1
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_CableTray_WallBracket_Bracket",
+    "tris": 140,
+    "uv_studs_per_unit": 4.099,
+    "roblox": "Metal #5E6468"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 18300,
+  "fbx": "assets/export/kit/Kit_CableTray_WallBracket.fbx",
+  "fbx_check": {
+   "meshes": 1,
+   "problems": []
+  }
+ },
+ {
+  "asset": "Kit_Conduit_Straight",
+  "meshes": 1,
+  "tris": 112,
+  "budget": 120,
+  "bounds_min": [
+   -0.0,
+   -0.19,
+   -0.181
+  ],
+  "bounds_max": [
+   4.0,
+   0.19,
+   0.181
+  ],
+  "size": [
+   4.0,
+   0.38,
+   0.362
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_Conduit_Straight_Conduit",
+    "tris": 112,
+    "uv_studs_per_unit": 4.196,
+    "roblox": "Metal #5E6468"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 18124,
+  "fbx": "assets/export/kit/Kit_Conduit_Straight.fbx",
+  "fbx_check": {
+   "meshes": 1,
+   "problems": []
+  }
+ },
+ {
+  "asset": "Kit_Conduit_Elbow90",
+  "meshes": 1,
+  "tris": 136,
+  "budget": 200,
+  "bounds_min": [
+   0.0,
+   -0.15,
+   -0.143
+  ],
+  "bounds_max": [
+   0.893,
+   0.15,
+   0.75
+  ],
+  "size": [
+   0.893,
+   0.3,
+   0.893
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_Conduit_Elbow90_Conduit",
+    "tris": 136,
+    "uv_studs_per_unit": 4.29,
+    "roblox": "Metal #5E6468"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 18604,
+  "fbx": "assets/export/kit/Kit_Conduit_Elbow90.fbx",
+  "fbx_check": {
+   "meshes": 1,
+   "problems": []
+  }
+ },
+ {
+  "asset": "Kit_Conduit_Box",
+  "meshes": 1,
+  "tris": 320,
+  "budget": 330,
+  "bounds_min": [
+   -0.3,
+   -0.385,
+   -0.47
+  ],
+  "bounds_max": [
+   0.3,
+   0.02,
+   0.47
+  ],
+  "size": [
+   0.6,
+   0.405,
+   0.94
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_Conduit_Box_Box",
+    "tris": 320,
+    "uv_studs_per_unit": 4.091,
+    "roblox": "Metal #5E6468"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 21500,
+  "fbx": "assets/export/kit/Kit_Conduit_Box.fbx",
+  "fbx_check": {
+   "meshes": 1,
+   "problems": []
+  }
+ }
+]

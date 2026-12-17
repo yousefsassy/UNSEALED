@@ -1,0 +1,106 @@
+[
+ {
+  "asset": "Kit_Switchgear",
+  "meshes": 4,
+  "tris": 1576,
+  "budget": 1800,
+  "bounds_min": [
+   -1.65,
+   -0.875,
+   0.0
+  ],
+  "bounds_max": [
+   1.65,
+   0.72,
+   7.43
+  ],
+  "size": [
+   3.3,
+   1.595,
+   7.43
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_Switchgear_Trim",
+    "tris": 972,
+    "uv_studs_per_unit": 4.024,
+    "roblox": "Metal #2A2D2F"
+   },
+   {
+    "name": "Kit_Switchgear_Body",
+    "tris": 448,
+    "uv_studs_per_unit": 4.025,
+    "roblox": "Metal #4C5848"
+   },
+   {
+    "name": "Kit_Switchgear_Lens",
+    "tris": 44,
+    "uv_studs_per_unit": 4.113,
+    "roblox": "Glass #3A2C22"
+   },
+   {
+    "name": "Kit_Switchgear_Face",
+    "tris": 112,
+    "uv_studs_per_unit": 4.011,
+    "roblox": "SmoothPlastic #C8C4B4"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 55388,
+  "fbx": "assets/export/kit/Kit_Switchgear.fbx",
+  "fbx_check": {
+   "meshes": 4,
+   "problems": []
+  }
+ },
+ {
+  "asset": "Kit_BreakerSurround",
+  "meshes": 3,
+  "tris": 164,
+  "budget": 300,
+  "bounds_min": [
+   -0.972,
+   -0.122,
+   -1.28
+  ],
+  "bounds_max": [
+   0.75,
+   0.0,
+   1.05
+  ],
+  "size": [
+   1.722,
+   0.122,
+   2.33
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_BreakerSurround_Surround",
+    "tris": 44,
+    "uv_studs_per_unit": 4.017,
+    "roblox": "Metal #9C7A2C"
+   },
+   {
+    "name": "Kit_BreakerSurround_Label",
+    "tris": 12,
+    "uv_studs_per_unit": 4.0,
+    "roblox": "SmoothPlastic #C8C4B4"
+   },
+   {
+    "name": "Kit_BreakerSurround_Hasp",
+    "tris": 108,
+    "uv_studs_per_unit": 4.38,
+    "roblox": "Metal #2A2D2F"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 26012,
+  "fbx": "assets/export/kit/Kit_BreakerSurround.fbx",
+  "fbx_check": {
+   "meshes": 3,
+   "problems": []
+  }
+ }
+]

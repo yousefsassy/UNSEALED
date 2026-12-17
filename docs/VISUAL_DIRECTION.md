@@ -14,7 +14,7 @@ This document replaces re-analysing `references/`. The images there are **inspir
 | Role | Hex | Use |
 |---|---|---|
 | Shadow | `#07090B` | Ambient floor, deep shadow |
-| Concrete base | `#2B3238` | Walls and floors (cold blue-grey) |
+| Concrete base | `#40464A` | Walls (cold blue-grey). Approved P2 palette (#067): ceilings `#282C30`, floors `#36393A`; per-room variation allowed, such as ServiceTunnel walls `#3A3F43` and the lift shaft `#383D41` ([M7_P3_PROPOSAL](M7_P3_PROPOSAL.md) §12.2). M2 used `#2B3238` |
 | Fluorescent cyan | `#7FB8D9` | Corridor and tube fill light |
 | Sodium amber | `#E8A64A` | Practical lamps, desk lamps, wall lamps |
 | Emergency red | `#E0201C` | Alarms, beacons, vault events |
@@ -86,9 +86,34 @@ This document replaces re-analysing `references/`. The images there are **inspir
 ## 7. Reference index (`references/robloxgameimgref/`)
 | Folder | Files | Categories |
 |---|---|---|
-| Artistic direction | Brutalist architecture, Unnatural entities | Industrial/brutalist, underground, lighting, entities |
+| Artistic direction | Brutalist architecture, Unnatural entities; 2 screenshots of 2026-12-12 and 2 UNSEALED concept images (below) | Industrial/brutalist, underground, lighting, entities |
+| facility/lighting | 4 screenshots of 2026-12-12 (below) | Practical lighting, readable darkness, industrial horror |
 | cinematic intro | Scene 1 Arrival, Scene 2 The facility, Scene 2.1 Inside the facility, Scene 3 The descent, Scene 4 Gameplay begins | Cinematic, exterior, HQ, analog tech, emergency lighting, vault door |
 | ennemies | The Broadcaster, The Listener, The Mimetic, The Origin, The Reflection (Broadcaster/Reflection swapped) | Horror entities |
 | Personal containment room | Personal containment room | HQ, artifact displays |
 | sectors | Sector A–D, Sector X | Underground facilities, impossible architecture, supernatural |
 | tasks | Anomaly identification, Electrical restoration, Evidence reconstruction, Frequency calibration, Pressure regulation, Surveillance operation | Analog tech, CRT terminals, task concepts |
+
+### Owner references added 2026-12-12 (#066; reviewed for the PowerRoom lighting pilot)
+Inspiration only, not designs to copy, textures or redistributable files. **Source: owner screenshots, original creators and licences unknown** (no attribution recorded; none invented). Files keep their screenshot names. The requested `facility/Architecture`, `Materials` and `Industrial assets` folders do not exist; nothing was moved or renamed.
+
+| File | Shows | Useful principles | Cautions |
+|---|---|---|---|
+| `Artistic direction/Screenshot 2026-12-12 222841.png` | Photo: underground plant room, corroded pipe runs, valve wheels, filter tanks, ribbed green-painted tunnel, workbench | Aging painted steel over concrete; rust on pipes and fittings, not everywhere; dense services overhead; abandoned work surface | Evenly lit HDR photo: a material and architecture reference, not an exposure target |
+| `Artistic direction/Screenshot 2026-12-12 223038.png` | Photo: analog control room, mimic-diagram panels, rows of switches, warm ceiling fixtures | Interrupted human operation; analog switchgear language; warm practical fixtures over work surfaces | ⚠ Identifiable real people; never reuse the image. Warm cream palette and bright exposure differ from §2 |
+| `facility/lighting/Screenshot 2026-12-12 223109.png` | Near-black industrial space, one caged amber lamp, grated floor, pipe silhouettes | Readable darkness: one motivated practical, forms read as silhouettes against its glow | Very dark; gameplay needs more floor read than this |
+| `facility/lighting/Screenshot 2026-12-12 223115.png` | Wet concrete corridor, cold wall fixtures on both sides, bright cold doorway at the far end, crates | Rhythm from repeated practicals; far-end cold source as the target (matches the §4 corridor recipe); wet floor catching light | Likely a render or generated image (unverified). Roblox cannot reproduce the wet reflections cheaply |
+| `facility/lighting/Screenshot 2026-12-12 223121.png` | Photo: switch room, cold fluorescent tube, green-painted switchgear with gauges, warm amber room beyond a doorway | Cool/warm separation between spaces; switchgear cabinet language; floor lit by the overhead tube | Teal grade is more saturated than wanted (avoid saturated cyan) |
+| `facility/lighting/Screenshot 2026-12-12 223125.png` | Red-lit circular vault door with radial pistons in haze | Red as the event colour around the vault door | Likely a render or third-party still (unverified). Supports reserving strong red for the vault event (Q4) |
+
+**Consistency with the approved direction:** the lighting references agree with §1 (darkness first, motivated practicals, silhouettes) and §4. The two photographs are brighter and warmer than §2; they inform materials, wear and machinery only, so the palette is unchanged. How the pilot used them: [M7_P3_PROPOSAL](M7_P3_PROPOSAL.md) §10.
+
+### UNSEALED concept images (owner, #068): primary art references for the Blender kit
+Owner-supplied concept art for UNSEALED. They are **targets for the shapes, materials and asset families, not geometry, layout or exposure specs** (DECISIONS 2026-12-16 #068).
+
+| File | Shows | Used for |
+|---|---|---|
+| `Artistic direction/UNSEALED_concept_asset_families.webp` | The PowerRoom asset families | The six kit families of the pilot (switchgear, transformer, pipe, cable tray and conduit, lamps, pilaster) |
+| `Artistic direction/UNSEALED_concept_powerroom_environment.webp` | A plant-room corridor: finned grey-green transformers with red-brown bushings on skids, a row of switchgear with gauges, louvres and handles, a ceiling ladder tray, caged bulkhead lamps on conduit, fluorescent fittings, concrete pilasters and a dark green lower wall band | Kit shapes and dressing density; the mockup comparison ([M7_P3_PROPOSAL](M7_P3_PROPOSAL.md) §13.7) |
+
+Caution: the environment image is far brighter and more evenly lit than gameplay. §1–§3 and the approved #067 lighting stay the exposure reference; the concept image is never an exposure target.

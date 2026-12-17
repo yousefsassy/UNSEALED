@@ -1,0 +1,57 @@
+[
+ {
+  "asset": "Kit_JunctionBox",
+  "meshes": 4,
+  "tris": 1348,
+  "budget": 1500,
+  "bounds_min": [
+   -4.32,
+   -1.5,
+   -3.5
+  ],
+  "bounds_max": [
+   4.32,
+   0.0,
+   4.06
+  ],
+  "size": [
+   8.64,
+   1.5,
+   7.56
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Kit_JunctionBox_Body",
+    "tris": 316,
+    "uv_studs_per_unit": 4.018,
+    "roblox": "Metal #74766F"
+   },
+   {
+    "name": "Kit_JunctionBox_Trim",
+    "tris": 924,
+    "uv_studs_per_unit": 4.008,
+    "roblox": "Metal #2A2D2F"
+   },
+   {
+    "name": "Kit_JunctionBox_Labels",
+    "tris": 96,
+    "uv_studs_per_unit": 4.0,
+    "roblox": "SmoothPlastic #C8C4B4"
+   },
+   {
+    "name": "Kit_JunctionBox_Warning",
+    "tris": 12,
+    "uv_studs_per_unit": 4.0,
+    "roblox": "Metal #9C7A2C"
+   }
+  ],
+  "fails": [],
+  "fbx_bytes": 51260,
+  "fbx": "assets/export/kit/Kit_JunctionBox.fbx",
+  "fbx_check": {
+   "meshes": 4,
+   "problems": []
+  }
+ }
+]

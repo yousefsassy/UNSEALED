@@ -1,5 +1,7 @@
 # M6 → M7 handoff
 
+**Historical (M6 closed, #065). Still in use: the build identity recipe in §2. The CURRENT_MILESTONE sections cited below no longer exist; see [DEVLOG](DEVLOG.md), M6 entry.**
+
 A start brief for a fresh M7 conversation, prepared on 2026-12-10 (#051). It links to the sources and does not design M7. If this file and a source disagree, the source wins ([INDEX](INDEX.md), "Authority").
 
 ## 1. Gate: M6 is not accepted yet
