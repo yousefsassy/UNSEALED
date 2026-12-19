@@ -1,0 +1,207 @@
+{
+ "Valve": {
+  "asset": "Valve",
+  "meshes": 2,
+  "tris": 804,
+  "budget": 850,
+  "bounds_min": [
+   -0.79,
+   -1.41,
+   -0.62
+  ],
+  "bounds_max": [
+   0.79,
+   0.62,
+   0.62
+  ],
+  "size": [
+   1.58,
+   2.03,
+   1.24
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "Valve_Cast",
+    "tris": 588,
+    "uv_studs_per_unit": 4.089,
+    "roblox": "Metal #484848",
+    "size": [
+     1.58,
+     1.24,
+     2.03
+    ],
+    "centre": [
+     -30.0,
+     -89.0,
+     -80.595
+    ]
+   },
+   {
+    "name": "Valve_Wheel",
+    "tris": 216,
+    "uv_studs_per_unit": 4.23,
+    "roblox": "Metal #6A3A32",
+    "size": [
+     1.04,
+     1.0139,
+     0.14
+    ],
+    "centre": [
+     -30.0,
+     -89.0,
+     -81.44
+    ]
+   }
+  ],
+  "fails": [],
+  "roblox_pivot": [
+   -30,
+   -89,
+   -80.2
+  ]
+ },
+ "FeedCables_T1": {
+  "asset": "FeedCables_T1",
+  "meshes": 2,
+  "tris": 936,
+  "budget": 1000,
+  "bounds_min": [
+   -1.315,
+   -1.966,
+   7.05
+  ],
+  "bounds_max": [
+   1.315,
+   0.109,
+   14.975
+  ],
+  "size": [
+   2.63,
+   2.075,
+   7.925
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "FeedCables_T1_Cable",
+    "tris": 852,
+    "uv_studs_per_unit": 4.209,
+    "roblox": "Rubber #1C1D1E",
+    "size": [
+     2.6089,
+     7.8015,
+     2.0745
+    ],
+    "centre": [
+     -60.0,
+     -88.9256,
+     -80.9284
+    ]
+   },
+   {
+    "name": "FeedCables_T1_Cast",
+    "tris": 84,
+    "uv_studs_per_unit": 4.117,
+    "roblox": "Metal #484848",
+    "size": [
+     2.63,
+     0.3,
+     0.23
+    ],
+    "centre": [
+     -60.0,
+     -92.8,
+     -80.3
+    ]
+   }
+  ],
+  "fails": [],
+  "roblox_pivot": [
+   -60,
+   -100,
+   -80
+  ]
+ },
+ "FeedCables_T2": {
+  "asset": "FeedCables_T2",
+  "meshes": 2,
+  "tris": 1080,
+  "budget": 1150,
+  "bounds_min": [
+   -2.306,
+   0.127,
+   10.474
+  ],
+  "bounds_max": [
+   -0.718,
+   5.52,
+   14.83
+  ],
+  "size": [
+   1.588,
+   5.393,
+   4.356
+  ],
+  "pivot": "origin (0,0,0)",
+  "parts": [
+   {
+    "name": "FeedCables_T2_Cable",
+    "tris": 948,
+    "uv_studs_per_unit": 4.267,
+    "roblox": "Rubber #1C1D1E",
+    "size": [
+     1.5372,
+     4.2537,
+     5.3527
+    ],
+    "centre": [
+     -46.4621,
+     -87.2969,
+     -97.1565
+    ]
+   },
+   {
+    "name": "FeedCables_T2_Tape",
+    "tris": 132,
+    "uv_studs_per_unit": 4.171,
+    "roblox": "SmoothPlastic #57534A",
+    "size": [
+     1.0017,
+     1.0907,
+     1.0474
+    ],
+    "centre": [
+     -46.7811,
+     -88.9807,
+     -99.3493
+    ]
+   }
+  ],
+  "fails": [],
+  "roblox_pivot": [
+   -48,
+   -100,
+   -100
+  ]
+ },
+ "fbx_Valve": {
+  "path": "assets/export/kit_v073/Kit_Valve_v073.fbx",
+  "bytes": 36796,
+  "sha256": "8560c3d9f709207afba69b17bb46efacf4c8c51cd00c9b40ac81de016a0c7b45",
+  "reimport": {
+   "meshes": 2,
+   "problems": []
+  }
+ },
+ "fbx_FeedCables": {
+  "path": "assets/export/kit_v073/Kit_FeedCables_v073.fbx",
+  "bytes": 92220,
+  "sha256": "83915f6a6e0876bb760b14946679469bd80a8e4724044df88f568e8eef302455",
+  "reimport": {
+   "meshes": 4,
+   "problems": []
+  }
+ },
+ "fails": []
+}
