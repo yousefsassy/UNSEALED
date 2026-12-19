@@ -4,6 +4,16 @@ places/*.rbxlx
 *.rbxl.lock
 *.rbxlx.lock
 
+# Third-party asset binaries (#070): licence forbids redistribution; only SOURCE.md and our own inspection/ scripts are tracked.
+references/external_assets/*/original_archives/
+references/external_assets/*/extracted/
+references/external_assets/*/analysis/
+# Fanix marketing images (owner Q2, #071): local reference only; SOURCE.txt stays tracked.
+references/robloxgameimgref/Artistic direction/Fanix_Underground_Facility/*/
+
+# CC0 source scans (#071): reproducible from assets/textures/source/SOURCE_MANIFEST.json (URL + sha256).
+assets/textures/source/polyhaven/
+
 # Blender automatic backups
 *.blend1
 *.blend2
@@ -19,3 +29,13 @@ Thumbs.db
 
 # Obsidian local config and workspace state (#039: kept untracked; the docs need no plugins or shared settings)
 .obsidian/
+
+# L8 atlas render intermediates (#071): rebuilt by mat_marks.py
+assets/textures/library/L8_Markings/_render/
+
+# Superseded or intermediate bakes (#074 audit): rebuilt by mat_bake.py / mat_marks.py (v071: assets/blender/archive/mat_v071/);
+# report.json and the delivered v072 maps stay tracked. Copies are in the recovery backup (places/README.md).
+assets/textures/bakes/*_v071/**/*.png
+assets/textures/bakes/*/clean/
+assets/textures/bakes/*/masks/
+assets/textures/library/L8_Markings/_v071/*.png

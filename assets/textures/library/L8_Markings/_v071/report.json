@@ -1,0 +1,108 @@
+{
+ "set": "L8_Markings",
+ "delivery": "SurfaceAppearance (Opaque colour map) on label meshes; UVs remapped in #072",
+ "base_material": "unchanged per mesh (SmoothPlastic or Metal)",
+ "px": 1024,
+ "maps": [
+  {
+   "file": "assets/textures/library/L8_Markings/L8_Markings_Color.png",
+   "role": "Color",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 3,
+   "bytes": 466751,
+   "sha256": "2259d74bdb3ca0b5c19df390b187fbd79d323eb074cc32cad573b1fd42018aab",
+   "fails": [],
+   "albedo_lin_p5_p50_p95": [
+    0.0193,
+    0.3301,
+    0.6128
+   ],
+   "gpu_bytes_est": {
+    "compressed": 699050,
+    "uncompressed_rgba8": 5592405
+   }
+  },
+  {
+   "file": "assets/textures/library/L8_Markings/L8_Markings_Normal.png",
+   "role": "Normal",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 3,
+   "bytes": 547305,
+   "sha256": "f6f5856d2a03f7470a73abfe829729834f13a9d78b0f9c99b347fedddbdc7021",
+   "fails": [],
+   "len_mean_abs_err": 0.0001,
+   "z_positive_frac": 1.0,
+   "mean_xy": [
+    0.0,
+    0.0
+   ],
+   "orientation": {
+    "corr_x": 0.938,
+    "corr_y": 0.942,
+    "opengl": true
+   },
+   "gpu_bytes_est": {
+    "compressed": 1398101,
+    "uncompressed_rgba8": 5592405
+   }
+  },
+  {
+   "file": "assets/textures/library/L8_Markings/L8_Markings_Roughness.png",
+   "role": "Roughness",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 1,
+   "bytes": 413897,
+   "sha256": "5880054ecd44ee9ac75c001aae3a5e1554d72ecfe2717a8245259f174c5fe9d8",
+   "fails": [],
+   "p5_p50_p95": [
+    0.369,
+    0.6,
+    0.906
+   ],
+   "gpu_bytes_est": {
+    "compressed": 699050,
+    "uncompressed_rgba8": 5592405
+   }
+  },
+  {
+   "file": "assets/textures/library/L8_Markings/L8_Markings_Metalness.png",
+   "role": "Metalness",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 1,
+   "bytes": 5493,
+   "sha256": "6ad5c3047799f215b283766c5d894be90280f1e3e93ce1b549b15a4eaba88d09",
+   "fails": [],
+   "p5_p50_p95": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "binary_frac": 1.0,
+   "gpu_bytes_est": {
+    "compressed": 699050,
+    "uncompressed_rgba8": 5592405
+   }
+  }
+ ],
+ "fonts": {
+  "Inter": "SIL OFL 1.1 (Blender bundled)",
+  "DejaVu Sans Mono": "Bitstream Vera licence (Blender bundled)"
+ },
+ "gpu_bytes_est": {
+  "compressed": 3495251,
+  "uncompressed_rgba8": 22369620
+ },
+ "fails": []
+}

@@ -1,0 +1,90 @@
+{
+ "set": "L1_FormworkConcrete",
+ "delivery": "MaterialVariant",
+ "base_material": "Concrete",
+ "studs_per_tile": 8,
+ "pattern": "Regular",
+ "px_per_stud": 128.0,
+ "part_color": "#FFFFFF (provisional: verify Color x ColorMap in #072)",
+ "purpose": "walls, pilaster shafts",
+ "params": {},
+ "maps": [
+  {
+   "file": "assets/textures/library/L1_FormworkConcrete/L1_FormworkConcrete_Color.png",
+   "role": "Color",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 3,
+   "bytes": 1065211,
+   "sha256": "c0d079965110aaadadec346a807df6554610c107c5b084a0368fa7d134c72f60",
+   "fails": [],
+   "albedo_lin_p5_p50_p95": [
+    0.0471,
+    0.0583,
+    0.0668
+   ],
+   "seam_ratio": 1.143,
+   "gpu_bytes_est": {
+    "compressed": 699050,
+    "uncompressed_rgba8": 5592405
+   }
+  },
+  {
+   "file": "assets/textures/library/L1_FormworkConcrete/L1_FormworkConcrete_Normal.png",
+   "role": "Normal",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 3,
+   "bytes": 857355,
+   "sha256": "f817822a57fd5edd49110030d2d5499d2056a5b0a88117ff20a9804ef28f4b37",
+   "fails": [],
+   "len_mean_abs_err": 0.0002,
+   "z_positive_frac": 1.0,
+   "mean_xy": [
+    -0.0024,
+    -0.0039
+   ],
+   "orientation": {
+    "corr_x": 0.667,
+    "corr_y": 0.707,
+    "opengl": true
+   },
+   "seam_ratio": 1.21,
+   "gpu_bytes_est": {
+    "compressed": 1398101,
+    "uncompressed_rgba8": 5592405
+   }
+  },
+  {
+   "file": "assets/textures/library/L1_FormworkConcrete/L1_FormworkConcrete_Roughness.png",
+   "role": "Roughness",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 1,
+   "bytes": 497128,
+   "sha256": "b25c74ffa7eb82d8c8c190e67e610f8eb504b8b0ccef240a21ef16b9bb722d63",
+   "fails": [],
+   "p5_p50_p95": [
+    0.812,
+    0.839,
+    0.89
+   ],
+   "seam_ratio": 1.099,
+   "gpu_bytes_est": {
+    "compressed": 699050,
+    "uncompressed_rgba8": 5592405
+   }
+  }
+ ],
+ "gpu_bytes_est": {
+  "compressed": 2796201,
+  "uncompressed_rgba8": 16777215
+ },
+ "fails": []
+}

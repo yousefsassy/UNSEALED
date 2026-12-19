@@ -1,0 +1,113 @@
+{
+ "set": "L7_GalvanisedSteel",
+ "delivery": "MaterialVariant",
+ "base_material": "Metal",
+ "studs_per_tile": 4,
+ "pattern": "Organic",
+ "px_per_stud": 128.0,
+ "part_color": "#FFFFFF (provisional: verify Color x ColorMap in #072)",
+ "purpose": "cable trays, conduits, hangers, WallPipe",
+ "params": {},
+ "maps": [
+  {
+   "file": "assets/textures/library/L7_GalvanisedSteel/L7_GalvanisedSteel_Color.png",
+   "role": "Color",
+   "size": [
+    512,
+    512
+   ],
+   "channels": 3,
+   "bytes": 193205,
+   "sha256": "0f6782b9a1f91f8953cd2f5a182ed2157e74a17591c30647e936fc3841b58caf",
+   "fails": [],
+   "albedo_lin_p5_p50_p95": [
+    0.4381,
+    0.4953,
+    0.5444
+   ],
+   "seam_ratio": 0.995,
+   "gpu_bytes_est": {
+    "compressed": 174762,
+    "uncompressed_rgba8": 1398101
+   }
+  },
+  {
+   "file": "assets/textures/library/L7_GalvanisedSteel/L7_GalvanisedSteel_Normal.png",
+   "role": "Normal",
+   "size": [
+    512,
+    512
+   ],
+   "channels": 3,
+   "bytes": 108222,
+   "sha256": "5f0d014471d1081028eed2bc27b62044215389dfbd578fefdf4c5584de287db0",
+   "fails": [],
+   "len_mean_abs_err": 0.0,
+   "z_positive_frac": 1.0,
+   "mean_xy": [
+    0.0003,
+    -0.0002
+   ],
+   "orientation": {
+    "corr_x": 0.589,
+    "corr_y": 0.564,
+    "opengl": true
+   },
+   "seam_ratio": 1.092,
+   "gpu_bytes_est": {
+    "compressed": 349525,
+    "uncompressed_rgba8": 1398101
+   }
+  },
+  {
+   "file": "assets/textures/library/L7_GalvanisedSteel/L7_GalvanisedSteel_Roughness.png",
+   "role": "Roughness",
+   "size": [
+    512,
+    512
+   ],
+   "channels": 1,
+   "bytes": 152397,
+   "sha256": "aa7c9a1ca8b0b6bee8e0bbc9799b3a84cf69d944ddfc839f303308a8ffe7a12e",
+   "fails": [],
+   "p5_p50_p95": [
+    0.451,
+    0.498,
+    0.569
+   ],
+   "seam_ratio": 1.054,
+   "gpu_bytes_est": {
+    "compressed": 174762,
+    "uncompressed_rgba8": 1398101
+   }
+  },
+  {
+   "file": "assets/textures/library/L7_GalvanisedSteel/L7_GalvanisedSteel_Metalness.png",
+   "role": "Metalness",
+   "size": [
+    512,
+    512
+   ],
+   "channels": 1,
+   "bytes": 850,
+   "sha256": "5179182ad46e06df6619ac0620a5416654f3d6d7f3aede2c4360d043f741d0ea",
+   "fails": [],
+   "p5_p50_p95": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "binary_frac": 1.0,
+   "seam_ratio": 1.0,
+   "gpu_bytes_est": {
+    "compressed": 174762,
+    "uncompressed_rgba8": 1398101
+   }
+  }
+ ],
+ "gpu_bytes_est": {
+  "compressed": 873811,
+  "uncompressed_rgba8": 5592404
+ },
+ "fails": []
+}

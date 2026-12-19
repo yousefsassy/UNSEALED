@@ -1,0 +1,116 @@
+{
+ "set": "L7_BareSteel",
+ "delivery": "MaterialVariant",
+ "base_material": "Metal",
+ "studs_per_tile": 4,
+ "pattern": "Organic",
+ "px_per_stud": 128.0,
+ "part_color": "#FFFFFF (provisional: verify Color x ColorMap in #072)",
+ "purpose": "brackets, bolts, handles",
+ "params": {
+  "seed": 53,
+  "kind": "bare"
+ },
+ "maps": [
+  {
+   "file": "assets/textures/library/L7_BareSteel/L7_BareSteel_Color.png",
+   "role": "Color",
+   "size": [
+    512,
+    512
+   ],
+   "channels": 3,
+   "bytes": 169362,
+   "sha256": "257151b349205e9f14228b61e0c5a8485e7ef03ef2ddb285f7c4ecd0497e1ec8",
+   "fails": [],
+   "albedo_lin_p5_p50_p95": [
+    0.3561,
+    0.3953,
+    0.4326
+   ],
+   "seam_ratio": 1.078,
+   "gpu_bytes_est": {
+    "compressed": 174762,
+    "uncompressed_rgba8": 1398101
+   }
+  },
+  {
+   "file": "assets/textures/library/L7_BareSteel/L7_BareSteel_Normal.png",
+   "role": "Normal",
+   "size": [
+    512,
+    512
+   ],
+   "channels": 3,
+   "bytes": 108222,
+   "sha256": "5f0d014471d1081028eed2bc27b62044215389dfbd578fefdf4c5584de287db0",
+   "fails": [],
+   "len_mean_abs_err": 0.0,
+   "z_positive_frac": 1.0,
+   "mean_xy": [
+    0.0003,
+    -0.0002
+   ],
+   "orientation": {
+    "corr_x": 0.589,
+    "corr_y": 0.564,
+    "opengl": true
+   },
+   "seam_ratio": 1.092,
+   "gpu_bytes_est": {
+    "compressed": 349525,
+    "uncompressed_rgba8": 1398101
+   }
+  },
+  {
+   "file": "assets/textures/library/L7_BareSteel/L7_BareSteel_Roughness.png",
+   "role": "Roughness",
+   "size": [
+    512,
+    512
+   ],
+   "channels": 1,
+   "bytes": 159972,
+   "sha256": "98d53d7fe165f0508426efbb3399bff79d705b8b3d30ef63f4d13bdadbc9f9f6",
+   "fails": [],
+   "p5_p50_p95": [
+    0.341,
+    0.392,
+    0.475
+   ],
+   "seam_ratio": 1.136,
+   "gpu_bytes_est": {
+    "compressed": 174762,
+    "uncompressed_rgba8": 1398101
+   }
+  },
+  {
+   "file": "assets/textures/library/L7_BareSteel/L7_BareSteel_Metalness.png",
+   "role": "Metalness",
+   "size": [
+    512,
+    512
+   ],
+   "channels": 1,
+   "bytes": 850,
+   "sha256": "5179182ad46e06df6619ac0620a5416654f3d6d7f3aede2c4360d043f741d0ea",
+   "fails": [],
+   "p5_p50_p95": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "binary_frac": 1.0,
+   "seam_ratio": 1.0,
+   "gpu_bytes_est": {
+    "compressed": 174762,
+    "uncompressed_rgba8": 1398101
+   }
+  }
+ ],
+ "gpu_bytes_est": {
+  "compressed": 873811,
+  "uncompressed_rgba8": 5592404
+ },
+ "fails": []
+}

@@ -1,0 +1,891 @@
+{
+ "source": "assets/blender/kit/Kit_<Family>.blend (library load, unchanged); 31 uploaded meshes",
+ "summary": {
+  "meshes": 31,
+  "keep_mesh_id": 21,
+  "new_upload": 10,
+  "new": [
+   "JunctionBox_Body",
+   "JunctionBox_Trim",
+   "JunctionBox_Labels",
+   "JunctionBox_Warning",
+   "Transformer_Body",
+   "Transformer_Face",
+   "Switchgear_Trim",
+   "Switchgear_Body",
+   "Switchgear_Face",
+   "BreakerSurround_Label"
+  ],
+  "any_unique_layout_as_is": false
+ },
+ "meshes": {
+  "JunctionBox_Body": {
+   "mesh_id": 133232248348871,
+   "tris": 316,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -1.08,
+     -0.88
+    ],
+    [
+     1.08,
+     0.98
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 280.7,
+   "hidden_frac": 0.645,
+   "hard_edge_len": 175.37,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 40.4,
+    "1024": 80.8
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "SurfaceAppearance TintMask",
+   "maps": "bake JunctionBox_v071",
+   "mesh_id_after": "new"
+  },
+  "JunctionBox_Trim": {
+   "mesh_id": 123184836247739,
+   "tris": 924,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -1.08,
+     -0.86
+    ],
+    [
+     1.08,
+     1.02
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 152.12,
+   "hidden_frac": 0.422,
+   "hard_edge_len": 223.33,
+   "hard_edge_bevelled_frac": 0.858,
+   "unique_bake_px_per_stud_est": {
+    "512": 43.0,
+    "1024": 86.0
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "SurfaceAppearance TintMask",
+   "maps": "bake JunctionBox_v071",
+   "mesh_id_after": "new"
+  },
+  "JunctionBox_Labels": {
+   "mesh_id": 91390758731845,
+   "tris": 96,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.69,
+     -0.26
+    ],
+    [
+     0.69,
+     0.82
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 5.29,
+   "hidden_frac": 0.481,
+   "hard_edge_len": 36.46,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 243.3,
+    "1024": 486.6
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "SurfaceAppearance",
+   "maps": "L8 atlas: legends, load schedule",
+   "mesh_id_after": "new"
+  },
+  "JunctionBox_Warning": {
+   "mesh_id": 91475480322799,
+   "tris": 12,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.26,
+     -0.26
+    ],
+    [
+     0.59,
+     -0.09
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 0.73,
+   "hidden_frac": 0.48,
+   "hard_edge_len": 4.85,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 655.0,
+    "1024": 1310.1
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "SurfaceAppearance",
+   "maps": "L8 atlas: warning plate",
+   "mesh_id_after": "new"
+  },
+  "Transformer_Wear": {
+   "mesh_id": 136720340450345,
+   "tris": 1168,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.75,
+     -0.37
+    ],
+    [
+     0.75,
+     1.77
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 43.15,
+   "hidden_frac": 0.302,
+   "hard_edge_len": 256.27,
+   "hard_edge_bevelled_frac": 0.899,
+   "unique_bake_px_per_stud_est": {
+    "512": 73.5,
+    "1024": 146.9
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "MaterialVariant",
+   "maps": "L6 dark rust on CorrodedMetal",
+   "mesh_id_after": "keep"
+  },
+  "Transformer_Body": {
+   "mesh_id": 81154128547873,
+   "tris": 788,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.66,
+     -0.44
+    ],
+    [
+     0.59,
+     1.45
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 305.12,
+   "hidden_frac": 0.142,
+   "hard_edge_len": 709.03,
+   "hard_edge_bevelled_frac": 0.075,
+   "unique_bake_px_per_stud_est": {
+    "512": 24.9,
+    "1024": 49.8
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "SurfaceAppearance TintMask",
+   "maps": "bake Transformer (T1 and T2 share it)",
+   "mesh_id_after": "new"
+  },
+  "Transformer_Face": {
+   "mesh_id": 83286100522579,
+   "tris": 56,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.18,
+     -0.16
+    ],
+    [
+     0.57,
+     1.18
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 1.04,
+   "hidden_frac": 0.481,
+   "hard_edge_len": 7.18,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 548.5,
+    "1024": 1097.1
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "SurfaceAppearance",
+   "maps": "L8 atlas: nameplate",
+   "mesh_id_after": "new"
+  },
+  "Transformer_Porcelain": {
+   "mesh_id": 72012592792606,
+   "tris": 420,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.37,
+     -0.14
+    ],
+    [
+     0.37,
+     1.7
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 7.96,
+   "hidden_frac": 0.257,
+   "hard_edge_len": 56.72,
+   "hard_edge_bevelled_frac": 0.643,
+   "unique_bake_px_per_stud_est": {
+    "512": 165.8,
+    "1024": 331.6
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "built-in SmoothPlastic",
+   "maps": "none in the pilot",
+   "mesh_id_after": "keep"
+  },
+  "Switchgear_Trim": {
+   "mesh_id": 126726704581730,
+   "tris": 1016,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.41,
+     -0.22
+    ],
+    [
+     0.41,
+     1.86
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 29.54,
+   "hidden_frac": 0.625,
+   "hard_edge_len": 115.12,
+   "hard_edge_bevelled_frac": 0.812,
+   "unique_bake_px_per_stud_est": {
+    "512": 121.1,
+    "1024": 242.2
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "SurfaceAppearance TintMask",
+   "maps": "bake Switchgear trim (P2)",
+   "mesh_id_after": "new"
+  },
+  "Switchgear_Body": {
+   "mesh_id": 99585621431179,
+   "tris": 448,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.41,
+     -0.21
+    ],
+    [
+     0.41,
+     1.75
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 146.16,
+   "hidden_frac": 0.365,
+   "hard_edge_len": 149.97,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 41.9,
+    "1024": 83.7
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "SurfaceAppearance TintMask",
+   "maps": "bake Switchgear (4 tints)",
+   "mesh_id_after": "new"
+  },
+  "Switchgear_Face": {
+   "mesh_id": 95071211286679,
+   "tris": 112,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.22,
+     -0.19
+    ],
+    [
+     0.24,
+     1.6
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 1.24,
+   "hidden_frac": 0.51,
+   "hard_edge_len": 13.07,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 517.7,
+    "1024": 1035.4
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "SurfaceAppearance",
+   "maps": "L8 atlas: ID plates and dial",
+   "mesh_id_after": "new"
+  },
+  "BreakerSurround_Surround": {
+   "mesh_id": 93389277360569,
+   "tris": 44,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.19,
+     -0.26
+    ],
+    [
+     0.19,
+     0.26
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 6.44,
+   "hidden_frac": 0.493,
+   "hard_edge_len": 14.3,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 223.2,
+    "1024": 446.4
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "built-in Metal",
+   "maps": "none in the pilot (hazard stripes optional)",
+   "mesh_id_after": "keep"
+  },
+  "BreakerSurround_Label": {
+   "mesh_id": 128885231482426,
+   "tris": 12,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.11,
+     -0.32
+    ],
+    [
+     0.11,
+     -0.01
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 0.32,
+   "hidden_frac": 0.45,
+   "hard_edge_len": 4.3,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 961.5,
+    "1024": 1923.0
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "SurfaceAppearance",
+   "maps": "L8 atlas: MAIN BREAKER",
+   "mesh_id_after": "new"
+  },
+  "BreakerSurround_Hasp": {
+   "mesh_id": 108087007854701,
+   "tris": 108,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.24,
+     -0.03
+    ],
+    [
+     -0.0,
+     0.1
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 0.17,
+   "hidden_frac": 0.24,
+   "hard_edge_len": 3.84,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 1119.4,
+    "1024": 2238.9
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "MaterialVariant",
+   "maps": "L7 bare steel",
+   "mesh_id_after": "keep"
+  },
+  "Pilaster_16_Shoe": {
+   "mesh_id": 86665902204106,
+   "tris": 36,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.26,
+     -0.05
+    ],
+    [
+     0.26,
+     0.11
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 2.87,
+   "hidden_frac": 0.336,
+   "hard_edge_len": 12.37,
+   "hard_edge_bevelled_frac": 0.111,
+   "unique_bake_px_per_stud_est": {
+    "512": 292.0,
+    "1024": 584.0
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "MaterialVariant",
+   "maps": "L7 bare steel",
+   "mesh_id_after": "keep"
+  },
+  "Pilaster_16_Band": {
+   "mesh_id": 110633834369395,
+   "tris": 44,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.25,
+     -0.04
+    ],
+    [
+     0.25,
+     1.0
+    ]
+   ],
+   "box_uv_overlap_frac": 0.991,
+   "area_studs2": 15.77,
+   "hidden_frac": 0.457,
+   "hard_edge_len": 22.22,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 137.8,
+    "1024": 275.6
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "MaterialVariant",
+   "maps": "L2 painted band",
+   "mesh_id_after": "keep"
+  },
+  "Pilaster_16_Shaft": {
+   "mesh_id": 139822031018786,
+   "tris": 144,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.29,
+     -0.29
+    ],
+    [
+     0.29,
+     3.99
+    ]
+   ],
+   "box_uv_overlap_frac": 0.969,
+   "area_studs2": 63.48,
+   "hidden_frac": 0.385,
+   "hard_edge_len": 85.12,
+   "hard_edge_bevelled_frac": 0.854,
+   "unique_bake_px_per_stud_est": {
+    "512": 64.5,
+    "1024": 129.1
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "MaterialVariant",
+   "maps": "L1 formwork concrete",
+   "mesh_id_after": "keep"
+  },
+  "CableTray_WallBracket_Bracket": {
+   "mesh_id": 85722816215766,
+   "tris": 140,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.36,
+     -0.36
+    ],
+    [
+     0.04,
+     0.09
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 1.8,
+   "hidden_frac": 0.207,
+   "hard_edge_len": 18.75,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 337.9,
+    "1024": 675.8
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "MaterialVariant",
+   "maps": "L7 galvanised steel",
+   "mesh_id_after": "keep"
+  },
+  "CableTray_Straight8_Tray": {
+   "mesh_id": 94537245342464,
+   "tris": 168,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.15,
+     -0.15
+    ],
+    [
+     2.0,
+     0.15
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 22.14,
+   "hidden_frac": 0.313,
+   "hard_edge_len": 238.64,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 103.4,
+    "1024": 206.7
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "MaterialVariant",
+   "maps": "L7 galvanised steel",
+   "mesh_id_after": "keep"
+  },
+  "CableTray_Straight8_Cables": {
+   "mesh_id": 109472839414998,
+   "tris": 160,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.11,
+     -0.1
+    ],
+    [
+     2.0,
+     0.07
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 24.89,
+   "hidden_frac": 0.165,
+   "hard_edge_len": 390.18,
+   "hard_edge_bevelled_frac": 0.016,
+   "unique_bake_px_per_stud_est": {
+    "512": 88.5,
+    "1024": 176.9
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "built-in Rubber",
+   "maps": "none",
+   "mesh_id_after": "keep"
+  },
+  "CableTray_Straight_Tray": {
+   "mesh_id": 130355951121016,
+   "tris": 120,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.15,
+     -0.15
+    ],
+    [
+     1.0,
+     0.15
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 11.1,
+   "hidden_frac": 0.312,
+   "hard_edge_len": 121.68,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 145.9,
+    "1024": 291.8
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "MaterialVariant",
+   "maps": "L7 galvanised steel",
+   "mesh_id_after": "keep"
+  },
+  "CableTray_Straight_Cables": {
+   "mesh_id": 94614820419099,
+   "tris": 160,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.11,
+     -0.1
+    ],
+    [
+     1.0,
+     0.07
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 12.53,
+   "hidden_frac": 0.164,
+   "hard_edge_len": 198.18,
+   "hard_edge_bevelled_frac": 0.031,
+   "unique_bake_px_per_stud_est": {
+    "512": 124.6,
+    "1024": 249.1
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "built-in Rubber",
+   "maps": "none",
+   "mesh_id_after": "keep"
+  },
+  "CableTray_Hanger_Hanger": {
+   "mesh_id": 106505867564081,
+   "tris": 212,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.22,
+     -0.46
+    ],
+    [
+     0.22,
+     0.22
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 2.44,
+   "hidden_frac": 0.211,
+   "hard_edge_len": 34.7,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 290.4,
+    "1024": 580.7
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "MaterialVariant",
+   "maps": "L7 galvanised steel",
+   "mesh_id_after": "keep"
+  },
+  "CableTray_Bend90_Tray": {
+   "mesh_id": 139682247554451,
+   "tris": 456,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.15,
+     -0.15
+    ],
+    [
+     0.45,
+     0.3
+    ]
+   ],
+   "box_uv_overlap_frac": 0.968,
+   "area_studs2": 6.09,
+   "hidden_frac": 0.386,
+   "hard_edge_len": 70.85,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 208.4,
+    "1024": 416.8
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "MaterialVariant",
+   "maps": "L7 galvanised steel",
+   "mesh_id_after": "keep"
+  },
+  "CableTray_Bend90_Cables": {
+   "mesh_id": 84922607468335,
+   "tris": 640,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.11,
+     -0.1
+    ],
+    [
+     0.41,
+     0.3
+    ]
+   ],
+   "box_uv_overlap_frac": 0.911,
+   "area_studs2": 6.27,
+   "hidden_frac": 0.161,
+   "hard_edge_len": 101.66,
+   "hard_edge_bevelled_frac": 0.432,
+   "unique_bake_px_per_stud_est": {
+    "512": 175.9,
+    "1024": 351.7
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "built-in Rubber",
+   "maps": "none",
+   "mesh_id_after": "keep"
+  },
+  "Pipe_FlangeJoint_Flange": {
+   "mesh_id": 89002368421022,
+   "tris": 236,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.22,
+     -0.22
+    ],
+    [
+     0.22,
+     0.22
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 7.96,
+   "hidden_frac": 0.118,
+   "hard_edge_len": 42.46,
+   "hard_edge_bevelled_frac": 0.158,
+   "unique_bake_px_per_stud_est": {
+    "512": 152.2,
+    "1024": 304.3
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "MaterialVariant",
+   "maps": "L7 galvanised steel",
+   "mesh_id_after": "keep"
+  },
+  "Pipe_Bracket_Bracket": {
+   "mesh_id": 115923176152315,
+   "tris": 184,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.4,
+     -0.4
+    ],
+    [
+     0.06,
+     0.13
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 2.71,
+   "hidden_frac": 0.153,
+   "hard_edge_len": 32.25,
+   "hard_edge_bevelled_frac": 0.533,
+   "unique_bake_px_per_stud_est": {
+    "512": 265.9,
+    "1024": 531.8
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "MaterialVariant",
+   "maps": "L7 galvanised steel",
+   "mesh_id_after": "keep"
+  },
+  "Lamp_Fluorescent_Housing": {
+   "mesh_id": 95446786764543,
+   "tris": 252,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.5,
+     -0.09
+    ],
+    [
+     0.5,
+     0.09
+    ]
+   ],
+   "box_uv_overlap_frac": 0.998,
+   "area_studs2": 8.49,
+   "hidden_frac": 0.371,
+   "hard_edge_len": 24.24,
+   "hard_edge_bevelled_frac": 0.809,
+   "unique_bake_px_per_stud_est": {
+    "512": 174.4,
+    "1024": 348.8
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "built-in Metal",
+   "maps": "small bake deferred (P3)",
+   "mesh_id_after": "keep"
+  },
+  "Lamp_Fluorescent_Lens": {
+   "mesh_id": 90072641755711,
+   "tris": 44,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.47,
+     -0.11
+    ],
+    [
+     0.47,
+     0.05
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 4.51,
+   "hidden_frac": 0.461,
+   "hard_edge_len": 1.9,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 258.7,
+    "1024": 517.4
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "built-in Neon/Glass",
+   "maps": "unchanged",
+   "mesh_id_after": "keep"
+  },
+  "Lamp_Cage_Housing": {
+   "mesh_id": 91874216722839,
+   "tris": 492,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.16,
+     -0.16
+    ],
+    [
+     0.1,
+     0.19
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 3.63,
+   "hidden_frac": 0.177,
+   "hard_edge_len": 40.8,
+   "hard_edge_bevelled_frac": 0.919,
+   "unique_bake_px_per_stud_est": {
+    "512": 233.1,
+    "1024": 466.3
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "built-in Metal",
+   "maps": "small bake deferred (P3)",
+   "mesh_id_after": "keep"
+  },
+  "Lamp_Cage_Lens": {
+   "mesh_id": 99558929799798,
+   "tris": 88,
+   "uv_layers": 1,
+   "uv_range": [
+    [
+     -0.11,
+     -0.11
+    ],
+    [
+     0.07,
+     0.07
+    ]
+   ],
+   "box_uv_overlap_frac": 1.0,
+   "area_studs2": 1.46,
+   "hidden_frac": 0.215,
+   "hard_edge_len": 5.4,
+   "hard_edge_bevelled_frac": 1.0,
+   "unique_bake_px_per_stud_est": {
+    "512": 376.8,
+    "1024": 753.6
+   },
+   "suitable_for_unique_bake_as_is": false,
+   "delivery": "built-in Neon/Glass",
+   "maps": "unchanged (emissive power state is code, deferred)",
+   "mesh_id_after": "keep"
+  }
+ }
+}

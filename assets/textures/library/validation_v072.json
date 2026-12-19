@@ -1,0 +1,988 @@
+{
+ "selftest": "passed",
+ "sets": {
+  "L1_FormworkConcrete": {
+   "maps": [
+    {
+     "file": "assets/textures/library/L1_FormworkConcrete/L1_FormworkConcrete_Color.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 1065211,
+     "sha256": "c0d079965110aaadadec346a807df6554610c107c5b084a0368fa7d134c72f60",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L1_FormworkConcrete/L1_FormworkConcrete_Normal.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 857355,
+     "sha256": "f817822a57fd5edd49110030d2d5499d2056a5b0a88117ff20a9804ef28f4b37",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L1_FormworkConcrete/L1_FormworkConcrete_Roughness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 497128,
+     "sha256": "b25c74ffa7eb82d8c8c190e67e610f8eb504b8b0ccef240a21ef16b9bb722d63",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    }
+   ],
+   "fails": [],
+   "gpu_bytes_est": {
+    "compressed": 2796201,
+    "uncompressed_rgba8": 16777215
+   }
+  },
+  "L2_PaintedBand": {
+   "maps": [
+    {
+     "file": "assets/textures/library/L2_PaintedBand/L2_PaintedBand_Color.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 950973,
+     "sha256": "dd1d54105242fa4d5b3b2febee3302cdc5a18378962dadf400f36ad5c667641e",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L2_PaintedBand/L2_PaintedBand_Normal.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 1220374,
+     "sha256": "af29fe5dc53cab1068b9bb65f295508367056b0147fd064c8e4d62d86deee66d",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L2_PaintedBand/L2_PaintedBand_Roughness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 595991,
+     "sha256": "2da9a4e4eabf5fd9f68025fe5d6c193ea7ffb07a22ebd6aa48d225270b28a1f9",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    }
+   ],
+   "fails": [],
+   "gpu_bytes_est": {
+    "compressed": 2796201,
+    "uncompressed_rgba8": 16777215
+   }
+  },
+  "L3_WornFloor": {
+   "maps": [
+    {
+     "file": "assets/textures/library/L3_WornFloor/L3_WornFloor_Color.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 1005651,
+     "sha256": "57b7b841431b284e12b4e4d5fef9dabb965c720092c57e224fbb5574985c9278",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L3_WornFloor/L3_WornFloor_Normal.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 1392751,
+     "sha256": "c9c2d1622e6ecba59d5b51b14086d9f24108e553a77383c9bd70524580402d37",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L3_WornFloor/L3_WornFloor_Roughness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 686410,
+     "sha256": "bfdff1fc65906614483d74f8df27d9b0f590b65ef331b020da650dee8c252fc6",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    }
+   ],
+   "fails": [],
+   "gpu_bytes_est": {
+    "compressed": 2796201,
+    "uncompressed_rgba8": 16777215
+   }
+  },
+  "L4_CeilingConcrete": {
+   "maps": [
+    {
+     "file": "assets/textures/library/L4_CeilingConcrete/L4_CeilingConcrete_Color.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 948420,
+     "sha256": "e596fdc55bcca1fe3e060cd0288e9380d4cecea98e158ff0cf99a1d061f38857",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L4_CeilingConcrete/L4_CeilingConcrete_Normal.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 857299,
+     "sha256": "510e171d56db30ec35512dec6834a8c0c09be7d75b0b69171815383c809fa170",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L4_CeilingConcrete/L4_CeilingConcrete_Roughness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 497098,
+     "sha256": "110a0982ab1d0d2783d20988b245e425724e3b5239baedb2f8616cfe0e6197e6",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    }
+   ],
+   "fails": [],
+   "gpu_bytes_est": {
+    "compressed": 2796201,
+    "uncompressed_rgba8": 16777215
+   }
+  },
+  "L6_DarkRust": {
+   "maps": [
+    {
+     "file": "assets/textures/library/L6_DarkRust/L6_DarkRust_Color.png",
+     "size": [
+      512,
+      512
+     ],
+     "channels": 3,
+     "bytes": 253991,
+     "sha256": "aae4834d78d349af213986a203930bd8e2c9fa6c467015ec71b64685e5946e41",
+     "gpu_bytes_est": {
+      "compressed": 174762,
+      "uncompressed_rgba8": 1398101
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L6_DarkRust/L6_DarkRust_Normal.png",
+     "size": [
+      512,
+      512
+     ],
+     "channels": 3,
+     "bytes": 400373,
+     "sha256": "79863b0ca0fcccb032d17eac46b4b2ebade6521a8c6eed1e4b04f610bf36af81",
+     "gpu_bytes_est": {
+      "compressed": 349525,
+      "uncompressed_rgba8": 1398101
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L6_DarkRust/L6_DarkRust_Roughness.png",
+     "size": [
+      512,
+      512
+     ],
+     "channels": 1,
+     "bytes": 151352,
+     "sha256": "769eb198b0dc0cddbf19d5ae7839835a8ea0c50cc3f08e31efd98449db8f41c1",
+     "gpu_bytes_est": {
+      "compressed": 174762,
+      "uncompressed_rgba8": 1398101
+     },
+     "fails": []
+    }
+   ],
+   "fails": [],
+   "gpu_bytes_est": {
+    "compressed": 699049,
+    "uncompressed_rgba8": 4194303
+   }
+  },
+  "L7_BareSteel": {
+   "maps": [
+    {
+     "file": "assets/textures/library/L7_BareSteel/L7_BareSteel_Color.png",
+     "size": [
+      512,
+      512
+     ],
+     "channels": 3,
+     "bytes": 169362,
+     "sha256": "257151b349205e9f14228b61e0c5a8485e7ef03ef2ddb285f7c4ecd0497e1ec8",
+     "gpu_bytes_est": {
+      "compressed": 174762,
+      "uncompressed_rgba8": 1398101
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L7_BareSteel/L7_BareSteel_Metalness.png",
+     "size": [
+      512,
+      512
+     ],
+     "channels": 1,
+     "bytes": 850,
+     "sha256": "5179182ad46e06df6619ac0620a5416654f3d6d7f3aede2c4360d043f741d0ea",
+     "gpu_bytes_est": {
+      "compressed": 174762,
+      "uncompressed_rgba8": 1398101
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L7_BareSteel/L7_BareSteel_Normal.png",
+     "size": [
+      512,
+      512
+     ],
+     "channels": 3,
+     "bytes": 108222,
+     "sha256": "5f0d014471d1081028eed2bc27b62044215389dfbd578fefdf4c5584de287db0",
+     "gpu_bytes_est": {
+      "compressed": 349525,
+      "uncompressed_rgba8": 1398101
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L7_BareSteel/L7_BareSteel_Roughness.png",
+     "size": [
+      512,
+      512
+     ],
+     "channels": 1,
+     "bytes": 159972,
+     "sha256": "98d53d7fe165f0508426efbb3399bff79d705b8b3d30ef63f4d13bdadbc9f9f6",
+     "gpu_bytes_est": {
+      "compressed": 174762,
+      "uncompressed_rgba8": 1398101
+     },
+     "fails": []
+    }
+   ],
+   "fails": [],
+   "gpu_bytes_est": {
+    "compressed": 873811,
+    "uncompressed_rgba8": 5592404
+   }
+  },
+  "L7_GalvanisedSteel": {
+   "maps": [
+    {
+     "file": "assets/textures/library/L7_GalvanisedSteel/L7_GalvanisedSteel_Color.png",
+     "size": [
+      512,
+      512
+     ],
+     "channels": 3,
+     "bytes": 193205,
+     "sha256": "0f6782b9a1f91f8953cd2f5a182ed2157e74a17591c30647e936fc3841b58caf",
+     "gpu_bytes_est": {
+      "compressed": 174762,
+      "uncompressed_rgba8": 1398101
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L7_GalvanisedSteel/L7_GalvanisedSteel_Metalness.png",
+     "size": [
+      512,
+      512
+     ],
+     "channels": 1,
+     "bytes": 850,
+     "sha256": "5179182ad46e06df6619ac0620a5416654f3d6d7f3aede2c4360d043f741d0ea",
+     "gpu_bytes_est": {
+      "compressed": 174762,
+      "uncompressed_rgba8": 1398101
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L7_GalvanisedSteel/L7_GalvanisedSteel_Normal.png",
+     "size": [
+      512,
+      512
+     ],
+     "channels": 3,
+     "bytes": 108222,
+     "sha256": "5f0d014471d1081028eed2bc27b62044215389dfbd578fefdf4c5584de287db0",
+     "gpu_bytes_est": {
+      "compressed": 349525,
+      "uncompressed_rgba8": 1398101
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L7_GalvanisedSteel/L7_GalvanisedSteel_Roughness.png",
+     "size": [
+      512,
+      512
+     ],
+     "channels": 1,
+     "bytes": 152397,
+     "sha256": "aa7c9a1ca8b0b6bee8e0bbc9799b3a84cf69d944ddfc839f303308a8ffe7a12e",
+     "gpu_bytes_est": {
+      "compressed": 174762,
+      "uncompressed_rgba8": 1398101
+     },
+     "fails": []
+    }
+   ],
+   "fails": [],
+   "gpu_bytes_est": {
+    "compressed": 873811,
+    "uncompressed_rgba8": 5592404
+   }
+  },
+  "L8_Markings": {
+   "maps": [
+    {
+     "file": "assets/textures/library/L8_Markings/L8_Markings_Color.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 408267,
+     "sha256": "03570662ed3e13f4176c8a484b378b95e2e1952390de62c48d6814b4bdebc241",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L8_Markings/L8_Markings_Metalness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 6022,
+     "sha256": "dde9d38357453248a58051a67823dc819e91715e8cf25397cfe0b1a95d992805",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L8_Markings/L8_Markings_Normal.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 526859,
+     "sha256": "0aadae3d2dfa2b4730f4c3e83ebc15d38992476884dc4c1095ca1a4b59bbf8d5",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L8_Markings/L8_Markings_Roughness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 324403,
+     "sha256": "bb468f995d003470ab0bbd4bcb6555db1b482afa5069354cb5d81fd45fdc15b7",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    }
+   ],
+   "fails": [],
+   "gpu_bytes_est": {
+    "compressed": 3495251,
+    "uncompressed_rgba8": 22369620
+   }
+  },
+  "BreakerSurround_v072": {
+   "maps": [],
+   "fails": [],
+   "gpu_bytes_est": {
+    "compressed": 0,
+    "uncompressed_rgba8": 0
+   }
+  },
+  "JunctionBox_v072": {
+   "maps": [
+    {
+     "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Body_Color.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 4,
+     "bytes": 794241,
+     "sha256": "b729b98389c88b993f34d0f070fdd64a390353b17afe6e6bf4469c5d370729e4",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Body_Metalness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 10914,
+     "sha256": "e48739cbe60d4704955c6dff1123a47a6e18ed152b6ac9dfa712135cbfb75366",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Body_Normal.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 751209,
+     "sha256": "853d971b85b65adee81abd12ef755624053a52c8476d0e956a1e82db4731614b",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Body_Roughness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 572877,
+     "sha256": "354aac8ca985ce212ae7d5fb5a0fc8ef6f78f26403235c5e0b690931ccecd4ea",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Trim_Color.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 4,
+     "bytes": 671346,
+     "sha256": "bf04c3429a4a2b0eb330a2e3fb8b508c46084abeccf99767d319c4caaab5d7a3",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Trim_Metalness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 17058,
+     "sha256": "7b940ec280e4525b2b21cb587ea2bd90a5d8547ad45d72692f52ac0d61f557b7",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Trim_Normal.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 812448,
+     "sha256": "0cdee889677571442eb7039c0147095bb0aa4486e005dd84f716b3dc5c9a2b43",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Trim_Roughness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 529969,
+     "sha256": "b850390b77bcc229fd4e517115cdc158e94a2c55ed8e87f7852ed8d44d28fcc8",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    }
+   ],
+   "fails": [],
+   "gpu_bytes_est": {
+    "compressed": 8388604,
+    "uncompressed_rgba8": 44739240
+   }
+  },
+  "Switchgear_v072": {
+   "maps": [
+    {
+     "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Body_Color.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 4,
+     "bytes": 822411,
+     "sha256": "511e5309c9165a1f8033065ad891d46a7c95413b95ce8552b01b2d69b1835a61",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Body_Metalness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 5517,
+     "sha256": "726d93fdabc494acf09085fc3711a27eb243c34614d6fa5f6e65cb347783c5f0",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Body_Normal.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 659381,
+     "sha256": "05f4fc78fc7deb757024aa22b4c1156da661f94de8ab6b1dd50e49f1ce6aec3f",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Body_Roughness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 594086,
+     "sha256": "a70e3ccbdcd1d45d6c8a27e995f288382fece704fa805fc59129cb01cb5e39c8",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Trim_Color.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 4,
+     "bytes": 793864,
+     "sha256": "d72ad80752318878b582333394e71d57b7be1802c22e6288728166c350145d6f",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Trim_Metalness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 9447,
+     "sha256": "f92240570801ac69dabdf1905332a08d70ee4656ed6def81067da158859f7fd5",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Trim_Normal.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 718368,
+     "sha256": "af3abc5da5113efb26b1aaf8eb4a0b37b85adaae51d0c8ff295258e5f798d19f",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Trim_Roughness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 551142,
+     "sha256": "b32d704310b6bec2d96e10a42ce3fd9ab9f89bc0e8ec183596f87b0d85183958",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    }
+   ],
+   "fails": [],
+   "gpu_bytes_est": {
+    "compressed": 8388604,
+    "uncompressed_rgba8": 44739240
+   }
+  },
+  "Transformer_v072": {
+   "maps": [
+    {
+     "file": "assets/textures/bakes/Transformer_v072/Transformer_Body_Color.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 4,
+     "bytes": 950071,
+     "sha256": "9cf589f63add38d9d29d62119d12d8d7fe15dcdb607b6508eec9a6470e6b8a6c",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/Transformer_v072/Transformer_Body_Metalness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 6871,
+     "sha256": "6fd261cbfa18b06a139130b635292c73d1a22fbb98ebffac008e43773c27a107",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/Transformer_v072/Transformer_Body_Normal.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 832186,
+     "sha256": "628470494a45e2d5d1cdf7b7c3170818cb918158a6b49032cfed95f32c41c35a",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/bakes/Transformer_v072/Transformer_Body_Roughness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 580631,
+     "sha256": "0d99657d4f3ffa86d13a46f5d746b2e66a28e26a90f6827c042828f28c3a61be",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    }
+   ],
+   "fails": [],
+   "gpu_bytes_est": {
+    "compressed": 4194302,
+    "uncompressed_rgba8": 22369620
+   }
+  }
+ },
+ "fails": [],
+ "atlas": {
+  "regions": 20,
+  "overlaps": [],
+  "out_of_bounds": [],
+  "fails": []
+ },
+ "fbx": {
+  "files": {
+   "Kit_BreakerSurround_v072.fbx": {
+    "content_sha256": {
+     "Kit_BreakerSurround_Label": "54b7bfceabd31074a1af06d45089f46904a5d25faad8980ece71224975b50ec4"
+    },
+    "labels": {
+     "Kit_BreakerSurround_Label": {
+      "tris": 2,
+      "regions": [
+       "label_main_breaker"
+      ],
+      "outside": 0,
+      "overlap": 0,
+      "fails": []
+     }
+    }
+   },
+   "Kit_JunctionBox_v072.fbx": {
+    "content_sha256": {
+     "Kit_JunctionBox_Body": "51b655afdf4a8b754db4433e9ae87cbac8b12db891a0a8b2dd815efd206b9213",
+     "Kit_JunctionBox_Labels": "2764d746c1f24b7c4d99da78888eb31f5b02bf2aa73a569851a8542ce524ce0c",
+     "Kit_JunctionBox_Trim": "6f1f6f852ce7561e8f0f9d47224c1f454e421c1e578b6e0dd429ee134d232185",
+     "Kit_JunctionBox_Warning": "d75e585e4f3d79348ca0b467ac4ae9435e1b1d8a8746ee2c47cb94b338f9d2d6"
+    },
+    "labels": {
+     "Kit_JunctionBox_Labels": {
+      "tris": 16,
+      "regions": [
+       "jb_header",
+       "legend_1",
+       "legend_2",
+       "legend_3",
+       "legend_4",
+       "legend_5",
+       "legend_6",
+       "schedule_card"
+      ],
+      "outside": 0,
+      "overlap": 0,
+      "fails": []
+     },
+     "Kit_JunctionBox_Warning": {
+      "tris": 2,
+      "regions": [
+       "warning_plate"
+      ],
+      "outside": 0,
+      "overlap": 0,
+      "fails": []
+     }
+    }
+   },
+   "Kit_Switchgear_v072.fbx": {
+    "content_sha256": {
+     "Kit_Switchgear_Body": "4fc939e43c97c8426a9a6b4dba643a8e623a6565b2c6f6048975a79e2f9a5c1e",
+     "Kit_Switchgear_Face_SG1": "bf7cc7da30ab326f762a04417d5d8beb1a0272024beb3039c12cdb060482e128",
+     "Kit_Switchgear_Face_SG2": "130e839a978db3c327d64c0be02665418ec3f4822082107d019f0c40f1a5b04f",
+     "Kit_Switchgear_Face_SG3": "de5175433743766df1406a6ba3b26c0459084abab9de5c279799c1669ef3a395",
+     "Kit_Switchgear_Face_SG4": "7d195a54e3874c3402b55aab8fd84ccdec73ad72e43cbe6f896c6f5bc2a2d103",
+     "Kit_Switchgear_Trim": "17fbb8ca33cc1440d090a7c77fb607d7fb4bc9a9c6e51eedd5ac5307e9f4a949"
+    },
+    "labels": {
+     "Kit_Switchgear_Face_SG1": {
+      "tris": 24,
+      "regions": [
+       "dial_ammeter",
+       "dial_voltmeter",
+       "sg_id_1",
+       "sg_rating"
+      ],
+      "outside": 0,
+      "overlap": 0,
+      "fails": []
+     },
+     "Kit_Switchgear_Face_SG2": {
+      "tris": 24,
+      "regions": [
+       "dial_ammeter",
+       "dial_voltmeter",
+       "sg_id_2",
+       "sg_rating"
+      ],
+      "outside": 0,
+      "overlap": 0,
+      "fails": []
+     },
+     "Kit_Switchgear_Face_SG3": {
+      "tris": 24,
+      "regions": [
+       "dial_ammeter",
+       "dial_voltmeter",
+       "sg_id_3",
+       "sg_rating"
+      ],
+      "outside": 0,
+      "overlap": 0,
+      "fails": []
+     },
+     "Kit_Switchgear_Face_SG4": {
+      "tris": 24,
+      "regions": [
+       "dial_ammeter",
+       "dial_voltmeter",
+       "sg_id_4",
+       "sg_rating"
+      ],
+      "outside": 0,
+      "overlap": 0,
+      "fails": []
+     }
+    }
+   },
+   "Kit_Transformer_v072.fbx": {
+    "content_sha256": {
+     "Kit_Transformer_Body": "711948e13a5c30aeb79b617498c463103dfc3ce1123450c4719999bd54b5601b",
+     "Kit_Transformer_Face": "8c781733fafcdf49b7ee1590f801858dc0b9bfdfdf53658b96954b567601c81d"
+    },
+    "stacks": {
+     "stack_groups": 2,
+     "members": [
+      11,
+      11
+     ],
+     "overlap_outside_stacks": 0,
+     "fails": []
+    },
+    "labels": {
+     "Kit_Transformer_Face": {
+      "tris": 12,
+      "regions": [
+       "dial_thermometer",
+       "nameplate_transformer"
+      ],
+      "outside": 0,
+      "overlap": 0,
+      "fails": []
+     }
+    }
+   }
+  },
+  "fails": []
+ },
+ "memory_MB_est": {
+  "powerroom_compressed": 36.3,
+  "powerroom_uncompressed_upper": 206.7,
+  "budget_powerroom": 25,
+  "budget_facility": 60,
+  "note": "provisional: block compression assumed, Roblox formats undocumented; measure with Stats in #072"
+ },
+ "warnings": [
+  "PowerRoom texture estimate over provisional budget by 11.3 MB"
+ ],
+ "reproducibility": {
+  "files": 27,
+  "changed": [],
+  "fails": []
+ },
+ "bake_reproducibility": {
+  "maps": 20,
+  "changed_maps": [],
+  "changed_fbx": [],
+  "fails": []
+ }
+}

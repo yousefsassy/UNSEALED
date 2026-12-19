@@ -1,0 +1,90 @@
+{
+ "set": "L2_PaintedBand",
+ "delivery": "MaterialVariant",
+ "base_material": "Concrete",
+ "studs_per_tile": 8,
+ "pattern": "Regular",
+ "px_per_stud": 128.0,
+ "part_color": "#FFFFFF (provisional: verify Color x ColorMap in #072)",
+ "purpose": "painted lower wall band, pilaster band lifts",
+ "params": {},
+ "maps": [
+  {
+   "file": "assets/textures/library/L2_PaintedBand/L2_PaintedBand_Color.png",
+   "role": "Color",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 3,
+   "bytes": 950973,
+   "sha256": "dd1d54105242fa4d5b3b2febee3302cdc5a18378962dadf400f36ad5c667641e",
+   "fails": [],
+   "albedo_lin_p5_p50_p95": [
+    0.0452,
+    0.0529,
+    0.0699
+   ],
+   "seam_ratio": 0.769,
+   "gpu_bytes_est": {
+    "compressed": 699050,
+    "uncompressed_rgba8": 5592405
+   }
+  },
+  {
+   "file": "assets/textures/library/L2_PaintedBand/L2_PaintedBand_Normal.png",
+   "role": "Normal",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 3,
+   "bytes": 1220374,
+   "sha256": "af29fe5dc53cab1068b9bb65f295508367056b0147fd064c8e4d62d86deee66d",
+   "fails": [],
+   "len_mean_abs_err": 0.0003,
+   "z_positive_frac": 1.0,
+   "mean_xy": [
+    -0.0006,
+    -0.0016
+   ],
+   "orientation": {
+    "corr_x": 0.161,
+    "corr_y": 0.224,
+    "opengl": true
+   },
+   "seam_ratio": 1.468,
+   "gpu_bytes_est": {
+    "compressed": 1398101,
+    "uncompressed_rgba8": 5592405
+   }
+  },
+  {
+   "file": "assets/textures/library/L2_PaintedBand/L2_PaintedBand_Roughness.png",
+   "role": "Roughness",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 1,
+   "bytes": 595991,
+   "sha256": "2da9a4e4eabf5fd9f68025fe5d6c193ea7ffb07a22ebd6aa48d225270b28a1f9",
+   "fails": [],
+   "p5_p50_p95": [
+    0.62,
+    0.682,
+    0.706
+   ],
+   "seam_ratio": 0.792,
+   "gpu_bytes_est": {
+    "compressed": 699050,
+    "uncompressed_rgba8": 5592405
+   }
+  }
+ ],
+ "gpu_bytes_est": {
+  "compressed": 2796201,
+  "uncompressed_rgba8": 16777215
+ },
+ "fails": []
+}

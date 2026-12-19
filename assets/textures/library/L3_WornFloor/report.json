@@ -1,0 +1,90 @@
+{
+ "set": "L3_WornFloor",
+ "delivery": "MaterialVariant",
+ "base_material": "Slate",
+ "studs_per_tile": 10,
+ "pattern": "Organic",
+ "px_per_stud": 102.4,
+ "part_color": "#FFFFFF (provisional: verify Color x ColorMap in #072)",
+ "purpose": "floors (base Slate kept: footsteps and noise unchanged)",
+ "params": {},
+ "maps": [
+  {
+   "file": "assets/textures/library/L3_WornFloor/L3_WornFloor_Color.png",
+   "role": "Color",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 3,
+   "bytes": 1005651,
+   "sha256": "57b7b841431b284e12b4e4d5fef9dabb965c720092c57e224fbb5574985c9278",
+   "fails": [],
+   "albedo_lin_p5_p50_p95": [
+    0.0327,
+    0.0401,
+    0.0458
+   ],
+   "seam_ratio": 0.987,
+   "gpu_bytes_est": {
+    "compressed": 699050,
+    "uncompressed_rgba8": 5592405
+   }
+  },
+  {
+   "file": "assets/textures/library/L3_WornFloor/L3_WornFloor_Normal.png",
+   "role": "Normal",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 3,
+   "bytes": 1392751,
+   "sha256": "c9c2d1622e6ecba59d5b51b14086d9f24108e553a77383c9bd70524580402d37",
+   "fails": [],
+   "len_mean_abs_err": 0.0008,
+   "z_positive_frac": 1.0,
+   "mean_xy": [
+    0.0014,
+    -0.0025
+   ],
+   "orientation": {
+    "corr_x": 0.408,
+    "corr_y": 0.542,
+    "opengl": true
+   },
+   "seam_ratio": 1.24,
+   "gpu_bytes_est": {
+    "compressed": 1398101,
+    "uncompressed_rgba8": 5592405
+   }
+  },
+  {
+   "file": "assets/textures/library/L3_WornFloor/L3_WornFloor_Roughness.png",
+   "role": "Roughness",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 1,
+   "bytes": 686410,
+   "sha256": "bfdff1fc65906614483d74f8df27d9b0f590b65ef331b020da650dee8c252fc6",
+   "fails": [],
+   "p5_p50_p95": [
+    0.714,
+    0.788,
+    0.859
+   ],
+   "seam_ratio": 1.108,
+   "gpu_bytes_est": {
+    "compressed": 699050,
+    "uncompressed_rgba8": 5592405
+   }
+  }
+ ],
+ "gpu_bytes_est": {
+  "compressed": 2796201,
+  "uncompressed_rgba8": 16777215
+ },
+ "fails": []
+}

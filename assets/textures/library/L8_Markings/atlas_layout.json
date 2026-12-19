@@ -1,0 +1,189 @@
+{
+ "uv_origin": "bottom-left (Blender and FBX UV space)",
+ "version": "v072",
+ "regions": {
+  "nameplate_transformer": [
+   0.01562,
+   0.67188,
+   0.51562,
+   0.98438
+  ],
+  "warning_plate": [
+   0.53125,
+   0.73047,
+   0.88672,
+   0.98438
+  ],
+  "dial_thermometer": [
+   0.53125,
+   0.57422,
+   0.67188,
+   0.71484
+  ],
+  "sg_rating": [
+   0.6875,
+   0.59766,
+   0.9668,
+   0.71484
+  ],
+  "schedule_card": [
+   0.01562,
+   0.38281,
+   0.48047,
+   0.65625
+  ],
+  "dial_ammeter": [
+   0.49609,
+   0.38672,
+   0.66797,
+   0.55859
+  ],
+  "dial_voltmeter": [
+   0.68359,
+   0.38672,
+   0.85547,
+   0.55859
+  ],
+  "jb_header": [
+   0.01562,
+   0.32031,
+   0.57812,
+   0.36719
+  ],
+  "sg_id_1": [
+   0.59375,
+   0.33203,
+   0.85156,
+   0.37109
+  ],
+  "sg_id_2": [
+   0.59375,
+   0.27734,
+   0.85156,
+   0.31641
+  ],
+  "sg_id_3": [
+   0.59375,
+   0.22266,
+   0.85156,
+   0.26172
+  ],
+  "sg_id_4": [
+   0.59375,
+   0.16797,
+   0.85156,
+   0.20703
+  ],
+  "label_main_breaker": [
+   0.01562,
+   0.14062,
+   0.36719,
+   0.20312
+  ],
+  "edge": [
+   0.38281,
+   0.17188,
+   0.41406,
+   0.20312
+  ],
+  "legend_1": [
+   0.01562,
+   0.26953,
+   0.16211,
+   0.30469
+  ],
+  "legend_2": [
+   0.17773,
+   0.26953,
+   0.32422,
+   0.30469
+  ],
+  "legend_3": [
+   0.33984,
+   0.26953,
+   0.48633,
+   0.30469
+  ],
+  "legend_4": [
+   0.01562,
+   0.21875,
+   0.16211,
+   0.25391
+  ],
+  "legend_5": [
+   0.17773,
+   0.21875,
+   0.32422,
+   0.25391
+  ],
+  "legend_6": [
+   0.33984,
+   0.21875,
+   0.48633,
+   0.25391
+  ]
+ },
+ "wording": {
+  "nameplate_transformer": [
+   "POWER TRANSFORMER",
+   "TYPE OA   3 PH   60 HZ",
+   "RATING      750 KVA",
+   "HV   4160 V   DELTA",
+   "LV   480Y/277 V",
+   "IMPEDANCE   5.75 %",
+   "OIL 310 GAL  WT 9800 LB",
+   "YEAR BUILT  1971"
+  ],
+  "warning_plate": [
+   "DANGER",
+   "HIGH VOLTAGE",
+   "KEEP OUT",
+   "AUTHORIZED PERSONNEL ONLY"
+  ],
+  "jb_header": [
+   "JUNCTION BOX   JB-2"
+  ],
+  "schedule_card": [
+   "LOAD SCHEDULE   JB-2",
+   "TERM",
+   "FEED"
+  ],
+  "legends": [
+   "TERM 1",
+   "TERM 2",
+   "TERM 3",
+   "TERM 4",
+   "TERM 5",
+   "CIRCUIT"
+  ],
+  "sg_rating": [
+   "METAL-CLAD SWITCHGEAR",
+   "480 V   3 PH   60 HZ",
+   "MAIN BUS   1200 A",
+   "YEAR BUILT  1971"
+  ],
+  "sg_ids": [
+   "SG-1",
+   "SG-2",
+   "SG-3",
+   "SG-4"
+  ],
+  "breaker": [
+   "MAIN BREAKER"
+  ],
+  "dials": {
+   "dial_ammeter": [
+    "AMPERES",
+    400
+   ],
+   "dial_voltmeter": [
+    "VOLTS",
+    600
+   ],
+   "dial_thermometer": [
+    "OIL  \u00b0C",
+    120
+   ]
+  }
+ }
+}

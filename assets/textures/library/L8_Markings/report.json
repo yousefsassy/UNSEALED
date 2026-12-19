@@ -1,0 +1,209 @@
+{
+ "set": "L8_Markings",
+ "version": "v072",
+ "delivery": "SurfaceAppearance (RGB colour map, AlphaMode Overlay: Opaque is a beta feature) on label meshes",
+ "base_material": "unchanged per mesh (SmoothPlastic or Metal)",
+ "px": 1024,
+ "maps": [
+  {
+   "file": "assets/textures/library/L8_Markings/L8_Markings_Color.png",
+   "role": "Color",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 3,
+   "bytes": 408267,
+   "sha256": "03570662ed3e13f4176c8a484b378b95e2e1952390de62c48d6814b4bdebc241",
+   "fails": [],
+   "albedo_lin_p5_p50_p95": [
+    0.0187,
+    0.0421,
+    0.6144
+   ],
+   "gpu_bytes_est": {
+    "compressed": 699050,
+    "uncompressed_rgba8": 5592405
+   }
+  },
+  {
+   "file": "assets/textures/library/L8_Markings/L8_Markings_Normal.png",
+   "role": "Normal",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 3,
+   "bytes": 526859,
+   "sha256": "0aadae3d2dfa2b4730f4c3e83ebc15d38992476884dc4c1095ca1a4b59bbf8d5",
+   "fails": [],
+   "len_mean_abs_err": 0.0001,
+   "z_positive_frac": 1.0,
+   "mean_xy": [
+    0.0002,
+    0.0004
+   ],
+   "orientation": {
+    "corr_x": 0.926,
+    "corr_y": 0.93,
+    "opengl": true
+   },
+   "gpu_bytes_est": {
+    "compressed": 1398101,
+    "uncompressed_rgba8": 5592405
+   }
+  },
+  {
+   "file": "assets/textures/library/L8_Markings/L8_Markings_Roughness.png",
+   "role": "Roughness",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 1,
+   "bytes": 324403,
+   "sha256": "bb468f995d003470ab0bbd4bcb6555db1b482afa5069354cb5d81fd45fdc15b7",
+   "fails": [],
+   "p5_p50_p95": [
+    0.369,
+    0.6,
+    0.894
+   ],
+   "gpu_bytes_est": {
+    "compressed": 699050,
+    "uncompressed_rgba8": 5592405
+   }
+  },
+  {
+   "file": "assets/textures/library/L8_Markings/L8_Markings_Metalness.png",
+   "role": "Metalness",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 1,
+   "bytes": 6022,
+   "sha256": "dde9d38357453248a58051a67823dc819e91715e8cf25397cfe0b1a95d992805",
+   "fails": [],
+   "p5_p50_p95": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "binary_frac": 1.0,
+   "gpu_bytes_est": {
+    "compressed": 699050,
+    "uncompressed_rgba8": 5592405
+   }
+  }
+ ],
+ "aging": {
+  "chip_frac_of_plate": 0.0005
+ },
+ "legibility": {
+  "nameplate_transformer": {
+   "contrast_clean": 0.776,
+   "contrast_aged": 0.771,
+   "kept": 0.994
+  },
+  "warning_plate": {
+   "contrast_clean": 0.407,
+   "contrast_aged": 0.39,
+   "kept": 0.958
+  },
+  "dial_thermometer": {
+   "contrast_clean": 0.61,
+   "contrast_aged": 0.59,
+   "kept": 0.967
+  },
+  "sg_rating": {
+   "contrast_clean": 0.755,
+   "contrast_aged": 0.749,
+   "kept": 0.991
+  },
+  "schedule_card": {
+   "contrast_clean": 0.768,
+   "contrast_aged": 0.756,
+   "kept": 0.985
+  },
+  "dial_ammeter": {
+   "contrast_clean": 0.663,
+   "contrast_aged": 0.648,
+   "kept": 0.978
+  },
+  "dial_voltmeter": {
+   "contrast_clean": 0.658,
+   "contrast_aged": 0.641,
+   "kept": 0.975
+  },
+  "jb_header": {
+   "contrast_clean": 0.97,
+   "contrast_aged": 0.967,
+   "kept": 0.998
+  },
+  "sg_id_1": {
+   "contrast_clean": 0.968,
+   "contrast_aged": 0.965,
+   "kept": 0.998
+  },
+  "sg_id_2": {
+   "contrast_clean": 0.968,
+   "contrast_aged": 0.965,
+   "kept": 0.997
+  },
+  "sg_id_3": {
+   "contrast_clean": 0.968,
+   "contrast_aged": 0.965,
+   "kept": 0.997
+  },
+  "sg_id_4": {
+   "contrast_clean": 0.968,
+   "contrast_aged": 0.965,
+   "kept": 0.998
+  },
+  "label_main_breaker": {
+   "contrast_clean": 0.968,
+   "contrast_aged": 0.966,
+   "kept": 0.998
+  },
+  "legend_1": {
+   "contrast_clean": 0.823,
+   "contrast_aged": 0.807,
+   "kept": 0.981
+  },
+  "legend_2": {
+   "contrast_clean": 0.815,
+   "contrast_aged": 0.799,
+   "kept": 0.98
+  },
+  "legend_3": {
+   "contrast_clean": 0.815,
+   "contrast_aged": 0.798,
+   "kept": 0.979
+  },
+  "legend_4": {
+   "contrast_clean": 0.826,
+   "contrast_aged": 0.812,
+   "kept": 0.983
+  },
+  "legend_5": {
+   "contrast_clean": 0.821,
+   "contrast_aged": 0.806,
+   "kept": 0.982
+  },
+  "legend_6": {
+   "contrast_clean": 0.803,
+   "contrast_aged": 0.786,
+   "kept": 0.979
+  }
+ },
+ "fonts": {
+  "Inter": "SIL OFL 1.1 (Blender bundled)",
+  "DejaVu Sans Mono": "Bitstream Vera licence (Blender bundled)"
+ },
+ "gpu_bytes_est": {
+  "compressed": 3495251,
+  "uncompressed_rgba8": 22369620
+ },
+ "fails": []
+}

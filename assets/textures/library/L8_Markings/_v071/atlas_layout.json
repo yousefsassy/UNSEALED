@@ -1,0 +1,191 @@
+{
+ "uv_origin": "bottom-left (Blender and FBX UV space)",
+ "regions": {
+  "nameplate_transformer": [
+   0.01562,
+   0.63281,
+   0.51562,
+   0.98438
+  ],
+  "warning_plate": [
+   0.53125,
+   0.73438,
+   0.89062,
+   0.98438
+  ],
+  "dial_ammeter": [
+   0.53125,
+   0.46875,
+   0.78125,
+   0.71875
+  ],
+  "lockout_tag": [
+   0.8125,
+   0.42188,
+   0.98438,
+   0.71875
+  ],
+  "load_schedule": [
+   0.01562,
+   0.34375,
+   0.51562,
+   0.61719
+  ],
+  "maintenance_card": [
+   0.53125,
+   0.01562,
+   0.79688,
+   0.44531
+  ],
+  "id_T1": [
+   0.01562,
+   0.25781,
+   0.12891,
+   0.31641
+  ],
+  "id_T2": [
+   0.14062,
+   0.25781,
+   0.25391,
+   0.31641
+  ],
+  "id_JB-1": [
+   0.26562,
+   0.25781,
+   0.37891,
+   0.31641
+  ],
+  "id_SG-1": [
+   0.39062,
+   0.25781,
+   0.50391,
+   0.31641
+  ],
+  "id_SG-2": [
+   0.01562,
+   0.1875,
+   0.12891,
+   0.24609
+  ],
+  "id_SG-3": [
+   0.14062,
+   0.1875,
+   0.25391,
+   0.24609
+  ],
+  "id_SG-4": [
+   0.26562,
+   0.1875,
+   0.37891,
+   0.24609
+  ],
+  "label_main_breaker": [
+   0.01562,
+   0.01562,
+   0.26562,
+   0.07422
+  ],
+  "legend_1": [
+   0.01562,
+   0.12891,
+   0.17188,
+   0.16602
+  ],
+  "legend_2": [
+   0.18359,
+   0.12891,
+   0.33984,
+   0.16602
+  ],
+  "legend_3": [
+   0.35156,
+   0.12891,
+   0.50781,
+   0.16602
+  ],
+  "legend_4": [
+   0.01562,
+   0.08203,
+   0.17188,
+   0.11914
+  ],
+  "legend_5": [
+   0.18359,
+   0.08203,
+   0.33984,
+   0.11914
+  ],
+  "legend_6": [
+   0.35156,
+   0.08203,
+   0.50781,
+   0.11914
+  ],
+  "hazard_stripes": [
+   0.8125,
+   0.01562,
+   0.98438,
+   0.40625
+  ]
+ },
+ "wording": {
+  "nameplate_transformer": [
+   "POWER TRANSFORMER",
+   "TYPE OA    3 PHASE    60 HZ",
+   "RATING        750 KVA",
+   "HV   4160 V   DELTA",
+   "LV   480Y/277 V",
+   "IMPEDANCE     5.75 %",
+   "OIL 310 GAL   WT 9800 LB",
+   "SERIAL  47-1192"
+  ],
+  "warning_plate": [
+   "DANGER",
+   "HIGH VOLTAGE",
+   "KEEP OUT",
+   "AUTHORIZED PERSONNEL ONLY"
+  ],
+  "lockout_tag": [
+   "DANGER",
+   "DO NOT",
+   "OPERATE",
+   "EQUIPMENT LOCKED OUT",
+   "SIGNED",
+   "DATE"
+  ],
+  "load_schedule": [
+   "LOAD SCHEDULE   PANEL JB-1",
+   "CKT  DESCRIPTION              A",
+   "1    LIGHTING - CORRIDOR       20",
+   "2    LIGHTING - POWER ROOM     20",
+   "3    VENTILATION FAN 2         15",
+   "4    SERVICE TUNNEL PUMP       30",
+   "5    DOOR CONTROL - SECURITY   15",
+   "6    SPARE                     --"
+  ],
+  "maintenance_card": [
+   "MAINTENANCE RECORD",
+   "DATE      BY     REMARKS"
+  ],
+  "ids": [
+   "T1",
+   "T2",
+   "JB-1",
+   "SG-1",
+   "SG-2",
+   "SG-3",
+   "SG-4"
+  ],
+  "breaker": [
+   "MAIN BREAKER"
+  ],
+  "legends": [
+   "FEEDER 1",
+   "FEEDER 2",
+   "FEEDER 3",
+   "FEEDER 4",
+   "FEEDER 5",
+   "FEEDER 6"
+  ]
+ }
+}

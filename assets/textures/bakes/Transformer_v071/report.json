@@ -1,0 +1,164 @@
+{
+ "asset": "Transformer",
+ "version": "v071",
+ "source": "assets/blender/kit/Kit_Transformer.blend (library load, unchanged)",
+ "px": 1024,
+ "parts": {
+  "Body": {
+   "recipe": {
+    "paint": 0.25,
+    "grime": 1.0,
+    "dust": 1.0,
+    "chip_cover": 0.012,
+    "rim_cover": 0.03,
+    "rust_cover": 0.01,
+    "streak": 1.0,
+    "tint_ref": "#8C9684"
+   },
+   "uv": {
+    "uv_min": 0.0098,
+    "uv_max": 0.9858,
+    "overlap_texels": 0,
+    "coverage": 0.267,
+    "islands": 282,
+    "spacing_conflicts_px": 0,
+    "spacing_radius_px": 4,
+    "texel_px_per_stud_p5_p50_p95_visible": [
+     32.6,
+     32.6,
+     32.6
+    ],
+    "visible_coverage": 0.264,
+    "hidden_faces": 100,
+    "studs_per_uv": 31.477,
+    "fails": []
+   },
+   "layers": {
+    "chip": 0.012064815498888493,
+    "rim": 0.018091509118676186,
+    "rust": 0.009947586804628372,
+    "rgb_max_before_clip": 0.308,
+    "final_albedo_lin_p5_p50_p95_at_tint_ref": [
+     0.0292,
+     0.0371,
+     0.0802
+    ]
+   },
+   "maps": [
+    {
+     "file": "assets/textures/bakes/Transformer_v071/Transformer_Body_Color.png",
+     "role": "Color",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 4,
+     "bytes": 1152570,
+     "sha256": "92759f411b51274e3ae845519ab9f6f18cd77bbd038bb7e1c3a5ebad7b5db99d",
+     "fails": [],
+     "albedo_lin_p5_p50_p95": [
+      0.0406,
+      0.0988,
+      0.2423
+     ],
+     "tint_alpha_mean": 0.615,
+     "rgb_kept_under_alpha0": true,
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     }
+    },
+    {
+     "file": "assets/textures/bakes/Transformer_v071/Transformer_Body_Normal.png",
+     "role": "Normal",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 858998,
+     "sha256": "71c48284446b00c6c5d8ad3e4734d96c5a269c55566855db40c97fabaeaa7acf",
+     "fails": [],
+     "len_mean_abs_err": 0.0004,
+     "z_positive_frac": 1.0,
+     "mean_xy": [
+      0.0005,
+      -0.0001
+     ],
+     "orientation": {
+      "corr_x": 0.924,
+      "corr_y": 0.928,
+      "opengl": true
+     },
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     }
+    },
+    {
+     "file": "assets/textures/bakes/Transformer_v071/Transformer_Body_Roughness.png",
+     "role": "Roughness",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 637238,
+     "sha256": "9df25382679c8067a179f9716b1b35d5f354990f225290597b9d851c5d51f7e7",
+     "fails": [],
+     "p5_p50_p95": [
+      0.518,
+      0.663,
+      0.788
+     ],
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     }
+    },
+    {
+     "file": "assets/textures/bakes/Transformer_v071/Transformer_Body_Metalness.png",
+     "role": "Metalness",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 15935,
+     "sha256": "384d8217230d2090e38043de46c73ce312ac6afe142ee3a82d5b08a10dea82fc",
+     "fails": [],
+     "p5_p50_p95": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "binary_frac": 1.0,
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     }
+    }
+   ],
+   "mesh": {
+    "tris": 788,
+    "uv_layers": 1,
+    "fails": []
+   },
+   "fails": []
+  }
+ },
+ "fbx": {
+  "file": "assets/export/kit_v071/Kit_Transformer_v071.fbx",
+  "bytes": 47084,
+  "sha256": "5fe675108d4ce757cc1b4b58d7941cbd61481f276e59a8d9cc7f945184a88cd1",
+  "reimport": {
+   "meshes": 1,
+   "problems": []
+  }
+ },
+ "gpu_bytes_est": {
+  "compressed": 4194302,
+  "uncompressed_rgba8": 22369620
+ },
+ "fails": []
+}

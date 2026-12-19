@@ -395,6 +395,106 @@
      ]
     }
    }
+  },
+  "Kit_Valve_v073": {
+   "fbx": "assets/export/kit_v073/Kit_Valve_v073.fbx",
+   "fbx_sha256": "8560c3d9f709207afba69b17bb46efacf4c8c51cd00c9b40ac81de016a0c7b45",
+   "fbx_bytes": 36796,
+   "uploaded": "2026-12-19 (#073 production, owner authorisation)",
+   "meshes": {
+    "Valve_Cast": {
+     "mesh_id": 139999519222255,
+     "tris": 588,
+     "size": [
+      1.58,
+      1.24,
+      2.03
+     ],
+     "world_centre": [
+      -30.0,
+      -89.0,
+      -80.595
+     ]
+    },
+    "Valve_Wheel": {
+     "mesh_id": 137473690442731,
+     "tris": 216,
+     "size": [
+      1.04,
+      1.0139,
+      0.14
+     ],
+     "world_centre": [
+      -30.0,
+      -89.0,
+      -81.44
+     ]
+    }
+   }
+  },
+  "Kit_FeedCables_v073": {
+   "fbx": "assets/export/kit_v073/Kit_FeedCables_v073.fbx",
+   "fbx_sha256": "83915f6a6e0876bb760b14946679469bd80a8e4724044df88f568e8eef302455",
+   "fbx_bytes": 92220,
+   "uploaded": "2026-12-19 (#073 production, owner authorisation)",
+   "meshes": {
+    "FeedCables_T1_Cable": {
+     "mesh_id": 71098784459713,
+     "tris": 852,
+     "size": [
+      2.6089,
+      7.8015,
+      2.0745
+     ],
+     "world_centre": [
+      -60.0,
+      -88.9256,
+      -80.9284
+     ]
+    },
+    "FeedCables_T1_Cast": {
+     "mesh_id": 105009083243051,
+     "tris": 84,
+     "size": [
+      2.63,
+      0.3,
+      0.23
+     ],
+     "world_centre": [
+      -60.0,
+      -92.8,
+      -80.3
+     ]
+    },
+    "FeedCables_T2_Cable": {
+     "mesh_id": 113148569686295,
+     "tris": 948,
+     "size": [
+      1.5372,
+      4.2537,
+      5.3527
+     ],
+     "world_centre": [
+      -46.4621,
+      -87.2969,
+      -97.1565
+     ]
+    },
+    "FeedCables_T2_Tape": {
+     "mesh_id": 81809071669068,
+     "tris": 132,
+     "size": [
+      1.0017,
+      1.0907,
+      1.0474
+     ],
+     "world_centre": [
+      -46.7811,
+      -88.9807,
+      -99.3493
+     ]
+    }
+   }
   }
  }
 }

@@ -1,0 +1,317 @@
+{
+ "summary": "Roblox image and mesh assets of the #072 material library. image_id null = not uploaded yet. L7_Steel_* is shared by L7_GalvanisedSteel and L7_BareSteel (byte-identical files).",
+ "owner": {
+  "type": "User",
+  "id": 9225283024
+ },
+ "status": "private, not for sale, not public (GetProductInfo, 2026-12-19)",
+ "route": "Studio File > Import queue, Creator = Me; FBX: preview window, every Preview_* material unticked (geometry only), other settings default",
+ "verified": "45 images: uploaded RGBA equals the local file (rgba_adler32, AssetService:CreateEditableImageAsync), TintMask alpha kept on the 5 hero colour maps; 13 meshes: size and offset equal powerroom_kit_layout.json (0.0000); all: owner 9225283024, not for sale, not public (GetProductInfo, 2026-12-19)",
+ "textures": {
+  "JunctionBox_Body_Color": {
+   "image_id": 82348179919505,
+   "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Body_Color.png",
+   "sha256": "b729b98389c88b993f34d0f070fdd64a390353b17afe6e6bf4469c5d370729e4",
+   "rgba_adler32": "907187e5"
+  },
+  "JunctionBox_Body_Metalness": {
+   "image_id": 135146254369982,
+   "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Body_Metalness.png",
+   "sha256": "e48739cbe60d4704955c6dff1123a47a6e18ed152b6ac9dfa712135cbfb75366",
+   "rgba_adler32": "4cc2f595"
+  },
+  "JunctionBox_Body_Normal": {
+   "image_id": 131105065007306,
+   "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Body_Normal.png",
+   "sha256": "853d971b85b65adee81abd12ef755624053a52c8476d0e956a1e82db4731614b",
+   "rgba_adler32": "e4d317be"
+  },
+  "JunctionBox_Body_Roughness": {
+   "image_id": 96144174469737,
+   "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Body_Roughness.png",
+   "sha256": "354aac8ca985ce212ae7d5fb5a0fc8ef6f78f26403235c5e0b690931ccecd4ea",
+   "rgba_adler32": "93dd1674"
+  },
+  "JunctionBox_Trim_Color": {
+   "image_id": 85200406216839,
+   "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Trim_Color.png",
+   "sha256": "bf04c3429a4a2b0eb330a2e3fb8b508c46084abeccf99767d319c4caaab5d7a3",
+   "rgba_adler32": "602e3869"
+  },
+  "JunctionBox_Trim_Metalness": {
+   "image_id": 113188378274653,
+   "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Trim_Metalness.png",
+   "sha256": "7b940ec280e4525b2b21cb587ea2bd90a5d8547ad45d72692f52ac0d61f557b7",
+   "rgba_adler32": "bb25f8ac"
+  },
+  "JunctionBox_Trim_Normal": {
+   "image_id": 136020541715433,
+   "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Trim_Normal.png",
+   "sha256": "0cdee889677571442eb7039c0147095bb0aa4486e005dd84f716b3dc5c9a2b43",
+   "rgba_adler32": "b5715a4b"
+  },
+  "JunctionBox_Trim_Roughness": {
+   "image_id": 80258055563594,
+   "file": "assets/textures/bakes/JunctionBox_v072/JunctionBox_Trim_Roughness.png",
+   "sha256": "b850390b77bcc229fd4e517115cdc158e94a2c55ed8e87f7852ed8d44d28fcc8",
+   "rgba_adler32": "72238877"
+  },
+  "Switchgear_Body_Color": {
+   "image_id": 96962812923386,
+   "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Body_Color.png",
+   "sha256": "511e5309c9165a1f8033065ad891d46a7c95413b95ce8552b01b2d69b1835a61",
+   "rgba_adler32": "23e2b1eb"
+  },
+  "Switchgear_Body_Metalness": {
+   "image_id": 102878174160170,
+   "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Body_Metalness.png",
+   "sha256": "726d93fdabc494acf09085fc3711a27eb243c34614d6fa5f6e65cb347783c5f0",
+   "rgba_adler32": "b2e9be7f"
+  },
+  "Switchgear_Body_Normal": {
+   "image_id": 125455568491323,
+   "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Body_Normal.png",
+   "sha256": "05f4fc78fc7deb757024aa22b4c1156da661f94de8ab6b1dd50e49f1ce6aec3f",
+   "rgba_adler32": "923b5ce7"
+  },
+  "Switchgear_Body_Roughness": {
+   "image_id": 129573221090878,
+   "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Body_Roughness.png",
+   "sha256": "a70e3ccbdcd1d45d6c8a27e995f288382fece704fa805fc59129cb01cb5e39c8",
+   "rgba_adler32": "0ad821d8"
+  },
+  "Switchgear_Trim_Color": {
+   "image_id": 122191339033511,
+   "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Trim_Color.png",
+   "sha256": "d72ad80752318878b582333394e71d57b7be1802c22e6288728166c350145d6f",
+   "rgba_adler32": "99abdcf7"
+  },
+  "Switchgear_Trim_Metalness": {
+   "image_id": 89099290524029,
+   "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Trim_Metalness.png",
+   "sha256": "f92240570801ac69dabdf1905332a08d70ee4656ed6def81067da158859f7fd5",
+   "rgba_adler32": "df14bdd2"
+  },
+  "Switchgear_Trim_Normal": {
+   "image_id": 73479566483987,
+   "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Trim_Normal.png",
+   "sha256": "af3abc5da5113efb26b1aaf8eb4a0b37b85adaae51d0c8ff295258e5f798d19f",
+   "rgba_adler32": "479d9dd5"
+  },
+  "Switchgear_Trim_Roughness": {
+   "image_id": 94982126864130,
+   "file": "assets/textures/bakes/Switchgear_v072/Switchgear_Trim_Roughness.png",
+   "sha256": "b32d704310b6bec2d96e10a42ce3fd9ab9f89bc0e8ec183596f87b0d85183958",
+   "rgba_adler32": "1eaa6104"
+  },
+  "Transformer_Body_Color": {
+   "image_id": 99210052812606,
+   "file": "assets/textures/bakes/Transformer_v072/Transformer_Body_Color.png",
+   "sha256": "9cf589f63add38d9d29d62119d12d8d7fe15dcdb607b6508eec9a6470e6b8a6c",
+   "rgba_adler32": "8dae006f"
+  },
+  "Transformer_Body_Metalness": {
+   "image_id": 90226430386298,
+   "file": "assets/textures/bakes/Transformer_v072/Transformer_Body_Metalness.png",
+   "sha256": "6fd261cbfa18b06a139130b635292c73d1a22fbb98ebffac008e43773c27a107",
+   "rgba_adler32": "142dc424"
+  },
+  "Transformer_Body_Normal": {
+   "image_id": 120966839734498,
+   "file": "assets/textures/bakes/Transformer_v072/Transformer_Body_Normal.png",
+   "sha256": "628470494a45e2d5d1cdf7b7c3170818cb918158a6b49032cfed95f32c41c35a",
+   "rgba_adler32": "349b7bee"
+  },
+  "Transformer_Body_Roughness": {
+   "image_id": 84420441967936,
+   "file": "assets/textures/bakes/Transformer_v072/Transformer_Body_Roughness.png",
+   "sha256": "0d99657d4f3ffa86d13a46f5d746b2e66a28e26a90f6827c042828f28c3a61be",
+   "rgba_adler32": "6134f207"
+  },
+  "L1_FormworkConcrete_Color": {
+   "image_id": 92681464862136,
+   "file": "assets/textures/library/L1_FormworkConcrete/L1_FormworkConcrete_Color.png",
+   "sha256": "c0d079965110aaadadec346a807df6554610c107c5b084a0368fa7d134c72f60",
+   "rgba_adler32": "07ce5bac"
+  },
+  "L1_FormworkConcrete_Normal": {
+   "image_id": 123585560952215,
+   "file": "assets/textures/library/L1_FormworkConcrete/L1_FormworkConcrete_Normal.png",
+   "sha256": "f817822a57fd5edd49110030d2d5499d2056a5b0a88117ff20a9804ef28f4b37",
+   "rgba_adler32": "2586e7e9"
+  },
+  "L1_FormworkConcrete_Roughness": {
+   "image_id": 97288152846907,
+   "file": "assets/textures/library/L1_FormworkConcrete/L1_FormworkConcrete_Roughness.png",
+   "sha256": "b25c74ffa7eb82d8c8c190e67e610f8eb504b8b0ccef240a21ef16b9bb722d63",
+   "rgba_adler32": "259ab77a"
+  },
+  "L2_PaintedBand_Color": {
+   "image_id": 117092479986264,
+   "file": "assets/textures/library/L2_PaintedBand/L2_PaintedBand_Color.png",
+   "sha256": "dd1d54105242fa4d5b3b2febee3302cdc5a18378962dadf400f36ad5c667641e",
+   "rgba_adler32": "cbcaf731"
+  },
+  "L2_PaintedBand_Normal": {
+   "image_id": 89462468867343,
+   "file": "assets/textures/library/L2_PaintedBand/L2_PaintedBand_Normal.png",
+   "sha256": "af29fe5dc53cab1068b9bb65f295508367056b0147fd064c8e4d62d86deee66d",
+   "rgba_adler32": "d339c5f1"
+  },
+  "L2_PaintedBand_Roughness": {
+   "image_id": 104648617738443,
+   "file": "assets/textures/library/L2_PaintedBand/L2_PaintedBand_Roughness.png",
+   "sha256": "2da9a4e4eabf5fd9f68025fe5d6c193ea7ffb07a22ebd6aa48d225270b28a1f9",
+   "rgba_adler32": "56353df3"
+  },
+  "L3_WornFloor_Color": {
+   "image_id": 130879768209850,
+   "file": "assets/textures/library/L3_WornFloor/L3_WornFloor_Color.png",
+   "sha256": "57b7b841431b284e12b4e4d5fef9dabb965c720092c57e224fbb5574985c9278",
+   "rgba_adler32": "136aa555"
+  },
+  "L3_WornFloor_Normal": {
+   "image_id": 120972446193504,
+   "file": "assets/textures/library/L3_WornFloor/L3_WornFloor_Normal.png",
+   "sha256": "c9c2d1622e6ecba59d5b51b14086d9f24108e553a77383c9bd70524580402d37",
+   "rgba_adler32": "e1457f4e"
+  },
+  "L3_WornFloor_Roughness": {
+   "image_id": 126900966536572,
+   "file": "assets/textures/library/L3_WornFloor/L3_WornFloor_Roughness.png",
+   "sha256": "bfdff1fc65906614483d74f8df27d9b0f590b65ef331b020da650dee8c252fc6",
+   "rgba_adler32": "8244028c"
+  },
+  "L4_CeilingConcrete_Color": {
+   "image_id": 124420047516540,
+   "file": "assets/textures/library/L4_CeilingConcrete/L4_CeilingConcrete_Color.png",
+   "sha256": "e596fdc55bcca1fe3e060cd0288e9380d4cecea98e158ff0cf99a1d061f38857",
+   "rgba_adler32": "d4a247d1"
+  },
+  "L4_CeilingConcrete_Normal": {
+   "image_id": 135519276270767,
+   "file": "assets/textures/library/L4_CeilingConcrete/L4_CeilingConcrete_Normal.png",
+   "sha256": "510e171d56db30ec35512dec6834a8c0c09be7d75b0b69171815383c809fa170",
+   "rgba_adler32": "c397e7e9"
+  },
+  "L4_CeilingConcrete_Roughness": {
+   "image_id": 125372955437553,
+   "file": "assets/textures/library/L4_CeilingConcrete/L4_CeilingConcrete_Roughness.png",
+   "sha256": "110a0982ab1d0d2783d20988b245e425724e3b5239baedb2f8616cfe0e6197e6",
+   "rgba_adler32": "a6fab77a"
+  },
+  "L6_DarkRust_Color": {
+   "image_id": 96544814399224,
+   "file": "assets/textures/library/L6_DarkRust/L6_DarkRust_Color.png",
+   "sha256": "aae4834d78d349af213986a203930bd8e2c9fa6c467015ec71b64685e5946e41",
+   "rgba_adler32": "52b1e089"
+  },
+  "L6_DarkRust_Normal": {
+   "image_id": 114703566444972,
+   "file": "assets/textures/library/L6_DarkRust/L6_DarkRust_Normal.png",
+   "sha256": "79863b0ca0fcccb032d17eac46b4b2ebade6521a8c6eed1e4b04f610bf36af81",
+   "rgba_adler32": "867c0a59"
+  },
+  "L6_DarkRust_Roughness": {
+   "image_id": 76549576206298,
+   "file": "assets/textures/library/L6_DarkRust/L6_DarkRust_Roughness.png",
+   "sha256": "769eb198b0dc0cddbf19d5ae7839835a8ea0c50cc3f08e31efd98449db8f41c1",
+   "rgba_adler32": "8a290e80"
+  },
+  "L7_BareSteel_Color": {
+   "image_id": 127619594450101,
+   "file": "assets/textures/library/L7_BareSteel/L7_BareSteel_Color.png",
+   "sha256": "257151b349205e9f14228b61e0c5a8485e7ef03ef2ddb285f7c4ecd0497e1ec8",
+   "rgba_adler32": "09742427"
+  },
+  "L7_BareSteel_Roughness": {
+   "image_id": 93564884940155,
+   "file": "assets/textures/library/L7_BareSteel/L7_BareSteel_Roughness.png",
+   "sha256": "98d53d7fe165f0508426efbb3399bff79d705b8b3d30ef63f4d13bdadbc9f9f6",
+   "rgba_adler32": "0e418123"
+  },
+  "L7_GalvanisedSteel_Color": {
+   "image_id": 71256044028245,
+   "file": "assets/textures/library/L7_GalvanisedSteel/L7_GalvanisedSteel_Color.png",
+   "sha256": "0f6782b9a1f91f8953cd2f5a182ed2157e74a17591c30647e936fc3841b58caf",
+   "rgba_adler32": "914c4dd2"
+  },
+  "L7_Steel_Metalness": {
+   "image_id": 132043333639116,
+   "file": "assets/textures/library/L7_GalvanisedSteel/L7_GalvanisedSteel_Metalness.png",
+   "sha256": "5179182ad46e06df6619ac0620a5416654f3d6d7f3aede2c4360d043f741d0ea",
+   "rgba_adler32": "8e88ef11"
+  },
+  "L7_Steel_Normal": {
+   "image_id": 71623337708710,
+   "file": "assets/textures/library/L7_GalvanisedSteel/L7_GalvanisedSteel_Normal.png",
+   "sha256": "5f0d014471d1081028eed2bc27b62044215389dfbd578fefdf4c5584de287db0",
+   "rgba_adler32": "942ebe87"
+  },
+  "L7_GalvanisedSteel_Roughness": {
+   "image_id": 109477486488984,
+   "file": "assets/textures/library/L7_GalvanisedSteel/L7_GalvanisedSteel_Roughness.png",
+   "sha256": "aa7c9a1ca8b0b6bee8e0bbc9799b3a84cf69d944ddfc839f303308a8ffe7a12e",
+   "rgba_adler32": "93988c75"
+  },
+  "L8_Markings_Color": {
+   "image_id": 79352220782267,
+   "file": "assets/textures/library/L8_Markings/L8_Markings_Color.png",
+   "sha256": "03570662ed3e13f4176c8a484b378b95e2e1952390de62c48d6814b4bdebc241",
+   "rgba_adler32": "5f77c207"
+  },
+  "L8_Markings_Metalness": {
+   "image_id": 118418269568747,
+   "file": "assets/textures/library/L8_Markings/L8_Markings_Metalness.png",
+   "sha256": "dde9d38357453248a58051a67823dc819e91715e8cf25397cfe0b1a95d992805",
+   "rgba_adler32": "4bc797c1"
+  },
+  "L8_Markings_Normal": {
+   "image_id": 128060668615609,
+   "file": "assets/textures/library/L8_Markings/L8_Markings_Normal.png",
+   "sha256": "0aadae3d2dfa2b4730f4c3e83ebc15d38992476884dc4c1095ca1a4b59bbf8d5",
+   "rgba_adler32": "77fe9a89"
+  },
+  "L8_Markings_Roughness": {
+   "image_id": 112384484572676,
+   "file": "assets/textures/library/L8_Markings/L8_Markings_Roughness.png",
+   "sha256": "bb468f995d003470ab0bbd4bcb6555db1b482afa5069354cb5d81fd45fdc15b7",
+   "rgba_adler32": "d9818ac8"
+  }
+ },
+ "meshes_v072": {
+  "Kit_JunctionBox_v072.fbx": {
+   "sha256": "405584107c737c8a2bad59d7ea80292e533eb0e497957a8aa45de10f407c305c",
+   "meshes": {
+    "Kit_JunctionBox_Body": 73041296975515,
+    "Kit_JunctionBox_Trim": 139841902249727,
+    "Kit_JunctionBox_Labels": 127113872287020,
+    "Kit_JunctionBox_Warning": 128748586474106
+   }
+  },
+  "Kit_Switchgear_v072.fbx": {
+   "sha256": "31c2ade3cdd54a4fbab11d9ed82e11c5651176a525a517fb5df24e3c7876ffaa",
+   "meshes": {
+    "Kit_Switchgear_Body": 71220278916209,
+    "Kit_Switchgear_Trim": 76277711838178,
+    "Kit_Switchgear_Face_SG1": 91441769515984,
+    "Kit_Switchgear_Face_SG2": 100985271800962,
+    "Kit_Switchgear_Face_SG3": 112933303129759,
+    "Kit_Switchgear_Face_SG4": 102780603300878
+   }
+  },
+  "Kit_Transformer_v072.fbx": {
+   "sha256": "9543a5fb30fbf10ce9c9d310682bebfd62e31287671521c3a24afaa96751e86e",
+   "meshes": {
+    "Kit_Transformer_Body": 88902885356614,
+    "Kit_Transformer_Face": 95594731058970
+   }
+  },
+  "Kit_BreakerSurround_v072.fbx": {
+   "sha256": "1d4d028aa087dbfa03ef3ebfb0ca0e375a235dcab4053df07e8fbae7ffc31c72",
+   "meshes": {
+    "Kit_BreakerSurround_Label": 77991391879728
+   }
+  }
+ }
+}

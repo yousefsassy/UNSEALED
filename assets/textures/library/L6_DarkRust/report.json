@@ -1,0 +1,90 @@
+{
+ "set": "L6_DarkRust",
+ "delivery": "MaterialVariant",
+ "base_material": "CorrodedMetal",
+ "studs_per_tile": 4,
+ "pattern": "Organic",
+ "px_per_stud": 128.0,
+ "part_color": "#FFFFFF (provisional: verify Color x ColorMap in #072)",
+ "purpose": "skids, hardware; also the rust layer of hero bakes",
+ "params": {},
+ "maps": [
+  {
+   "file": "assets/textures/library/L6_DarkRust/L6_DarkRust_Color.png",
+   "role": "Color",
+   "size": [
+    512,
+    512
+   ],
+   "channels": 3,
+   "bytes": 253991,
+   "sha256": "aae4834d78d349af213986a203930bd8e2c9fa6c467015ec71b64685e5946e41",
+   "fails": [],
+   "albedo_lin_p5_p50_p95": [
+    0.0141,
+    0.0184,
+    0.0261
+   ],
+   "seam_ratio": 0.922,
+   "gpu_bytes_est": {
+    "compressed": 174762,
+    "uncompressed_rgba8": 1398101
+   }
+  },
+  {
+   "file": "assets/textures/library/L6_DarkRust/L6_DarkRust_Normal.png",
+   "role": "Normal",
+   "size": [
+    512,
+    512
+   ],
+   "channels": 3,
+   "bytes": 400373,
+   "sha256": "79863b0ca0fcccb032d17eac46b4b2ebade6521a8c6eed1e4b04f610bf36af81",
+   "fails": [],
+   "len_mean_abs_err": 0.0008,
+   "z_positive_frac": 1.0,
+   "mean_xy": [
+    -0.0025,
+    -0.0021
+   ],
+   "orientation": {
+    "corr_x": 0.623,
+    "corr_y": 0.611,
+    "opengl": true
+   },
+   "seam_ratio": 0.827,
+   "gpu_bytes_est": {
+    "compressed": 349525,
+    "uncompressed_rgba8": 1398101
+   }
+  },
+  {
+   "file": "assets/textures/library/L6_DarkRust/L6_DarkRust_Roughness.png",
+   "role": "Roughness",
+   "size": [
+    512,
+    512
+   ],
+   "channels": 1,
+   "bytes": 151352,
+   "sha256": "769eb198b0dc0cddbf19d5ae7839835a8ea0c50cc3f08e31efd98449db8f41c1",
+   "fails": [],
+   "p5_p50_p95": [
+    0.843,
+    0.906,
+    0.949
+   ],
+   "seam_ratio": 1.017,
+   "gpu_bytes_est": {
+    "compressed": 174762,
+    "uncompressed_rgba8": 1398101
+   }
+  }
+ ],
+ "gpu_bytes_est": {
+  "compressed": 699049,
+  "uncompressed_rgba8": 4194303
+ },
+ "fails": []
+}

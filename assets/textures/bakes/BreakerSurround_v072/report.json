@@ -1,0 +1,51 @@
+{
+ "asset": "BreakerSurround",
+ "version": "v072",
+ "source": "assets/blender/kit/Kit_Switchgear.blend (library load, unchanged)",
+ "px": 1024,
+ "parts": {},
+ "labels": {
+  "Kit_BreakerSurround_Label": {
+   "plates": [
+    {
+     "region": "label_main_breaker",
+     "front_faces": 1,
+     "size": [
+      0.9,
+      0.16
+     ],
+     "aspect_ratio_error": 0.0
+    }
+   ],
+   "fails": [],
+   "uv": {
+    "uv_min": 0.0156,
+    "uv_max": 0.3984,
+    "overlap_texels": 0,
+    "fails": []
+   },
+   "mesh": {
+    "tris": 12,
+    "uv_layers": 1,
+    "fails": []
+   }
+  }
+ },
+ "fbx": {
+  "file": "assets/export/kit_v072/Kit_BreakerSurround_v072.fbx",
+  "bytes": 22780,
+  "sha256": "1d4d028aa087dbfa03ef3ebfb0ca0e375a235dcab4053df07e8fbae7ffc31c72",
+  "meshes": [
+   "Kit_BreakerSurround_Label"
+  ],
+  "reimport": {
+   "meshes": 1,
+   "problems": []
+  }
+ },
+ "gpu_bytes_est": {
+  "compressed": 0,
+  "uncompressed_rgba8": 0
+ },
+ "fails": []
+}

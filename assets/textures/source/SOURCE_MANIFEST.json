@@ -1,0 +1,401 @@
+{
+ "summary": "CC0 source scans for the UNSEALED material library v1 (#071). Originals are git-ignored and reproducible from these URLs; verify by sha256. Authored and exported textures live in assets/textures/library/ and are never mixed with originals.",
+ "downloaded": "2026-12-18",
+ "source": "Poly Haven official API (api.polyhaven.com/files) and CDN (dl.polyhaven.org)",
+ "verification": "md5 and byte size match the API; JPEG magic checked",
+ "total_bytes": 46139649,
+ "rejected": {
+  "metal_plate": "diamond plate pattern, wrong surface",
+  "blue_metal_plate": "panel seam lines would print onto equipment",
+  "metal_plate_02": "panel seams and heavy corrosion",
+  "rusty_metal_sheet": "orange rust streaks, too saturated",
+  "rough_concrete": "redundant with concrete_wall_008"
+ },
+ "assets": {
+  "concrete_wall_008": {
+   "name": "Concrete Wall 008",
+   "authors": [
+    "Charlotte Baglioni",
+    "Dario Barresi"
+   ],
+   "category": "Concrete/Plaster & Stucco/Bare Plaster",
+   "real_size_m": [
+    2.71,
+    2.71
+   ],
+   "page": "https://polyhaven.com/a/concrete_wall_008",
+   "licence": "CC0 1.0 (https://polyhaven.com/license)",
+   "use": "L1 formwork wall, L4 ceiling (shared)",
+   "files": [
+    {
+     "file": "polyhaven/concrete_wall_008/concrete_wall_008_diff_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_diff_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 2666189,
+     "md5": "9e834dad5c07a3ba452a2ad0f1454c9f",
+     "sha256": "a3eb7b24c5cf6f113ec9b3be8ab1715360ef3cbf4b1699979414e44341f54846"
+    },
+    {
+     "file": "polyhaven/concrete_wall_008/concrete_wall_008_nor_gl_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_nor_gl_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 2342650,
+     "md5": "deca87f9fa074c7f041d23178f74ec95",
+     "sha256": "58ce9b818772d37fe16e1154ea0278f3ab423ed34073357e786ef44f9ceef052"
+    },
+    {
+     "file": "polyhaven/concrete_wall_008/concrete_wall_008_rough_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_rough_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 1458273,
+     "md5": "8b4997c293727d89322a7dbe30ae34ae",
+     "sha256": "f88aab6f11e0cbe3d366a2beb4ea1e50468e8e31da32bf1ea4a098b3be2f984e"
+    },
+    {
+     "file": "polyhaven/concrete_wall_008/concrete_wall_008_ao_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_ao_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 2733036,
+     "md5": "0cf11a4b11d40bf0f9c76ad1130cec51",
+     "sha256": "19cc50a0c3d375ae3d85c57fce63f22886daed4cbb6fedc46d034af0132c3ee4"
+    },
+    {
+     "file": "polyhaven/concrete_wall_008/concrete_wall_008_disp_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_disp_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 777437,
+     "md5": "5bb8b340c56eb483f8fdb69b6ff29d6f",
+     "sha256": "95d38f253bdd8767a2b4b2ce9dcf832355c71fd03627a42a24f8373df801465a"
+    }
+   ]
+  },
+  "painted_concrete": {
+   "name": "Painted Concrete",
+   "authors": [
+    "Dario Barresi",
+    "Dimitrios Savva"
+   ],
+   "category": "Concrete/Cast Walls & Floors/Painted Concrete",
+   "real_size_m": [
+    2.0,
+    2.0
+   ],
+   "page": "https://polyhaven.com/a/painted_concrete",
+   "licence": "CC0 1.0 (https://polyhaven.com/license)",
+   "use": "L2 painted wall band (paint/chip structure, desaturated)",
+   "files": [
+    {
+     "file": "polyhaven/painted_concrete/painted_concrete_diff_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_concrete/painted_concrete_diff_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 4055196,
+     "md5": "3274f799337026bef29965dc3ac158c5",
+     "sha256": "558ae59b4b9d159f24686e4ee0a768ea89cbc02f08ede82b91445d57850748b8"
+    },
+    {
+     "file": "polyhaven/painted_concrete/painted_concrete_nor_gl_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_concrete/painted_concrete_nor_gl_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 2786551,
+     "md5": "1fd68f0a87901ef3e4235bf24d32b210",
+     "sha256": "8da7fbbb29311fc53b052167c9fcfa73027c0a06808120a200295d866587a813"
+    },
+    {
+     "file": "polyhaven/painted_concrete/painted_concrete_rough_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_concrete/painted_concrete_rough_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 1926276,
+     "md5": "61290f4d2dbc4f2b99c599ec0585baa0",
+     "sha256": "136ef5e95e17a8103a2bf311c5f55008a1ca56e57bf5904160491f0a7cde0b65"
+    },
+    {
+     "file": "polyhaven/painted_concrete/painted_concrete_ao_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_concrete/painted_concrete_ao_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 4119785,
+     "md5": "1361bc494c38ebbd38a9a90906c7a518",
+     "sha256": "6837ea793c47144c95ccb340ff01cf4b53e3a694daf0c324ee3f1acad687fb6b"
+    },
+    {
+     "file": "polyhaven/painted_concrete/painted_concrete_disp_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_concrete/painted_concrete_disp_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 1146722,
+     "md5": "84c8cf3803ff359f1a7cccaef0ac57e8",
+     "sha256": "2c8357c22a9f6a1a4cb337e60cc6f646e968e2faad11c5fc91ae093b6bd2cb6d"
+    }
+   ]
+  },
+  "concrete_floor_worn_001": {
+   "name": "Concrete Floor Worn 001",
+   "authors": [
+    "Dimitrios Savva",
+    "Rico Cilliers"
+   ],
+   "category": "Concrete/Cast Walls & Floors/Bare Cast",
+   "real_size_m": [
+    3.0,
+    3.0
+   ],
+   "page": "https://polyhaven.com/a/concrete_floor_worn_001",
+   "licence": "CC0 1.0 (https://polyhaven.com/license)",
+   "use": "L3 worn floor",
+   "files": [
+    {
+     "file": "polyhaven/concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 482906,
+     "md5": "6a3645f19f2ac4b7f60f43419c5d09ec",
+     "sha256": "e29b45cdcd6d02fae3c087c456196ffa750779a9b62e7071aa3831dc322a0cc4"
+    },
+    {
+     "file": "polyhaven/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 870609,
+     "md5": "210fbc9fe40492177e79fdb4afda268e",
+     "sha256": "3b782137e34d63fd59b2e92b4e27b2ee4d082caf9dd23f00dc7ab4da5513daef"
+    },
+    {
+     "file": "polyhaven/concrete_floor_worn_001/concrete_floor_worn_001_rough_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_rough_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 735249,
+     "md5": "169cac76d6499d7d70d1dbb237fcc976",
+     "sha256": "b904992f0d75da2c41edf832bbb838622cca076f48f7913065a152c3b640690e"
+    },
+    {
+     "file": "polyhaven/concrete_floor_worn_001/concrete_floor_worn_001_ao_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_ao_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 689586,
+     "md5": "2515023779ca2c7a1e55721001859ecf",
+     "sha256": "94ac734a35df1d1ca15bbb4970f4bf56f9f827930b5532d8a5b971de63ec58b5"
+    },
+    {
+     "file": "polyhaven/concrete_floor_worn_001/concrete_floor_worn_001_disp_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_worn_001/concrete_floor_worn_001_disp_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 666150,
+     "md5": "6e46161e741bf9a18e8f96d1def46f03",
+     "sha256": "793a833047c28b17344ca7543c32de39fb5d86d17e33ab380cf8639040d3a637"
+    }
+   ],
+   "defect": "nor_gl red channel inverted relative to its disp map (validator #071: x corr -0.75, y +0.82); mat_tile.floor flips X"
+  },
+  "green_metal_rust": {
+   "name": "Green Metal Rust",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "category": "Metal/Sheet & Corrugated/Flat Sheet",
+   "real_size_m": [
+    1.0,
+    1.0
+   ],
+   "page": "https://polyhaven.com/a/green_metal_rust",
+   "licence": "CC0 1.0 (https://polyhaven.com/license)",
+   "use": "L5 painted equipment steel micro normal/roughness; L7 micro scratches",
+   "files": [
+    {
+     "file": "polyhaven/green_metal_rust/green_metal_rust_diff_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_diff_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 787402,
+     "md5": "fed1afb0e3b6f5a5710cee229fd54897",
+     "sha256": "727515554ffb6410be82d3625a2837fe46612cb186ec391f77c50bd52c4d7ab2"
+    },
+    {
+     "file": "polyhaven/green_metal_rust/green_metal_rust_nor_gl_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_nor_gl_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 357436,
+     "md5": "379dfb43f495a44569674717e974b920",
+     "sha256": "45ec5d256c91ccf4a87dd4c4a90f6c58b460f3862287f014bfde432055ece239"
+    },
+    {
+     "file": "polyhaven/green_metal_rust/green_metal_rust_rough_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_rough_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 690649,
+     "md5": "eb6e02797c6edc1d99683ccc145e3521",
+     "sha256": "0a691b35df773ab86dbbc86b787f8efaa81497780820abec0832b1e7aac309a6"
+    },
+    {
+     "file": "polyhaven/green_metal_rust/green_metal_rust_ao_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_ao_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 1488796,
+     "md5": "f3f14a7a739220d6e1185bcdcd82b773",
+     "sha256": "3d33ff3a82c9b52080b0ee8667b019f388f2f14d7ecc3d06f4826d1a62103378"
+    },
+    {
+     "file": "polyhaven/green_metal_rust/green_metal_rust_disp_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_disp_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 1013126,
+     "md5": "5f4f70b5034c82d4c1ff8b7b2adbb654",
+     "sha256": "5bc582398111393bcf470e870c666db1439118825978dc5b1b075a478066dfca"
+    }
+   ]
+  },
+  "rust_coarse_01": {
+   "name": "Rust Coarse 01",
+   "authors": [
+    "Dimitrios Savva",
+    "Rico Cilliers"
+   ],
+   "category": "Metal/Sheet & Corrugated/Flat Sheet",
+   "real_size_m": [
+    2.2,
+    2.2
+   ],
+   "page": "https://polyhaven.com/a/rust_coarse_01",
+   "licence": "CC0 1.0 (https://polyhaven.com/license)",
+   "use": "L6 controlled dark rust (recoloured)",
+   "files": [
+    {
+     "file": "polyhaven/rust_coarse_01/rust_coarse_01_diff_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rust_coarse_01/rust_coarse_01_diff_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 3519719,
+     "md5": "c1f3d0f3e8ea08bfed17bd27a5bb4a45",
+     "sha256": "5b8801674fa53ff1b6f7853300f50aa7a1b31e69278554803bd957fe9fa7e392"
+    },
+    {
+     "file": "polyhaven/rust_coarse_01/rust_coarse_01_nor_gl_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rust_coarse_01/rust_coarse_01_nor_gl_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 3685688,
+     "md5": "70e8ba5a8244cffb052b9ba194610867",
+     "sha256": "495d3c87da059827ffaf49dae59f967cb3e0b187f4426ab0a47088c3fa83e50b"
+    },
+    {
+     "file": "polyhaven/rust_coarse_01/rust_coarse_01_rough_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rust_coarse_01/rust_coarse_01_rough_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 2845362,
+     "md5": "10a240a8a6e841e9667497377df90f72",
+     "sha256": "652eaa2e668c4d24b038716e01c460e6614429634f67ddbcd7f9593296a24885"
+    },
+    {
+     "file": "polyhaven/rust_coarse_01/rust_coarse_01_ao_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rust_coarse_01/rust_coarse_01_ao_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 2817642,
+     "md5": "e7e1c7e4d06a6051903ae8abecb7f14d",
+     "sha256": "4340b7de13e1690b2132234ec631d9b1166c70ae2c8076b2d32cf51808bad7f5"
+    },
+    {
+     "file": "polyhaven/rust_coarse_01/rust_coarse_01_disp_2k.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rust_coarse_01/rust_coarse_01_disp_2k.jpg",
+     "resolution": [
+      2048,
+      2048
+     ],
+     "format": "jpg",
+     "bytes": 1477214,
+     "md5": "155d9c9170c394a3fdc87014f12860d4",
+     "sha256": "50aa9c1c01cad6d5b445da5ba9b733058cfee07b173ee4dc0d1ab16dce7264b7"
+    }
+   ]
+  }
+ }
+}
