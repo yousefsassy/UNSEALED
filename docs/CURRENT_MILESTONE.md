@@ -4,13 +4,23 @@ Active phase and open items only, so work survives context compaction (CLAUDE.md
 
 ## Now
 - **M7-P3 #069 closed (2026-12-17):** owner approved the technical integration of the PowerRoom kit, **not its final artistic quality**. Record: [M7_P3_PROPOSAL](M7_P3_PROPOSAL.md) §15, [DEVLOG](DEVLOG.md) #069, DECISIONS (R1–R9, closeout).
-- **Next: #070**, a dedicated artistic direction and material pipeline review, before any further environment production. Until then: no further artistic changes, no lighting changes, no spectator-camera fix, no kit for other rooms.
+- **#070 to #073 closed (2026-12-19):** material study, library, PowerRoom materials and composition are approved. Reports: [study](M7_P3_MATERIAL_STUDY.md), [library](M7_P3_MATERIAL_LIBRARY.md), [composition](M7_P3_COMPOSITION_073.md) §8. Detail: [archive/M7_PHASE_LOG](archive/M7_PHASE_LOG.md).
 - **Git:** `main`; #069 closed out in one local commit on top of `7b16e93` (origin/main `c84176b`). Not pushed; push and publish are not authorised.
-- **Places:** `UNSEALED_M7_WORKING.rbxl` 422,841 B, `9d078a9a8c4972b20899ff9f307aca970305496afa4095aeff693fd50fe517e9`, 63 scripts `2648:0a806faf` (= repo; recipe [M7_HANDOFF](M7_HANDOFF.md) §2); open in Studio, Edit mode. Read-only checkpoints: `UNSEALED_M7_P3_KIT_INTEGRATED.rbxl` (byte copy of that save, the #069 room) and `UNSEALED_M7_P3_LIGHTING_APPROVED.rbxl` (416,572 B, `e3286b56…16c5`, the pre-kit graybox; or run `places/recovery/M7_PowerRoomKit_Patch.luau` with `REVERT = true`). Canonical M6: `UNSEALED_M6_AFTER.rbxl` (408,337 B, `f21ee19d…0538`).
+- **Places:** `UNSEALED_M7_WORKING.rbxl` on disk: 430,444 B, `e6474e4d7a99781d1f8a809c9dd4716310b4fa01732ac29592430a4e3b041979` (#073 composition; byte copy of the read-only, approved `UNSEALED_M7_P3_COMPOSITION_APPROVED.rbxl`), 63 scripts `2648:0a806faf` (= repo; recipe [M7_HANDOFF](M7_HANDOFF.md) §2). Before the composition: `UNSEALED_M7_P3_COMPOSITION_BEFORE.rbxl` (`e1e44187…a874`). Read-only checkpoints: `UNSEALED_M7_P3_MATERIALS_INTEGRATED.rbxl` (#072D, `c1145203…3845`), `UNSEALED_M7_P3_KIT_INTEGRATED.rbxl` (`9d078a9a…17e9`, the #069 room without the #072 materials) and `UNSEALED_M7_P3_LIGHTING_APPROVED.rbxl` (416,572 B, `e3286b56…16c5`, the pre-kit graybox; or run `places/recovery/M7_PowerRoomKit_Patch.luau` with `REVERT = true`). Canonical M6: `UNSEALED_M6_AFTER.rbxl` (408,337 B, `f21ee19d…0538`).
 - **Stale lock files:** `UNSEALED_M7_WORKING.rbxl.lock` (Studio has the file open) and `UNSEALED_M6_REPAIR_WORKING.rbxl.lock` (dead PID).
 - **#HC03:** `.claude/settings.local.json` denies Claude Docs, claude-artifacts and claude-in-chrome for this project only (rollback: delete the `deny` array; backup `~/.claude/backups/unsealed-settings.local.json.hc03`). A fresh `/context` measurement is pending.
 
-## Open for #070 (owner review; do not implement before it)
+## Next: #074 PowerRoom lighting and atmosphere (NOT started, NOT authorised)
+Start brief: [M7_P3_HANDOFF_074](M7_P3_HANDOFF_074.md) (baseline, light list, limits, cameras, five decisions needed in §8).
+- **Final PowerRoom artistic acceptance is pending #074.** Geometry, materials, detailing and storytelling are approved; no more modelling or composition work unless a genuine defect is found.
+- **Carried forward from #073, unresolved:**
+  1. Two unexplained movement waypoint timeouts between JB-2 and the breaker.
+  2. Spectator camera contact with ceiling-level decoration while the watched player jumps.
+  3. Powered-room captures are missing.
+  4. Real human and multiplayer spectator validation.
+  5. Level 8 versus Level 21 lighting and flashlight differences.
+
+## Art items from #069 (G2–G4 addressed by the approved #072 materials; G5, G6 and the flashlight item remain)
 - **G2** band `#3B5242` dominates the room · **G3** JunctionBox body reads bright, clean and new · **G4** CorrodedMetal skids stay bright orange (R7 "selective dark rust" not achieved) · **G5** spectator camera inside the tunnel-door cage lamp at the 60° pitch limit (pre-existing, graybox lamp same place) · **G6** Conduit_Cab4 strip in spectator view over the switchgear. Also: Roblox renders flatter and brighter than the mockup; transformer paint paler at distance; Neon lenses glow while unpowered (as in the graybox). Detail: §15.3, §15.5. Sheets: `docs/screenshots/M7_P3_integration/SHEET_*.jpg`.
 - **Flashlight vs quality level (engine limitation, no change made):** flashlight-only cabinet luma 0.58 at Level 8, 7.71 at Level 10, 30.14 at Level 21. Players on low graphics settings barely see it: owner decision. Evidence: `docs/screenshots/M7_P3_integration/flashlight_diag/`.
 - **Graybox observation (not kit):** ServiceTunnel floor visible beneath `WallNorth_1` from inside the N doorway.

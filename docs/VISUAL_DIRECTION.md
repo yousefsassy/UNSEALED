@@ -22,6 +22,8 @@ This document replaces re-analysing `references/`. The images there are **inspir
 | Vault haze | `#C2401E` | Vault-door interior and opening sequence |
 | Forbidden white | `#F2F4FF` | Sector X and Forbidden tier only |
 
+**Surface materials:** how wear, values and maps are authored for these colours is in [MATERIAL_STANDARD](MATERIAL_STANDARD.md); the v1 library and its review are in [M7_P3_MATERIAL_LIBRARY](M7_P3_MATERIAL_LIBRARY.md).
+
 ## 3. Roblox lighting baseline (M2 final values, tuned with first-person screenshots)
 - **Lighting**
   - `LightingStyle = Realistic`, `PrioritizeLightingQuality = true`. (`Technology` is deprecated and not scriptable;
