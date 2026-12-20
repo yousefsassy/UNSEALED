@@ -1,0 +1,538 @@
+{
+ "assets": [
+  {
+   "asset": "Kit_SteamElbow90_v075",
+   "meshes": 1,
+   "tris": 276,
+   "budget": 300,
+   "bounds_min": [
+    0.0,
+    -0.489,
+    -0.478
+   ],
+   "bounds_max": [
+    1.839,
+    1.35,
+    0.478
+   ],
+   "size": [
+    1.839,
+    1.839,
+    0.956
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "SteamElbow90",
+     "tris": 276,
+     "uv_studs_per_unit": 4.017,
+     "roblox": "CorrodedMetal #FFFFFF",
+     "size_rbx": [
+      1.839,
+      0.9554,
+      1.839
+     ],
+     "centre_rbx": [
+      -0.9195,
+      0.0,
+      0.4305
+     ],
+     "variant": "UNS_L9_AgedSteamPipe (new)"
+    }
+   ],
+   "fails": [],
+   "fbx": "assets/export/kit_v075/Kit_SteamElbow90_v075.fbx",
+   "fbx_check": {
+    "meshes": 1,
+    "problems": []
+   }
+  },
+  {
+   "asset": "Kit_SteamElbow45_v075",
+   "meshes": 1,
+   "tris": 220,
+   "budget": 300,
+   "bounds_min": [
+    0.0,
+    -0.489,
+    -0.478
+   ],
+   "bounds_max": [
+    1.276,
+    0.722,
+    0.478
+   ],
+   "size": [
+    1.276,
+    1.211,
+    0.956
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "SteamElbow45",
+     "tris": 220,
+     "uv_studs_per_unit": 4.391,
+     "roblox": "CorrodedMetal #FFFFFF",
+     "size_rbx": [
+      1.2763,
+      0.9554,
+      1.2109
+     ],
+     "centre_rbx": [
+      -0.6382,
+      0.0,
+      0.1165
+     ],
+     "variant": "UNS_L9_AgedSteamPipe (new)"
+    }
+   ],
+   "fails": [],
+   "fbx": "assets/export/kit_v075/Kit_SteamElbow45_v075.fbx",
+   "fbx_check": {
+    "meshes": 1,
+    "problems": []
+   }
+  },
+  {
+   "asset": "Kit_OpenCabinet_v075",
+   "meshes": 4,
+   "tris": 1352,
+   "budget": 1400,
+   "bounds_min": [
+    -1.6,
+    -1.17,
+    0.0
+   ],
+   "bounds_max": [
+    4.74,
+    0.0,
+    6.61
+   ],
+   "size": [
+    6.34,
+    1.17,
+    6.61
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "OpenCabinet_Shell",
+     "tris": 120,
+     "uv_studs_per_unit": 4.0,
+     "roblox": "Metal #5C6873",
+     "size_rbx": [
+      3.2,
+      6.5,
+      1.0
+     ],
+     "centre_rbx": [
+      -0.0,
+      3.25,
+      -0.5
+     ],
+     "variant": "UNS_L7_PaintedSteel"
+    },
+    {
+     "name": "OpenCabinet_Gear",
+     "tris": 588,
+     "uv_studs_per_unit": 4.102,
+     "roblox": "SmoothPlastic #1C1D1E",
+     "size_rbx": [
+      2.4965,
+      5.0905,
+      0.59
+     ],
+     "centre_rbx": [
+      0.0183,
+      3.8952,
+      -0.385
+     ],
+     "variant": "none"
+    },
+    {
+     "name": "OpenCabinet_Bare",
+     "tris": 420,
+     "uv_studs_per_unit": 4.027,
+     "roblox": "Metal #484848",
+     "size_rbx": [
+      2.9533,
+      5.62,
+      1.068
+     ],
+     "centre_rbx": [
+      -0.1767,
+      3.8,
+      -0.536
+     ],
+     "variant": "UNS_L7_BareSteel"
+    },
+    {
+     "name": "OpenCabinet_Door",
+     "tris": 224,
+     "uv_studs_per_unit": 4.013,
+     "roblox": "Metal #5C6873",
+     "size_rbx": [
+      3.08,
+      6.12,
+      0.15
+     ],
+     "centre_rbx": [
+      -3.2,
+      3.32,
+      -1.095
+     ],
+     "variant": "UNS_L7_PaintedSteel"
+    }
+   ],
+   "fails": [],
+   "fbx": "assets/export/kit_v075/Kit_OpenCabinet_v075.fbx",
+   "fbx_check": {
+    "meshes": 4,
+    "problems": []
+   }
+  },
+  {
+   "asset": "Kit_GaugeBoard_v075",
+   "meshes": 3,
+   "tris": 846,
+   "budget": 900,
+   "bounds_min": [
+    -1.15,
+    -0.489,
+    -1.1
+   ],
+   "bounds_max": [
+    1.15,
+    0.0,
+    4.582
+   ],
+   "size": [
+    2.3,
+    0.489,
+    5.682
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "GaugeBoard_Board",
+     "tris": 44,
+     "uv_studs_per_unit": 4.022,
+     "roblox": "Metal #3E433D",
+     "size_rbx": [
+      2.3,
+      2.05,
+      0.05
+     ],
+     "centre_rbx": [
+      -0.0,
+      0.0,
+      -0.075
+     ],
+     "variant": "UNS_L7_PaintedSteel"
+    },
+    {
+     "name": "GaugeBoard_Bare",
+     "tris": 752,
+     "uv_studs_per_unit": 4.091,
+     "roblox": "Metal #484848",
+     "size_rbx": [
+      2.04,
+      5.6822,
+      0.4886
+     ],
+     "centre_rbx": [
+      -0.0,
+      1.7411,
+      -0.2443
+     ],
+     "variant": "UNS_L7_BareSteel"
+    },
+    {
+     "name": "GaugeBoard_Face",
+     "tris": 50,
+     "regions": [
+      "gauge_psi",
+      "gauge_temp",
+      "log_sheet",
+      "needle"
+     ],
+     "depth": 0.066,
+     "fails": [],
+     "size_rbx": [
+      1.98,
+      1.76,
+      0.066
+     ],
+     "centre_rbx": [
+      -0.0,
+      -0.09,
+      -0.145
+     ],
+     "variant": "SurfaceAppearance L10_FieldAtlas"
+    }
+   ],
+   "fails": [],
+   "fbx": "assets/export/kit_v075/Kit_GaugeBoard_v075.fbx",
+   "fbx_check": {
+    "meshes": 3,
+    "problems": []
+   }
+  },
+  {
+   "asset": "Kit_FieldDetails_v075",
+   "tris": 24,
+   "budget": 24,
+   "parts": [
+    {
+     "name": "Detail_leak_joint",
+     "tris": 2,
+     "regions": [
+      "leak_joint"
+     ],
+     "depth": 0.0,
+     "fails": [],
+     "size_rbx": [
+      4.0,
+      8.0,
+      0.0
+     ],
+     "centre_rbx": [
+      -2.5,
+      0.0,
+      0.0
+     ],
+     "variant": "SurfaceAppearance L10_FieldAtlas"
+    },
+    {
+     "name": "Detail_leak_run",
+     "tris": 2,
+     "regions": [
+      "leak_run"
+     ],
+     "depth": 0.0,
+     "fails": [],
+     "size_rbx": [
+      2.0,
+      8.0,
+      0.0
+     ],
+     "centre_rbx": [
+      -6.0,
+      0.0,
+      0.0
+     ],
+     "variant": "SurfaceAppearance L10_FieldAtlas"
+    },
+    {
+     "name": "Detail_rust_run",
+     "tris": 2,
+     "regions": [
+      "rust_run"
+     ],
+     "depth": 0.0,
+     "fails": [],
+     "size_rbx": [
+      1.0,
+      4.0,
+      0.0
+     ],
+     "centre_rbx": [
+      -8.0,
+      0.0,
+      0.0
+     ],
+     "variant": "SurfaceAppearance L10_FieldAtlas"
+    },
+    {
+     "name": "Detail_arrow",
+     "tris": 2,
+     "regions": [
+      "arrow"
+     ],
+     "depth": 0.0,
+     "fails": [],
+     "size_rbx": [
+      1.0,
+      0.8333,
+      0.0
+     ],
+     "centre_rbx": [
+      -9.5,
+      0.0,
+      0.0
+     ],
+     "variant": "SurfaceAppearance L10_FieldAtlas"
+    },
+    {
+     "name": "Detail_floor_spot",
+     "tris": 2,
+     "regions": [
+      "floor_spot"
+     ],
+     "depth": 0.0,
+     "fails": [],
+     "size_rbx": [
+      3.0,
+      3.0,
+      0.0
+     ],
+     "centre_rbx": [
+      -12.0,
+      0.0,
+      0.0
+     ],
+     "variant": "SurfaceAppearance L10_FieldAtlas"
+    },
+    {
+     "name": "Detail_sign_power_room",
+     "tris": 2,
+     "regions": [
+      "sign_power_room"
+     ],
+     "depth": 0.0,
+     "fails": [],
+     "size_rbx": [
+      3.0,
+      1.5833,
+      0.0
+     ],
+     "centre_rbx": [
+      -15.5,
+      0.0,
+      0.0
+     ],
+     "variant": "SurfaceAppearance L10_FieldAtlas"
+    },
+    {
+     "name": "Detail_sign_vault_chamber",
+     "tris": 2,
+     "regions": [
+      "sign_vault_chamber"
+     ],
+     "depth": 0.0,
+     "fails": [],
+     "size_rbx": [
+      3.0,
+      1.5833,
+      0.0
+     ],
+     "centre_rbx": [
+      -19.0,
+      0.0,
+      0.0
+     ],
+     "variant": "SurfaceAppearance L10_FieldAtlas"
+    },
+    {
+     "name": "Detail_sign_freight_elevator",
+     "tris": 2,
+     "regions": [
+      "sign_freight_elevator"
+     ],
+     "depth": 0.0,
+     "fails": [],
+     "size_rbx": [
+      3.3333,
+      1.5833,
+      0.0
+     ],
+     "centre_rbx": [
+      -22.6666,
+      0.0,
+      0.0
+     ],
+     "variant": "SurfaceAppearance L10_FieldAtlas"
+    },
+    {
+     "name": "Detail_sign_security_antechamber",
+     "tris": 2,
+     "regions": [
+      "sign_security_antechamber"
+     ],
+     "depth": 0.0,
+     "fails": [],
+     "size_rbx": [
+      4.0,
+      1.5833,
+      0.0
+     ],
+     "centre_rbx": [
+      -26.8333,
+      0.0,
+      0.0
+     ],
+     "variant": "SurfaceAppearance L10_FieldAtlas"
+    },
+    {
+     "name": "Detail_damp_base",
+     "tris": 2,
+     "regions": [
+      "damp_base"
+     ],
+     "depth": 0.0,
+     "fails": [],
+     "size_rbx": [
+      8.0,
+      2.4,
+      0.0
+     ],
+     "centre_rbx": [
+      -33.3333,
+      0.0,
+      0.0
+     ],
+     "variant": "SurfaceAppearance L10_FieldAtlas"
+    },
+    {
+     "name": "Detail_contact_strip",
+     "tris": 2,
+     "regions": [
+      "contact_strip"
+     ],
+     "depth": 0.0,
+     "fails": [],
+     "size_rbx": [
+      8.0,
+      1.6,
+      0.0
+     ],
+     "centre_rbx": [
+      -41.8333,
+      0.0,
+      0.0
+     ],
+     "variant": "SurfaceAppearance L10_FieldAtlas"
+    },
+    {
+     "name": "Detail_floor_tracks",
+     "tris": 2,
+     "regions": [
+      "floor_tracks"
+     ],
+     "depth": 0.0,
+     "fails": [],
+     "size_rbx": [
+      8.0,
+      2.2069,
+      0.0
+     ],
+     "centre_rbx": [
+      -50.3333,
+      0.0,
+      0.0
+     ],
+     "variant": "SurfaceAppearance L10_FieldAtlas"
+    }
+   ],
+   "fails": [],
+   "meshes": 12,
+   "fbx": "assets/export/kit_v075/Kit_FieldDetails_v075.fbx",
+   "fbx_check": {
+    "meshes": 12,
+    "problems": []
+   }
+  }
+ ],
+ "fails": []
+}

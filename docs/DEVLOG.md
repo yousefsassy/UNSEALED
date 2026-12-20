@@ -12,6 +12,12 @@ Entry template:
 
 ---
 
+## 2026-12-20: M7-P3 #075B Phase B, corridor and tunnel assets (built, at the upload gate)
+- **Done:** 3 texture sets and 5 FBX (21 meshes) in headless Blender; upload inventory; three review boards. Detail: [M7_P3_PROPOSAL_075B](M7_P3_PROPOSAL_075B.md) §11.
+- **Files:** `assets/blender/scripts/{mat_field,corridor_build,corridor_validate,corridor_board}.py`, `mat_tile.py`, `mat_validate.py`, `assets/textures/library/{L1D,L9,L10}*`, `assets/export/kit_v075/`, `assets/blender/kit/*075B*`.
+- **Tests:** Passed: asset gate, map checks, rebuild comparison (new and old library). Untested: everything in Studio (look at Level 8, memory, draw calls, camera, Listener silhouette).
+- **Next:** owner decision on the uploads.
+
 ## 2026-12-10: M6 Extraction and round loop (Done 2026-12-12; owner accepted REPAIR2)
 
 Consolidated record of #040 to #051, closed in #065. Phase history and measurements: [archive/M6_PHASE_LOG](archive/M6_PHASE_LOG.md).
@@ -983,3 +989,31 @@ Free commit never went below 8.1 GB (floor 6). **Untested:** switching between t
 **Tests:** Manual: the owner's spectator playtest (Passed, reported by the owner; rooms, quality level and player count not recorded). Passed today: Selene (0), StyLua on the four changed files, the offline place checks above. Not rerun: the 156 specs and the two-client tests, because neither the code nor the place changed since they passed.
 **Issues:** remaining camera limits are in [ROADMAP](ROADMAP.md), "Spectator camera: accepted limits".
 **Next:** #075B, MainCorridor and ServiceTunnel, on the owner's brief ([M7_P3_HANDOFF_075B](M7_P3_HANDOFF_075B.md)). Not started. Nothing pushed, uploaded or published.
+
+## 2026-12-20: #075B Phase C validation (session 2): promoted, one sign fix open
+**Done:** Play captures, corrections with existing assets (dry roughness on damp concrete, whiter stencils, framed door leaf, floor wear, 12 redundant rods removed), full technical validation, promotion to M7_WORKING (`4cd4ec51`), boards.
+**Files:** `places/recovery/M7_Corridors075B_Patch.luau`, `places/recovery/rbxl_script_check.py`, `docs/screenshots/M7_P3_corridors_075B/` (`board_c.py`, four `BOARD_C_*`), docs. No source change.
+**Tests:** all results, with evidence type, in [M7_P3_HANDOFF_075B_C](M7_P3_HANDOFF_075B_C.md). Untested: human look, 3 to 4 players, mobile; specs not rerun.
+**Issues:** the POWER ROOM column sign is nearly invisible at Level 21.
+**Next:** that sign fix, re-promotion, owner's artistic review. Nothing committed, uploaded, pushed or published.
+
+## 2026-12-20: #075B Phase C sign fix (session 3): at the artistic approval gate
+**Done:** the two junction column signs are readable again: same atlas art on a SurfaceGui (LightInfluence 0.7, tint `fff2d9`) in place of four meshes. Cause: grey ink tinted darker again. Candidate rebuilt (`4c2062f1`), captures and boards redone.
+**Files:** `places/recovery/M7_Corridors075B_Patch.luau`, `docs/screenshots/M7_P3_corridors_075B/` (`board_c.py`, `BOARD_C_signs.jpg`, junction captures), docs. No source change, no upload.
+**Tests (real engine, solo):** Passed: revert and idempotency, readability at Levels 8 and 21, MC_01 51 draws, offline script check. Not rerun: memory, hunts, navigation, two clients, specs. Untested: human look, 3 to 4 players, mobile.
+**Issues:** M7_WORKING was open in the owner's Studio, so the new candidate is not copied over it yet.
+**Next:** that copy, then the owner's artistic review. Nothing committed, uploaded, pushed or published.
+
+## 2026-12-21: #075B closeout (session 3): art approved, texture fix, promoted, playtest pending
+**Done:** owner approved the art as built. Checked the recorded results (performance, memory, navigation, hunts, transitions, two-client spectator: all in the handoff, Passed) and every read-only checkpoint hash. Found that the column-sign SurfaceGuis held the whole atlas uncompressed (+5.1 MB); fixed with one authorised upload, a pixel-identical 416x336 crop (`92869386357802`). Rebuilt, re-measured, promoted to M7_WORKING (`65b8f88f`), opened it for the owner.
+**Files:** `assets/blender/scripts/mat_field.py` (GUI_CROPS, `--crops-only`), `assets/textures/library/L10_FieldAtlas/{L10_FieldAtlas_ColumnSigns.png,gui_crops.json}`, `upload_inventory_075B.json`, `roblox_texture_manifest.json`, the patch, docs (MATERIAL_STANDARD convention, DECISIONS, handoff, places and assets README).
+**Tests (real engine, solo, fresh Studio per configuration):** Passed: texture memory 90.68 MB final vs 89.84 previous (#075B about +6.1 MB, target 8); upload pixel-exact; revert and reapply identical; sign pixels within 1/255 at Levels 8 and 21, flashlight off and on; scripts equal the repo; checkpoint hashes. Not rerun: navigation, hunts, two clients, specs (no collider, light or code change). Untested: human playtest (next), 3 to 4 players, mobile.
+**Next:** owner's playtest; then approved checkpoint, closeout docs, local commit.
+
+## 2026-12-21: #075B closeout: accepted by the owner, checkpointed and committed
+**Done:** the owner completed the human playtest and accepted the Main Corridor and Service Tunnel as built, with no further artistic changes. Verified M7_WORKING against the final candidate; recorded the read-only approved checkpoint; closeout docs; local commit; D: backup; #076 start brief ([M7_P3_HANDOFF_076](M7_P3_HANDOFF_076.md)).
+**Checkpoint:** `places/UNSEALED_M7_P3_CORRIDORS075B_APPROVED.rbxl`, read-only, 443,319 B, SHA-256 `65b8f88fb3dff756ac35e924cb901a0e7f49411ca140f9783d6507e41216158a`, 65 scripts `2730:11768ad2`. The file was already copied at promotion (00:15); the closeout verified it rather than copying again.
+**Files:** docs (CURRENT_MILESTONE, ROADMAP, DECISIONS, INDEX, M7_P3_HANDOFF_075B_C, M7_P3_PRODUCTION_HANDOFF, new M7_P3_HANDOFF_076), `places/README.md`; plus the uncommitted #075B work from sessions 1 to 3.
+**Texture memory (final):** GraphicsTexture 90.68 MB, previous candidate 89.84; #075B about +6.1 MB of 8 (two Studio measurements with different views, fresh process each; not a live client, not a cold cache).
+**Tests:** Passed (offline, this session): M7_WORKING, CANDIDATE and APPROVED SHA-256 equal and `cmp` identical; 65 scripts equal to the repo (`2730:11768ad2`) in M7_WORKING and APPROVED; every earlier approved checkpoint hash unchanged; part and instance deltas read from the files (+276 parts, +366 instances, lights unchanged). Manual: owner's human playtest, accepted. Not rerun (passed in sessions 2 and 3, nothing changed): performance, memory, navigation, hunts, two clients. Untested: 3 to 4 players, specs, cold cache, live-client memory, mobile.
+**Next:** #076, Freight Elevator and Security Antechamber, only with the owner's brief. Nothing pushed, uploaded or published.

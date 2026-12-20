@@ -1,0 +1,89 @@
+{
+ "texture_MB_est": {
+  "L1D_DampConcrete": 1.33,
+  "L9_AgedSteamPipe": 0.67,
+  "L10_FieldAtlas": 2.0
+ },
+ "texture_MB_est_total": 4.0,
+ "texture_MB_if_uncompressed": 25.3,
+ "front_depth_from_wall": {
+  "OpenCabinet_Shell": 1.0,
+  "OpenCabinet_Gear": 0.68,
+  "OpenCabinet_Bare": 1.07,
+  "OpenCabinet_Door": 1.17,
+  "GaugeBoard_Board": 0.1,
+  "GaugeBoard_Bare": 0.489,
+  "GaugeBoard_Face": 0.178
+ },
+ "sign_visible_from_lift": {
+  "eye x -3": {
+   "mockup sign (z -32, 5.6 wide)": 0.0,
+   "new sign + arrow (z -33.4, 3.9 wide)": 0.0
+  },
+  "eye x 0": {
+   "mockup sign (z -32, 5.6 wide)": 0.58,
+   "new sign + arrow (z -33.4, 3.9 wide)": 0.98
+  },
+  "eye x 3": {
+   "mockup sign (z -32, 5.6 wide)": 0.78,
+   "new sign + arrow (z -33.4, 3.9 wide)": 1.0
+  }
+ },
+ "tris": {
+  "Kit_SteamElbow90_v075": 276,
+  "Kit_SteamElbow45_v075": 220,
+  "Kit_OpenCabinet_v075": 1352,
+  "Kit_GaugeBoard_v075": 846,
+  "Kit_FieldDetails_v075": 24
+ },
+ "map_sha256": {
+  "L1D_DampConcrete_Color.png": "0b4a05ad302c266d4e54c7597a2bf7840751806d2117a57cc0b27b2b7c90d278",
+  "L1D_DampConcrete_Roughness.png": "0aa7d3f30169b1db66ef6eb7e47d736380ed396dfc6c811095d7d3351b04b65a",
+  "L9_AgedSteamPipe_Color.png": "cbe7789d81b5b07f6c2e0771ff5e00a4b5f20e32c4271362fd375a282af952fd",
+  "L9_AgedSteamPipe_Normal.png": "b6fa04a80aa5f68a56aa455b026cac48162168278befc8ecc80a2c389910df31",
+  "L9_AgedSteamPipe_Roughness.png": "cc1bb22a8784bfb6ddb1a7d73ee957ddeecdfeaeb8df4881304d9dac949fda36",
+  "L10_FieldAtlas_Color.png": "8a7f5f2ca60fa288fe2f96476a440d75ebba157222042ab72ba201beb24b3b97",
+  "L10_FieldAtlas_Roughness.png": "1238cf2d106968b9d9e42dbd1a2d5a6871ba0b103e1f5d7fe668a89a6f0c802a"
+ },
+ "fbx_content_sha256": {
+  "Kit_FieldDetails_v075.fbx": {
+   "Detail_arrow": "42ab71d8fd99fec3d5bb1e5bd8828feb3dca62279d7199461ee6255325241b79",
+   "Detail_contact_strip": "261f28da511976b8bd7109d2f3a6da8579ab6b529ec6bb6e85b38230375de130",
+   "Detail_damp_base": "53c6a950ddedd537e2bc8b502b4cfc3b0fd7a7d7a602f93a5263fa4e9f3e567e",
+   "Detail_floor_spot": "c8d812d9fac386e3b7ec5b94460f50bafbba5311bb16d35c578d7fc8c929a169",
+   "Detail_floor_tracks": "11f9a8df882a437c1f71de7289012eba9470287f954593c2f5e8b51262e67ab5",
+   "Detail_leak_joint": "2c6ed3d3b70ffce289335e8ae1a2dc54def60a921d58a6163dad9c8b452743ca",
+   "Detail_leak_run": "72e6e3d3b1da6250de5e4331b4ffb9624b502f56e4567bd43a3b1e966dc7b698",
+   "Detail_rust_run": "a395c7235663798ea24b6467d5568a0c1539c095dde51717c6f4cfbfa8fc516a",
+   "Detail_sign_freight_elevator": "510d46bed75474450553bfb18d199abfe4e907727bb5cde1e80724fbe3249334",
+   "Detail_sign_power_room": "8442b3cc095a0e619fbb31948f2539518d6fce1371855a976f57d65d2e9335c1",
+   "Detail_sign_security_antechamber": "113337af889bda120353fe03ad6a3f3a2b224977abb20cb110da4c67d4a4832d",
+   "Detail_sign_vault_chamber": "bcfb453dc2919eaaba2782924d1afa94f08e173864f5fdbf139da5eab1c75d6c"
+  },
+  "Kit_GaugeBoard_v075.fbx": {
+   "GaugeBoard_Bare": "7d7728a02262486befca33d2e1e4df38b328330c43593538ebb0787d92d833e5",
+   "GaugeBoard_Board": "a90607fb000c481f9e0a456a992392e87c88e25ba288a8d777e948016532493a",
+   "GaugeBoard_Face": "5438c340b619893750fe22c41bf5ed95b27636008945eec3b17f5d7505ba8f0b"
+  },
+  "Kit_OpenCabinet_v075.fbx": {
+   "OpenCabinet_Bare": "a17920aa16e9cb2f8867c8227f91ce3f04fb41c0e286e225783cb0184be289fd",
+   "OpenCabinet_Door": "8765e8cae06ecc715570842e1f7807f3b1e0110e7f46503397869a0eb71e056a",
+   "OpenCabinet_Gear": "474321f14dee5122b1d9a3d6e2271fb6edec9aba520d470c04b666c5a6a90b9b",
+   "OpenCabinet_Shell": "a00c7d4fe61edc78a12674e41cb96c90b82f5e36ebdd3f64afb7f58b39544eb7"
+  },
+  "Kit_SteamElbow45_v075.fbx": {
+   "SteamElbow45": "77a04cddfc86f66c873603e6a1d76c687ce073c318b5f4ec3ec350904217df02"
+  },
+  "Kit_SteamElbow90_v075.fbx": {
+   "SteamElbow90": "c18d7fc8ba75b7e4453c690a17f589143f3be533321cbe923ebe4177cd60a7ea"
+  }
+ },
+ "fbx_sha256": {
+  "Kit_FieldDetails_v075.fbx": "d9872d9780a9bd7ba36185346939628d3ab633bb15a204e6f1168ed688c1d5b3",
+  "Kit_GaugeBoard_v075.fbx": "f5e0453666a31a660f97c94ff935db25a1684e4ec630d3cd550f083fa8076303",
+  "Kit_OpenCabinet_v075.fbx": "42abab5e3cc03deebcca408f4250b0d8dbffcec06f05071cff2a159fa45f55bc",
+  "Kit_SteamElbow45_v075.fbx": "d78096073bfb045995f8687bc5d4ef15256f883c31b4875dc195fab3da908289",
+  "Kit_SteamElbow90_v075.fbx": "f1e7f1319019580c3105e3f16231a7925a8e10bba4e2662606300d7dd82530be"
+ },
+ "fails": []
+}

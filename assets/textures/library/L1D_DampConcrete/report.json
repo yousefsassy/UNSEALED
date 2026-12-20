@@ -1,0 +1,65 @@
+{
+ "set": "L1D_DampConcrete",
+ "delivery": "MaterialVariant",
+ "base_material": "Concrete",
+ "studs_per_tile": 8,
+ "pattern": "Regular",
+ "px_per_stud": 128.0,
+ "part_color": "#FFFFFF (provisional: verify Color x ColorMap in #072)",
+ "purpose": "damp tunnel walls and ribs (#075B); later lift shaft, vault",
+ "reuses": {
+  "Normal": "L1_FormworkConcrete"
+ },
+ "params": {},
+ "maps": [
+  {
+   "file": "assets/textures/library/L1D_DampConcrete/L1D_DampConcrete_Color.png",
+   "role": "Color",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 3,
+   "bytes": 1074588,
+   "sha256": "0b4a05ad302c266d4e54c7597a2bf7840751806d2117a57cc0b27b2b7c90d278",
+   "fails": [],
+   "albedo_lin_p5_p50_p95": [
+    0.0376,
+    0.0565,
+    0.0654
+   ],
+   "seam_ratio": 1.162,
+   "gpu_bytes_est": {
+    "compressed": 699050,
+    "uncompressed_rgba8": 5592405
+   }
+  },
+  {
+   "file": "assets/textures/library/L1D_DampConcrete/L1D_DampConcrete_Roughness.png",
+   "role": "Roughness",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 1,
+   "bytes": 648972,
+   "sha256": "0aa7d3f30169b1db66ef6eb7e47d736380ed396dfc6c811095d7d3351b04b65a",
+   "fails": [],
+   "p5_p50_p95": [
+    0.745,
+    0.827,
+    0.882
+   ],
+   "seam_ratio": 1.123,
+   "gpu_bytes_est": {
+    "compressed": 699050,
+    "uncompressed_rgba8": 5592405
+   }
+  }
+ ],
+ "gpu_bytes_est": {
+  "compressed": 1398100,
+  "uncompressed_rgba8": 11184810
+ },
+ "fails": []
+}

@@ -130,6 +130,63 @@ def steel(seed=51, kind="galv"):
             "Metalness": np.ones((N, N), np.float32)}, h
 
 
+def drain(src, length_px):
+    """Water from src runs down (-V) and dries out over length_px (per column); two passes make it periodic."""
+    k = np.exp(-1 / length_px)
+    w = src.copy()
+    for i in range(2 * N - 1, -1, -1):
+        y, up = i % N, w[(i + 1) % N]
+        if i % 6 == 0:  # slow sideways creep
+            up = 0.5 * up + 0.25 * (np.roll(up, 1) + np.roll(up, -1))
+        w[y] = np.maximum(src[y], up * k)
+    return w
+
+
+def damp(seed=71):
+    """L1D (#075B): L1 with localised moisture. Same scan, same dry base and same tile as L1, so the uploaded L1 normal is
+    reused and dry and damp parts meet without a break. Water enters at board joints and tie holes, runs down, dries."""
+    maps, h = formwork()
+    col, rough = maps["Color"], maps["Roughness"]
+    low = -M.highpass(h, 40)
+    rows = M.blur(low, 1.5).mean(1)
+    joint = M.smoothstep(np.percentile(rows, 99.3), np.percentile(rows, 99.85), rows)[:, None]  # horizontal board joints
+    holes = M.smoothstep(np.percentile(low, 99.0), np.percentile(low, 99.9), low) * M.smoothstep(1.2, 2.2, M.pnoise(N, 150, seed + 5))
+    leak = M.smoothstep(-0.1, 2.2, M.pnoise(N, 150, seed) + 0.35 * M.pnoise(N, 26, seed + 6)) * (0.35 + 0.65 * M.smoothstep(-0.8, 1.6, M.pnoise(N, 7, seed + 8)))
+    run = drain(np.maximum(joint * leak, 0.7 * holes), 230 + 330 * M.smoothstep(-1, 1.5, M.pnoise(N, 34, seed + 1)[0]))
+    core = M.smoothstep(0.12, 0.75, M.blur(run, 2.5))
+    halo = M.blur(run, 22)
+    halo = np.clip(halo / np.percentile(halo, 98.5), 0, 1) * (1 + 0.15 * np.clip(M.pnoise(N, 12, seed + 2), -2, 2))
+    seep = M.blur(run, 110)  # wide, faint dampness around the leaks
+    wet = np.clip(0.62 * M.smoothstep(0.08, 0.95, halo) + 0.40 * core + 0.22 * seep / seep.max(), 0, 1)
+    col = col * (1 - 0.46 * wet)[..., None]
+    iron = core * M.smoothstep(0.2, 1.6, M.pnoise(N, 60, seed + 3))
+    col = col * (1 - 0.30 * iron[..., None]) + M.hex_lin("#38281E") * 0.30 * iron[..., None]
+    salt = M.smoothstep(0.05, 0.16, halo) * (1 - M.smoothstep(0.16, 0.34, halo)) * M.smoothstep(0.4, 2.0, M.pnoise(N, 22, seed + 4) + 0.5 * M.pnoise(N, 3, seed + 7))
+    col = col * (1 - 0.16 * salt[..., None]) + M.hex_lin("#6B6A64") * 0.16 * salt[..., None]
+    rough = np.clip(rough - 0.13 * wet - 0.19 * core * wet, 0.50, 1)
+    return {"Color": col, "Roughness": rough}, h
+
+
+def steam(seed=61, oxide_cover=0.17):
+    """L9 (#075B): dark heat-dulled mill scale with restrained brown oxide. Dielectric on purpose (oxide and scale): a metal
+    pipe reflects the skybox at Level 8 (standard 3), and the tinted galvanised pipe read as orange there."""
+    d, n, r = M.scan("rust_coarse_01", "diff"), M.scan("rust_coarse_01", "nor_gl"), M.scan("rust_coarse_01", "rough")
+    h = M.scan("rust_coarse_01", "disp")
+    L = M.lum(d)
+    t = np.clip((L - np.percentile(L, 2)) / (np.percentile(L, 98) - np.percentile(L, 2)), 0, 1)
+    f = 0.62 * M.pnoise(N, 110, seed) + 0.30 * M.pnoise(N, 22, seed + 1) + 0.16 * M.pnoise(N, 6, seed + 4) + 1.5 * (t - 0.5)
+    ox = M.smoothstep(np.percentile(f, 100 * (1 - 2.3 * oxide_cover)), np.percentile(f, 100 * (1 - 0.25 * oxide_cover)), f)
+    v = 1 + 0.10 * np.clip(M.pnoise(N, 70, seed + 2), -2.2, 2.2) + 0.30 * (t - 0.5)
+    col = M.hex_lin("#262828") * v[..., None]
+    col = col * (1 - ox[..., None]) + M.hex_lin("#312822") * (0.65 + 0.7 * t)[..., None] * ox[..., None]
+    ash = M.smoothstep(0.9, 2.6, M.pnoise(N, 45, seed + 3) + 0.4 * M.pnoise(N, 4, seed + 5)) * (1 - ox)  # lime and ash bloom
+    col = col * (1 - 0.16 * ash[..., None]) + M.hex_lin("#4A4945") * 0.16 * ash[..., None]
+    rough = remap(r, 0.60, 0.74) * (1 - ox) + remap(r, 0.84, 0.96) * ox + 0.06 * ash
+    s = (0.30 + 0.75 * ox)[..., None]
+    nrm = np.concatenate([n[..., :2] * s, n[..., 2:3]], -1)
+    return {"Color": col, "Normal": nrm / np.linalg.norm(nrm, axis=-1, keepdims=True), "Roughness": np.clip(rough, 0, 1)}, h
+
+
 # Set name -> (builder, kwargs, output px, Roblox base material, StudsPerTile, pattern, purpose)
 SETS = {
     "L1_FormworkConcrete": (formwork, {}, 1024, "Concrete", 8, "Regular", "walls, pilaster shafts"),
@@ -140,7 +197,10 @@ SETS = {
     "L6_DarkRust": (rust, {}, 512, "CorrodedMetal", 4, "Organic", "skids, hardware; also the rust layer of hero bakes"),
     "L7_GalvanisedSteel": (steel, {}, 512, "Metal", 4, "Organic", "cable trays, conduits, hangers, WallPipe"),
     "L7_BareSteel": (steel, {"seed": 53, "kind": "bare"}, 512, "Metal", 4, "Organic", "brackets, bolts, handles"),
+    "L1D_DampConcrete": (damp, {}, 1024, "Concrete", 8, "Regular", "damp tunnel walls and ribs (#075B); later lift shaft, vault"),
+    "L9_AgedSteamPipe": (steam, {}, 512, "CorrodedMetal", 4, "Organic", "steam main, elbows, flanges (#075B)"),
 }
+REUSES = {"L1D_DampConcrete": {"Normal": "L1_FormworkConcrete"}}  # role -> set whose uploaded map is used
 
 
 def build(name):
@@ -163,7 +223,7 @@ def build(name):
     checks = [M.check_map(p, role, tiling=True, height=h if role == "Normal" else None) for role, p in files.items()]
     rep = {"set": name, "delivery": "MaterialVariant", "base_material": base, "studs_per_tile": spt, "pattern": pattern,
            "px_per_stud": round(px / spt, 1), "part_color": "#FFFFFF (provisional: verify Color x ColorMap in #072)",
-           "purpose": purpose, "params": {k: v for k, v in kw.items()}, "maps": checks,
+           "purpose": purpose, **({"reuses": REUSES[name]} if name in REUSES else {}), "params": {k: v for k, v in kw.items()}, "maps": checks,
            "gpu_bytes_est": {k: sum(c["gpu_bytes_est"][k] for c in checks) for k in ("compressed", "uncompressed_rgba8")},
            "fails": [f"{c['role']}: {f}" for c in checks for f in c["fails"]]}
     M.write_json(os.path.join(out, "report.json"), rep)

@@ -376,6 +376,12 @@ Status: built and reviewed in Blender; refined in #068B; **uploaded privately an
 ### Composition meshes (#073, 2026-12-19): uploaded privately, in M7_WORKING
 `Kit_Valve_v073` (Cast 588 tris, Wheel 216) and `Kit_FeedCables_v073` (T1 Cable 852 and Cast 84; T2 Cable 948 and Tape 132). Source `blender/kit/Kit_Composition_073.blend`, exports `export/kit_v073/`, IDs and hashes in `blender/kit/roblox_asset_manifest.json`. Existing textures only. Build: `blender -b --factory-startup --python assets/blender/scripts/comp_build.py`. Camera clearance: `python assets/blender/scripts/comp_camera.py assets/blender/kit/surface_073.json`. Placement: `places/recovery/M7_PowerRoomComposition_Patch.luau`.
 
+### Corridor and tunnel assets (#075B, 2026-12-20): uploaded and integrated
+Inventory, hashes, sizes and asset IDs: `blender/kit/upload_inventory_075B.json`. Gate: `blender/kit/validation_corridors_075B.json`. Design, placement rules and critique: [M7_P3_PROPOSAL_075B](../docs/M7_P3_PROPOSAL_075B.md) §11.
+- **Meshes** (`export/kit_v075/`, source `blender/kit/Kit_Corridors_075B.blend`): SteamElbow90 276 tris, SteamElbow45 220, OpenCabinet 1,352 (Shell, Gear, Bare, Door), GaugeBoard 846 (Board, Bare, Face), FieldDetails 24 (12 atlas quads).
+- **Textures:** `L1D_DampConcrete` (reuses the uploaded L1 normal), `L9_AgedSteamPipe`, `L10_FieldAtlas`, and its GUI crop `L10_FieldAtlas_ColumnSigns` (`92869386357802`, #075B closeout) for the two junction column signs.
+- **Provenance:** `concrete_wall_008` and `rust_coarse_01` (CC0, already in `SOURCE_MANIFEST.json`); atlas drawn by our scripts with Blender's bundled Inter and DejaVu Sans Mono. No new download.
+
 ## Material library (M7-P3, #071–#072): uploaded and integrated
 **Status (#072D, 2026-12-19):** 45 textures and 13 v072 meshes uploaded privately (owner 9225283024, not for sale, not public) and used by the PowerRoom in M7_WORKING; accepted as the production foundation (#073), final room art approval pending. All IDs: `textures/roblox_texture_manifest.json` (`textures`, `meshes_v072`). Never upload them again.
 

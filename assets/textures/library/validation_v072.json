@@ -1,6 +1,84 @@
 {
  "selftest": "passed",
  "sets": {
+  "L10_FieldAtlas": {
+   "maps": [
+    {
+     "file": "assets/textures/library/L10_FieldAtlas/L10_FieldAtlas_Color.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 4,
+     "bytes": 293906,
+     "sha256": "8a7f5f2ca60fa288fe2f96476a440d75ebba157222042ab72ba201beb24b3b97",
+     "gpu_bytes_est": {
+      "compressed": 1398101,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L10_FieldAtlas/L10_FieldAtlas_Roughness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 33424,
+     "sha256": "1238cf2d106968b9d9e42dbd1a2d5a6871ba0b103e1f5d7fe668a89a6f0c802a",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    }
+   ],
+   "fails": [],
+   "gpu_bytes_est": {
+    "compressed": 2097151,
+    "uncompressed_rgba8": 11184810
+   }
+  },
+  "L1D_DampConcrete": {
+   "maps": [
+    {
+     "file": "assets/textures/library/L1D_DampConcrete/L1D_DampConcrete_Color.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 3,
+     "bytes": 1074588,
+     "sha256": "0b4a05ad302c266d4e54c7597a2bf7840751806d2117a57cc0b27b2b7c90d278",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L1D_DampConcrete/L1D_DampConcrete_Roughness.png",
+     "size": [
+      1024,
+      1024
+     ],
+     "channels": 1,
+     "bytes": 648972,
+     "sha256": "0aa7d3f30169b1db66ef6eb7e47d736380ed396dfc6c811095d7d3351b04b65a",
+     "gpu_bytes_est": {
+      "compressed": 699050,
+      "uncompressed_rgba8": 5592405
+     },
+     "fails": []
+    }
+   ],
+   "fails": [],
+   "gpu_bytes_est": {
+    "compressed": 1398100,
+    "uncompressed_rgba8": 11184810
+   }
+  },
   "L1_FormworkConcrete": {
    "maps": [
     {
@@ -476,6 +554,60 @@
    "gpu_bytes_est": {
     "compressed": 3495251,
     "uncompressed_rgba8": 22369620
+   }
+  },
+  "L9_AgedSteamPipe": {
+   "maps": [
+    {
+     "file": "assets/textures/library/L9_AgedSteamPipe/L9_AgedSteamPipe_Color.png",
+     "size": [
+      512,
+      512
+     ],
+     "channels": 3,
+     "bytes": 222981,
+     "sha256": "cbe7789d81b5b07f6c2e0771ff5e00a4b5f20e32c4271362fd375a282af952fd",
+     "gpu_bytes_est": {
+      "compressed": 174762,
+      "uncompressed_rgba8": 1398101
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L9_AgedSteamPipe/L9_AgedSteamPipe_Normal.png",
+     "size": [
+      512,
+      512
+     ],
+     "channels": 3,
+     "bytes": 269406,
+     "sha256": "b6fa04a80aa5f68a56aa455b026cac48162168278befc8ecc80a2c389910df31",
+     "gpu_bytes_est": {
+      "compressed": 349525,
+      "uncompressed_rgba8": 1398101
+     },
+     "fails": []
+    },
+    {
+     "file": "assets/textures/library/L9_AgedSteamPipe/L9_AgedSteamPipe_Roughness.png",
+     "size": [
+      512,
+      512
+     ],
+     "channels": 1,
+     "bytes": 161497,
+     "sha256": "cc1bb22a8784bfb6ddb1a7d73ee957ddeecdfeaeb8df4881304d9dac949fda36",
+     "gpu_bytes_est": {
+      "compressed": 174762,
+      "uncompressed_rgba8": 1398101
+     },
+     "fails": []
+    }
+   ],
+   "fails": [],
+   "gpu_bytes_est": {
+    "compressed": 699049,
+    "uncompressed_rgba8": 4194303
    }
   },
   "BreakerSurround_v072": {
@@ -975,14 +1107,8 @@
   "PowerRoom texture estimate over provisional budget by 11.3 MB"
  ],
  "reproducibility": {
-  "files": 27,
+  "files": 34,
   "changed": [],
-  "fails": []
- },
- "bake_reproducibility": {
-  "maps": 20,
-  "changed_maps": [],
-  "changed_fbx": [],
   "fails": []
  }
 }

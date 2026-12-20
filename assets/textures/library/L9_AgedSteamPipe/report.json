@@ -1,0 +1,90 @@
+{
+ "set": "L9_AgedSteamPipe",
+ "delivery": "MaterialVariant",
+ "base_material": "CorrodedMetal",
+ "studs_per_tile": 4,
+ "pattern": "Organic",
+ "px_per_stud": 128.0,
+ "part_color": "#FFFFFF (provisional: verify Color x ColorMap in #072)",
+ "purpose": "steam main, elbows, flanges (#075B)",
+ "params": {},
+ "maps": [
+  {
+   "file": "assets/textures/library/L9_AgedSteamPipe/L9_AgedSteamPipe_Color.png",
+   "role": "Color",
+   "size": [
+    512,
+    512
+   ],
+   "channels": 3,
+   "bytes": 222981,
+   "sha256": "cbe7789d81b5b07f6c2e0771ff5e00a4b5f20e32c4271362fd375a282af952fd",
+   "fails": [],
+   "albedo_lin_p5_p50_p95": [
+    0.0165,
+    0.0206,
+    0.0268
+   ],
+   "seam_ratio": 1.018,
+   "gpu_bytes_est": {
+    "compressed": 174762,
+    "uncompressed_rgba8": 1398101
+   }
+  },
+  {
+   "file": "assets/textures/library/L9_AgedSteamPipe/L9_AgedSteamPipe_Normal.png",
+   "role": "Normal",
+   "size": [
+    512,
+    512
+   ],
+   "channels": 3,
+   "bytes": 269406,
+   "sha256": "b6fa04a80aa5f68a56aa455b026cac48162168278befc8ecc80a2c389910df31",
+   "fails": [],
+   "len_mean_abs_err": 0.0002,
+   "z_positive_frac": 1.0,
+   "mean_xy": [
+    -0.0013,
+    -0.0012
+   ],
+   "orientation": {
+    "corr_x": 0.545,
+    "corr_y": 0.532,
+    "opengl": true
+   },
+   "seam_ratio": 0.8,
+   "gpu_bytes_est": {
+    "compressed": 349525,
+    "uncompressed_rgba8": 1398101
+   }
+  },
+  {
+   "file": "assets/textures/library/L9_AgedSteamPipe/L9_AgedSteamPipe_Roughness.png",
+   "role": "Roughness",
+   "size": [
+    512,
+    512
+   ],
+   "channels": 1,
+   "bytes": 161497,
+   "sha256": "cc1bb22a8784bfb6ddb1a7d73ee957ddeecdfeaeb8df4881304d9dac949fda36",
+   "fails": [],
+   "p5_p50_p95": [
+    0.639,
+    0.706,
+    0.863
+   ],
+   "seam_ratio": 1.099,
+   "gpu_bytes_est": {
+    "compressed": 174762,
+    "uncompressed_rgba8": 1398101
+   }
+  }
+ ],
+ "gpu_bytes_est": {
+  "compressed": 699049,
+  "uncompressed_rgba8": 4194303
+ },
+ "fails": []
+}

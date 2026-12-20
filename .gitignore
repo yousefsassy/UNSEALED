@@ -42,3 +42,7 @@ assets/textures/library/L8_Markings/_v071/*.png
 
 # Raw lighting captures (#074): 1.2 GB of PNG, local evidence only; the boards are tracked.
 docs/screenshots/M7_P3_lighting_074/raw/
+docs/screenshots/M7_P3_corridors_075B/raw/
+
+# L10 atlas render intermediates (#075B): rebuilt by mat_field.py
+assets/textures/library/L10_FieldAtlas/_render/

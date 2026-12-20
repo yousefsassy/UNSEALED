@@ -1,0 +1,407 @@
+{
+ "status": "uploaded privately 2026-12-20 (#075B Phase C, owner authorised); owner user 9225283024",
+ "images": {
+  "L1D_DampConcrete_Color.png": {
+   "file": "assets/textures/library/L1D_DampConcrete/L1D_DampConcrete_Color.png",
+   "sha256": "0b4a05ad302c266d4e54c7597a2bf7840751806d2117a57cc0b27b2b7c90d278",
+   "image_id": 100560557366155,
+   "rgba_adler32": "56d44f49"
+  },
+  "L1D_DampConcrete_Roughness.png": {
+   "file": "assets/textures/library/L1D_DampConcrete/L1D_DampConcrete_Roughness.png",
+   "sha256": "0aa7d3f30169b1db66ef6eb7e47d736380ed396dfc6c811095d7d3351b04b65a",
+   "image_id": 103844102055372,
+   "rgba_adler32": "53a1d303"
+  },
+  "L9_AgedSteamPipe_Color.png": {
+   "file": "assets/textures/library/L9_AgedSteamPipe/L9_AgedSteamPipe_Color.png",
+   "sha256": "cbe7789d81b5b07f6c2e0771ff5e00a4b5f20e32c4271362fd375a282af952fd",
+   "image_id": 93292782925811,
+   "rgba_adler32": "bcb394bc"
+  },
+  "L9_AgedSteamPipe_Normal.png": {
+   "file": "assets/textures/library/L9_AgedSteamPipe/L9_AgedSteamPipe_Normal.png",
+   "sha256": "b6fa04a80aa5f68a56aa455b026cac48162168278befc8ecc80a2c389910df31",
+   "image_id": 139766883003237,
+   "rgba_adler32": "6c186bd5"
+  },
+  "L9_AgedSteamPipe_Roughness.png": {
+   "file": "assets/textures/library/L9_AgedSteamPipe/L9_AgedSteamPipe_Roughness.png",
+   "sha256": "cc1bb22a8784bfb6ddb1a7d73ee957ddeecdfeaeb8df4881304d9dac949fda36",
+   "image_id": 123977213273937,
+   "rgba_adler32": "7f7efc19"
+  },
+  "L10_FieldAtlas_Color.png": {
+   "file": "assets/textures/library/L10_FieldAtlas/L10_FieldAtlas_Color.png",
+   "sha256": "8a7f5f2ca60fa288fe2f96476a440d75ebba157222042ab72ba201beb24b3b97",
+   "image_id": 103090999938625,
+   "rgba_adler32": "f1d13439"
+  },
+  "L10_FieldAtlas_Roughness.png": {
+   "file": "assets/textures/library/L10_FieldAtlas/L10_FieldAtlas_Roughness.png",
+   "sha256": "1238cf2d106968b9d9e42dbd1a2d5a6871ba0b103e1f5d7fe668a89a6f0c802a",
+   "image_id": 87009713963576,
+   "rgba_adler32": "bf8f676f"
+  },
+  "L10_FieldAtlas_ColumnSigns.png": {
+   "file": "assets/textures/library/L10_FieldAtlas/L10_FieldAtlas_ColumnSigns.png",
+   "sha256": "c0f13644c12ecdc0432652b3b6387f730cb2d2eb8bcda2d296a598690428498f",
+   "image_id": 92869386357802,
+   "rgba_adler32": "3d049d03",
+   "note": "uploaded privately 2026-12-21 (#075B closeout, owner authorised single upload); GUI crop of L10_FieldAtlas, see gui_crops.json"
+  }
+ },
+ "reused_images": {
+  "L1D_DampConcrete_Normal": {
+   "use": "L1_FormworkConcrete_Normal",
+   "image_id": 123585560952215
+  }
+ },
+ "fbx": {
+  "Kit_SteamElbow90_v075": {
+   "file": "assets/export/kit_v075/Kit_SteamElbow90_v075.fbx",
+   "sha256": "f1e7f1319019580c3105e3f16231a7925a8e10bba4e2662606300d7dd82530be",
+   "meshes": {
+    "SteamElbow90": {
+     "tris": 276,
+     "size": [
+      1.839,
+      0.9554,
+      1.839
+     ],
+     "centre": [
+      -0.9195,
+      0.0,
+      0.4305
+     ],
+     "material": "UNS_L9_AgedSteamPipe (new)",
+     "mesh_id": 122207314184096
+    }
+   }
+  },
+  "Kit_SteamElbow45_v075": {
+   "file": "assets/export/kit_v075/Kit_SteamElbow45_v075.fbx",
+   "sha256": "d78096073bfb045995f8687bc5d4ef15256f883c31b4875dc195fab3da908289",
+   "meshes": {
+    "SteamElbow45": {
+     "tris": 220,
+     "size": [
+      1.2763,
+      0.9554,
+      1.2109
+     ],
+     "centre": [
+      -0.6382,
+      0.0,
+      0.1165
+     ],
+     "material": "UNS_L9_AgedSteamPipe (new)",
+     "mesh_id": 87028364236825
+    }
+   }
+  },
+  "Kit_OpenCabinet_v075": {
+   "file": "assets/export/kit_v075/Kit_OpenCabinet_v075.fbx",
+   "sha256": "42abab5e3cc03deebcca408f4250b0d8dbffcec06f05071cff2a159fa45f55bc",
+   "meshes": {
+    "OpenCabinet_Shell": {
+     "tris": 120,
+     "size": [
+      3.2,
+      6.5,
+      1.0
+     ],
+     "centre": [
+      -0.0,
+      3.25,
+      -0.5
+     ],
+     "material": "UNS_L7_PaintedSteel",
+     "mesh_id": 122018137786906
+    },
+    "OpenCabinet_Gear": {
+     "tris": 588,
+     "size": [
+      2.4965,
+      5.0905,
+      0.59
+     ],
+     "centre": [
+      0.0183,
+      3.8952,
+      -0.385
+     ],
+     "material": "none",
+     "mesh_id": 72529061735567
+    },
+    "OpenCabinet_Bare": {
+     "tris": 420,
+     "size": [
+      2.9533,
+      5.62,
+      1.068
+     ],
+     "centre": [
+      -0.1767,
+      3.8,
+      -0.536
+     ],
+     "material": "UNS_L7_BareSteel",
+     "mesh_id": 104253766433080
+    },
+    "OpenCabinet_Door": {
+     "tris": 224,
+     "size": [
+      3.08,
+      6.12,
+      0.15
+     ],
+     "centre": [
+      -3.2,
+      3.32,
+      -1.095
+     ],
+     "material": "UNS_L7_PaintedSteel",
+     "mesh_id": 101183348189016
+    }
+   }
+  },
+  "Kit_GaugeBoard_v075": {
+   "file": "assets/export/kit_v075/Kit_GaugeBoard_v075.fbx",
+   "sha256": "f5e0453666a31a660f97c94ff935db25a1684e4ec630d3cd550f083fa8076303",
+   "meshes": {
+    "GaugeBoard_Board": {
+     "tris": 44,
+     "size": [
+      2.3,
+      2.05,
+      0.05
+     ],
+     "centre": [
+      -0.0,
+      0.0,
+      -0.075
+     ],
+     "material": "UNS_L7_PaintedSteel",
+     "mesh_id": 118395670871902
+    },
+    "GaugeBoard_Bare": {
+     "tris": 752,
+     "size": [
+      2.04,
+      5.6822,
+      0.4886
+     ],
+     "centre": [
+      -0.0,
+      1.7411,
+      -0.2443
+     ],
+     "material": "UNS_L7_BareSteel",
+     "mesh_id": 131996076223596
+    },
+    "GaugeBoard_Face": {
+     "tris": 50,
+     "size": [
+      1.98,
+      1.76,
+      0.066
+     ],
+     "centre": [
+      -0.0,
+      -0.09,
+      -0.145
+     ],
+     "material": "SurfaceAppearance L10_FieldAtlas",
+     "mesh_id": 73054820974944
+    }
+   }
+  },
+  "Kit_FieldDetails_v075": {
+   "file": "assets/export/kit_v075/Kit_FieldDetails_v075.fbx",
+   "sha256": "d9872d9780a9bd7ba36185346939628d3ab633bb15a204e6f1168ed688c1d5b3",
+   "meshes": {
+    "Detail_leak_joint": {
+     "tris": 2,
+     "size": [
+      4.0,
+      8.0,
+      0.0
+     ],
+     "centre": [
+      -2.5,
+      0.0,
+      0.0
+     ],
+     "material": "SurfaceAppearance L10_FieldAtlas",
+     "mesh_id": 84716735073539
+    },
+    "Detail_leak_run": {
+     "tris": 2,
+     "size": [
+      2.0,
+      8.0,
+      0.0
+     ],
+     "centre": [
+      -6.0,
+      0.0,
+      0.0
+     ],
+     "material": "SurfaceAppearance L10_FieldAtlas",
+     "mesh_id": 77556811451395
+    },
+    "Detail_rust_run": {
+     "tris": 2,
+     "size": [
+      1.0,
+      4.0,
+      0.0
+     ],
+     "centre": [
+      -8.0,
+      0.0,
+      0.0
+     ],
+     "material": "SurfaceAppearance L10_FieldAtlas",
+     "mesh_id": 94724645898945
+    },
+    "Detail_arrow": {
+     "tris": 2,
+     "size": [
+      1.0,
+      0.8333,
+      0.0
+     ],
+     "centre": [
+      -9.5,
+      0.0,
+      0.0
+     ],
+     "material": "SurfaceAppearance L10_FieldAtlas",
+     "mesh_id": 122711808435670
+    },
+    "Detail_floor_spot": {
+     "tris": 2,
+     "size": [
+      3.0,
+      3.0,
+      0.0
+     ],
+     "centre": [
+      -12.0,
+      0.0,
+      0.0
+     ],
+     "material": "SurfaceAppearance L10_FieldAtlas",
+     "mesh_id": 77599149813470
+    },
+    "Detail_sign_power_room": {
+     "tris": 2,
+     "size": [
+      3.0,
+      1.5833,
+      0.0
+     ],
+     "centre": [
+      -15.5,
+      0.0,
+      0.0
+     ],
+     "material": "SurfaceAppearance L10_FieldAtlas",
+     "mesh_id": 137272125237211
+    },
+    "Detail_sign_vault_chamber": {
+     "tris": 2,
+     "size": [
+      3.0,
+      1.5833,
+      0.0
+     ],
+     "centre": [
+      -19.0,
+      0.0,
+      0.0
+     ],
+     "material": "SurfaceAppearance L10_FieldAtlas",
+     "mesh_id": 86673962995776
+    },
+    "Detail_sign_freight_elevator": {
+     "tris": 2,
+     "size": [
+      3.3333,
+      1.5833,
+      0.0
+     ],
+     "centre": [
+      -22.6666,
+      0.0,
+      0.0
+     ],
+     "material": "SurfaceAppearance L10_FieldAtlas",
+     "mesh_id": 95364326238708
+    },
+    "Detail_sign_security_antechamber": {
+     "tris": 2,
+     "size": [
+      4.0,
+      1.5833,
+      0.0
+     ],
+     "centre": [
+      -26.8333,
+      0.0,
+      0.0
+     ],
+     "material": "SurfaceAppearance L10_FieldAtlas",
+     "mesh_id": 140293168671615
+    },
+    "Detail_damp_base": {
+     "tris": 2,
+     "size": [
+      8.0,
+      2.4,
+      0.0
+     ],
+     "centre": [
+      -33.3333,
+      0.0,
+      0.0
+     ],
+     "material": "SurfaceAppearance L10_FieldAtlas",
+     "mesh_id": 120694322836380
+    },
+    "Detail_contact_strip": {
+     "tris": 2,
+     "size": [
+      8.0,
+      1.6,
+      0.0
+     ],
+     "centre": [
+      -41.8333,
+      0.0,
+      0.0
+     ],
+     "material": "SurfaceAppearance L10_FieldAtlas",
+     "mesh_id": 135737498985475
+    },
+    "Detail_floor_tracks": {
+     "tris": 2,
+     "size": [
+      8.0,
+      2.2069,
+      0.0
+     ],
+     "centre": [
+      -50.3333,
+      0.0,
+      0.0
+     ],
+     "material": "SurfaceAppearance L10_FieldAtlas",
+     "mesh_id": 133111115855994
+    }
+   }
+  }
+ }
+}

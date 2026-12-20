@@ -23,6 +23,7 @@ import mat_lib as M  # noqa: E402
 BAKES = os.path.join(M.ROOT, "assets", "textures", "bakes")
 POWERROOM = ["L1_FormworkConcrete", "L2_PaintedBand", "L3_WornFloor", "L4_CeilingConcrete", "L6_DarkRust", "L7_GalvanisedSteel",
              "L7_BareSteel", "L8_Markings", "JunctionBox_v072", "Transformer_v072", "Switchgear_v072"]
+ATLASES = ("L8_Markings", "L10_FieldAtlas")  # not tiling
 VER = "v072"
 EXPORT = os.path.join(M.ROOT, "assets", "export", f"kit_{VER}")
 BUDGET_MB = {"powerroom": 25, "facility": 60}  # study §9, approved provisionally (Q4)
@@ -55,8 +56,10 @@ def sets():
 
 
 def check_set(name, d):
-    tiling = name.startswith("L") and name != "L8_Markings"
+    tiling = name.startswith("L") and name not in ATLASES
     files = sorted(glob.glob(os.path.join(d, "*.png")))
+    rep = os.path.join(d, "report.json")
+    reused = set(json.load(open(rep)).get("reuses", {})) if os.path.exists(rep) else set()  # #075B: maps taken from another set
     groups = {}
     for p in files:
         stem, role = os.path.basename(p)[:-4].rsplit("_", 1)
@@ -71,10 +74,9 @@ def check_set(name, d):
             res["fails"] += [f"{os.path.basename(p)}: {f}" for f in r["fails"]]
         if len(sizes) != 1:
             res["fails"].append(f"{stem}: map sizes differ {sorted(sizes)}")
-        missing = {"Color", "Normal", "Roughness"} - set(maps)
+        missing = {"Color", "Normal", "Roughness"} - set(maps) - reused
         if missing:
             res["fails"].append(f"{stem}: missing {sorted(missing)}")
-    rep = os.path.join(d, "report.json")
     if os.path.exists(rep):
         res["fails"] += [f"report: {f}" for f in json.load(open(rep)).get("fails", [])]
     res["gpu_bytes_est"] = {k: sum(m["gpu_bytes_est"][k] for m in res["maps"]) for k in ("compressed", "uncompressed_rgba8")}

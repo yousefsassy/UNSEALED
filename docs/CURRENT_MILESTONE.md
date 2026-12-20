@@ -5,17 +5,26 @@ Active phase and open items only, so work survives context compaction (CLAUDE.md
 ## Now
 - **M7-P3 #069 closed (2026-12-17):** owner approved the technical integration of the PowerRoom kit, **not its final artistic quality**. Record: [M7_P3_PROPOSAL](M7_P3_PROPOSAL.md) §15, [DEVLOG](DEVLOG.md) #069, DECISIONS (R1–R9, closeout).
 - **#070 to #073 closed (2026-12-19):** material study, library, PowerRoom materials and composition are approved. Reports: [study](M7_P3_MATERIAL_STUDY.md), [library](M7_P3_MATERIAL_LIBRARY.md), [composition](M7_P3_COMPOSITION_073.md) §8. Detail: [archive/M7_PHASE_LOG](archive/M7_PHASE_LOG.md).
-- **Git:** the #075A closeout is committed locally. Not pushed; push and publish are not authorised.
-- **Backups (D:, verified):** `D:/UNSEALED_Backups/2026-12-19_074_BEFORE`, `2026-12-20_074_PRE_INTEGRATION`, `2026-12-20_074_INTEGRATED`, `2026-12-20_074_CLOSEOUT` and `2026-12-20_075A_CLOSEOUT` (the newest: Git bundle, every place file, `SHA256SUMS.txt`).
-- **Places:** `UNSEALED_M7_WORKING.rbxl` on disk: 433,446 B, `b1826519b13df97b4f794a08557d696d50d81fc9686943cebd9dd8c7ce384315` (#074 art plus the #075A scripts; same bytes as `UNSEALED_M7_P3_CAMERA075A_APPROVED.rbxl`), 65 scripts `2730:11768ad2` (= repo; recipe [M7_HANDOFF](M7_HANDOFF.md) §2). Before #075A: the read-only `UNSEALED_M7_P3_POWERROOM_APPROVED.rbxl` (`2da570dd…90a1`, 63 scripts `2648:086e6feb`). Before #074: `UNSEALED_M7_P3_LIGHTING074_BEFORE.rbxl` (`e6474e4d…1979`). Before the composition: `UNSEALED_M7_P3_COMPOSITION_BEFORE.rbxl` (`e1e44187…a874`). Read-only checkpoints: `UNSEALED_M7_P3_MATERIALS_INTEGRATED.rbxl` (#072D, `c1145203…3845`), `UNSEALED_M7_P3_KIT_INTEGRATED.rbxl` (`9d078a9a…17e9`, the #069 room without the #072 materials) and `UNSEALED_M7_P3_LIGHTING_APPROVED.rbxl` (416,572 B, `e3286b56…16c5`, the pre-kit graybox; or run `places/recovery/M7_PowerRoomKit_Patch.luau` with `REVERT = true`). Canonical M6: `UNSEALED_M6_AFTER.rbxl` (408,337 B, `f21ee19d…0538`).
+- **Git:** the #075B closeout is committed locally. Not pushed; push and publish are not authorised.
+- **Backups (D:, verified):** `D:/UNSEALED_Backups/2026-12-19_074_BEFORE`, `2026-12-20_074_PRE_INTEGRATION`, `2026-12-20_074_INTEGRATED`, `2026-12-20_074_CLOSEOUT` and `2026-12-20_075A_CLOSEOUT` and `2026-12-21_075B_CLOSEOUT` (the newest: Git bundle, every place file, `SHA256SUMS.txt`).
+- **Places:** `UNSEALED_M7_WORKING.rbxl` = the approved #075B place: 443,319 B, `65b8f88fb3dff756ac35e924cb901a0e7f49411ca140f9783d6507e41216158a`, 65 scripts `2730:11768ad2` (= repo; same bytes as `UNSEALED_M7_P3_CORRIDORS075B_APPROVED.rbxl`). Before #075B: `b1826519b13df97b4f794a08557d696d50d81fc9686943cebd9dd8c7ce384315`, 433,446 B (#074 art plus the #075A scripts; same bytes as `UNSEALED_M7_P3_CAMERA075A_APPROVED.rbxl`), 65 scripts `2730:11768ad2` (= repo; recipe [M7_HANDOFF](M7_HANDOFF.md) §2). Before #075A: the read-only `UNSEALED_M7_P3_POWERROOM_APPROVED.rbxl` (`2da570dd…90a1`, 63 scripts `2648:086e6feb`). Before #074: `UNSEALED_M7_P3_LIGHTING074_BEFORE.rbxl` (`e6474e4d…1979`). Before the composition: `UNSEALED_M7_P3_COMPOSITION_BEFORE.rbxl` (`e1e44187…a874`). Read-only checkpoints: `UNSEALED_M7_P3_MATERIALS_INTEGRATED.rbxl` (#072D, `c1145203…3845`), `UNSEALED_M7_P3_KIT_INTEGRATED.rbxl` (`9d078a9a…17e9`, the #069 room without the #072 materials) and `UNSEALED_M7_P3_LIGHTING_APPROVED.rbxl` (416,572 B, `e3286b56…16c5`, the pre-kit graybox; or run `places/recovery/M7_PowerRoomKit_Patch.luau` with `REVERT = true`). Canonical M6: `UNSEALED_M6_AFTER.rbxl` (408,337 B, `f21ee19d…0538`).
 - **Stale lock files:** `UNSEALED_M6_REPAIR_WORKING.rbxl.lock` (dead PID).
 - **#HC03:** `.claude/settings.local.json` denies Claude Docs, claude-artifacts and claude-in-chrome for this project only (rollback: delete the `deny` array; backup `~/.claude/backups/unsealed-settings.local.json.hc03`). A fresh `/context` measurement is pending.
+
+## Next: #076 Freight Elevator and Security Antechamber (not started)
+Starts only with the owner's own brief, in a fresh session. Start brief: [M7_P3_HANDOFF_076](M7_P3_HANDOFF_076.md).
+
+## Done: #075B Main Corridor and Service Tunnel closed (2026-12-21)
+The owner completed a human playtest and accepted both rooms as built, with no further artistic changes. Record: [DEVLOG](DEVLOG.md) #075B closeout, DECISIONS, [M7_P3_HANDOFF_075B_C](M7_P3_HANDOFF_075B_C.md) (results and evidence).
+- **Approved checkpoint:** `places/UNSEALED_M7_P3_CORRIDORS075B_APPROVED.rbxl` (read-only, 443,319 B, `65b8f88fb3dff756ac35e924cb901a0e7f49411ca140f9783d6507e41216158a`, 65 scripts `2730:11768ad2`).
+- **Texture memory:** GraphicsTexture 90.68 MB final (Studio only; see ROADMAP "#075B: accepted limits"); #075B about +6.1 MB of the 8 MB target.
+- **Remaining limits:** [ROADMAP](ROADMAP.md) "#075B: accepted limits", for M7-P5 or the MVP.
+- **Uploads done, never repeat:** 8 images, 21 meshes (`assets/blender/kit/upload_inventory_075B.json`).
 
 ## Done: #075A spectator camera repair closed (2026-12-20)
 The owner's spectator playtest was satisfactory and the owner accepted the camera as built: no further tuning, pilaster meshes unchanged. Record: [DEVLOG](DEVLOG.md) #075A and its closeout, DECISIONS. Design: [ARCHITECTURE](ARCHITECTURE.md) §3. Rules for new art: ARCHITECTURE §7 "Camera convention for environment art".
 - **Approved checkpoint:** `places/UNSEALED_M7_P3_CAMERA075A_APPROVED.rbxl` (read-only, 433,446 B, `b1826519b13df97b4f794a08557d696d50d81fc9686943cebd9dd8c7ce384315`, 65 scripts `2730:11768ad2`).
 - **Remaining limits:** [ROADMAP](ROADMAP.md) "Spectator camera: accepted limits", for M7-P5 or later.
-- **Next unfinished task:** #075B, artistic production of MainCorridor and ServiceTunnel. **Not started;** it needs the owner's brief. Start from [M7_P3_HANDOFF_075B](M7_P3_HANDOFF_075B.md), in a fresh session.
 
 ## Done: #074 PowerRoom pilot closed (2026-12-20)
 The owner passed the human playtest and gave final artistic acceptance of the PowerRoom pilot. Record: [DEVLOG](DEVLOG.md) #074 closeout, DECISIONS, [M7_P3_LIGHTING_074](M7_P3_LIGHTING_074.md) §8.

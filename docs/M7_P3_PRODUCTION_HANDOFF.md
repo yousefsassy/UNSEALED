@@ -1,11 +1,11 @@
 # M7-P3 handoff: facility-wide artistic production
 
-Written 2026-12-20 at the PowerRoom pilot closeout, updated at the #075A closeout. **Environment production is not started.** The next step is #075B, MainCorridor and ServiceTunnel ([M7_P3_HANDOFF_075B](M7_P3_HANDOFF_075B.md)); it begins only when the owner opens it with its own brief. If this file and a source disagree, the source wins ([INDEX](INDEX.md), "Authority").
+Written 2026-12-20 at the PowerRoom pilot closeout, updated at the #075A closeout. Updated at the #075B closeout (2026-12-21): the Main Corridor and Service Tunnel are accepted as built. The next step is #076, Freight Elevator and Security Antechamber ([M7_P3_HANDOFF_076](M7_P3_HANDOFF_076.md)); it begins only when the owner opens it with its own brief. If this file and a source disagree, the source wins ([INDEX](INDEX.md), "Authority").
 
 ## 1. Starting point
 - **Accepted:** the PowerRoom pilot, final artistic acceptance by the owner after a human playtest (2026-12-20; [DECISIONS](DECISIONS.md)). Geometry, materials, composition, lighting, flashlight F1 and the powered tube 2.2 are closed. No reopening without a genuine defect.
-- **Approved checkpoint:** `places/UNSEALED_M7_P3_CAMERA075A_APPROVED.rbxl` (read-only; the approved PowerRoom plus the #075A camera; hash in [places/README](../places/README.md)). Continue on `UNSEALED_M7_WORKING.rbxl` (same bytes at the #075A closeout); never save over a checkpoint. `UNSEALED_M7_P3_POWERROOM_APPROVED.rbxl` is the same place with the old camera code.
-- **Other five rooms** (MainCorridor, SecurityAntechamber and the rest) keep the approved #067 graybox lighting plus global Grade contrast 0.05. They have no kit, no PBR materials and no composition yet.
+- **Approved checkpoint:** `places/UNSEALED_M7_P3_CORRIDORS075B_APPROVED.rbxl` (read-only; PowerRoom, #075A camera and the #075B rooms; hash in [places/README](../places/README.md)). Continue on `UNSEALED_M7_WORKING.rbxl` (same bytes at the #075B closeout); never save over a checkpoint. `UNSEALED_M7_P3_POWERROOM_APPROVED.rbxl` is the same place with the old camera code.
+- **Other three rooms** (FreightElevator, SecurityAntechamber, VaultChamber) keep the approved #067 graybox lighting plus global Grade contrast 0.05. They have no kit, no PBR materials and no composition yet.
 
 ## 2. What to reuse
 | Asset | Where | Note |
@@ -18,7 +18,7 @@ Written 2026-12-20 at the PowerRoom pilot closeout, updated at the #075A closeou
 | Visual rules | [VISUAL_DIRECTION](VISUAL_DIRECTION.md) | Cyan circulation, amber task, red vault and alarms only. Concept images give shape and material targets, never exposure |
 
 ## 3. Lighting budget and rules that carried over
-- Per room at most 8 lights and 2 shadow casters; facility 32 lights and 8 shadows. PowerRoom ends at 8 of 8 and 2 of 2; the facility at 31 of 32 and 7 of 8, so **one shadow caster and one light are left for all five other rooms** unless the owner approves a budget change.
+- Per room at most 8 lights and 2 shadow casters; facility 32 lights and 8 shadows. PowerRoom ends at 8 of 8 and 2 of 2; the facility at 31 of 32 and 7 of 8 (unchanged by #075B), so **one shadow caster and one light are left for the last three rooms** unless the owner approves a budget change.
 - Level 21 is the artistic benchmark, Level 8 the minimum read. Check both.
 - Near-black percentage is diagnostic, never a gate. Nothing may clip to white.
 - Code-driven lights (TaskService looks them up by name) must not be renamed or moved.

@@ -1,0 +1,43 @@
+{
+ "ColumnSigns": {
+  "file": "L10_FieldAtlas_ColumnSigns.png",
+  "px": [
+   416,
+   336
+  ],
+  "sha256": "c0f13644c12ecdc0432652b3b6387f730cb2d2eb8bcda2d296a598690428498f",
+  "rects_top_left": {
+   "sign_power_room": {
+    "offset": [
+     8,
+     8
+    ],
+    "size": [
+     288,
+     152
+    ]
+   },
+   "sign_vault_chamber": {
+    "offset": [
+     8,
+     176
+    ],
+    "size": [
+     288,
+     152
+    ]
+   },
+   "arrow": {
+    "offset": [
+     312,
+     176
+    ],
+    "size": [
+     96,
+     80
+    ]
+   }
+  },
+  "uncompressed_rgba8_bytes_with_mips": 745472
+ }
+}

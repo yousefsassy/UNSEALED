@@ -1,0 +1,221 @@
+{
+ "set": "L10_FieldAtlas",
+ "delivery": "SurfaceAppearance: Transparency on Kit_FieldDetails, Overlay on GaugeBoard_Face",
+ "px": 1024,
+ "reuses": {
+  "Normal": "none: flat regions"
+ },
+ "regions": {
+  "leak_joint": {
+   "studs": [
+    4,
+    8
+   ],
+   "px_per_stud": 64.0,
+   "alpha_max": 0.72,
+   "used_area": 0.502,
+   "butting_edges": ""
+  },
+  "leak_run": {
+   "studs": [
+    2,
+    8
+   ],
+   "px_per_stud": 64.0,
+   "alpha_max": 0.72,
+   "used_area": 0.569,
+   "butting_edges": ""
+  },
+  "rust_run": {
+   "studs": [
+    1,
+    4
+   ],
+   "px_per_stud": 96.0,
+   "alpha_max": 0.657,
+   "used_area": 0.606,
+   "butting_edges": ""
+  },
+  "arrow": {
+   "studs": [
+    1.0,
+    0.8333
+   ],
+   "px_per_stud": 96.0,
+   "alpha_max": 0.93,
+   "used_area": 0.232,
+   "butting_edges": ""
+  },
+  "gauge_psi": {
+   "studs": [
+    0.54,
+    0.54
+   ],
+   "px_per_stud": 385.2,
+   "alpha_max": 1.0,
+   "used_area": 1.0,
+   "butting_edges": "lrbt"
+  },
+  "gauge_temp": {
+   "studs": [
+    0.54,
+    0.54
+   ],
+   "px_per_stud": 385.2,
+   "alpha_max": 1.0,
+   "used_area": 1.0,
+   "butting_edges": "lrbt"
+  },
+  "log_sheet": {
+   "studs": [
+    0.66,
+    0.9
+   ],
+   "px_per_stud": 266.7,
+   "alpha_max": 1.0,
+   "used_area": 1.0,
+   "butting_edges": "lrbt"
+  },
+  "needle": {
+   "studs": [
+    0.05,
+    0.05
+   ],
+   "px_per_stud": 640.0,
+   "alpha_max": 1.0,
+   "used_area": 1.0,
+   "butting_edges": "lrbt"
+  },
+  "floor_spot": {
+   "studs": [
+    3,
+    3
+   ],
+   "px_per_stud": 80.0,
+   "alpha_max": 0.58,
+   "used_area": 0.434,
+   "butting_edges": ""
+  },
+  "sign_power_room": {
+   "studs": [
+    3,
+    1.5833
+   ],
+   "px_per_stud": 96.0,
+   "alpha_max": 0.927,
+   "used_area": 0.157,
+   "butting_edges": ""
+  },
+  "sign_vault_chamber": {
+   "studs": [
+    3,
+    1.5833
+   ],
+   "px_per_stud": 96.0,
+   "alpha_max": 0.926,
+   "used_area": 0.189,
+   "butting_edges": ""
+  },
+  "sign_freight_elevator": {
+   "studs": [
+    3.3333,
+    1.5833
+   ],
+   "px_per_stud": 96.0,
+   "alpha_max": 0.926,
+   "used_area": 0.202,
+   "butting_edges": ""
+  },
+  "sign_security_antechamber": {
+   "studs": [
+    4,
+    1.5833
+   ],
+   "px_per_stud": 96.0,
+   "alpha_max": 0.928,
+   "used_area": 0.231,
+   "butting_edges": ""
+  },
+  "damp_base": {
+   "studs": [
+    8,
+    2.4
+   ],
+   "px_per_stud": 74.0,
+   "alpha_max": 0.74,
+   "used_area": 0.679,
+   "butting_edges": "lrb"
+  },
+  "contact_strip": {
+   "studs": [
+    8,
+    1.6
+   ],
+   "px_per_stud": 64.0,
+   "alpha_max": 0.75,
+   "used_area": 0.757,
+   "butting_edges": "lrb"
+  },
+  "floor_tracks": {
+   "studs": [
+    8,
+    2.2069
+   ],
+   "px_per_stud": 58.0,
+   "alpha_max": 0.549,
+   "used_area": 0.344,
+   "butting_edges": ""
+  }
+ },
+ "maps": [
+  {
+   "file": "assets/textures/library/L10_FieldAtlas/L10_FieldAtlas_Color.png",
+   "role": "Color",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 4,
+   "bytes": 293906,
+   "sha256": "8a7f5f2ca60fa288fe2f96476a440d75ebba157222042ab72ba201beb24b3b97",
+   "fails": [],
+   "albedo_lin_p5_p50_p95": [
+    0.0136,
+    0.0136,
+    0.3223
+   ],
+   "tint_alpha_mean": 0.249,
+   "rgb_kept_under_alpha0": true,
+   "gpu_bytes_est": {
+    "compressed": 1398101,
+    "uncompressed_rgba8": 5592405
+   }
+  },
+  {
+   "file": "assets/textures/library/L10_FieldAtlas/L10_FieldAtlas_Roughness.png",
+   "role": "Roughness",
+   "size": [
+    1024,
+    1024
+   ],
+   "channels": 1,
+   "bytes": 33424,
+   "sha256": "1238cf2d106968b9d9e42dbd1a2d5a6871ba0b103e1f5d7fe668a89a6f0c802a",
+   "fails": [],
+   "p5_p50_p95": [
+    0.475,
+    0.8,
+    0.902
+   ],
+   "gpu_bytes_est": {
+    "compressed": 699050,
+    "uncompressed_rgba8": 5592405
+   }
+  }
+ ],
+ "gpu_bytes_est": {
+  "compressed": 2097151,
+  "uncompressed_rgba8": 11184810
+ },
+ "fails": []
+}

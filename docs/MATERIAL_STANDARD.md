@@ -8,6 +8,7 @@ How every UNSEALED surface material is made, checked and delivered. Approved bas
 | Architecture: walls, band, floors, ceilings, pilasters, trays, conduits, hardware | `MaterialVariant` in MaterialService, assigned **per part** (`BasePart.MaterialVariant`) | Never override a built-in material globally. The variant's `BaseMaterial` is the part's current `Material`, so physics, footsteps and Listener noise stay unchanged (walls and ceilings Concrete, floors Slate, metal Metal, rust CorrodedMetal) |
 | Hero equipment: JunctionBox, transformers, switchgear | `SurfaceAppearance`, `AlphaMode = TintMask`, unique baked maps | One set per mesh; per-instance colour through `SurfaceAppearance.Color`; the MeshPart keeps its `Material` |
 | Markings: plates, IDs, dial, tags, stripes | `SurfaceAppearance` (opaque) from the shared L8 atlas on the label meshes | UVs of label meshes point into atlas regions (`L8_Markings/atlas_layout.json`) |
+| Atlas art shown through a `SurfaceGui` (`ImageLabel`), e.g. signs that need `LightInfluence` below 1 | Its **own small image**, cropped from the atlas by `mat_field.py` `GUI_CROPS` (`-- --crops-only`; rects in `gui_crops.json`) | Never point an `ImageLabel` at a shared atlas: a GUI image is held uncompressed and whole (the 1024 L10 atlas cost +5.1 MB measured; its 416×336 crop +0.6 MB, #075B). Same pixels, 8 px border per region, upload once and reuse |
 
 Colour maps of variants carry the final albedo at part `Color = #FFFFFF`; darker or tinted parts use a neutral `Color` multiplier. `Color × ColorMap` confirmed in engine on Parts and MeshParts (#072C).
 
@@ -46,6 +47,8 @@ Each map: PNG integrity (signature, every CRC, an independent Blender decode), s
 |---|---|---|
 | Tiling sets | `blender assets/blender/scripts/mat_tile.py -- [L1 L2 …]` | `assets/textures/library/<Set>/` |
 | Markings | `blender assets/blender/scripts/mat_marks.py` | `library/L8_Markings/` + `atlas_layout.json` |
+| Field atlas (#075B) | `blender assets/blender/scripts/mat_field.py` | `library/L10_FieldAtlas/` + `atlas_layout.json` |
+| Corridor meshes, gate, boards (#075B) | `corridor_build.py`, `corridor_validate.py` (rebuilds and compares), `corridor_board.py` | `export/kit_v075/`, `blender/kit/*_075B.json`, `docs/screenshots/M7_P3_corridors_075B/` |
 | Hero bake and label remap | `blender assets/blender/scripts/mat_bake.py -- JunctionBox Switchgear Transformer BreakerSurround` (about 2–5 min per asset) | `textures/bakes/<Asset>_v072/`, `blender/materials/Bake_<Asset>_v072.blend`, `export/kit_v072/` (every changed mesh) |
 | UV audit | `blender assets/blender/scripts/mat_audit.py` | `blender/materials/uv_audit_v071.json` |
 | Validate all | `blender assets/blender/scripts/mat_validate.py [-- --repro --repro-bakes]` | `textures/library/validation_v072.json` (FBX fin stacks and label regions included) |

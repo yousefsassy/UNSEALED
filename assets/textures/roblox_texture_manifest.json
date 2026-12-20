@@ -277,6 +277,54 @@
    "file": "assets/textures/library/L8_Markings/L8_Markings_Roughness.png",
    "sha256": "bb468f995d003470ab0bbd4bcb6555db1b482afa5069354cb5d81fd45fdc15b7",
    "rgba_adler32": "d9818ac8"
+  },
+  "L1D_DampConcrete_Color": {
+   "image_id": 100560557366155,
+   "file": "assets/textures/library/L1D_DampConcrete/L1D_DampConcrete_Color.png",
+   "sha256": "0b4a05ad302c266d4e54c7597a2bf7840751806d2117a57cc0b27b2b7c90d278",
+   "rgba_adler32": "56d44f49"
+  },
+  "L1D_DampConcrete_Roughness": {
+   "image_id": 103844102055372,
+   "file": "assets/textures/library/L1D_DampConcrete/L1D_DampConcrete_Roughness.png",
+   "sha256": "0aa7d3f30169b1db66ef6eb7e47d736380ed396dfc6c811095d7d3351b04b65a",
+   "rgba_adler32": "53a1d303"
+  },
+  "L9_AgedSteamPipe_Color": {
+   "image_id": 93292782925811,
+   "file": "assets/textures/library/L9_AgedSteamPipe/L9_AgedSteamPipe_Color.png",
+   "sha256": "cbe7789d81b5b07f6c2e0771ff5e00a4b5f20e32c4271362fd375a282af952fd",
+   "rgba_adler32": "bcb394bc"
+  },
+  "L9_AgedSteamPipe_Normal": {
+   "image_id": 139766883003237,
+   "file": "assets/textures/library/L9_AgedSteamPipe/L9_AgedSteamPipe_Normal.png",
+   "sha256": "b6fa04a80aa5f68a56aa455b026cac48162168278befc8ecc80a2c389910df31",
+   "rgba_adler32": "6c186bd5"
+  },
+  "L9_AgedSteamPipe_Roughness": {
+   "image_id": 123977213273937,
+   "file": "assets/textures/library/L9_AgedSteamPipe/L9_AgedSteamPipe_Roughness.png",
+   "sha256": "cc1bb22a8784bfb6ddb1a7d73ee957ddeecdfeaeb8df4881304d9dac949fda36",
+   "rgba_adler32": "7f7efc19"
+  },
+  "L10_FieldAtlas_Color": {
+   "image_id": 103090999938625,
+   "file": "assets/textures/library/L10_FieldAtlas/L10_FieldAtlas_Color.png",
+   "sha256": "8a7f5f2ca60fa288fe2f96476a440d75ebba157222042ab72ba201beb24b3b97",
+   "rgba_adler32": "f1d13439"
+  },
+  "L10_FieldAtlas_Roughness": {
+   "image_id": 87009713963576,
+   "file": "assets/textures/library/L10_FieldAtlas/L10_FieldAtlas_Roughness.png",
+   "sha256": "1238cf2d106968b9d9e42dbd1a2d5a6871ba0b103e1f5d7fe668a89a6f0c802a",
+   "rgba_adler32": "bf8f676f"
+  },
+  "L10_FieldAtlas_ColumnSigns": {
+   "image_id": 92869386357802,
+   "file": "assets/textures/library/L10_FieldAtlas/L10_FieldAtlas_ColumnSigns.png",
+   "sha256": "c0f13644c12ecdc0432652b3b6387f730cb2d2eb8bcda2d296a598690428498f",
+   "rgba_adler32": "3d049d03"
   }
  },
  "meshes_v072": {
