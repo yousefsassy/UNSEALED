@@ -1,12 +1,13 @@
 --!strict
 -- Flashlight tuning (pure data). One SpotLight per lit character.
--- M2 (LightingStyle Realistic): brightness 5 blew far walls out to white; 1.8 / 45 / 50 keeps a soft, visible cone.
+-- M2 (LightingStyle Realistic): brightness 5 blew far walls out to white. #074 F1 (owner): a wider, softer spot; was
+-- 1.8 / 45 / 50.
 -- The own light casts shadows: under Realistic it is not self-occluded (M1's problem was the Soft/voxel path),
 -- props throw real shadows, and the measured cost was within noise (60 fps capped, worst frame 56.0 vs 55.3).
 return {
-	Brightness = 1.8,
+	Brightness = 1.5,
 	Range = 45,
-	Angle = 50,
+	Angle = 65,
 	Color = Color3.fromRGB(255, 238, 214),
 
 	-- Own light: offset from the camera (slightly low and right, as if held), ahead of the head.

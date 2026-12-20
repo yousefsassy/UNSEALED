@@ -50,8 +50,10 @@ Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this in
 | Material library results, inventory, measured budget, in-engine results (#071, #072D) | [M7_P3_MATERIAL_LIBRARY](M7_P3_MATERIAL_LIBRARY.md) |
 | PowerRoom room critique, composition as built, lighting inputs (#073) | [M7_P3_COMPOSITION_073](M7_P3_COMPOSITION_073.md) |
 | #074 lighting start brief: baseline, light list, cameras, open items | [M7_P3_HANDOFF_074](M7_P3_HANDOFF_074.md) |
-| #074 lighting candidate, results, critique, tests | [M7_P3_LIGHTING_074](M7_P3_LIGHTING_074.md) |
+| #074 lighting: final integrated state (§8), candidate, results, tests | [M7_P3_LIGHTING_074](M7_P3_LIGHTING_074.md) |
 | #074 session 1 findings (historical) | [M7_P3_HANDOFF_074B](M7_P3_HANDOFF_074B.md) |
+| Facility-wide artistic production handoff (what to reuse, budget, method, open items) | [M7_P3_PRODUCTION_HANDOFF](M7_P3_PRODUCTION_HANDOFF.md) |
+| #074 closeout checklist (historical) | [M7_P3_HANDOFF_074C](M7_P3_HANDOFF_074C.md) |
 | Finished M7 phase notes (#054–#068B) | [archive/M7_PHASE_LOG](archive/M7_PHASE_LOG.md) |
 | Build identity recipe (`<count>` / `<bytes>:<adler32>`) | [M7_HANDOFF](M7_HANDOFF.md) §2 |
 | M6/M7 start briefs and M6 playtest sheet (historical) | [M6_HANDOFF](M6_HANDOFF.md), [M7_HANDOFF](M7_HANDOFF.md), [M6_ACCEPTANCE_PLAYTEST](M6_ACCEPTANCE_PLAYTEST.md) |

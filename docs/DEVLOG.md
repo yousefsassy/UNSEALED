@@ -919,3 +919,20 @@ Every telegraph played (late join at its true position, so the sound ends at the
 **Tests:** Passed: patch idempotent and exact revert, 63 scripts = repo, 152/152 specs, scripted power-on twice, teammate flashlight and spectator camera on 2 real clients. Measured: no frame, CPU or GPU cost. Untested: vault, extraction and Listener hunt, 3–4 players, human play, the flush lamp on a second client.
 **Issues:** S6's new lamp hung about 1 stud off its pilaster (fixed); the first flashlight offset runs were invalid because the game's controller undid the offset (rerun); the power-on jump is smaller than in #073; Level 8 cannot show the beam at close range.
 **Next:** owner's artistic review of the boards.
+
+## #074 — PowerRoom lighting, final integration (2026-12-20) — at the final PowerRoom acceptance gate
+**Done:** preservation checked (#070–#073 were committed and backed up; #074 was not) and completed; approved lighting, flashlight F1, Grade contrast 0.05 and a stronger power-on integrated and saved in M7_WORKING. Report: [M7_P3_LIGHTING_074](M7_P3_LIGHTING_074.md) §8.
+**Files:** `src/shared/Config/{Flashlight,ElectricalTask}.luau`, `places/recovery/M7_PowerRoomLighting_Patch.luau`, `places/UNSEALED_M7_{WORKING,P3_LIGHTING074_INTEGRATED}.rbxl`, three `BOARD_074_FINAL_*.jpg`, `.gitignore` (raw captures), docs.
+**Decisions:** the #074 integration brief ([DECISIONS](DECISIONS.md)). Powered tube 2.2: 0.65 unpowered alone left the jump at ×1.31.
+**Tests:** Passed: patch idempotence and revert, 152/152 specs, scripted power-on, round reset, own flashlight, saved scripts = repo. Not run yet: 2-client flashlight with the F1 values (not enough free memory), focused frame timings (PC in use).
+**Issues:** spectator camera clipping stays open. The first Level 8 shots after a quality change render black until the light grid warms up: take a warm-up pass.
+**Next:** owner's final PowerRoom acceptance.
+
+## #074 — PowerRoom pilot closeout (2026-12-20) — Done; owner accepted after a human playtest
+**Done:** the two checks still owed from the integration. Report: [M7_P3_LIGHTING_074](M7_P3_LIGHTING_074.md) §8.
+**Closeout:** the owner's human playtest passed and the owner gave final artistic acceptance. `places/UNSEALED_M7_P3_POWERROOM_APPROVED.rbxl` created read-only (`cmp` identical to M7_WORKING; `2da570dd…0a90a1`). Backup `D:/UNSEALED_Backups/2026-12-20_074_CLOSEOUT`. Production handoff: [M7_P3_PRODUCTION_HANDOFF](M7_P3_PRODUCTION_HANDOFF.md).
+**Files:** docs, `places/README.md`, the approved place. M7_WORKING was played, never saved (hash unchanged).
+**Decisions:** the owner accepted the final artistic direction ([DECISIONS](DECISIONS.md)).
+**Tests:** Passed: 2-client teammate and spectator flashlight with the F1 values (real networked, scripted input); focused performance (12 of 12 samples at 16.6 ms; CPU 3.30 to 3.34 ms with the final values, 3.31 to 3.35 with #073 values in the same session). Manual: the owner's human playtest of the PowerRoom (Passed, reported by the owner; Levels 21 and 8 only). Untested: 3 to 4 players, human spectator validation, vault, extraction and Listener hunt on the final lighting.
+**Issues:** spectator camera clipping is now its own repair item in [ROADMAP](ROADMAP.md). CPU cost varies between sessions with PC load (2.5 to 2.8 ms on 2026-12-19): compare configurations only within one session.
+**Next:** none authorised. Facility-wide production (#075) needs the owner's approval; push and publish are not authorised.

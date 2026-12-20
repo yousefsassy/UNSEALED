@@ -99,7 +99,7 @@ Rules:
 - Shadows (M2): the **own** light casts shadows (`LocalShadows = true`); teammates' lights do not (`RemoteShadows =
   false`, cost grows per teammate). M1's self-occlusion came from the Soft/voxel lighting path; under
   `LightingStyle = Realistic` the own light is not self-occluded and props throw real shadows. Measured cost was within
-  noise (60 fps capped both ways; worst frame 56.0 vs 55.3 fps). Values: Brightness 1.8, Range 45, Angle 50.
+  noise (60 fps capped both ways; worst frame 56.0 vs 55.3 fps). Values: Brightness 1.5, Range 45, Angle 65 (#074 F1; was 1.8 / 45 / 50).
 - Toggle is predicted locally; the attribute wins once the server answers or after 1 s if it rejected the request.
 
 ### Interaction pattern

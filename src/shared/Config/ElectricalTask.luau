@@ -31,7 +31,7 @@ return {
 	LeverUpAngle = -0.5, -- radians about the hinge's X axis; -(pi - 0.5) is the authored down pose
 	LeverSwingTime = 0.25,
 	TubeOffTime = 0.2,
-	TubeBrightness = 1.4,
+	TubeBrightness = 2.2, -- #074: was 1.4; the room fill light had made the power-on jump too small
 	-- Client caption after the vault is authorized.
 	CaptionTime = 4,
 
