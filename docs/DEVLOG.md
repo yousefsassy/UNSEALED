@@ -936,3 +936,50 @@ Every telegraph played (late join at its true position, so the sound ends at the
 **Tests:** Passed: 2-client teammate and spectator flashlight with the F1 values (real networked, scripted input); focused performance (12 of 12 samples at 16.6 ms; CPU 3.30 to 3.34 ms with the final values, 3.31 to 3.35 with #073 values in the same session). Manual: the owner's human playtest of the PowerRoom (Passed, reported by the owner; Levels 21 and 8 only). Untested: 3 to 4 players, human spectator validation, vault, extraction and Listener hunt on the final lighting.
 **Issues:** spectator camera clipping is now its own repair item in [ROADMAP](ROADMAP.md). CPU cost varies between sessions with PC load (2.5 to 2.8 ms on 2026-12-19): compare configurations only within one session.
 **Next:** none authorised. Facility-wide production (#075) needs the owner's approval; push and publish are not authorised.
+
+## 2026-12-20: #075A spectator camera repair (integrated; accepted, see the closeout entry below)
+**Done:** the spectator camera no longer rests inside environment art. Cause (verified in engine): the art has CanCollide and CanQuery off, so no workspace cast sees it.
+- **Repair:** each client mirrors the art into a private `WorldModel` (`CameraOccluders`), and `SpectatorView` settles its boom clear of it. Design: [ARCHITECTURE](ARCHITECTURE.md) §3 "Visual-only art".
+- **Corrected during the two-client test:** the first version also settled the pivot on every frame. Beside a pilaster that dropped the view about 1.3 studs (bounding box 1.15 deep, visible shaft 0.16). Removing that step altogether clipped in ceiling beams during jumps (92 of 2,401 live frames). Final rule: lower the pivot only when the camera has no clear place otherwise.
+
+**Files:** new `src/client/CameraOccluders.luau`, `tests/CameraOccluders.spec.luau`; changed `src/client/SpectatorView.luau`, `src/shared/Config/SpectatorView.luau` (`DecorRadius`); docs, `places/README.md`.
+**Studio changes:** M7_WORKING got the four scripts through Rojo and one save (`b1826519…4315`). No art, light, collider or property change (fingerprint equal).
+**Decisions:** none new from the owner. Distance, height, field of view, follow rates and remotes are unchanged.
+
+**Tests, final code unless noted**
+| Check | Result | Evidence |
+|---|---|---|
+| Spectating a live agent: walk, sprint and jump (up and down), crouch, stand, pilaster hugging; pitch to 80 degrees; all rooms except the closed vault | Passed: 0 clipped of 16,205 frames at 60 FPS | Real networked, 2 clients, scripted input |
+| Same jump route, mirror unplugged | 206 of 3,001 clipped (control) | Real networked |
+| Camera steps over 1 / 2 / 4 studs on that route | 185 / 148 / 39 before, 184 / 117 / 23 after | Real networked; the agent's unfocused window ran at 6 FPS and adds steps to both |
+| Same inputs through old and final rule, 166,000 frames | Passed: 2,391 clipped before, 1 after. Ordinary walking adds no step; near-wall walking goes from 47 to 55 steps over 1 stud in 6.75 min | Simulated, deterministic replay (an earlier replay matched the live camera to 0.012 studs) |
+| Scraping along pilasters, 45 s | 60 steps over 1 stud before, 70 and 91 after; none over 4; 0 clipped | Real networked |
+| Teammate light and watched beam follow pitch beyond the camera limit | Passed | Real networked |
+| Death, spectating, Results, respawn to first person, both directions | Passed | Real networked; 5 full cycles and 6 fast resets on the previous build, 1 full cycle on the final one (the mirror code did not change between them) |
+| One mirror, copies equal to the art, after every stage above | Passed, 386 of 386 | Real networked |
+| Streaming out and in twice (386, 62, 0, 386) | Passed | Real engine streaming through `ReplicationFocus` (mirror code unchanged since) |
+| 8,000 parts added and removed | Passed: 0 copies left, 0 of 1,600 sampled parts still referenced | Simulated |
+| Isolation: 18,000 workspace queries with and without the mirror | Passed: 0 differ; same draw calls and triangles, no contacts, no tags, prompts or lights copied; no mirror on the server | Real client |
+| Cost | Start 13 to 16 ms once; 0.7 µs per settle, same at 10,036 parts; about 2 to 3 KB per part | Studio client, see ARCHITECTURE for the Studio-only memory reading |
+| Vault door opening, copy error 0 over 1,441 frames | Passed | Earlier #075A session, not rerun |
+| Unit specs | Passed, 156 of 156 | Test copy and M7_WORKING |
+| Selene | Passed, 0 | |
+| StyLua | Passed on the changed files | Six untouched files fail only for CRLF line endings on disk; their LF content passes |
+
+Free commit never went below 8.1 GB (floor 6). **Untested:** switching between two living agents (three players), 3 to 4 players, mobile, a human's impression of the motion. The board `docs/screenshots/M7_075_camera/BOARD_075_before_after.jpg` was taken with the first version.
+**Issues:** in one jump frame the straight line from the body to the camera crossed a collider; the camera itself stays in the space swept from the body. The 25 s crouch run had 3 steps over 4 studs and no control run. The pilaster shaft meshes count as their bounding box; optional place-side fix in [ROADMAP](ROADMAP.md).
+**Next:** owner review of #075A. Not committed. Remaining-room production is not authorised.
+
+## 2026-12-20: #075A closeout: accepted by the owner, checkpointed and committed
+**Done:** the owner accepted the technical results and the camera as built, after a satisfactory human spectator playtest. Closeout only: no code, art, light or place change.
+- **Place verified:** M7_WORKING on disk is still `b1826519…4315` after the playtest. All 65 embedded scripts read from the saved file equal `src/` and `tests/`, path by path. Compared offline with `UNSEALED_M7_P3_POWERROOM_APPROVED.rbxl`, the 1,111 instances that are not scripts are the same: 2,020 of 2,026 property blocks are byte-equal, and the other six hold unique IDs and internal references, which point to the same objects in both files. No Rojo lock, no saved camera mirror.
+- **Identity corrected:** the script identity recorded for #075A (`2836:c2667b9f`) came from a check script that wrote the checksums in decimal. With the documented recipe ([M7_HANDOFF](M7_HANDOFF.md) §2, 8-digit hex) the same 65 scripts give **`2730:11768ad2`**. The same decoder reproduces the recorded `2648:086e6feb` for POWERROOM_APPROVED. The code was never different, only the notation.
+- **Checkpoint:** `places/UNSEALED_M7_P3_CAMERA075A_APPROVED.rbxl`, read-only, `cmp` identical to M7_WORKING.
+- **Backup:** `D:/UNSEALED_Backups/2026-12-20_075A_CLOSEOUT` (Git bundle, every place file, this phase's handoffs, `SHA256SUMS.txt`).
+- **Camera convention** moved to its permanent home, [ARCHITECTURE](ARCHITECTURE.md) §7, with pointers from the production handoff and [assets/README](../assets/README.md).
+
+**Files:** the four #075A code and test files (unchanged since validation), docs, `places/README.md`, `assets/README.md`, new [M7_P3_HANDOFF_075B](M7_P3_HANDOFF_075B.md).
+**Decisions:** accepted as built; no further camera tuning; pilaster meshes unchanged; remaining limits to M7-P5 or later ([DECISIONS](DECISIONS.md)).
+**Tests:** Manual: the owner's spectator playtest (Passed, reported by the owner; rooms, quality level and player count not recorded). Passed today: Selene (0), StyLua on the four changed files, the offline place checks above. Not rerun: the 156 specs and the two-client tests, because neither the code nor the place changed since they passed.
+**Issues:** remaining camera limits are in [ROADMAP](ROADMAP.md), "Spectator camera: accepted limits".
+**Next:** #075B, MainCorridor and ServiceTunnel, on the owner's brief ([M7_P3_HANDOFF_075B](M7_P3_HANDOFF_075B.md)). Not started. Nothing pushed, uploaded or published.

@@ -9,8 +9,10 @@
 -- Camera (Config.Camera): a pivot at the body's root (height eased, lowered by the crouch drop from the replicated
 -- Stance, because the agent's own CameraOffset does not replicate), raised by Height, then a boom of Distance back
 -- along the agent's view (eased, pitch capped). Two sphere sweeps of the camera's radius, root to raised pivot and
--- pivot to camera, stop it short of anything bodies collide with. Non-colliding decoration, the Listener and every
--- character are ignored, and nothing is made transparent. A shorter boom applies at once, a longer one eases back.
+-- pivot to camera, stop it short of anything bodies collide with. The boom then settles clear of visual-only art
+-- (CameraOccluders, M7 #075A): the camera does not rest inside it, but a piece it only passes does not pull it in.
+-- Only when the pivot itself is in art, and so leaves the camera no clear place, is the pivot lowered out of it. The Listener and every character are ignored, and nothing is made transparent. A shorter boom applies at once, a
+-- longer one eases back.
 -- Body: the PlayerModule's transparency controller hides the subject for its own first-person camera; the body is
 -- shown again every frame (hidden only while the boom is shorter than HideDistance) and reset on release or a new
 -- target. Flashlight: the watched agent's light (FlashlightController's head attachment) points along the agent's
@@ -26,6 +28,7 @@ local Config = require(Shared.Config.SpectatorView)
 local Flashlight = require(Shared.Config.Flashlight)
 local Movement = require(Shared.Config.Movement)
 local Spectate = require(Shared.Spectate)
+local CameraOccluders = require(script.Parent.CameraOccluders)
 
 local CAMERA = Config.Camera
 local LIGHT_NAME = "UnsealedFlashlight" -- FlashlightController's teammate light attachment, in the Head
@@ -46,7 +49,7 @@ local sinceSend = 0
 
 local sweep = RaycastParams.new()
 sweep.FilterType = Enum.RaycastFilterType.Exclude
-sweep.RespectCanCollide = true -- walls, ceilings, closed doors; never decoration that bodies pass through
+sweep.RespectCanCollide = true -- walls, ceilings, closed doors; visual-only art is CameraOccluders' part
 
 local function dropGoal(subject: Humanoid): number
 	local body = subject.Parent
@@ -151,12 +154,24 @@ local function show(dt: number)
 	sweep.FilterDescendantsInstances = ignore
 	-- The root is inside the body's own collision space, so the first sweep starts in open air.
 	local lift = Vector3.new(0, pivotY + drop + CAMERA.Height - origin.Y, 0)
-	local pivot = origin + (if lift.Magnitude > 0 then lift.Unit * reach(origin, lift) else Vector3.zero)
+	local up = if lift.Y < 0 then -Vector3.yAxis else Vector3.yAxis
+	local rise = reach(origin, lift)
 	local rotation = CFrame.fromOrientation(camPitch, camYaw, 0)
 	local back = -rotation.LookVector
-	local allowed = reach(pivot, back * CAMERA.Distance)
-	boom = if fresh then allowed else Spectate.Boom(boom, allowed, CAMERA.RestoreRate, dt)
-	fresh = false
+	local function place(height: number): (Vector3, number, boolean)
+		local pivot = origin + up * height
+		local allowed = reach(pivot, back * CAMERA.Distance)
+		local length = if fresh then allowed else Spectate.Boom(boom, allowed, CAMERA.RestoreRate, dt)
+		return pivot, CameraOccluders.Settle(pivot, back, length)
+	end
+	local pivot, length, clear = place(rise)
+	if not clear then
+		-- The pivot itself is in art (a jump into a ceiling beam), so only a lower one helps. Only then: settling every
+		-- pivot dropped the view beside each pilaster, whose bounding box is deeper than its mesh (#075A).
+		local lower = CameraOccluders.Settle(origin, up, rise)
+		pivot, length = place(lower)
+	end
+	boom, fresh = length, false
 	camera.CFrame = CFrame.new(pivot + back * boom) * rotation
 
 	setHidden(body, boom < CAMERA.HideDistance)
@@ -206,6 +221,7 @@ function SpectatorView.Start()
 			remote:FireServer(workspace:GetAttribute("Expedition"), workspace:GetServerTimeNow(), ownYaw, ownPitch)
 		end
 	end)
+	CameraOccluders.Mirror(workspace:WaitForChild("Facility"))
 end
 
 return SpectatorView

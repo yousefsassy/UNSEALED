@@ -1,10 +1,10 @@
 # M7-P3 handoff: facility-wide artistic production
 
-Written 2026-12-20 at the PowerRoom pilot closeout. **Facility-wide production (#075 or later) is not started and not authorised.** It begins only on the owner's separate approval, with its own brief. If this file and a source disagree, the source wins ([INDEX](INDEX.md), "Authority").
+Written 2026-12-20 at the PowerRoom pilot closeout, updated at the #075A closeout. **Environment production is not started.** The next step is #075B, MainCorridor and ServiceTunnel ([M7_P3_HANDOFF_075B](M7_P3_HANDOFF_075B.md)); it begins only when the owner opens it with its own brief. If this file and a source disagree, the source wins ([INDEX](INDEX.md), "Authority").
 
 ## 1. Starting point
 - **Accepted:** the PowerRoom pilot, final artistic acceptance by the owner after a human playtest (2026-12-20; [DECISIONS](DECISIONS.md)). Geometry, materials, composition, lighting, flashlight F1 and the powered tube 2.2 are closed. No reopening without a genuine defect.
-- **Approved checkpoint:** `places/UNSEALED_M7_P3_POWERROOM_APPROVED.rbxl` (read-only; hash in [places/README](../places/README.md)). Continue on `UNSEALED_M7_WORKING.rbxl` (same bytes at closeout); never save over a checkpoint.
+- **Approved checkpoint:** `places/UNSEALED_M7_P3_CAMERA075A_APPROVED.rbxl` (read-only; the approved PowerRoom plus the #075A camera; hash in [places/README](../places/README.md)). Continue on `UNSEALED_M7_WORKING.rbxl` (same bytes at the #075A closeout); never save over a checkpoint. `UNSEALED_M7_P3_POWERROOM_APPROVED.rbxl` is the same place with the old camera code.
 - **Other five rooms** (MainCorridor, SecurityAntechamber and the rest) keep the approved #067 graybox lighting plus global Grade contrast 0.05. They have no kit, no PBR materials and no composition yet.
 
 ## 2. What to reuse
@@ -26,6 +26,9 @@ Written 2026-12-20 at the PowerRoom pilot closeout. **Facility-wide production (
 - Global Lighting changes affect every room: test all six.
 - Contact shadows are deferred (they need two alpha textures uploaded; code at commit `196e8b1`).
 
+## Camera convention
+Every new room follows [ARCHITECTURE](ARCHITECTURE.md) §7 "Camera convention for environment art": visual-only art needs no tag, collider or CanQuery, but the bounding box of every mesh must stay out of walkable space.
+
 ## 4. Method that worked
 1. Study, then propose, then owner approval before each phase.
 2. Build in headless Blender; validate programmatically before looking; batched multi-angle boards.
@@ -36,7 +39,7 @@ Written 2026-12-20 at the PowerRoom pilot closeout. **Facility-wide production (
 
 ## 5. Open items that production must not forget
 Listed with owners in [ROADMAP](ROADMAP.md) ("M7 technical repairs from P3") and [CURRENT_MILESTONE](CURRENT_MILESTONE.md):
-- **Spectator camera clipping** (confirmed, unfixed): `SpectatorView.luau` sweeps with `RespectCanCollide = true`, so non-colliding kit parts are ignored. Every new room's kit has the same exposure.
+- **Spectator camera:** closed in #075A, accepted by the owner as built. No further tuning, and the pilaster meshes stay as they are. Remaining limits wait for M7-P5 or later ([ROADMAP](ROADMAP.md)).
 - **Level 8 flashlight close up:** observed, cause inferred.
-- **Art items G5 and G6** from #069 (cage lamp at the 60 degree pitch limit; Conduit_Cab4 strip in spectator view).
-- **Validation limits:** 3 to 4 players, human spectator validation, cold asset cache, mobile, vault, extraction and Listener hunt on the final lighting, specs on the final art pass.
+- **Art item G6** from #069 (Conduit_Cab4 strip in spectator view). G5 (camera inside the cage lamp) is covered by #075A.
+- **Validation limits:** 3 to 4 players, cold asset cache, mobile, vault, extraction and Listener hunt on the final lighting, specs on the final art pass.

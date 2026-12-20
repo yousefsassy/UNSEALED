@@ -16,6 +16,7 @@ return {
 		Height = 2, -- above the tracking pivot (the body's root): about half a stud above the eyes
 		PitchLimit = math.rad(60), -- the camera follows the agent's pitch this far, then stays (floor and ceiling)
 		Radius = 0.4, -- swept camera volume; the near plane reaches about 0.15 from the centre at FOV 70
+		DecorRadius = 0.21, -- clearance from visual-only art: the near plane's farthest corner (0.204 at FOV 70, 21:9)
 		HideDistance = 1.2, -- boom shorter than this (backed against a wall): the watched body is hidden from the camera
 		FollowRate = 12, -- view direction
 		HeightRate = 10, -- pivot height: stairs, landings, crouching
