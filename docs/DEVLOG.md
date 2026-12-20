@@ -911,3 +911,11 @@ Every telegraph played (late join at its true position, so the sound ends at the
 **Issues:** a jumping spectated player's camera can touch ceiling-level pieces; two scripted waypoints timed out between JB-2 and the breaker (no collider there, cause not found).
 **Closeout (same day):** composition approved as built; final PowerRoom art pending #074. `places/UNSEALED_M7_P3_COMPOSITION_APPROVED.rbxl` created read-only (`e6474e4d7a99781d1f8a809c9dd4716310b4fa01732ac29592430a4e3b041979`); a copy opened in Studio gave 63 scripts `2648:0a806faf` (= repo) and 81 parts. Five open items carried forward in [M7_P3_HANDOFF_074](M7_P3_HANDOFF_074.md) §6. No gameplay or visual test was rerun: the bytes are unchanged.
 **Next:** #074 lighting, once authorised; it needs the decisions in the handoff §8.
+
+## #074 — M7-P3 PowerRoom lighting (2026-12-19) — at the owner's artistic gate
+**Done:** flashlight shadow question answered; global Lighting A/B in all six rooms; candidate S6 written as a reversible patch, corrected and saved as a separate place; performance, waypoint, 2-client and spec checks; four boards and a critique. Report: [M7_P3_LIGHTING_074](M7_P3_LIGHTING_074.md).
+**Files:** `places/recovery/M7_PowerRoomLighting_Patch.luau`, `M7_074_{LightingHarness,Variants}.luau`, `M7_074_grab.ps1`, `places/UNSEALED_M7_P3_LIGHTING074_{BEFORE,EXPERIMENT,CANDIDATE}.rbxl`, `docs/screenshots/M7_P3_lighting_074/`, docs. No `src/`, test, global Lighting or flashlight change; no upload, commit, push or publish.
+**Decisions:** none yet. Five are waiting for the owner (CURRENT_MILESTONE).
+**Tests:** Passed: patch idempotent and exact revert, 63 scripts = repo, 152/152 specs, scripted power-on twice, teammate flashlight and spectator camera on 2 real clients. Measured: no frame, CPU or GPU cost. Untested: vault, extraction and Listener hunt, 3–4 players, human play, the flush lamp on a second client.
+**Issues:** S6's new lamp hung about 1 stud off its pilaster (fixed); the first flashlight offset runs were invalid because the game's controller undid the offset (rerun); the power-on jump is smaller than in #073; Level 8 cannot show the beam at close range.
+**Next:** owner's artistic review of the boards.

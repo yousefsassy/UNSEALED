@@ -10,15 +10,13 @@ Active phase and open items only, so work survives context compaction (CLAUDE.md
 - **Stale lock files:** `UNSEALED_M7_WORKING.rbxl.lock` (Studio has the file open) and `UNSEALED_M6_REPAIR_WORKING.rbxl.lock` (dead PID).
 - **#HC03:** `.claude/settings.local.json` denies Claude Docs, claude-artifacts and claude-in-chrome for this project only (rollback: delete the `deny` array; backup `~/.claude/backups/unsealed-settings.local.json.hc03`). A fresh `/context` measurement is pending.
 
-## Next: #074 PowerRoom lighting and atmosphere (NOT started, NOT authorised)
-Start brief: [M7_P3_HANDOFF_074](M7_P3_HANDOFF_074.md) (baseline, light list, limits, cameras, five decisions needed in §8).
+## Active: #074 PowerRoom lighting, at the owner's artistic gate (2026-12-19)
+Report, boards, tests and critique: [M7_P3_LIGHTING_074](M7_P3_LIGHTING_074.md). The candidate is built and saved as `places/UNSEALED_M7_P3_LIGHTING074_CANDIDATE.rbxl` (`d93013c5…0701`, read-only). **M7_WORKING is unchanged.** Nothing is committed, uploaded or pushed.
+- **Owner decisions open:** 1. approve the candidate for M7_WORKING; 2. flashlight F1 (1.5 / 45 / 65); 3. Grade Contrast 0.05, which changes all six rooms; 4. upload two contact-shadow textures; 5. whether the smaller power-on jump needs a fix.
+- **Next task after approval:** run `places/recovery/M7_PowerRoomLighting_Patch.luau` on M7_WORKING, save, fingerprint, checkpoint, then any approved extras one at a time.
+- **Disk:** `docs/screenshots/M7_P3_lighting_074/raw/` is 1.2 GB of PNG. Keep it out of Git; commit the boards only.
 - **Final PowerRoom artistic acceptance is pending #074.** Geometry, materials, detailing and storytelling are approved; no more modelling or composition work unless a genuine defect is found.
-- **Carried forward from #073, unresolved:**
-  1. Two unexplained movement waypoint timeouts between JB-2 and the breaker.
-  2. Spectator camera contact with ceiling-level decoration while the watched player jumps.
-  3. Powered-room captures are missing.
-  4. Real human and multiplayer spectator validation.
-  5. Level 8 versus Level 21 lighting and flashlight differences.
+- **Still open from #073:** spectator camera contact with ceiling-level pieces while the watched player jumps (confirmed on a real second client); human spectator validation; weak flashlight at Level 8. Waypoint timeouts are explained (report §6).
 
 ## Art items from #069 (G2–G4 addressed by the approved #072 materials; G5, G6 and the flashlight item remain)
 - **G2** band `#3B5242` dominates the room · **G3** JunctionBox body reads bright, clean and new · **G4** CorrodedMetal skids stay bright orange (R7 "selective dark rust" not achieved) · **G5** spectator camera inside the tunnel-door cage lamp at the 60° pitch limit (pre-existing, graybox lamp same place) · **G6** Conduit_Cab4 strip in spectator view over the switchgear. Also: Roblox renders flatter and brighter than the mockup; transformer paint paler at distance; Neon lenses glow while unpowered (as in the graybox). Detail: §15.3, §15.5. Sheets: `docs/screenshots/M7_P3_integration/SHEET_*.jpg`.
