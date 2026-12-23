@@ -1,13 +1,14 @@
 # UNSEALED — Game Design Document
 
-Tags: **[Slice]** means the first internal vertical slice, **[MVP]** means the first playable MVP, **[Later]** means after the MVP.
+Tags: **[Slice]** means the first internal vertical slice (built, M0 to M7), **[M8]** means the playable Chapter 1 (planned, not implemented), **[Later]** means after M8. Items still tagged **[MVP]** come from the older MVP track, which M8 to M12 replaced on 2026-12-22; they are later ideas ([ROADMAP](ROADMAP.md) "Later ideas").
+Chapter 1 in detail, with every entry labelled confirmed, direction, proposal, default or open: [M8_DESIGN](M8_DESIGN.md).
 Owner decisions are marked ✅. Anything marked TBD needs the owner. Do not invent it.
 
 ## 1. Vision
 - **Tagline:** *Some things were never meant to be opened.*
-- **Genre:** cinematic survival horror, co-op extraction, roguelike exploration, psychological and supernatural horror, randomized artifact discovery.
+- ✅ **Genre:** Narrative-driven cooperative survival horror for 1–4 players: investigate, solve, survive, uncover the truth, escape. Optional randomized artifact recovery. Not primarily an extraction shooter.
 - **Platform:** Roblox. Written in Luau, played in first person, for 1–4 players per expedition.
-- **Session length:** 15–25 min for the full game, 10–15 min for the MVP, about 5–8 min for the slice. *The slice target is deferred (owner, 2026-12-12, #065): the current slice runs about one minute at a natural pace, and duration should follow from meaningful content, never from padding ([DECISIONS](DECISIONS.md)).*
+- ✅ **Session length:** No target. Duration follows from content.
 - **Players:** accessible to new Roblox players, with enough depth, mastery and progression for veterans.
 - **Core emotion:** fear against curiosity. Players should be terrified *and* excited to open the next vault.
 - **Not:** a generic SCP clone, a string of jumpscares, or simulator aesthetics.
@@ -19,28 +20,33 @@ Owner decisions are marked ✅. Anything marked TBD needs the owner. Do not inve
 3. **Grounded realism broken by the impossible.** Cold-War industrial architecture against impossible phenomena.
 4. **Tasks are about observation, communication and vulnerability,** not holding a button.
 5. **Solo works and co-op is richer.**
+6. ✅ **Monsters are people.** Each has a history that explains how it hunts.
 
 ## 2. Story and world
 - In 1987, an organization discovered a substance that can store fragments of reality. It used the substance to contain artifacts, creatures, memories and impossible environments inside underground vaults.
 - Communication with the facility stopped, and the facility was sealed.
-- Decades later, a corporation hires expedition teams of recovery agents: **Enter. Recover. Survive. Return.**
+- ✅ Players are **former employees investigating the company's wrongdoing**.
 - Every opened vault weakens the boundaries between realities.
 - The story is told through cinematics, environmental storytelling, research documents, transmissions, artifacts and live events.
 - ✅ **Exterior biome:** isolated, snow-covered mountains.
+- The mythology is not final.
+
+### Chapter 1: The Undelivered Message
+✅ The premise is the approved foundation. **The rest of this summary is Proposed, not canon.** Detail: [M8_DESIGN](M8_DESIGN.md) §3.
+- *He listens for her, she watches for him, and the company kept from each of them what the other had said.*
+- The station's senior listener objected to the experiments below. The company continued. He sealed the facility from inside, locked a full account in the vault and sent one last message up the line. The company erased it and told his wife he had deserted.
+- She became **the Mourner**, waiting on the surface where he would come home. He became **the Listener**, who treats every sound that is not hers as an intruder.
+- Players rebuild the couple's duet, open the seal, recover his recording from the vault and broadcast it to her while they escape. The evidence points to a second facility.
 
 ## 3. Core loop
-1. Prepare equipment at HQ.
-2. Deploy into the facility.
-3. Explore modular environments.
-4. Complete tasks and investigate anomalies.
-5. Unlock a restricted vault.
-6. Reveal its randomized contents.
-7. Survive the consequences.
-8. **Decide whether to extract or go deeper.** This is the key recurring decision.
-9. Extract with the recovered artifacts.
-10. Progress, collect, upgrade, and redeploy.
+✅ Three loops support each other (owner, 2026-12-22):
+1. **Moment:** explore, solve, survive, discover.
+2. **Expedition:** prepare, investigate, recover evidence and artifacts, escape, be rewarded.
+3. **Long-term:** collect, progress, master, customise, play with friends, open new chapters.
 
-The slice covers steps 2–7 and 9 with a single vault, so the extract-or-continue decision starts in the MVP.
+✅ **Chapter flow [M8]:** lobby → surface → seal → descent → facility → vault → altered escape → lobby. The lobby itself is M9. Opening the vault starts a distinct final act; it does not end the expedition.
+
+**[Slice], as built:** deploy, restore power, open the vault, take the artifact, leave by the freight lift.
 
 ## 4. Tasks
 Tasks gate vault access. Each needs a meaningful decision, vulnerability, observation, communication or interaction with the environment. Hold-to-interact must not be the main mechanic. Tasks must support solo and co-op, and their placement and requirements vary between expeditions.
@@ -54,13 +60,29 @@ Tasks gate vault access. Each needs a meaningful decision, vulnerability, observ
 | Anomaly identification | Observe a contained anomaly and classify it correctly | [Later] |
 | Evidence reconstruction / authorization codes | Link documents and photos into a code | [Later] |
 
+### Chapter 1 puzzles [M8]
+Untested defaults. Dependency graph and rules: [M8_DESIGN](M8_DESIGN.md) §5 and §6. ✅ Difficulty comes from reasoning, never from arbitrary answers or fetch quests.
+
+| Puzzle | Concept |
+|---|---|
+| Station power | Read the gauge plate, set the valves, then the breaker |
+| His call | Compare the altered log with the punched tape, then set the line to the residence |
+| Her answer | Complete the score from clues around the compound and find the piano's missing hammers |
+| The duet | Perform both halves. Only the order of notes counts, never rhythm or speed |
+| The seal | Station power, the keeper's key and the lever order on his release card |
+| Security terminal | Two circuits for three uses: Records door, Gallery door, corridor lights |
+| Records Archive | Staff number → index card → case file |
+| Listening Gallery | Match the station map's bearing to the right horn |
+
 ProximityPrompt is only the *entry point*. The task itself is a real interaction.
 
 ## 5. Vaults and artifacts
 - Players earn vault access through gameplay. Opening a vault is cinematic, suspenseful and rewarding: alarms, red emergency light, the radial locking pistons of the reference vault door, then the reveal.
-- Contents can be supplies, artifacts, dangerous anomalies or extraordinary encounters.
+- ✅ **The vault always holds the guaranteed primary evidence; the artifact is optional and never gates the story.** [M8]
+- ✅ **No artifact reaches a public release without narrative, collection or gameplay value.**
+- Contents can also be supplies, artifacts, dangerous anomalies or extraordinary encounters.
 - Each artifact has a **benefit and a supernatural consequence**.
-- The slice has 1 vault. The MVP has 3 vault types (TBD).
+- The slice and Chapter 1 have 1 vault. More vault types are [Later].
 
 ### Rarity table (provisional, configurable in `src/shared/Config`)
 | Tier | Weight % |
@@ -92,18 +114,19 @@ ProximityPrompt is only the *entry point*. The task itself is a real interaction
 - **[MVP]** has 6 artifacts (which ones is TBD).
 - ✅ Extraction rewards are **team-shared** by preference. Exact distribution rules are set at the extraction and progression milestone.
 
-## 6. Reality instability [MVP]
+## 6. Reality instability [Later]
 Instability is a shared level that rises when vaults open and anomalies are released. Its stages are **Stable → Disturbed → Unstable → Critical → Collapse**.
 - **Effects:** lighting failures, unexplained sounds, false doors, shifting corridors, extra entities, unreliable equipment, distortions, emergency extraction.
 - **Fairness:** it must raise tension while staying fair, and players must control how much risk they accept.
-- **[Slice]:** opening the vault directly alerts the Listener. No instability meter yet.
+- **[Slice]:** opening the vault directly alerts the Listener. There is no instability meter, and none in M8.
 
 ## 7. Entities
-Each entity needs distinct behaviour, recognisable warning signs, consistent rules, learnable countermeasures, and its own audio and visual identity. Sound detection is the Listener's rule, not a game-wide one ([DECISIONS](DECISIONS.md), 2026-12-12). It must not rely mainly on jumpscares. Silhouette rule: show entities against light, never in close detail.
+Each entity needs distinct behaviour, recognisable warning signs, consistent rules, learnable countermeasures, and its own audio and visual identity. Sound detection is the Listener's rule, not a game-wide one ([DECISIONS](DECISIONS.md), 2026-12-12). It must not rely mainly on jumpscares. ✅ [M8] A catch is instantly lethal, and each monster's face reveal appears only on a catch; lethal never means unavoidable. Silhouette rule: show entities against light, never in close detail.
 
 | Entity | Behaviour | Tag |
 |---|---|---|
-| **The Listener** | Hunts by gameplay sound: footsteps (sprint > walk > crouch), machinery, tasks, vault mechanisms. Counterplay: crouch, stay still, avoid noisy actions while it listens. A warning cue always comes before a hunt. | **[Slice]** |
+| **The Listener** | Hunts by gameplay sound: footsteps (sprint > walk > crouch), machinery, tasks, vault mechanisms. Counterplay: crouch, stay still, avoid noisy actions while it listens. A warning cue always comes before a hunt. [M8] A catch is lethal; the 3 s warning stays guaranteed. (In the slice code two strikes kill.) | **[Slice]** |
+| **The Mourner** | Hunts by **sight and disturbed things**, on the surface only. Counterplay: closets are the primary reliable survival tool, darkness and crouching avoid notice, putting things back prevents a disturbance, and the couple's melody interrupts her. Her humming tells players where she is; silence is the warning. She cannot be permanently defeated. Rules: [M8_DESIGN](M8_DESIGN.md) §6. | **[M8]** |
 | The Mimetic | Disguises itself as a teammate, with subtle behavioural inconsistencies | [MVP] |
 | The Broadcaster | Manipulates announcements, objective text and security screens | [MVP], or Reflection |
 | The Reflection | Travels through reflective surfaces | [MVP], or Broadcaster |
@@ -111,18 +134,23 @@ Each entity needs distinct behaviour, recognisable warning signs, consistent rul
 
 ✅ The Listener and The Origin need **original silhouettes**; the reference images resemble third-party designs. The owner approves final creature designs.
 
-## 8. Horror Director [MVP v1]
+## 8. Horror Director [Later]
+M8 has no general director. Its three curated escape states ([M8_DESIGN](M8_DESIGN.md) §7.4) are plain data and the foundation for one.
 - **Inputs:** time since the last encounter, team health and survivors, resources, player separation, instability, past encounters, and progress.
 - **Aim:** cycle through anticipation, tension, adrenaline, relief and uncertainty.
 - **Constraint:** it never causes an arbitrary or unavoidable death.
 
 ## 9. World structure
-- Surface HQ, Sector A (Administration), Sector B (Research labs), Sector C (Central containment), Sector D (Impossible architecture), Sector X (Forbidden vaults).
-- Maps are built from handcrafted modular room templates plus controlled procedural generation. Generation guarantees valid navigation, reachable objectives, accessible vaults and extraction routes.
+- **[M8] Chapter 1:** full graph with connections and shortcuts: [M8_DESIGN](M8_DESIGN.md) §4. ✅ The places are confirmed; the layout is a default until the graybox.
+  - **Surface (the Mourner):** road and gate, gatehouse, yard, residence, generator house, signals hut, sound mirrors, lift headworks with the seal.
+  - **Underground (the Listener):** the six existing rooms (landing, corridor, Power Room, service tunnel, antechamber, vault) plus the Records Archive and the Listening Gallery.
+  - ✅ The map is never randomly rearranged as a whole.
+- **[Later]** Surface HQ, Sector A (Administration), Sector B (Research labs), Sector C (Central containment), Sector D (Impossible architecture), Sector X (Forbidden vaults).
+- **[Later]** Maps are built from handcrafted modular room templates plus controlled procedural generation. Generation guarantees valid navigation, reachable objectives, accessible vaults and extraction routes.
 - **[Slice]:** a handcrafted graybox of about 5 rooms.
-- **[MVP]:** one sector of 10–15 generated rooms.
+- **[Later]:** one sector of 10–15 generated rooms.
 
-## 10. Cinematic introduction [MVP, late]
+## 10. Cinematic introduction [Later]
 The intro runs 25–35 s, can be skipped, and is shorter for returning players. Sequence:
 1. A transport truck at night, in snow and mountains.
 2. The facility in the cliff.
@@ -136,12 +164,26 @@ It must not come before a working prototype.
 | Feature | Tag | Owner decision |
 |---|---|---|
 | Solo and 1–4 player co-op | [Slice] (solo + 2-player test) | — |
-| ✅ Death means spectating until the round ends | [Slice] | — |
-| ✅ Downed/rescue and Remote Operator after death | [MVP] | — |
+| ✅ Shared team reserve: a catch is lethal, the player spectates, then returns at the last secured checkpoint while the reserve lasts. An empty reserve makes death final | [M8] prototype | Numbers are playtest parameters ([M8_DESIGN](M8_DESIGN.md) §8). In the slice code death still means spectating until the round ends |
+| Rejoin the same expedition after a disconnect | [M8] | Default rules: leaving safely gives a free rejoin at the checkpoint, leaving while hunted counts as a death |
 | ✅ No sprint stamina; noise is the cost of sprinting | [Slice] | — |
 | Equipment-based specializations, clearance levels, artifact collections, research journals, equipment progression, personal containment room, achievements, rotating challenges | [Later] | — |
 
 Progression adds options and knowledge. It should never remove the horror through excess power.
+
+### Long-term game (vision ✅, contents Proposed)
+✅ **UNSEALED is not a one-time story.** Players return with different friends, learn the map, complete collections and open new chapters.
+
+| Area | Vision | When |
+|---|---|---|
+| Replay | New clue paths, encounters, events, discoveries and escape states on a map players learn to master | Foundations in M8, more in M12+ |
+| Collection | Artifact sets, documents and employee histories in the Evidence Archive | Basic in M9, grows with content |
+| Earned rewards | Titles, archive displays, flashlight skins for finishing, exploring and mastering | First few in M10 |
+| Optional premium cosmetics | Flashlight and equipment skins, outfits, emotes, inspection animations, archive decoration | A small set may come before the first public release, decided in M11 |
+| Complete economy and extensive shop | Wider catalogue, seasonal items | M12+ |
+
+- ✅ **Never sold:** revives, reserve charges, survival advantages, random rewards, story.
+- **Cosmetics never change play or mood:** a flashlight skin changes the object, never the beam, because the beam decides what the Mourner sees.
 
 ## 12. Live events [Later]
 The Blackout, Vault 000, The Signal, The Inversion. They change the world and advance the story. Community milestones and cross-server events come later. No LiveOps infrastructure before then.

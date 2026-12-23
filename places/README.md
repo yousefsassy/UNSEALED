@@ -72,8 +72,12 @@ A `.rbxl` holds the scripts from its last save, not the repo's. A playtest place
 | UNSEALED_M7_P3_LIFTSA076_BEFORE.rbxl | M7 | 0cd8f51 | 2026-12-22 | Read-only #076 BEFORE, same bytes as the #075B approved place (`65b8f88f…`) |
 | UNSEALED_M7_P3_LIFTSA076_EXPERIMENT.rbxl | M7 | 0cd8f51 | 2026-12-22 | Isolated #076 copy: the #076D candidate (455,387 B, `b9db07a2…`, `M7_LiftSA076_Patch.luau` applied, no test modules, 65 scripts `2730:11768ad2`). Accepted; use LIFTSA076_APPROVED instead |
 | UNSEALED_M7_P3_LIFTSA076_APPROVED.rbxl | M7 | #076 closeout commit | 2026-12-23 | **Read-only approved #076 checkpoint (owner accepted the Freight Elevator and Security Antechamber as built); last M7 place.** Byte copy of LIFTSA076_EXPERIMENT and M7_WORKING: 455,387 B, SHA-256 `b9db07a2e6f58532567b83a91ddcf07ac37ef830f7738525cf8b08099dccf2f4`, 65 scripts `2730:11768ad2` (read from the file, equal to the repo), 31 lights / 7 shadows. Never opened or saved. |
+| UNSEALED_M8_BEFORE.rbxl | M8 | #077 M8-A commit | 2026-12-23 | **Read-only start of M8.** Byte copy of LIFTSA076_APPROVED: 455,387 B, SHA-256 `b9db07a2e6f58532567b83a91ddcf07ac37ef830f7738525cf8b08099dccf2f4`, 65 scripts `2730:11768ad2`. Never opened or saved |
+| UNSEALED_M8_WORKING.rbxl | M8 | #077 M8-A commit | 2026-12-23 | The editable M8 file (local, PlaceId 0), same bytes as M8_BEFORE at creation. Not opened yet |
 
-**Canonical checkpoint (owner, 2026-12-12, #065):** `UNSEALED_M6_AFTER.rbxl` (accepted M6 REPAIR2). M7 already runs on `UNSEALED_M7_WORKING.rbxl` (from the provisional M6_WORKING plus the cherry-picked repairs, #054/#058/#061); it is not re-based on M6_AFTER, and nothing from M7 is ever synced into M6_AFTER. Never save over it or any earlier checkpoint.
+**Canonical checkpoint (owner, 2026-12-23, #077):** `UNSEALED_M7_P3_LIFTSA076_APPROVED.rbxl` (accepted #076). M8 works on `UNSEALED_M8_WORKING.rbxl`. Never save over the canonical file or any earlier checkpoint.
+
+**Previous canonical checkpoint (owner, 2026-12-12, #065):** `UNSEALED_M6_AFTER.rbxl` (accepted M6 REPAIR2). M7 already runs on `UNSEALED_M7_WORKING.rbxl` (from the provisional M6_WORKING plus the cherry-picked repairs, #054/#058/#061); it is not re-based on M6_AFTER, and nothing from M7 is ever synced into M6_AFTER. Never save over it or any earlier checkpoint.
 
 **Previous canonical checkpoint (owner, 2026-12-09):** `UNSEALED_M5_AFTER.rbxl` was the base for M6. M6 starts by copying it to `UNSEALED_M6_BEFORE.rbxl` (read-only) and `UNSEALED_M6_WORKING.rbxl`, then opens the WORKING copy. Never save over it or any earlier checkpoint.
 

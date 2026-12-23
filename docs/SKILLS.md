@@ -52,6 +52,7 @@ Inventory taken 2026-12-07:
 | M5 | `fwjelaa-system-builder`, `fwjelaa-sfx`, `rbx-debug`; `make-anim` if a rig is ready; `fwjelaa-blender-modeling` only if the Listener model is made (silhouette approved first) |
 | M6 | `fwjelaa-system-builder`, `rbx-network-simulator`, `fwjelaa-anti-exploit-review` / `/fwjelaa:audit` |
 | M7 | `rbx-perf-profiling`, `fwjelaa-performance-audit`, `scope-auditor` / `red-team` / council (`rbx-device-simulator-lua` moves to the MVP). **P3 environment art (owner Q12, #066; all already available, nothing installed):** lighting passes `rbx-scene-analysis` and `fwjelaa-worldbuilding` (critique and layout checks, not `make-map` building); Blender kit (P3-B/C) `fwjelaa-blender-modeling` and `fwjelaa-asset-import`; performance checks stay `rbx-perf-profiling` / `fwjelaa-performance-audit`. |
+| M8 | `fwjelaa-system-builder`, `fwjelaa-secure-remotes`, `rbx-unit-test`; B1 `fwjelaa-worldbuilding`; panels `fwjelaa-ui-builder`, `rbx-device-simulator-lua`; D `rbx-network-simulator`, `fwjelaa-anti-exploit-review` |
 
 ## Third-party module policy (fwjelaa-systems and others)
 Modules are **candidates, not approved dependencies**. Nothing is vendored in M0. Before adopting one:

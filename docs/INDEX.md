@@ -20,9 +20,13 @@ Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this in
 ## Where to find it
 | Question | Source (section) |
 |---|---|
-| What we are building; slice vs MVP vs Later | [GDD](GDD.md) (§1 Vision, §3 Core loop, §11 Multiplayer and progression) |
+| **M8 working design** (Chapter 1: story, world, puzzles, monsters, vault, finale, death, systems); every entry labelled | [M8_DESIGN](M8_DESIGN.md) |
+| M8 strategic plan as approved (frozen record, with the owner's #077B answers and revision 1) | [M8_STRATEGIC_PLAN_077B](M8_STRATEGIC_PLAN_077B.md) |
+| M8 audit, reuse map and the owner's #077 direction, brief and answers (frozen record) | [M8_STRATEGIC_HANDOFF_077A](M8_STRATEGIC_HANDOFF_077A.md) |
+| M8 phases, acceptance criteria, graybox checks; M9 to M12+ | [ROADMAP](ROADMAP.md) ("M8", "After M8", "Acceptance criteria › M8") |
+| What we are building; slice vs M8 vs Later | [GDD](GDD.md) (§1 Vision, §3 Core loop, §11 Multiplayer and progression) |
 | Milestone status and acceptance criteria | [ROADMAP](ROADMAP.md) (table; "Acceptance criteria") |
-| Bugs, deferred work, M7 and MVP backlog, publish prerequisites | [ROADMAP](ROADMAP.md) ("M7 visual polish backlog", "M7 backlog from M5", "M7 backlog from M6", "M6 known limitations", "MVP backlog from M5", "Deployment prerequisite") |
+| Bugs, deferred work, M7 and MVP backlog, publish prerequisites | [ROADMAP](ROADMAP.md) ("M7 obligations: suspended, not done", "Later ideas", "M7 visual polish backlog", "M7 backlog from M5", "M7 backlog from M6", "M6 known limitations", "MVP backlog from M5", "Deployment prerequisite") |
 | Current phase, next task, open tests | [CURRENT_MILESTONE](CURRENT_MILESTONE.md) |
 | Ownership, Rojo mapping, boot order, module list | [ARCHITECTURE](ARCHITECTURE.md) §1–3 ("Current module list") |
 | Remotes and their validation | [ARCHITECTURE](ARCHITECTURE.md) §5 ("Remote registry") |
@@ -30,7 +34,7 @@ Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this in
 | Listener rules, warning guarantees, `Reset` | [ARCHITECTURE](ARCHITECTURE.md) §3 "Listener (M5)"; [ROADMAP](ROADMAP.md) "Acceptance criteria › M5" |
 | Listener animation and audio contract | [ARCHITECTURE](ARCHITECTURE.md) §3 "Listener presentation", "Listener audio" |
 | Round lifecycle, extraction, results, spectating | [ARCHITECTURE](ARCHITECTURE.md) §3 "Round lifecycle (M6)" |
-| Planned services (MVP) | [ARCHITECTURE](ARCHITECTURE.md) §4 (target, not designed) |
+| Planned systems (M8, then the older MVP target) | [ARCHITECTURE](ARCHITECTURE.md) §4 |
 | Facility rooms and names (incl. `FreightElevator`) | [ARCHITECTURE](ARCHITECTURE.md) §7 "Facility" |
 | Seeds and randomness | [ARCHITECTURE](ARCHITECTURE.md) §6 |
 | Tests, harnesses, Studio hooks | [ARCHITECTURE](ARCHITECTURE.md) §8; [tests/README](../tests/README.md) |
@@ -65,7 +69,7 @@ Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this in
 | Camera convention for all environment art (#075A) | [ARCHITECTURE](ARCHITECTURE.md) §7 |
 | #075A spectator camera repair: test recipe (results in DEVLOG) | [M7_075A_HANDOFF](M7_075A_HANDOFF.md) |
 | #074 closeout checklist (historical) | [M7_P3_HANDOFF_074C](M7_P3_HANDOFF_074C.md) |
-| Finished M7 phase notes (#054–#068B) | [archive/M7_PHASE_LOG](archive/M7_PHASE_LOG.md) |
+| Finished M7 phase notes (#054–#076) | [archive/M7_PHASE_LOG](archive/M7_PHASE_LOG.md) |
 | Build identity recipe (`<count>` / `<bytes>:<adler32>`) | [M7_HANDOFF](M7_HANDOFF.md) §2 |
 | M6/M7 start briefs and M6 playtest sheet (historical) | [M6_HANDOFF](M6_HANDOFF.md), [M7_HANDOFF](M7_HANDOFF.md), [M6_ACCEPTANCE_PLAYTEST](M6_ACCEPTANCE_PLAYTEST.md) |
 

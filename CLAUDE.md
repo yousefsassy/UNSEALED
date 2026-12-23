@@ -1,6 +1,6 @@
 # UNSEALED — project rules for Claude sessions
 
-Cinematic co-op (1–4) first-person horror extraction game for Roblox, written in Luau. *Some things were never meant to be opened.*
+Narrative-driven co-op (1–4) first-person survival horror game for Roblox, written in Luau. *Some things were never meant to be opened.*
 The owner sets the creative direction. Implement that vision and don't change it. Specs live in `docs/`. Keep this file short.
 
 ## Session workflow
@@ -40,7 +40,8 @@ Preserve: current milestone, approved decisions, implementation state, exact pat
 8. Explain important architectural decisions in `docs/ARCHITECTURE.md`.
 
 ## Platform priority
-- Vertical slice (M0–M7) targets **desktop**. Mobile testing and optimization are deferred to the MVP and never block M1–M7 acceptance.
+- Vertical slice (M0–M7) targets **desktop**. Mobile testing and optimization are deferred and never block M1–M7 acceptance.
+- M8 is accepted on desktop; new interactions are touch-ready and get one phone-simulator check. Mobile is required for release.
 - Keep existing mobile controls working. Multiplayer, security and desktop performance testing stay mandatory.
 
 ## Ownership boundaries
@@ -53,7 +54,7 @@ Preserve: current milestone, approved decisions, implementation state, exact pat
   - `tests` → `ServerStorage.Tests`
   - `StarterPlayer.CameraMode = LockFirstPerson`
 - **Studio place (owner, 2026-12-09): local `.rbxl` development.** Work in `places/UNSEALED_<milestone>_WORKING.rbxl` (PlaceId 0), copied from the previous canonical AFTER, with BEFORE/AFTER checkpoints (`places/README.md`). The published dev place (`123215732655467`, universe `10782099944`) is outdated: never use it as the working environment, and never publish or cloud-save. Check the open file with `list_roblox_studios` before any Studio change.
-- Canonical place checkpoint: `places/UNSEALED_M6_AFTER.rbxl` (read-only, owner-accepted 2026-12-12). M7 continues on `UNSEALED_M7_WORKING.rbxl`; never sync M7 into M6_AFTER. Never save over it or any earlier checkpoint. Each milestone works on a copy (`places/README.md`).
+- Canonical place: `places/UNSEALED_M7_P3_LIFTSA076_APPROVED.rbxl` (read-only, #076, owner-accepted 2026-12-22). M8 works on `UNSEALED_M8_WORKING.rbxl`. Never save over the canonical file or any earlier checkpoint. Each milestone works on a copy (`places/README.md`).
 
 ## Code conventions
 - Bootstraps: `src/server/Main.server.luau` and `src/client/Main.client.luau` call `Shared/Boot.luau` with an **explicit ordered list** of ModuleScripts. A module may only require modules listed before it.
@@ -87,7 +88,8 @@ stylua --check src tests       # format check (stylua src tests to fix)
 - `docs/INDEX.md`: knowledge index (topic → source), authority, reading tiers, note conventions
 - `docs/DECISIONS.md`: owner decision register
 - `docs/EXTERNAL_REFERENCES.md`: fwjelaa vault location and reviewed search commands
-- `docs/GDD.md`: design (Slice / MVP / Later)
+- `docs/GDD.md`: design (Slice / M8 / Later)
+- `docs/M8_DESIGN.md`: working design of Chapter 1; every entry labelled confirmed, direction, proposal, default or open
 - `docs/ARCHITECTURE.md`: runtime, services, remotes, security, budgets
 - `docs/ROADMAP.md`: milestones and acceptance criteria
 - `docs/VISUAL_DIRECTION.md`: art direction and reference index

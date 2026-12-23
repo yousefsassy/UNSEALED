@@ -252,6 +252,23 @@ Owner-approved in #040–#042 ([DECISIONS](DECISIONS.md), M6 entries). Code: `Ro
 - **Studio only:** the `ServerStorage.RoundTest` BindableFunction (`"Reset"`; `"Lever", {Player}` pulls through every server check except the engine prompt; returns the state, including `Departure`, `Rearm`, `Eligibility` and `Results`) and the attributes `ExpeditionSeed`, `RoundAdmitTime`, `RoundTestLoadDelay` (ServerStorage or a server-set Player attribute) and `RoundTestLoadFail`. All of them are read only when `RunService:IsStudio()` is true, and ServerStorage never replicates.
 
 ## 4. Planned systems and dependencies (target)
+### Planned for M8 (not implemented)
+Copied on 2026-12-23 from [M8_DESIGN](M8_DESIGN.md) §9.1 and §9.2, which wins if they differ. Untested defaults: nothing below exists in code. New systems: [M8_DESIGN](M8_DESIGN.md) §9.3.
+
+1. **Acts are chapter facts, not round phases.** The phase graph in `src/server/Expedition.luau` stays as it is. The finale becomes facts such as `evidence`, `surfaced`, `broadcast`, `answered`, `gate`. Adding him later adds a fact and a routine.
+2. **The lift becomes transport; the gate becomes the exit.** Both reuse today's tested eligibility rule: ready, the case with a living carrier, everyone living aboard.
+3. **Dead is no longer final.** One new allowed step, Dead to Alive, only through a return. `Outcome` reports failure only when the reserve is empty.
+4. **Monsters accept an ordered routine** (walk to markers, hold, ignore senses, cannot strike). Built for the recognition scene in C1, so it is proven long before the finale needs it.
+5. **No monster is tied to a zone in code.** The Listener's single `SafeZoneRoom` and fixed room list become data. Each brain starts a hunt in one place, where the hunter limit is a setting that can be raised later (7.6).
+6. **The melody is stored once, as two separate halves,** each with a sound, a caption and a visual sign.
+7. **Results carry a unique run id and the facts found.** M9 saves from that one record, which prevents duplicate rewards.
+
+| Reuse as is | Extend | Split or replace |
+|---|---|---|
+| Boot, Remote, RateLimit, RoundState, CharacterService, seeds, ArtifactRoll, ListenerCueTwin, CriticalCues, AudioBus | InteractionService, VaultService (evidence case), NoiseService (zones, quiet and loud rooms), DropSpot (surface floors), RoundService and Expedition, flashlight (ownership, charge), spectating (stream around the watched player), Results | ListenerService: share movement and strike checks with the Mourner. TaskService: share its panel pattern when the piano is built. The terminal's `Activate` stub: replace |
+
+### Older target (MVP track)
+Kept as reference; M8 to M12 replaced its order on 2026-12-22 ([ROADMAP](ROADMAP.md)).
 ```
 RoundService (lifecycle, seed, extraction) → MapGenerator[MVP] → TaskService → VaultService → loot roll → InventoryService → Progression/DataService[MVP]
 NoiseService → ListenerService            InstabilityService[MVP] ← VaultService ; → entities, effects, HorrorDirector[MVP]
@@ -298,7 +315,7 @@ Client: CameraController, CharacterController (stance, flashlight), TaskUIContro
 
 ## 7. Places
 - **Slice:** a single place.
-- **MVP:** an HQ/lobby place and an Expedition place in the same universe, connected by TeleportService reserved servers. This needs the owner's approval before any place is created.
+- **M9 (was MVP):** an HQ/lobby place and an Expedition place in the same universe, connected by TeleportService reserved servers. This needs the owner's approval before any place is created.
 
 ### Facility (M2, Studio-owned)
 The slice facility is handcrafted geometry in the place, not in Rojo. Floor top is Y −100, under the untouched Baseplate.
@@ -366,7 +383,8 @@ Results are reported as Passed, Failed, Untested or Requires Manual Verification
 
 ## 9. Performance budgets (desktop; measured in M2, recalibrate in M7)
 - `LightingStyle = Realistic`, few shadow-casting lights per room. StreamingEnabled stays on.
-- Pathfinding and NPCs run on the server. The slice (M0–M7) targets desktop; mobile budgets are set in the MVP.
+- Pathfinding and NPCs run on the server. The slice (M0–M7) targets desktop; mobile budgets are set before release (M11).
+- **M8 (planned): budgets per zone.** 31 of the 32 lights below are already used underground, so the surface and the underground each get their own budget, and each client lights only its current zone. The numbers per zone are set from measurements in the graybox; until then the table below applies to the underground.
 
 | Metric | Budget | M2 measured |
 |---|---|---|

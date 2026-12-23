@@ -4,6 +4,8 @@ One milestone at a time, in focused fresh sessions (one per substantial phase; s
 
 **Platform priority (owner, 2026-12-07):** the vertical slice (M0–M7) targets desktop. Mobile testing and optimization move to the MVP and do not block M1–M7. Existing mobile controls are kept. Multiplayer, security and desktop performance testing stay mandatory.
 
+**Platform for M8 (owner, 2026-12-22):** M8 is accepted on desktop; new interactions are touch-ready and get one phone-simulator check per type. Mobile is required for release.
+
 **Multiplayer testing (owner, 2026-12-07):** during slice development the default multiplayer check is a 2-player local Studio test with reduced graphics quality, while CPU, RAM and GPU memory are monitored. A full 4-player test is still required before the vertical slice is release-ready; it runs only in a stable test environment and with the owner's explicit approval. Expeditions stay 1–4 players: this changes how we test, not what we build.
 
 | # | Milestone | Scope | Status |
@@ -15,10 +17,61 @@ One milestone at a time, in focused fresh sessions (one per substantial phase; s
 | M4 | Vault and artifact roll | Vault state machine, cinematic opening, loot roll and specs, reveal, pickup | **Done** on 2026-12-08: all 4 criteria passed (solo and 2-player); owner approved, including the 5 custom artifact models. Canonical checkpoint `UNSEALED_M4_AFTER.rbxl`. Artifact effects are not implemented. Late-client sync **Untested**, deferred to M7; 4-player Deferred to M7; mobile Deferred to MVP (DEVLOG). |
 | M5 | The Listener | NoiseService, Listener states (Dormant, Listening, Investigating, Hunting, Lost), warning cues, counterplay | **Done** on 2026-12-09: all 4 criteria satisfied (solo and 2-client; qualifications in the M5 acceptance list below); owner accepted the visual and general gameplay quality and passed the 5-point manual listening check. Canonical checkpoint `UNSEALED_M5_AFTER.rbxl`. Breaker and vault machinery audio deferred to M7. DEVLOG M5 entry. |
 | M6 | Extraction and round loop | Freight-elevator extraction, results screen, spectate-on-death, round reset. **Vertical slice complete.** | **Done** on 2026-12-12: the owner accepted M6 REPAIR2 (61 / `2562:03d15212`, repair `2c2dadb`) after a human playtest the owner reports completing (#065). Natural duration about 1 min (owner report); the 5–8 min target is deferred to future content (DECISIONS). Canonical checkpoint `UNSEALED_M6_AFTER.rbxl` (byte copy of REPAIR2). Tests: 140/140 specs on the frozen M6 code (#049); the movement-audio repair by a solo engine check in M7 (#058) and the flashlight repair by a real 2-client retention test on REPAIR2 (#060), and both by 149/149 specs after their cherry-pick into M7 (#061); specs were not run on REPAIR2 itself (DEVLOG). |
-| M7 | Slice polish and review | Audio/lighting pass, desktop performance, solo and 2-player playtests, full 4-player test (stable test environment; includes the deferred M2–M4 checks), late-join vault sync (M4), the visual backlog below, go/no-go; third-person spectator camera (approved design change, #059) | In progress: P2 implementation complete (#062, #063); third-person spectator approved (#060); P3 direction provisionally approved, PowerRoom Option D approved (#067); facility lighting approved (F1–F3, #068); Blender PowerRoom pilot (#068) approved as a foundation; refinement pass R2 (19 assets, 92 MeshParts, 23.8k tris) approved for integration (R1–R9, #069); kit uploaded privately and integrated into M7_WORKING; technical integration approved, final art not approved (#069, checkpoint `UNSEALED_M7_P3_KIT_INTEGRATED.rbxl`); material pipeline study done and approved (#070, Q1–Q8); material library v1 built and validated in Blender (#071, [M7_P3_MATERIAL_LIBRARY](M7_P3_MATERIAL_LIBRARY.md)) and approved as the production foundation; PowerRoom material integration (#072) done and saved in M7_WORKING, accepted as the production foundation (#072D); PowerRoom composition (#073, [M7_P3_COMPOSITION_073](M7_P3_COMPOSITION_073.md) §8) approved as built; final PowerRoom artistic acceptance pending #074 lighting ([M7_P3_LIGHTING_074](M7_P3_LIGHTING_074.md) §8, approved and integrated; technical checks passed; **PowerRoom pilot finally accepted by the owner after a human playtest, 2026-12-20**, checkpoint `UNSEALED_M7_P3_POWERROOM_APPROVED.rbxl`; spectator camera repair (#075A) accepted by the owner 2026-12-20, checkpoint `UNSEALED_M7_P3_CAMERA075A_APPROVED.rbxl`; #075B, MainCorridor and ServiceTunnel, **accepted by the owner as built after a human playtest, 2026-12-21**, checkpoint `UNSEALED_M7_P3_CORRIDORS075B_APPROVED.rbxl`; #076, Freight Elevator and Security Antechamber, **accepted by the owner as built, closed 2026-12-23**, checkpoint `UNSEALED_M7_P3_LIFTSA076_APPROVED.rbxl`). Open items: see [CURRENT_MILESTONE](CURRENT_MILESTONE.md) |
-| M8+ | MVP track | Mobile testing and optimization (deferred from the slice), generator, instability, 2 more tasks, 2 more entities, 6 artifacts, 3 vault types, Director v1, downed/rescue, Remote Operator, DataService, HQ and teleport, intro | Not started |
+| M7 | Slice polish and review | Audio/lighting pass, desktop performance, solo and 2-player playtests, full 4-player test (stable test environment; includes the deferred M2–M4 checks), late-join vault sync (M4), the visual backlog below, go/no-go; third-person spectator camera (approved design change, #059) | **Suspended** on 2026-12-22 by the owner; P1 to P2 done, P3 rooms accepted up to #076, vault art, P4 and P5 **not done** (list: "M7 obligations: suspended, not done" below). History: P2 implementation complete (#062, #063); third-person spectator approved (#060); P3 direction provisionally approved, PowerRoom Option D approved (#067); facility lighting approved (F1–F3, #068); Blender PowerRoom pilot (#068) approved as a foundation; refinement pass R2 (19 assets, 92 MeshParts, 23.8k tris) approved for integration (R1–R9, #069); kit uploaded privately and integrated into M7_WORKING; technical integration approved, final art not approved (#069, checkpoint `UNSEALED_M7_P3_KIT_INTEGRATED.rbxl`); material pipeline study done and approved (#070, Q1–Q8); material library v1 built and validated in Blender (#071, [M7_P3_MATERIAL_LIBRARY](M7_P3_MATERIAL_LIBRARY.md)) and approved as the production foundation; PowerRoom material integration (#072) done and saved in M7_WORKING, accepted as the production foundation (#072D); PowerRoom composition (#073, [M7_P3_COMPOSITION_073](M7_P3_COMPOSITION_073.md) §8) approved as built; final PowerRoom artistic acceptance pending #074 lighting ([M7_P3_LIGHTING_074](M7_P3_LIGHTING_074.md) §8, approved and integrated; technical checks passed; **PowerRoom pilot finally accepted by the owner after a human playtest, 2026-12-20**, checkpoint `UNSEALED_M7_P3_POWERROOM_APPROVED.rbxl`; spectator camera repair (#075A) accepted by the owner 2026-12-20, checkpoint `UNSEALED_M7_P3_CAMERA075A_APPROVED.rbxl`; #075B, MainCorridor and ServiceTunnel, **accepted by the owner as built after a human playtest, 2026-12-21**, checkpoint `UNSEALED_M7_P3_CORRIDORS075B_APPROVED.rbxl`; #076, Freight Elevator and Security Antechamber, **accepted by the owner as built, closed 2026-12-23**, checkpoint `UNSEALED_M7_P3_LIFTSA076_APPROVED.rbxl`). Open items: see [CURRENT_MILESTONE](CURRENT_MILESTONE.md) |
+| M8 | Chapter 1 playable foundation | A complete rough Chapter 1 from arrival to escape, graybox and placeholders. Phases, criteria and checks below; design in [M8_DESIGN](M8_DESIGN.md) | **In progress:** M8-A closed on 2026-12-23. M8-B1 waits for the owner's go-ahead |
+| M9 to M12+ | After M8 | Infrastructure, Chapter 1 production, release readiness, growth: see "After M8" | Not started |
 
 **Reviews still pending:** the owner's/reviewer's visual reviews of M2 and M3.
+
+## M8: Chapter 1 playable foundation
+Approved plan: [M8_STRATEGIC_PLAN_077B](M8_STRATEGIC_PLAN_077B.md) (frozen). Working design: [M8_DESIGN](M8_DESIGN.md).
+
+### Phases (one or more fresh sessions each)
+| Phase | Content | Gate |
+|---|---|---|
+| **M8-A** | Documentation and #076 closeout | **Closed 2026-12-23** |
+| **M8-B1** | Coarse, disposable blockout of the whole chapter, both exits; navigation checks | The owner walks it end to end |
+| **M8-B2** | Chapter facts, items, locks, journal, objective, checkpoints and returns, zones | Chapter completable without monsters; graph, return and evidence specs pass |
+| **M8-C1** | Surface act: full melody sequence, the Mourner, hiding | Friends play it uncoached, solo and together |
+| **M8-C2** | Underground act: Archive, Gallery, terminal, vault, Listener changes | Same |
+| **M8-C3a** | Three escape states, return, broadcast, her response, gate | Same; M8's mandatory content is complete |
+| **M8-C3b** | The Listener on the surface, two threats, the full reunion in placeholders | Only if C1 to C3a pass; not required for M8 |
+| **M8-D** | Whole chapter: solo, real 2 and 4 players, latency, softlocks, unfamiliar groups | M8 exit |
+
+This replaces "whole graybox, then all systems, then testing". People play from C1 on. After uncoached playtests, decide whether the map needs more places, and expand only for a demonstrated purpose.
+
+### Graybox validation list
+All route results so far are paper checks and stay preliminary until these pass in the real graybox ([M8_DESIGN](M8_DESIGN.md) §7.5).
+
+| Check | When |
+|---|---|
+| Navigation: both monsters and players can walk every route; no gaps, traps or unreachable floors | B1 |
+| Every state with doors, shutters and shortcuts actually set, driven by an automated run | B2, C3a |
+| Occupied rooms: a monster patrolling, searching or hunting in each room of each route | C1, C2, C3a |
+| Split parties: players on both sides of every shutter; one below while others surface | C3a |
+| Deaths, wipes, returns, disconnects and rejoins at every step, including the evidence carrier | B2, C3a, D |
+| Lethal encounters under realistic latency: normal, +150 ms, +300 ms, with jitter. Every catch must still give its full warning on the victim's screen | C1, C2, D |
+| Real people, uncoached, solo to four | C1 onward |
+
+A route that fails is changed in the layout or the escape data, not excused.
+
+## After M8 (order confirmed by the owner; numbering and detailed scope are recommendations)
+| # | Milestone | Content |
+|---|---|---|
+| M9 | Game infrastructure | Plain safe lobby, parties to four, expedition selection, travel both ways, saved progress, unlocks, basic Evidence Archive, extensible reward records. Player data already has room for owned cosmetics. No shop |
+| M10 | Chapter 1 production | Suspended M7 art in the new layout, entities, animation, cinematics, original music, sound, full finale. Also the first few cosmetics, if approved |
+| M11 | Release readiness | Mobile, four players, latency, performance, progress integrity, accessibility, maturity rating, permissions, uncoached playtests. **Decision point: the cosmetic set for the first public release** |
+| M12+ | Growth | Chapter 2 production, wider customisation, the complete economy and shop, mastery and challenge modes, further replay features |
+
+- **Kept only during a run:** keys, batteries, music box, puzzle state, reserve, checkpoint. **Saved to the account:** chapters finished, evidence and artifacts found, documents read, unlocks, cosmetics. Rewards are granted once per run id.
+- **Chapter pipeline:** concept and story, graybox, gameplay, human playtests, art, integration and release checks. Chapter 2 gets a story outline early and no map work until Chapter 1 and M9 are validated.
+- Whether Chapter 1 is released before Chapter 2 is finished stays a later decision.
+
+## M7 obligations: suspended, not done
+Vault room art and the older vault polish list; machinery audio (needs real licensed recordings, synthesised ones were rejected) and soundscape; final validation with 3 to 4 players, real two-way latency and jitter, switching between two living agents while spectating, cold asset cache, client memory and a full spec rerun; hunts and vault on the final lighting; the conduit strip visible to spectators (G6); the flashlight at low graphics quality; teammates' flashlights staying level; a hunt that once failed to start; unexplained memory growth of about 7 MB over five resets; the owner's visual reviews of M2 and M3; mobile. Details stay in the M7 sections below.
+
+## Later ideas (the old MVP track, superseded as a sequence on 2026-12-22)
+Kept as ideas, no order: generator, instability, 2 more tasks, 2 more entities, 6 artifacts, 3 vault types, Director v1, downed/rescue, Remote Operator, intro. Mobile, saving, lobby and teleport moved to M8 to M11 above.
 
 ## M7 visual polish backlog (from M4; not implemented)
 - The containment chamber is excessively dark.
@@ -82,6 +135,19 @@ Evidence: [DEVLOG](DEVLOG.md), M6 entry, and [archive/M6_PHASE_LOG](archive/M6_P
 - The full loop works solo and with 2 players: spawn → task → vault → artifact → extraction → results → reset. **Verified with injected input and teleported traversal.** Two people also played it online, and accepted it on the #048 build.
 - A run takes about 5–8 min. **Not met, target deferred (owner, #065):** the owner reports a natural expedition of about one minute (owner report, not independently measured). The slice content is one task, the vault, the artifact and the return; it is not padded. The target returns with future content ([DECISIONS](DECISIONS.md)).
 - 3 rounds in a row run without errors. **Verified on the #046 build only**, with two real clients in one server (success, wipe, success). **Outstanding on the final code:** the last #046 fixes, #047 and #049 came later. **Closure (#065):** accepted by the owner on REPAIR2; whether the owner's playtest ran three expeditions in a row is not recorded (no record supplied).
+
+### M8
+1. Unassisted people finish arrival to escape, solo and co-op, without debug tools.
+2. An automated test in the real graybox finds no softlock in any allowed order or escape state, including deaths, lost carriers, split parties and disconnects.
+3. The Mourner's and the Listener's rules are clearly different, and she never goes below.
+4. Returns, wipes, an empty reserve, rejoin and three resets in a row behave correctly, with one charge per return.
+5. The melody and every essential story fact can be completed and understood with the sound off, without chat, and after missing a scripted scene.
+6. The message is broadcast, she responds recognisably, and the players escape with the evidence.
+7. A real four-player run is completed.
+8. Several unfamiliar groups play uncoached; time, confusion, idle time, deaths and returns are recorded as diagnosis, not targets.
+9. Testers can say who the Mourner and the Listener were.
+10. Lethal encounters keep their full warning at realistic latency.
+11. Existing specs pass, desktop frame rate holds in the worst view, and the piano, journal, items, hiding and terminal each pass one phone-simulator check.
 
 ## M7 backlog from M5 (not implemented; owner approved deferral 2026-12-09)
 - Realistic breaker and vault machinery sounds from real, owner-picked, licensed recordings (the synthesised WAVs were rejected).
