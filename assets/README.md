@@ -382,6 +382,9 @@ Inventory, hashes, sizes and asset IDs: `blender/kit/upload_inventory_075B.json`
 - **Textures:** `L1D_DampConcrete` (reuses the uploaded L1 normal), `L9_AgedSteamPipe`, `L10_FieldAtlas`, and its GUI crop `L10_FieldAtlas_ColumnSigns` (`92869386357802`, #075B closeout) for the two junction column signs.
 - **Provenance:** `concrete_wall_008` and `rust_coarse_01` (CC0, already in `SOURCE_MANIFEST.json`); atlas drawn by our scripts with Blender's bundled Inter and DejaVu Sans Mono. No new download.
 
+### Lift and antechamber meshes (#076, 2026-12-22): uploaded privately, integrated in M7_WORKING (2026-12-23)
+25 meshes, no images. Hashes, sizes and asset IDs: `blender/kit/upload_inventory_076B.json`; source `blender/kit/Kit_LiftSA_076.blend`, exports `export/kit_v076/` (`Kit_TrayHanger_v076.fbx` is the already uploaded hanger 106505867564081, never upload it). Placement: `places/recovery/M7_LiftSA076_Patch.luau`.
+
 ## Material library (M7-P3, #071–#072): uploaded and integrated
 **Status (#072D, 2026-12-19):** 45 textures and 13 v072 meshes uploaded privately (owner 9225283024, not for sale, not public) and used by the PowerRoom in M7_WORKING; accepted as the production foundation (#073), final room art approval pending. All IDs: `textures/roblox_texture_manifest.json` (`textures`, `meshes_v072`). Never upload them again.
 

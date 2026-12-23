@@ -1,0 +1,381 @@
+{
+ "status": "uploaded privately 2026-12-22 (#076 Phase C, owner authorised), Studio 3D Importer, one upload each; owner user 9225283024, not for sale; size, centre and triangles verified in the engine 25 of 25",
+ "images": {},
+ "meshes": {
+  "Kit_CarColumn_v076": {
+   "file": "assets/export/kit_v076/Kit_CarColumn_v076.fbx",
+   "sha256": "7cdbec8106ba6d79bacf90e6a85026b5b069a84cc7f8145c70bc7644dcd0483c",
+   "mesh": "LSA_CarColumn",
+   "tris": 440,
+   "size_studs": [
+    1.16,
+    15.92,
+    1.16
+   ],
+   "placed": 9,
+   "material": "CorrodedMetal / UNS_L6_DarkRust",
+   "color": "#FFE6D2",
+   "mesh_id": 80427688772167
+  },
+  "Kit_Crosshead_v076": {
+   "file": "assets/export/kit_v076/Kit_Crosshead_v076.fbx",
+   "sha256": "fd1fce41e9b98405483f8137c0a5ee829f2ec7bfc412e5d03131aa205174621b",
+   "mesh": "LSA_Crosshead",
+   "tris": 856,
+   "size_studs": [
+    22.4326,
+    1.995,
+    1.58
+   ],
+   "placed": 1,
+   "material": "CorrodedMetal / UNS_L6_DarkRust",
+   "color": "#FFE6D2",
+   "mesh_id": 110958529627522
+  },
+  "Kit_GateHeader_v076": {
+   "file": "assets/export/kit_v076/Kit_GateHeader_v076.fbx",
+   "sha256": "774ec3969afa25578eb08ade9f94d0748f171213f1eb9ec4218c58c79514f1bb",
+   "mesh": "LSA_GateHeader",
+   "tris": 228,
+   "size_studs": [
+    11.8,
+    1.415,
+    0.83
+   ],
+   "placed": 1,
+   "material": "CorrodedMetal / UNS_L6_DarkRust",
+   "color": "#FFE6D2",
+   "mesh_id": 137615510777583
+  },
+  "Kit_FoldedGate_v076": {
+   "file": "assets/export/kit_v076/Kit_FoldedGate_v076.fbx",
+   "sha256": "f3dfe8e80a99fa70de1c3af0b6544296d1f3adb7191901683fa46b8a3d7c7d0c",
+   "mesh": "LSA_FoldedGate",
+   "tris": 576,
+   "size_studs": [
+    1.7,
+    9.475,
+    0.4675
+   ],
+   "placed": 1,
+   "material": "Metal / UNS_L7_PaintedSteel",
+   "color": "#4A4C44",
+   "mesh_id": 119216718599814
+  },
+  "Kit_MeshPanel_v076": {
+   "file": "assets/export/kit_v076/Kit_MeshPanel_v076.fbx",
+   "sha256": "0f0a7726c28e97e3b9f6b1d6705c09dc952f942bebc7333cd92cde4e78615acc",
+   "mesh": "LSA_MeshPanel",
+   "tris": 400,
+   "size_studs": [
+    9.06,
+    7.3465,
+    0.16
+   ],
+   "placed": 6,
+   "material": "Metal / UNS_L7_GalvanisedSteel",
+   "color": "#5E5E5C",
+   "mesh_id": 82128099199167
+  },
+  "Kit_ControlStation_v076": {
+   "file": "assets/export/kit_v076/Kit_ControlStation_v076.fbx",
+   "sha256": "68f12929a39b20d5dcc51175ffc746532f06c10f285cf66b199433fcd45cfc6d",
+   "mesh": "LSA_ControlStation",
+   "tris": 376,
+   "size_studs": [
+    1.34,
+    5.5,
+    1.34
+   ],
+   "placed": 1,
+   "material": "Metal / UNS_L7_PaintedSteel",
+   "color": "#5C6152",
+   "mesh_id": 130376114213372
+  },
+  "Kit_ControlHardware_v076": {
+   "file": "assets/export/kit_v076/Kit_ControlHardware_v076.fbx",
+   "sha256": "11f5e977f94aae7e87ccf507bf2593e9639d7bbcda02a19d8e9766559a4dc8b9",
+   "mesh": "LSA_ControlHardware",
+   "tris": 388,
+   "size_studs": [
+    0.8979,
+    5.69,
+    1.9449
+   ],
+   "placed": 1,
+   "material": "Metal / UNS_L7_BareSteel",
+   "color": "#8C8C8C",
+   "mesh_id": 72840174280770
+  },
+  "Kit_RelayCabinet_v076": {
+   "file": "assets/export/kit_v076/Kit_RelayCabinet_v076.fbx",
+   "sha256": "b9bb9a1eb4c6d2208110019b2cdda096506268d21b29af78f06e81b0510c8897",
+   "mesh": "LSA_RelayCabinet",
+   "tris": 688,
+   "size_studs": [
+    2.72,
+    4.11,
+    3.135
+   ],
+   "placed": 1,
+   "material": "Metal / UNS_L7_PaintedSteel",
+   "color": "#5F6A62",
+   "mesh_id": 136736447962464
+  },
+  "Kit_ShaftSteel_v076": {
+   "file": "assets/export/kit_v076/Kit_ShaftSteel_v076.fbx",
+   "sha256": "7825228ebf26c8924d2f3dc27aa0dfb8cd2b1fc3fdf71addd2c3e9966d8ef8cf",
+   "mesh": "LSA_ShaftSteel",
+   "tris": 408,
+   "size_studs": [
+    24.0,
+    27.8,
+    0.5
+   ],
+   "placed": 4,
+   "material": "Metal / UNS_L7_PaintedSteel",
+   "color": "#5B5A4E",
+   "mesh_id": 77280442572189
+  },
+  "Kit_UpperDoor_v076": {
+   "file": "assets/export/kit_v076/Kit_UpperDoor_v076.fbx",
+   "sha256": "fc083629f4fc6f05354b8c0dc18de5d2bc160663d89c05b32a0cf2ecb2526234",
+   "mesh": "LSA_UpperDoor",
+   "tris": 244,
+   "size_studs": [
+    9.0,
+    11.25,
+    0.7
+   ],
+   "placed": 1,
+   "material": "Metal / UNS_L7_PaintedSteel",
+   "color": "#66727C",
+   "mesh_id": 93758776523994
+  },
+  "Kit_Counterweight_v076": {
+   "file": "assets/export/kit_v076/Kit_Counterweight_v076.fbx",
+   "sha256": "fa1745e92ff7d2e41e16d2731f5c32ffe359943c2a08aba676723be3bd15c49c",
+   "mesh": "LSA_Counterweight",
+   "tris": 300,
+   "size_studs": [
+    4.24,
+    59.0,
+    0.66
+   ],
+   "placed": 1,
+   "material": "Metal / UNS_L7_BareSteel",
+   "color": "#484848",
+   "mesh_id": 105130985175723
+  },
+  "Kit_Ropes_v076": {
+   "file": "assets/export/kit_v076/Kit_Ropes_v076.fbx",
+   "sha256": "8f5fabd554f3523ab80dc7afbdb011b3aac47586c9759adaabcee480acc6de8a",
+   "mesh": "LSA_Ropes",
+   "tris": 80,
+   "size_studs": [
+    1.1126,
+    41.0,
+    0.13
+   ],
+   "placed": 1,
+   "material": "Metal / UNS_L7_BareSteel",
+   "color": "#303030",
+   "mesh_id": 109022256783162
+  },
+  "Kit_PitCover_v076": {
+   "file": "assets/export/kit_v076/Kit_PitCover_v076.fbx",
+   "sha256": "b621d3def66625ebd091379265fa56b9ee030610356d0dd1bc0ff686027df942",
+   "mesh": "LSA_PitCover",
+   "tris": 36,
+   "size_studs": [
+    24.0,
+    0.03,
+    22.4
+   ],
+   "placed": 1,
+   "material": "SmoothPlastic / none",
+   "color": "#0B0C0D",
+   "mesh_id": 106656052332198
+  },
+  "Kit_Crate_v076": {
+   "file": "assets/export/kit_v076/Kit_Crate_v076.fbx",
+   "sha256": "7e7a15be7bfec6d38c4e3acfa8a3382e25cda59cf93ab0d9d11c28726cac651b",
+   "mesh": "LSA_Crate",
+   "tris": 556,
+   "size_studs": [
+    4.01,
+    2.95,
+    3.005
+   ],
+   "placed": 3,
+   "material": "Metal / UNS_L7_PaintedSteel",
+   "color": "#4A4C3C",
+   "mesh_id": 127306299877127
+  },
+  "Kit_Locker_v076": {
+   "file": "assets/export/kit_v076/Kit_Locker_v076.fbx",
+   "sha256": "f41dedd5a987490b202ce095da36346ca395d44c39d49e2747f21945b1e287d3",
+   "mesh": "LSA_Locker",
+   "tris": 336,
+   "size_studs": [
+    1.78,
+    6.97,
+    1.4957
+   ],
+   "placed": 4,
+   "material": "Metal / UNS_L7_PaintedSteel",
+   "color": "#5D6B70",
+   "mesh_id": 112149392002002
+  },
+  "Kit_LockerOpen_v076": {
+   "file": "assets/export/kit_v076/Kit_LockerOpen_v076.fbx",
+   "sha256": "501dd066946ac34e5d6e76778cbe2ca2a5971c1b521b65bf417a6e2359309920",
+   "mesh": "LSA_LockerOpen",
+   "tris": 456,
+   "size_studs": [
+    3.4404,
+    6.97,
+    1.5805
+   ],
+   "placed": 1,
+   "material": "Metal / UNS_L7_PaintedSteel",
+   "color": "#5D6B70",
+   "mesh_id": 110609841896599
+  },
+  "Kit_LockerTrim_v076": {
+   "file": "assets/export/kit_v076/Kit_LockerTrim_v076.fbx",
+   "sha256": "0dd22fc1edb95539244ea424140cecab7c5ba2a55e6dbdd6eb839bfccc1eede8",
+   "mesh": "LSA_LockerTrim",
+   "tris": 804,
+   "size_studs": [
+    8.9027,
+    5.06,
+    1.385
+   ],
+   "placed": 1,
+   "material": "Metal / UNS_L7_BareSteel",
+   "color": "#8C8C8C",
+   "mesh_id": 133471525947892
+  },
+  "Kit_BoothFrame_v076": {
+   "file": "assets/export/kit_v076/Kit_BoothFrame_v076.fbx",
+   "sha256": "5e81b2dfc9bbe59d0da27f855d8ce07b3fd9070992779972bdb96bdcce9b8038",
+   "mesh": "LSA_BoothFrame",
+   "tris": 704,
+   "size_studs": [
+    8.0,
+    5.18,
+    0.54
+   ],
+   "placed": 1,
+   "material": "Metal / UNS_L7_PaintedSteel",
+   "color": "#66727C",
+   "mesh_id": 134346399657608
+  },
+  "Kit_BoothPanel_v076": {
+   "file": "assets/export/kit_v076/Kit_BoothPanel_v076.fbx",
+   "sha256": "693c8b7bd24e5b9c9e9f417b5fd5e99ade8234d94ea7942acc9e3b4be2a03605",
+   "mesh": "LSA_BoothPanel",
+   "tris": 372,
+   "size_studs": [
+    4.0,
+    3.48,
+    0.14
+   ],
+   "placed": 3,
+   "material": "Metal / UNS_L7_PaintedSteel",
+   "color": "#66727C",
+   "mesh_id": 91691961805588
+  },
+  "Kit_Desk_v076": {
+   "file": "assets/export/kit_v076/Kit_Desk_v076.fbx",
+   "sha256": "d7d6b8979faab06c54031ef6c737eb44eed0eb67eb654ebd51df9fd9d4406bdf",
+   "mesh": "LSA_Desk",
+   "tris": 472,
+   "size_studs": [
+    2.68,
+    3.015,
+    2.1
+   ],
+   "placed": 1,
+   "material": "Metal / UNS_L7_PaintedSteel",
+   "color": "#59645F",
+   "mesh_id": 119640421592222
+  },
+  "Kit_Console_v076": {
+   "file": "assets/export/kit_v076/Kit_Console_v076.fbx",
+   "sha256": "864d72274b342524aae82e7dcc61f46db9bea416038cac0277187c32ad130d7e",
+   "mesh": "LSA_Console",
+   "tris": 460,
+   "size_studs": [
+    3.097,
+    3.99,
+    2.215
+   ],
+   "placed": 1,
+   "material": "Metal / UNS_L7_PaintedSteel",
+   "color": "#6B7168",
+   "mesh_id": 99647928966734
+  },
+  "Kit_ConsoleKeys_v076": {
+   "file": "assets/export/kit_v076/Kit_ConsoleKeys_v076.fbx",
+   "sha256": "26e754415a4a84c2d1c8e40fecd0c31d42c163644f849d007374c51df75dc0a8",
+   "mesh": "LSA_ConsoleKeys",
+   "tris": 408,
+   "size_studs": [
+    2.43,
+    2.96,
+    0.14
+   ],
+   "placed": 1,
+   "material": "SmoothPlastic / none",
+   "color": "#26292A",
+   "mesh_id": 79887578754631
+  },
+  "Kit_ShutterBox_v076": {
+   "file": "assets/export/kit_v076/Kit_ShutterBox_v076.fbx",
+   "sha256": "60158770ff1be8cfab72ae2957c20dd46b852fe82c779c16a81a93d37dbf26af",
+   "mesh": "LSA_ShutterBox",
+   "tris": 552,
+   "size_studs": [
+    9.96,
+    1.32,
+    1.76
+   ],
+   "placed": 1,
+   "material": "Metal / UNS_L7_PaintedSteel",
+   "color": "#66727C",
+   "mesh_id": 95467181153848
+  },
+  "Kit_ShutterCurtain_v076": {
+   "file": "assets/export/kit_v076/Kit_ShutterCurtain_v076.fbx",
+   "sha256": "2434e83bfcf3bdee6611ec913e5c5d22718e4610c7618bff616e351c42dd39d8",
+   "mesh": "LSA_ShutterCurtain",
+   "tris": 224,
+   "size_studs": [
+    8.6,
+    0.818,
+    0.36
+   ],
+   "placed": 1,
+   "material": "Metal / UNS_L7_GalvanisedSteel",
+   "color": "#7A7A7A",
+   "mesh_id": 114797618403386
+  },
+  "Kit_ShutterGuide_v076": {
+   "file": "assets/export/kit_v076/Kit_ShutterGuide_v076.fbx",
+   "sha256": "83a6b6f3812d919f8622042134d349c3e6a98535f2d69821004c21a309224270",
+   "mesh": "LSA_ShutterGuide",
+   "tris": 444,
+   "size_studs": [
+    1.01,
+    10.0,
+    1.24
+   ],
+   "placed": 2,
+   "material": "Metal / UNS_L7_PaintedSteel",
+   "color": "#66727C",
+   "mesh_id": 135478140645409
+  }
+ }
+}

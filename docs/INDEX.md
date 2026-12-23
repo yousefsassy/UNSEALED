@@ -53,7 +53,12 @@ Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this in
 | #074 lighting: final integrated state (§8), candidate, results, tests | [M7_P3_LIGHTING_074](M7_P3_LIGHTING_074.md) |
 | #074 session 1 findings (historical) | [M7_P3_HANDOFF_074B](M7_P3_HANDOFF_074B.md) |
 | Facility-wide artistic production handoff (what to reuse, budget, method, open items) | [M7_P3_PRODUCTION_HANDOFF](M7_P3_PRODUCTION_HANDOFF.md) |
-| **Next task:** #076 Freight Elevator and Security Antechamber start brief (not started) | [M7_P3_HANDOFF_076](M7_P3_HANDOFF_076.md) |
+| #076D final state (accepted by the owner, closed 2026-12-23): camera fix, two clients | [M7_P3_HANDOFF_076D](M7_P3_HANDOFF_076D.md) |
+| #076C results: performance, prompts, departure, Listener | [M7_P3_HANDOFF_076C](M7_P3_HANDOFF_076C.md) |
+| #076B production meshes: inventory and offline validation | [M7_P3_HANDOFF_076B](M7_P3_HANDOFF_076B.md) |
+| #076 composition proposal (approved for production 2026-12-22) | [M7_P3_PROPOSAL_076](M7_P3_PROPOSAL_076.md) |
+| #076A session 1 working notes (history) | [M7_P3_HANDOFF_076A](M7_P3_HANDOFF_076A.md) |
+| #076 Freight Elevator and Security Antechamber start brief (room facts, protected items) | [M7_P3_HANDOFF_076](M7_P3_HANDOFF_076.md) |
 | #075B final state, results and evidence (closed) | [M7_P3_HANDOFF_075B_C](M7_P3_HANDOFF_075B_C.md) |
 | #075B MainCorridor and ServiceTunnel start brief | [M7_P3_HANDOFF_075B](M7_P3_HANDOFF_075B.md) |
 | #075B proposal (composition, new assets, budgets, Phase B assets) | [M7_P3_PROPOSAL_075B](M7_P3_PROPOSAL_075B.md) |

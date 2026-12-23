@@ -1,0 +1,15 @@
+{
+  "name": "UNSEALED_076",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$ignoreUnknownInstances": true,
+      "M076_Patch": {
+        "$path": "M7_LiftSA076_Patch.luau"
+      },
+      "M076_Harness": {
+        "$path": "M7_076_Harness.luau"
+      }
+    }
+  }
+}

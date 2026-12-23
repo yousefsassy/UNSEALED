@@ -1,0 +1,137 @@
+{
+ "reproducible": true,
+ "box_standoff_from_collider": {
+  "CarColumn": 0.255,
+  "MeshPanel": 1.813,
+  "GateHeader": 5.878,
+  "FoldedGate": 1.29,
+  "ControlStation": 1.02,
+  "ControlHardware": 1.093,
+  "RelayCabinet": 0.184,
+  "Counterweight": 0.93,
+  "PitCover": 0.03,
+  "Crate": 0.001,
+  "Locker": 0.48,
+  "LockerOpen": 0.503,
+  "LockerTrim": 0.156,
+  "BoothFrame": 0.248,
+  "BoothPanel": 0.14,
+  "Desk": 0.066,
+  "Console": 0.532,
+  "ConsoleKeys": 0.19,
+  "ShutterBox": 0.412,
+  "ShutterCurtain": 0.72,
+  "ShutterGuide": 0.208
+ },
+ "over_0.19": {
+  "CarColumn": 0.255,
+  "MeshPanel": 1.813,
+  "GateHeader": 5.878,
+  "FoldedGate": 1.29,
+  "ControlStation": 1.02,
+  "ControlHardware": 1.093,
+  "Counterweight": 0.93,
+  "Locker": 0.48,
+  "LockerOpen": 0.503,
+  "BoothFrame": 0.248,
+  "Console": 0.532,
+  "ShutterBox": 0.412,
+  "ShutterCurtain": 0.72,
+  "ShutterGuide": 0.208
+ },
+ "sightlines": {
+  "lever knob": 0.965,
+  "lever prompt point": 0.958,
+  "terminal screen": 0.979,
+  "terminal lamp": 0.969
+ },
+ "tris_placed": {
+  "FreightElevator": 13432,
+  "SecurityAntechamber": 7428
+ },
+ "meshes_placed": {
+  "FreightElevator": 32,
+  "SecurityAntechamber": 17
+ },
+ "fbx_content_sha256": {
+  "Kit_BoothFrame_v076.fbx": {
+   "LSA_BoothFrame": "3f09865f365a334e8f98388f39998a51d7ba9bf20eb52f90deac904e4f3a3c96"
+  },
+  "Kit_BoothPanel_v076.fbx": {
+   "LSA_BoothPanel": "46cdf27ec648f4a3b1069fa3eae67905add57c4fa6836ece179933f40eea80b0"
+  },
+  "Kit_CarColumn_v076.fbx": {
+   "LSA_CarColumn": "b8c3f135165a6e6d0f292b01094dd8de7882e8497d266b87ddfd0d65cf6d188e"
+  },
+  "Kit_ConsoleKeys_v076.fbx": {
+   "LSA_ConsoleKeys": "2f259cfd821654290f506d78637a2af95c1b63fc0ea1e05476b0e597ab94baab"
+  },
+  "Kit_Console_v076.fbx": {
+   "LSA_Console": "efd0de60d0656d8bc5c33aaa1645b065029bf14536f43b547736b40a4d9bc49f"
+  },
+  "Kit_ControlHardware_v076.fbx": {
+   "LSA_ControlHardware": "0b5c15b6ca01fe52e17de24f6d8420d8f3b04f36c67d2ee0c279f8782bcfbcdd"
+  },
+  "Kit_ControlStation_v076.fbx": {
+   "LSA_ControlStation": "2f37d726e56f044b5af5a792a79a12e6b5f717b8439eb39a09f87707e01d6957"
+  },
+  "Kit_Counterweight_v076.fbx": {
+   "LSA_Counterweight": "eadb73af8d8c09e519ab56389940d6ea69aa577ddcc7f03189ce095958e7558b"
+  },
+  "Kit_Crate_v076.fbx": {
+   "LSA_Crate": "c6e56109aae5d955b74d52222e0d6a335c6756647a3c2b2227ba35026b704530"
+  },
+  "Kit_Crosshead_v076.fbx": {
+   "LSA_Crosshead": "0ad56fea6ceca00ffb25b469934d50fcc51b8d65fcd25f5adcdf117252bfa0f0"
+  },
+  "Kit_Desk_v076.fbx": {
+   "LSA_Desk": "5b92ad814f860bcae3719a24ae0d9086c73f2aecce905fb2d547f77ddc1d00f1"
+  },
+  "Kit_FoldedGate_v076.fbx": {
+   "LSA_FoldedGate": "24c9184237e224ab163577baf495005c4083e059b013840c3d101e2fab578204"
+  },
+  "Kit_GateHeader_v076.fbx": {
+   "LSA_GateHeader": "432b6e6067f94fdafeccfd8d8f3167db3a91dc079872ab10e09d82cc51a7faac"
+  },
+  "Kit_LockerOpen_v076.fbx": {
+   "LSA_LockerOpen": "e25a6a75ea31ca4e4cbc77906703ae760989ffff8bac506470e482e83f2f28cc"
+  },
+  "Kit_LockerTrim_v076.fbx": {
+   "LSA_LockerTrim": "acc315dbb50b978f611fbbb59f86c213b1f7335dd56309921d7c913ee84a0d53"
+  },
+  "Kit_Locker_v076.fbx": {
+   "LSA_Locker": "39af993af5043021042a0a795bbf4012f17ca5eb68cd9b70ecee66c8e88d422d"
+  },
+  "Kit_MeshPanel_v076.fbx": {
+   "LSA_MeshPanel": "4b72623c7032df3b7f3a9664d48bf757ad82534d9079cae77fdcd06a1636133a"
+  },
+  "Kit_PitCover_v076.fbx": {
+   "LSA_PitCover": "bf001eb4888a814cec7bd22aa5fbff9a62800f9edc77e6dc2b8dc652eaeb1788"
+  },
+  "Kit_RelayCabinet_v076.fbx": {
+   "LSA_RelayCabinet": "758b5d887c4ddc1cc497951e1f7cc3a7066c5f2a5fa20d3fce78ff2b766a76cb"
+  },
+  "Kit_Ropes_v076.fbx": {
+   "LSA_Ropes": "ee7bdcddccb35b0cccbed2d9a8c5160800b990a676892c5393ed3bea1105de29"
+  },
+  "Kit_ShaftSteel_v076.fbx": {
+   "LSA_ShaftSteel": "992794bfcdc802e098d78ed373c7fd5ed22f10bbf12d77916b15dfb6927a298d"
+  },
+  "Kit_ShutterBox_v076.fbx": {
+   "LSA_ShutterBox": "98529510e66d95bd660097ba6ce86de73b1342e090187fcfc03cf2cc317a1577"
+  },
+  "Kit_ShutterCurtain_v076.fbx": {
+   "LSA_ShutterCurtain": "02b15188a0780fe7a949b7798eb5586af6d86ab68d006b1373694a788abcbf23"
+  },
+  "Kit_ShutterGuide_v076.fbx": {
+   "LSA_ShutterGuide": "30960dcb754651075a300f435c099f25c785d7b5d30b36b0353ef3ddc17184f9"
+  },
+  "Kit_TrayHanger_v076.fbx": {
+   "LSA_TrayHanger": "a87a7a4008d9557e65a7b30785c2849b715bdd816c23b900374eb0e0ba6c143c"
+  },
+  "Kit_UpperDoor_v076.fbx": {
+   "LSA_UpperDoor": "f8184d573670d54fff0f31c457a636f3f9f2e558a72b4d0879864f890f945796"
+  }
+ },
+ "fails": []
+}

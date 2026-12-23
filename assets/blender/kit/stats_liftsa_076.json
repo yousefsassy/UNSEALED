@@ -1,0 +1,1188 @@
+{
+ "assets": [
+  {
+   "asset": "Kit_CarColumn_v076",
+   "meshes": 1,
+   "tris": 440,
+   "budget": 520,
+   "bounds_min": [
+    -0.58,
+    -0.58,
+    -7.99
+   ],
+   "bounds_max": [
+    0.58,
+    0.58,
+    7.93
+   ],
+   "size": [
+    1.16,
+    1.16,
+    15.92
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_CarColumn",
+     "tris": 440,
+     "uv_studs_per_unit": 4.003,
+     "roblox": "CorrodedMetal #FFE6D2"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_CarColumn",
+   "finish": "Rust",
+   "variant": "UNS_L6_DarkRust",
+   "color": "#FFE6D2",
+   "placed": 9,
+   "size_rbx": [
+    1.16,
+    15.92,
+    1.16
+   ],
+   "centre_rbx": [
+    -0.0,
+    -0.03,
+    0.0
+   ],
+   "fbx": "assets/export/kit_v076/Kit_CarColumn_v076.fbx"
+  },
+  {
+   "asset": "Kit_Crosshead_v076",
+   "meshes": 1,
+   "tris": 856,
+   "budget": 860,
+   "bounds_min": [
+    -11.216,
+    -0.79,
+    -0.6
+   ],
+   "bounds_max": [
+    11.216,
+    0.79,
+    1.395
+   ],
+   "size": [
+    22.432,
+    1.58,
+    1.995
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_Crosshead",
+     "tris": 856,
+     "uv_studs_per_unit": 4.013,
+     "roblox": "CorrodedMetal #FFE6D2"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_Crosshead",
+   "finish": "Rust",
+   "variant": "UNS_L6_DarkRust",
+   "color": "#FFE6D2",
+   "placed": 1,
+   "size_rbx": [
+    22.4326,
+    1.995,
+    1.58
+   ],
+   "centre_rbx": [
+    -0.0,
+    0.3975,
+    0.0
+   ],
+   "fbx": "assets/export/kit_v076/Kit_Crosshead_v076.fbx"
+  },
+  {
+   "asset": "Kit_GateHeader_v076",
+   "meshes": 1,
+   "tris": 228,
+   "budget": 300,
+   "bounds_min": [
+    -5.9,
+    -0.37,
+    -0.835
+   ],
+   "bounds_max": [
+    5.9,
+    0.46,
+    0.58
+   ],
+   "size": [
+    11.8,
+    0.83,
+    1.415
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_GateHeader",
+     "tris": 228,
+     "uv_studs_per_unit": 4.0,
+     "roblox": "CorrodedMetal #FFE6D2"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_GateHeader",
+   "finish": "Rust",
+   "variant": "UNS_L6_DarkRust",
+   "color": "#FFE6D2",
+   "placed": 1,
+   "size_rbx": [
+    11.8,
+    1.415,
+    0.83
+   ],
+   "centre_rbx": [
+    -0.0,
+    -0.1275,
+    0.045
+   ],
+   "fbx": "assets/export/kit_v076/Kit_GateHeader_v076.fbx"
+  },
+  {
+   "asset": "Kit_FoldedGate_v076",
+   "meshes": 1,
+   "tris": 576,
+   "budget": 600,
+   "bounds_min": [
+    -0.85,
+    -0.28,
+    -4.695
+   ],
+   "bounds_max": [
+    0.85,
+    0.188,
+    4.78
+   ],
+   "size": [
+    1.7,
+    0.468,
+    9.475
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_FoldedGate",
+     "tris": 576,
+     "uv_studs_per_unit": 4.003,
+     "roblox": "Metal #4A4C44"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_FoldedGate",
+   "finish": "Gate",
+   "variant": "UNS_L7_PaintedSteel",
+   "color": "#4A4C44",
+   "placed": 1,
+   "size_rbx": [
+    1.7,
+    9.475,
+    0.4675
+   ],
+   "centre_rbx": [
+    -0.0,
+    0.0425,
+    -0.0463
+   ],
+   "fbx": "assets/export/kit_v076/Kit_FoldedGate_v076.fbx"
+  },
+  {
+   "asset": "Kit_MeshPanel_v076",
+   "meshes": 1,
+   "tris": 400,
+   "budget": 600,
+   "bounds_min": [
+    -4.53,
+    -0.095,
+    -3.673
+   ],
+   "bounds_max": [
+    4.53,
+    0.065,
+    3.673
+   ],
+   "size": [
+    9.06,
+    0.16,
+    7.346
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_MeshPanel",
+     "tris": 400,
+     "uv_studs_per_unit": 4.441,
+     "roblox": "Metal #5E5E5C"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_MeshPanel",
+   "finish": "Mesh",
+   "variant": "UNS_L7_GalvanisedSteel",
+   "color": "#5E5E5C",
+   "placed": 6,
+   "size_rbx": [
+    9.06,
+    7.3465,
+    0.16
+   ],
+   "centre_rbx": [
+    -0.0,
+    0.0,
+    -0.015
+   ],
+   "fbx": "assets/export/kit_v076/Kit_MeshPanel_v076.fbx"
+  },
+  {
+   "asset": "Kit_ControlStation_v076",
+   "meshes": 1,
+   "tris": 376,
+   "budget": 500,
+   "bounds_min": [
+    -0.67,
+    -0.47,
+    -4.38
+   ],
+   "bounds_max": [
+    0.67,
+    0.87,
+    1.12
+   ],
+   "size": [
+    1.34,
+    1.34,
+    5.5
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_ControlStation",
+     "tris": 376,
+     "uv_studs_per_unit": 4.092,
+     "roblox": "Metal #5C6152"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_ControlStation",
+   "finish": "Station",
+   "variant": "UNS_L7_PaintedSteel",
+   "color": "#5C6152",
+   "placed": 1,
+   "size_rbx": [
+    1.34,
+    5.5,
+    1.34
+   ],
+   "centre_rbx": [
+    -0.0,
+    -1.63,
+    0.2
+   ],
+   "fbx": "assets/export/kit_v076/Kit_ControlStation_v076.fbx"
+  },
+  {
+   "asset": "Kit_ControlHardware_v076",
+   "meshes": 1,
+   "tris": 388,
+   "budget": 600,
+   "bounds_min": [
+    -0.449,
+    -0.52,
+    -4.27
+   ],
+   "bounds_max": [
+    0.449,
+    1.425,
+    1.42
+   ],
+   "size": [
+    0.898,
+    1.945,
+    5.69
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_ControlHardware",
+     "tris": 388,
+     "uv_studs_per_unit": 4.068,
+     "roblox": "Metal #8C8C8C"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_ControlHardware",
+   "finish": "Worn",
+   "variant": "UNS_L7_BareSteel",
+   "color": "#8C8C8C",
+   "placed": 1,
+   "size_rbx": [
+    0.8979,
+    5.69,
+    1.9449
+   ],
+   "centre_rbx": [
+    -0.0,
+    -1.425,
+    0.4525
+   ],
+   "fbx": "assets/export/kit_v076/Kit_ControlHardware_v076.fbx"
+  },
+  {
+   "asset": "Kit_RelayCabinet_v076",
+   "meshes": 1,
+   "tris": 688,
+   "budget": 700,
+   "bounds_min": [
+    -1.36,
+    -1.635,
+    -2.0
+   ],
+   "bounds_max": [
+    1.36,
+    1.5,
+    2.11
+   ],
+   "size": [
+    2.72,
+    3.135,
+    4.11
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_RelayCabinet",
+     "tris": 688,
+     "uv_studs_per_unit": 4.033,
+     "roblox": "Metal #5F6A62"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_RelayCabinet",
+   "finish": "Relay",
+   "variant": "UNS_L7_PaintedSteel",
+   "color": "#5F6A62",
+   "placed": 1,
+   "size_rbx": [
+    2.72,
+    4.11,
+    3.135
+   ],
+   "centre_rbx": [
+    -0.0,
+    0.055,
+    -0.0675
+   ],
+   "fbx": "assets/export/kit_v076/Kit_RelayCabinet_v076.fbx"
+  },
+  {
+   "asset": "Kit_ShaftSteel_v076",
+   "meshes": 1,
+   "tris": 408,
+   "budget": 450,
+   "bounds_min": [
+    -12.0,
+    -0.5,
+    -13.9
+   ],
+   "bounds_max": [
+    12.0,
+    0.0,
+    13.9
+   ],
+   "size": [
+    24.0,
+    0.5,
+    27.8
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_ShaftSteel",
+     "tris": 408,
+     "uv_studs_per_unit": 4.0,
+     "roblox": "Metal #5B5A4E"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_ShaftSteel",
+   "finish": "Lift",
+   "variant": "UNS_L7_PaintedSteel",
+   "color": "#5B5A4E",
+   "placed": 4,
+   "size_rbx": [
+    24.0,
+    27.8,
+    0.5
+   ],
+   "centre_rbx": [
+    -0.0,
+    0.0,
+    -0.25
+   ],
+   "fbx": "assets/export/kit_v076/Kit_ShaftSteel_v076.fbx"
+  },
+  {
+   "asset": "Kit_UpperDoor_v076",
+   "meshes": 1,
+   "tris": 244,
+   "budget": 300,
+   "bounds_min": [
+    -4.5,
+    -0.7,
+    -6.15
+   ],
+   "bounds_max": [
+    4.5,
+    0.0,
+    5.1
+   ],
+   "size": [
+    9.0,
+    0.7,
+    11.25
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_UpperDoor",
+     "tris": 244,
+     "uv_studs_per_unit": 4.007,
+     "roblox": "Metal #66727C"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_UpperDoor",
+   "finish": "Sec",
+   "variant": "UNS_L7_PaintedSteel",
+   "color": "#66727C",
+   "placed": 1,
+   "size_rbx": [
+    9.0,
+    11.25,
+    0.7
+   ],
+   "centre_rbx": [
+    -0.0,
+    -0.525,
+    -0.35
+   ],
+   "fbx": "assets/export/kit_v076/Kit_UpperDoor_v076.fbx"
+  },
+  {
+   "asset": "Kit_Counterweight_v076",
+   "meshes": 1,
+   "tris": 300,
+   "budget": 400,
+   "bounds_min": [
+    -2.12,
+    -0.33,
+    -29.5
+   ],
+   "bounds_max": [
+    2.12,
+    0.33,
+    29.5
+   ],
+   "size": [
+    4.24,
+    0.66,
+    59.0
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_Counterweight",
+     "tris": 300,
+     "uv_studs_per_unit": 4.006,
+     "roblox": "Metal #484848"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_Counterweight",
+   "finish": "Bare",
+   "variant": "UNS_L7_BareSteel",
+   "color": "#484848",
+   "placed": 1,
+   "size_rbx": [
+    4.24,
+    59.0,
+    0.66
+   ],
+   "centre_rbx": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "fbx": "assets/export/kit_v076/Kit_Counterweight_v076.fbx"
+  },
+  {
+   "asset": "Kit_Ropes_v076",
+   "meshes": 1,
+   "tris": 80,
+   "budget": 100,
+   "bounds_min": [
+    -0.556,
+    -0.065,
+    -20.5
+   ],
+   "bounds_max": [
+    0.556,
+    0.065,
+    20.5
+   ],
+   "size": [
+    1.112,
+    0.13,
+    41.0
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_Ropes",
+     "tris": 80,
+     "uv_studs_per_unit": 4.191,
+     "roblox": "Metal #303030"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_Ropes",
+   "finish": "Rope",
+   "variant": "UNS_L7_BareSteel",
+   "color": "#303030",
+   "placed": 1,
+   "size_rbx": [
+    1.1126,
+    41.0,
+    0.13
+   ],
+   "centre_rbx": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "fbx": "assets/export/kit_v076/Kit_Ropes_v076.fbx"
+  },
+  {
+   "asset": "Kit_PitCover_v076",
+   "meshes": 1,
+   "tris": 36,
+   "budget": 36,
+   "bounds_min": [
+    -12.0,
+    1.6,
+    -0.015
+   ],
+   "bounds_max": [
+    12.0,
+    24.0,
+    0.015
+   ],
+   "size": [
+    24.0,
+    22.4,
+    0.03
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_PitCover",
+     "tris": 36,
+     "uv_studs_per_unit": 4.0,
+     "roblox": "SmoothPlastic #0B0C0D"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_PitCover",
+   "finish": "Dark",
+   "variant": "",
+   "color": "#0B0C0D",
+   "placed": 1,
+   "size_rbx": [
+    24.0,
+    0.03,
+    22.4
+   ],
+   "centre_rbx": [
+    -0.0,
+    0.0,
+    12.8
+   ],
+   "fbx": "assets/export/kit_v076/Kit_PitCover_v076.fbx"
+  },
+  {
+   "asset": "Kit_Crate_v076",
+   "meshes": 1,
+   "tris": 556,
+   "budget": 700,
+   "bounds_min": [
+    -2.005,
+    -1.515,
+    -1.5
+   ],
+   "bounds_max": [
+    2.005,
+    1.49,
+    1.45
+   ],
+   "size": [
+    4.01,
+    3.005,
+    2.95
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_Crate",
+     "tris": 556,
+     "uv_studs_per_unit": 4.009,
+     "roblox": "Metal #4A4C3C"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_Crate",
+   "finish": "CaseA",
+   "variant": "UNS_L7_PaintedSteel",
+   "color": "#4A4C3C",
+   "placed": 3,
+   "size_rbx": [
+    4.01,
+    2.95,
+    3.005
+   ],
+   "centre_rbx": [
+    -0.0,
+    -0.025,
+    -0.0125
+   ],
+   "fbx": "assets/export/kit_v076/Kit_Crate_v076.fbx"
+  },
+  {
+   "asset": "Kit_Locker_v076",
+   "meshes": 1,
+   "tris": 336,
+   "budget": 600,
+   "bounds_min": [
+    -0.89,
+    -0.796,
+    -3.25
+   ],
+   "bounds_max": [
+    0.89,
+    0.7,
+    3.72
+   ],
+   "size": [
+    1.78,
+    1.496,
+    6.97
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_Locker",
+     "tris": 336,
+     "uv_studs_per_unit": 4.022,
+     "roblox": "Metal #5D6B70"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_Locker",
+   "finish": "Locker",
+   "variant": "UNS_L7_PaintedSteel",
+   "color": "#5D6B70",
+   "placed": 4,
+   "size_rbx": [
+    1.78,
+    6.97,
+    1.4957
+   ],
+   "centre_rbx": [
+    -0.0,
+    0.235,
+    -0.0479
+   ],
+   "fbx": "assets/export/kit_v076/Kit_Locker_v076.fbx"
+  },
+  {
+   "asset": "Kit_LockerOpen_v076",
+   "meshes": 1,
+   "tris": 456,
+   "budget": 600,
+   "bounds_min": [
+    -2.55,
+    -0.88,
+    -3.25
+   ],
+   "bounds_max": [
+    0.89,
+    0.7,
+    3.72
+   ],
+   "size": [
+    3.44,
+    1.58,
+    6.97
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_LockerOpen",
+     "tris": 456,
+     "uv_studs_per_unit": 4.002,
+     "roblox": "Metal #5D6B70"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_LockerOpen",
+   "finish": "Locker",
+   "variant": "UNS_L7_PaintedSteel",
+   "color": "#5D6B70",
+   "placed": 1,
+   "size_rbx": [
+    3.4404,
+    6.97,
+    1.5805
+   ],
+   "centre_rbx": [
+    0.8302,
+    0.235,
+    -0.0902
+   ],
+   "fbx": "assets/export/kit_v076/Kit_LockerOpen_v076.fbx"
+  },
+  {
+   "asset": "Kit_LockerTrim_v076",
+   "meshes": 1,
+   "tris": 804,
+   "budget": 860,
+   "bounds_min": [
+    -4.628,
+    -0.855,
+    -2.38
+   ],
+   "bounds_max": [
+    4.275,
+    0.53,
+    2.68
+   ],
+   "size": [
+    8.903,
+    1.385,
+    5.06
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_LockerTrim",
+     "tris": 804,
+     "uv_studs_per_unit": 4.132,
+     "roblox": "Metal #8C8C8C"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_LockerTrim",
+   "finish": "Worn",
+   "variant": "UNS_L7_BareSteel",
+   "color": "#8C8C8C",
+   "placed": 1,
+   "size_rbx": [
+    8.9027,
+    5.06,
+    1.385
+   ],
+   "centre_rbx": [
+    0.1764,
+    0.15,
+    -0.1625
+   ],
+   "fbx": "assets/export/kit_v076/Kit_LockerTrim_v076.fbx"
+  },
+  {
+   "asset": "Kit_BoothFrame_v076",
+   "meshes": 1,
+   "tris": 704,
+   "budget": 900,
+   "bounds_min": [
+    -4.0,
+    -0.27,
+    0.0
+   ],
+   "bounds_max": [
+    4.0,
+    0.27,
+    5.18
+   ],
+   "size": [
+    8.0,
+    0.54,
+    5.18
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_BoothFrame",
+     "tris": 704,
+     "uv_studs_per_unit": 4.033,
+     "roblox": "Metal #66727C"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_BoothFrame",
+   "finish": "Sec",
+   "variant": "UNS_L7_PaintedSteel",
+   "color": "#66727C",
+   "placed": 1,
+   "size_rbx": [
+    8.0,
+    5.18,
+    0.54
+   ],
+   "centre_rbx": [
+    -0.0,
+    2.59,
+    0.0
+   ],
+   "fbx": "assets/export/kit_v076/Kit_BoothFrame_v076.fbx"
+  },
+  {
+   "asset": "Kit_BoothPanel_v076",
+   "meshes": 1,
+   "tris": 372,
+   "budget": 450,
+   "bounds_min": [
+    -2.0,
+    -0.14,
+    0.0
+   ],
+   "bounds_max": [
+    2.0,
+    0.0,
+    3.48
+   ],
+   "size": [
+    4.0,
+    0.14,
+    3.48
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_BoothPanel",
+     "tris": 372,
+     "uv_studs_per_unit": 4.017,
+     "roblox": "Metal #66727C"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_BoothPanel",
+   "finish": "Sec",
+   "variant": "UNS_L7_PaintedSteel",
+   "color": "#66727C",
+   "placed": 3,
+   "size_rbx": [
+    4.0,
+    3.48,
+    0.14
+   ],
+   "centre_rbx": [
+    -0.0,
+    1.74,
+    -0.07
+   ],
+   "fbx": "assets/export/kit_v076/Kit_BoothPanel_v076.fbx"
+  },
+  {
+   "asset": "Kit_Desk_v076",
+   "meshes": 1,
+   "tris": 472,
+   "budget": 600,
+   "bounds_min": [
+    -1.34,
+    -1.05,
+    -1.5
+   ],
+   "bounds_max": [
+    1.34,
+    1.05,
+    1.515
+   ],
+   "size": [
+    2.68,
+    2.1,
+    3.015
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_Desk",
+     "tris": 472,
+     "uv_studs_per_unit": 4.02,
+     "roblox": "Metal #59645F"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_Desk",
+   "finish": "Desk",
+   "variant": "UNS_L7_PaintedSteel",
+   "color": "#59645F",
+   "placed": 1,
+   "size_rbx": [
+    2.68,
+    3.015,
+    2.1
+   ],
+   "centre_rbx": [
+    -0.0,
+    0.0075,
+    0.0
+   ],
+   "fbx": "assets/export/kit_v076/Kit_Desk_v076.fbx"
+  },
+  {
+   "asset": "Kit_Console_v076",
+   "meshes": 1,
+   "tris": 460,
+   "budget": 800,
+   "bounds_min": [
+    -1.549,
+    -0.935,
+    -2.0
+   ],
+   "bounds_max": [
+    1.549,
+    1.28,
+    1.99
+   ],
+   "size": [
+    3.098,
+    2.215,
+    3.99
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_Console",
+     "tris": 460,
+     "uv_studs_per_unit": 4.047,
+     "roblox": "Metal #6B7168"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_Console",
+   "finish": "Console",
+   "variant": "UNS_L7_PaintedSteel",
+   "color": "#6B7168",
+   "placed": 1,
+   "size_rbx": [
+    3.097,
+    3.99,
+    2.215
+   ],
+   "centre_rbx": [
+    -0.0,
+    -0.005,
+    0.1725
+   ],
+   "fbx": "assets/export/kit_v076/Kit_Console_v076.fbx"
+  },
+  {
+   "asset": "Kit_ConsoleKeys_v076",
+   "meshes": 1,
+   "tris": 408,
+   "budget": 600,
+   "bounds_min": [
+    -1.1,
+    -0.94,
+    -1.46
+   ],
+   "bounds_max": [
+    1.33,
+    -0.8,
+    1.5
+   ],
+   "size": [
+    2.43,
+    0.14,
+    2.96
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_ConsoleKeys",
+     "tris": 408,
+     "uv_studs_per_unit": 4.002,
+     "roblox": "SmoothPlastic #26292A"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_ConsoleKeys",
+   "finish": "Keys",
+   "variant": "",
+   "color": "#26292A",
+   "placed": 1,
+   "size_rbx": [
+    2.43,
+    2.96,
+    0.14
+   ],
+   "centre_rbx": [
+    -0.115,
+    0.02,
+    -0.87
+   ],
+   "fbx": "assets/export/kit_v076/Kit_ConsoleKeys_v076.fbx"
+  },
+  {
+   "asset": "Kit_ShutterBox_v076",
+   "meshes": 1,
+   "tris": 552,
+   "budget": 700,
+   "bounds_min": [
+    -4.98,
+    -0.88,
+    -0.66
+   ],
+   "bounds_max": [
+    4.98,
+    0.88,
+    0.66
+   ],
+   "size": [
+    9.96,
+    1.76,
+    1.32
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_ShutterBox",
+     "tris": 552,
+     "uv_studs_per_unit": 4.064,
+     "roblox": "Metal #66727C"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_ShutterBox",
+   "finish": "Sec",
+   "variant": "UNS_L7_PaintedSteel",
+   "color": "#66727C",
+   "placed": 1,
+   "size_rbx": [
+    9.96,
+    1.32,
+    1.76
+   ],
+   "centre_rbx": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "fbx": "assets/export/kit_v076/Kit_ShutterBox_v076.fbx"
+  },
+  {
+   "asset": "Kit_ShutterCurtain_v076",
+   "meshes": 1,
+   "tris": 224,
+   "budget": 300,
+   "bounds_min": [
+    -4.3,
+    -0.18,
+    -0.52
+   ],
+   "bounds_max": [
+    4.3,
+    0.18,
+    0.298
+   ],
+   "size": [
+    8.6,
+    0.36,
+    0.818
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_ShutterCurtain",
+     "tris": 224,
+     "uv_studs_per_unit": 4.297,
+     "roblox": "Metal #7A7A7A"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_ShutterCurtain",
+   "finish": "Galv",
+   "variant": "UNS_L7_GalvanisedSteel",
+   "color": "#7A7A7A",
+   "placed": 1,
+   "size_rbx": [
+    8.6,
+    0.818,
+    0.36
+   ],
+   "centre_rbx": [
+    -0.0,
+    -0.111,
+    0.0
+   ],
+   "fbx": "assets/export/kit_v076/Kit_ShutterCurtain_v076.fbx"
+  },
+  {
+   "asset": "Kit_ShutterGuide_v076",
+   "meshes": 1,
+   "tris": 444,
+   "budget": 600,
+   "bounds_min": [
+    -0.44,
+    -0.62,
+    -5.0
+   ],
+   "bounds_max": [
+    0.57,
+    0.62,
+    5.0
+   ],
+   "size": [
+    1.01,
+    1.24,
+    10.0
+   ],
+   "pivot": "origin (0,0,0)",
+   "parts": [
+    {
+     "name": "LSA_ShutterGuide",
+     "tris": 444,
+     "uv_studs_per_unit": 4.022,
+     "roblox": "Metal #66727C"
+    }
+   ],
+   "fails": [],
+   "mesh": "LSA_ShutterGuide",
+   "finish": "Sec",
+   "variant": "UNS_L7_PaintedSteel",
+   "color": "#66727C",
+   "placed": 2,
+   "size_rbx": [
+    1.01,
+    10.0,
+    1.24
+   ],
+   "centre_rbx": [
+    -0.065,
+    0.0,
+    0.0
+   ],
+   "fbx": "assets/export/kit_v076/Kit_ShutterGuide_v076.fbx"
+  }
+ ],
+ "tris_placed": {
+  "FreightElevator": 13432,
+  "SecurityAntechamber": 7428
+ },
+ "meshes_placed": {
+  "FreightElevator": 32,
+  "SecurityAntechamber": 17
+ },
+ "fails": []
+}

@@ -12,6 +12,12 @@ Entry template:
 
 ---
 
+## 2026-12-22: M7-P3 #076C, lift and antechamber final candidate (at the owner's review gate)
+- **Done:** Level 8 over-brightness fixed with darker antechamber paint, checkpoint tube 2 to 1.2 and terminal lamp 2.4 to 3; test modules removed; raw captures ignored by Git. Detail: [M7_P3_HANDOFF_076C](M7_P3_HANDOFF_076C.md).
+- **Files:** `places/recovery/M7_LiftSA076_Patch.luau`, `.gitignore`, `docs/screenshots/M7_P3_liftsa_076C/BOARD_*`, the experiment place (`e255385d…`).
+- **Tests:** Passed: simulated camera, real prompts, departure and restoration, Listener navigation and hunt, performance A/B, fresh-process texture memory, exact revert, isolation, script identity. Untested: two real clients (memory limit), sprint-speed mesh shimmer. Manual: none yet.
+- **Next:** owner playtest, then the two-client test.
+
 ## 2026-12-20: M7-P3 #075B Phase B, corridor and tunnel assets (built, at the upload gate)
 - **Done:** 3 texture sets and 5 FBX (21 meshes) in headless Blender; upload inventory; three review boards. Detail: [M7_P3_PROPOSAL_075B](M7_P3_PROPOSAL_075B.md) §11.
 - **Files:** `assets/blender/scripts/{mat_field,corridor_build,corridor_validate,corridor_board}.py`, `mat_tile.py`, `mat_validate.py`, `assets/textures/library/{L1D,L9,L10}*`, `assets/export/kit_v075/`, `assets/blender/kit/*075B*`.
@@ -1017,3 +1023,41 @@ Free commit never went below 8.1 GB (floor 6). **Untested:** switching between t
 **Texture memory (final):** GraphicsTexture 90.68 MB, previous candidate 89.84; #075B about +6.1 MB of 8 (two Studio measurements with different views, fresh process each; not a live client, not a cold cache).
 **Tests:** Passed (offline, this session): M7_WORKING, CANDIDATE and APPROVED SHA-256 equal and `cmp` identical; 65 scripts equal to the repo (`2730:11768ad2`) in M7_WORKING and APPROVED; every earlier approved checkpoint hash unchanged; part and instance deltas read from the files (+276 parts, +366 instances, lights unchanged). Manual: owner's human playtest, accepted. Not rerun (passed in sessions 2 and 3, nothing changed): performance, memory, navigation, hunts, two clients. Untested: 3 to 4 players, specs, cold cache, live-client memory, mobile.
 **Next:** #076, Freight Elevator and Security Antechamber, only with the owner's brief. Nothing pushed, uploaded or published.
+
+## 2026-12-22 — M7-P3 #076A: Freight Elevator and Security Antechamber composition study (Phase A complete, approval pending)
+**Done:** measured both rooms and built a reversible mockup in an isolated place (session 1); inspected revision 2, corrected it into revision 3, captured matched boards, ran the checks and wrote the proposal (session 2): [M7_P3_PROPOSAL_076](M7_P3_PROPOSAL_076.md).
+**Main corrections:** the car is dark rust again; one lamp hangs at the car centre; amber FREIGHT LIFT plates restored; quieter lane lines; shorter cold light and stronger arch red; door frame split so its hull no longer fills the doorway for the spectator camera.
+**Files:** new `docs/M7_P3_PROPOSAL_076.md`, `docs/M7_P3_HANDOFF_076A.md`, `docs/screenshots/M7_P3_liftsa_076/`, `places/recovery/M7_076_*` (mockup, harness, shot and board scripts, Rojo test project); updated CURRENT_MILESTONE, INDEX, ROADMAP, `places/README.md`. No source change.
+**Places:** M7_WORKING unchanged (`65b8f88f…`); read-only `UNSEALED_M7_P3_LIFTSA076_BEFORE.rbxl`; `UNSEALED_M7_P3_LIFTSA076_EXPERIMENT.rbxl` (`849837dc…`, never promote).
+**Tests:** Passed (solo Studio Play, hook-driven): collider and prompt fingerprint, revert, LiftLever and terminal prompts, amber departure and Results, six computed routes, render cost A/B. Simulated: spectator camera, 15,000 poses. Untested: two real spectators, 3 to 4 players, human walk, Listener hunt, texture memory. Specs not run (no source change).
+**Next:** the owner's answers to the proposal, section 7. Nothing committed, pushed, uploaded or published.
+
+## 2026-12-22 — M7-P3 #076B: Freight Elevator and Security Antechamber production meshes (upload gate)
+**Done:** built 25 meshes in headless Blender from the approved revision 3, reviewed them under neutral, cold, amber and flashlight-like light, corrected the defects found, and prepared boards, a preview scene and the upload inventory: [M7_P3_HANDOFF_076B](M7_P3_HANDOFF_076B.md).
+**Files:** new `assets/blender/scripts/liftsa_{build,validate,preview,sheet}.py`, `assets/blender/kit/{Kit_LiftSA_076.blend,stats_liftsa_076,validation_liftsa_076,upload_inventory_076B}`, `assets/blender/materials/Preview_LiftSA_076.blend`, `assets/export/kit_v076/`, `docs/screenshots/M7_P3_liftsa_076B/`; updated CURRENT_MILESTONE, DECISIONS, INDEX, the proposal's status line.
+**Studio changes:** none. One read-only query of both rooms' parts in the open M7_WORKING Studio; its file hash is unchanged.
+**Corrected in review:** quadrant plates read as horns; bare fittings read black; key caps vanished into their backing; the station's conduit entry was on the wrong side; the terminal badge stood 0.20 off the collider.
+**Tests:** offline mesh gate, FBX re-import, rebuild comparison, clear openings, sightlines: Passed. All engine, camera, multiplayer and human tests: Untested.
+**Known issues:** even paint without edge wear; see the handoff, section 5.
+**Next:** the owner's upload decision. Nothing uploaded, integrated, committed, pushed or published.
+
+## 2026-12-22: M7-P3 #076C, lift and antechamber integrated in the experiment place (validation unfinished)
+**Done:** 25 private mesh uploads, reversible patch, lighting corrections, captures at Levels 21 and 8. Detail: [M7_P3_HANDOFF_076C](M7_P3_HANDOFF_076C.md).
+**Files:** `places/recovery/M7_LiftSA076_Patch.luau`, `M7_076_Harness.luau`, `M7_076_rojo.project.json`, `upload_inventory_076B.json`, experiment place, `docs/screenshots/M7_P3_liftsa_076C/`, docs. No source change, no commit.
+**Tests:** Passed (real engine): import fidelity 25 of 25, idempotence, exact revert, budgets, M7_WORKING and checkpoint hashes. Failed: Level 8 look of booth and lockers (almost white). Untested: camera, two clients, prompts, navigation, Listener, departure, performance, texture memory, mesh shimmer.
+**Issues:** the session overshot the owner's 80 % context stop (82 %).
+**Next:** Level 8 correction, then the remaining validation.
+
+## 2026-12-22: M7-P3 #076D, camera regression solved and two-client test passed
+**Done:** root cause of the 85 camera poses, art-only correction of the landing steam riser, real two-client spectator test, sprint check of the cage mesh. Detail: [M7_P3_HANDOFF_076D](M7_P3_HANDOFF_076D.md).
+**Files:** `places/recovery/M7_LiftSA076_Patch.luau`, experiment place, `docs/screenshots/M7_P3_liftsa_076D/`, `.gitignore`, docs. No source change, no commit.
+**Decisions:** no camera code changed; the pipe moved instead.
+**Tests:** Passed (simulated): 61,200 poses, 75,264 replayed frames and 12,096 raised-surface poses, 0 real clips. Passed (real networked, 2 clients, scripted): 0 of 7,022 frames in art. Passed (real engine): sprint mesh at Levels 21 and 8, exact revert, idempotence, budgets, scripts = repo, checkpoint hashes. Not rerun: performance, prompts, departure, Listener, texture memory (two parts fewer, nothing they cover changed). Untested: human look, 3 to 4 players, mobile, unit specs.
+**Issues:** the first two-client start took free commit to 5.90 GB before the guard stopped it. `Settle` and the old check use bounding boxes, so a round pipe counts as its box.
+**Next:** the owner's playtest at Level 21 and verdict.
+
+## 2026-12-23: M7-P3 #076 closeout, Freight Elevator and Security Antechamber accepted
+**Done:** the owner accepted both rooms as built ("Accepted, close it", #077A). Candidate verified, copied to a read-only approved checkpoint and promoted to M7_WORKING; records updated.
+**Files:** new `places/UNSEALED_M7_P3_LIFTSA076_APPROVED.rbxl`; `places/UNSEALED_M7_WORKING.rbxl` (now `b9db07a2…`); CURRENT_MILESTONE, DECISIONS, INDEX, ROADMAP, `places/README.md`, `assets/README.md`. No source change.
+**Tests:** Passed (offline): candidate, APPROVED and M7_WORKING share SHA-256 `b9db07a2e6f58532567b83a91ddcf07ac37ef830f7738525cf8b08099dccf2f4`; their 65 scripts equal the repo (`2730:11768ad2`); the previous M7_WORKING bytes are kept in the read-only #075B checkpoint. Not rerun: everything #076C and #076D passed, because the bytes did not change. Untested: 3 to 4 players, mobile, unit specs.
+**Next:** M8, by the owner's strategic plan. Nothing pushed, uploaded or published.
