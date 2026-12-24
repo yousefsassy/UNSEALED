@@ -18,13 +18,9 @@ local RoundState = require(script.Parent.Parent.RoundState)
 
 local IS_STUDIO = RunService:IsStudio()
 
--- When (os.clock) and by whom (0: nobody in particular) a fact was set. For the results and the playtest log.
-export type Record = { At: number, By: number }
-
 local ChapterService = {}
 
 local state = Chapter.New()
-local records: { [string]: Record } = {}
 local listeners: { () -> () } = {}
 
 local function keys(set: { [string]: any }): { string }
@@ -74,7 +70,6 @@ function ChapterService.Complete(fact: string, player: Player?): string?
 	if refusal then
 		return refusal
 	end
-	records[fact] = { At = os.clock(), By = if player then player.UserId else 0 }
 	print(`[Chapter] {fact}{if fact == "evidence" then ` ({state.escape})` else ""}`)
 	changed()
 	return nil
@@ -116,8 +111,9 @@ function ChapterService.ReturnPad(near: { [string]: boolean }?): string?
 	return Chapter.ReturnPad(state, near)
 end
 
-function ChapterService.Records(): { [string]: Record }
-	return table.clone(records)
+-- For the results.
+function ChapterService.Summary(): ({ string }, string?)
+	return keys(state.facts), state.escape
 end
 
 -- Runs synchronously after every change and after a reset. A listener must not yield or change the chapter.
@@ -127,7 +123,6 @@ end
 
 function ChapterService.Reset()
 	state = Chapter.New()
-	records = {}
 	changed()
 end
 

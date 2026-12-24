@@ -72,6 +72,9 @@ function Debrief.Build(record: any): View?
 		table.insert(rows, { "ARTIFACT", "NOT RECOVERED" })
 	end
 	table.insert(rows, { "PERSONNEL RECOVERED", `{recovered} / {deployed}` })
+	if type(record.run) == "table" and type(record.run.returns) == "number" then
+		table.insert(rows, { "RETURNS USED", tostring(record.run.returns) })
+	end
 	return {
 		serial = Debrief.Serial(record.epoch),
 		success = success,

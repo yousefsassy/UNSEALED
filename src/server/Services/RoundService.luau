@@ -5,12 +5,17 @@
 --   Abandoned (no deployed agent left) or unable to start: Resetting -> Preparing, or Idle when nobody is connected.
 --   Idle holds an expedition the reset already prepared; the first arrival opens its admission (no second reset).
 -- One deadline-driven tick makes every transition (Expedition.Decide). Events only update the roster.
--- Spawning: CharacterAutoLoads is false and this is the only spawn path: one LoadCharacterAsync per admitted player
--- per expedition, never two in flight for one player. A completion is judged against the epoch and roster entry
--- that started it; a late one (deadline passed, reset, departure) destroys only the character it produced.
--- Death is final for the expedition. Bodies stay until the reset, which removes every character first.
+-- Spawning: CharacterAutoLoads is false and load() is the only spawn path, never two in flight for one player. A
+-- completion is judged against the epoch, the roster entry and the load token that started it; a late one (deadline
+-- passed, reset, departure) destroys only the character it produced, and the body somebody died in is never accepted.
+-- Death (M8-B2): one charge of the shared reserve brings back everyone who waits, at the secured checkpoint (Returns).
+-- Leaving alive gives a free body on rejoin; leaving dead or hunted means coming back dead. Failure needs everybody
+-- dead and no return to come. A body stays where it fell until its player returns or the round resets.
+-- Checkpoints: pads (SpawnLocation) and zones in Workspace.M8Chapter (places/recovery/M8_B2_Patch.luau). Exactly one pad
+-- is enabled. A zone is secured once every living, unhunted agent stands in it.
 -- Replicated (server-written): Workspace Phase and Expedition (RoundState), PhaseEndsAt (server time), Outcome;
--- Player attribute Agent = Waiting | Pending | Alive | Dead. The seed stays on the server.
+-- Player attribute Agent = Waiting | Pending | Alive | Dead | Returning. The seed stays on the server.
+-- Workspace Returns (charges left) and ReturnAt (server time of the next return; nil: none is coming).
 -- Extraction: the LiftLever prompt (Studio-owned) only asks; the server checks rate, reach (CanAct, distance, line of
 -- sight) and Expedition.Eligibility, then starts the departure countdown. The tick re-checks eligibility every step
 -- (cancel, then a rearm cooldown) and alone finalizes, synchronously: reconcile, final check, Secure, snapshot.
@@ -18,8 +23,8 @@
 -- Player LiftRefusal (a refused pull's reason) and LiftRefusalAt (server time).
 -- Results (P4): Workspace Results = the frozen snapshot as JSON, for the debrief; the vault timeline halts and every
 -- living character is anchored (server-set) until the reset removes them.
--- Studio only: ServerStorage attributes ExpeditionSeed, RoundAdmitTime, RoundTestLoadDelay (also per Player, set by
--- the server), RoundTestLoadFail and the BindableFunction ServerStorage.RoundTest. Outside Studio (IsStudio false)
+-- Studio only: ServerStorage attributes ExpeditionSeed, RoundAdmitTime, RoundReturnDelay, RoundTestLoadDelay (also per
+-- Player, set by the server), RoundTestLoadFail and the BindableFunction ServerStorage.RoundTest. Outside Studio (IsStudio false)
 -- the hook is never created and no override applies; ServerStorage never replicates.
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
@@ -27,9 +32,11 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
 
+local ChapterConfig = require(ReplicatedStorage.Shared.Config.Chapter)
 local Round = require(ReplicatedStorage.Shared.Config.Round)
 local Expedition = require(script.Parent.Parent.Expedition)
 local RateLimit = require(script.Parent.Parent.RateLimit)
+local Returns = require(script.Parent.Parent.Returns)
 local RoundState = require(script.Parent.Parent.RoundState)
 local CharacterService = require(script.Parent.CharacterService)
 local NoiseService = require(script.Parent.NoiseService)
@@ -54,6 +61,11 @@ local seed = 0
 local startedAt = 0
 local failedStarts = 0 -- expeditions in a row that could not start (no spawn succeeded)
 local results: Expedition.Snapshot? = nil
+local returns = Returns.New(Round)
+local returnAt: number? = nil -- os.clock() time of the next return, as published
+local runId = "" -- unique per expedition, across servers
+local pads: { [string]: SpawnLocation } = {}
+local zones: { [string]: BasePart } = {} -- by checkpoint id
 local connections: { RBXScriptConnection } = {} -- this expedition's; cut at every reset
 local loading: { [Player]: boolean } = {} -- a LoadCharacterAsync in flight, from any epoch
 -- This expedition's spawns. Strong keys, cleared by every reset: a weak Instance key can lose its entry while the
@@ -65,18 +77,35 @@ local departing: { [Player]: boolean } = setmetatable({}, { __mode = "k" }) :: a
 -- Extraction.
 local lever: BasePart
 local leverPrompt: ProximityPrompt
-local cage: BasePart -- Facility.Markers.ExtractionPoint: the volume everyone must be inside; also the streaming focus
+local cage: BasePart -- Facility.Markers.ExtractionPoint: the volume everyone must be inside
 local leverLimit = RateLimit.new(Round.LeverRate.Burst, Round.LeverRate.PerSecond)
 local departure = 0 -- os.clock() time the lift leaves (0: no countdown)
 local rearmAt = 0 -- os.clock() time the lever rearms after a cancel (0: armed)
 
--- Waiting and Pending players have no character, so nothing would stream in for a late joiner and they could watch
--- nobody (seen in #046): they stream around the lift, which keeps the facility inside the target radius. With a
--- character (Alive, and Dead until the reset) the engine's default focus applies.
+-- Enables the pad a body may appear on now, and that one alone. nil: the Listener is close, wait.
+local function aim(): SpawnLocation?
+	local near = {}
+	for name, pad in pads do
+		near[name] = ListenerService.Near(pad.Position, Round.ReturnClearance)
+	end
+	local chosen = ChapterService.ReturnPad(near)
+	if not chosen then
+		return nil
+	end
+	for name, pad in pads do
+		pad.Enabled = name == chosen
+	end
+	return pads[chosen]
+end
+
+-- Whoever has no body would have nothing streamed in and could watch nobody (seen in #046): they stream around the
+-- checkpoint, where they will appear. With a character (Alive, and Dead beside the body) the engine's focus applies.
 local function setAgent(player: Player, value: string)
 	if player:GetAttribute("Agent") ~= value then
 		player:SetAttribute("Agent", value)
-		player.ReplicationFocus = if value == "Waiting" or value == "Pending" then cage else nil
+		player.ReplicationFocus = if value == "Alive" or (value == "Dead" and player.Character)
+			then nil
+			else pads[ChapterService.ReturnPad() :: string]
 	end
 end
 
@@ -145,23 +174,61 @@ end
 local function onDied(player: Player, character: Model)
 	local entry = roster.entries[player.UserId]
 	if entry and entry.character == character and Expedition.Mark(roster, player.UserId, "Dead") then
+		entry.diedAt = os.clock()
 		RoundState.SetAgent(player, nil)
 		setAgent(player, "Dead")
 		print(`[Round] {player.Name} KIA in expedition {RoundState.Epoch()}`)
 	end
 end
 
-local function accept(player: Player, entry: Entry, character: Model)
+-- The load gave no usable body. At the start that is final; a return is still owed, so the next one is free.
+local function noBody(player: Player, entry: Entry)
+	entry.load = nil
+	if Expedition.Mark(roster, entry.userId, "Failed") then
+		setAgent(player, "Waiting")
+	elseif Expedition.Mark(roster, entry.userId, "Dead") then
+		returns.owed[entry.userId] = true
+		entry.diedAt = entry.diedAt or os.clock()
+		setAgent(player, "Dead")
+	end
+end
+
+-- The player is gone. A body on its way stays owed; leaving while hunted counts as a death.
+local function depart(entry: Entry)
+	if entry.status == "Returning" then
+		returns.owed[entry.userId] = true
+	end
+	if entry.status == "Returning" or entry.hunted and Expedition.Mark(roster, entry.userId, "Dead") then
+		entry.diedAt = entry.diedAt or os.clock()
+	end
+	Expedition.Leave(roster, entry.userId)
+	entry.load = nil
+	RoundState.SetAgent(entry.player :: Player, nil)
+end
+
+-- One corner of the pad per roster slot: on a small pad the engine puts every body on the same spot, one on the other.
+local function place(character: Model, humanoid: Humanoid, pad: SpawnLocation, slot: number)
+	local x = if slot % 2 == 1 then -pad.Size.X / 2 else pad.Size.X / 2
+	local z = if slot <= 2 then -pad.Size.Z / 2 else pad.Size.Z / 2
+	local height = math.max(3, humanoid.HipHeight + (humanoid.RootPart :: BasePart).Size.Y / 2)
+	character:PivotTo(pad.CFrame * CFrame.new(x, pad.Size.Y / 2 + height, z))
+end
+
+local function accept(player: Player, entry: Entry, character: Model, pad: SpawnLocation)
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not character.Parent or not humanoid or humanoid.Health <= 0 or not humanoid.RootPart then
-		Expedition.Mark(roster, player.UserId, "Failed")
-		setAgent(player, "Waiting")
+		noBody(player, entry)
 		warn(`[Round] spawn of {player.Name} was not ready; not deployed`)
 		discard(player, character)
 		return
 	end
+	if entry.status == "Returning" then
+		print(`[Round] {player.Name} back in expedition {RoundState.Epoch()}`)
+	end
 	Expedition.Mark(roster, player.UserId, "Alive")
+	place(character, humanoid, pad, table.find(roster.order, player.UserId) :: number)
 	entry.character = character
+	entry.load, entry.diedAt, entry.hunted = nil, nil, nil
 	accepted[character] = true
 	RoundState.SetAgent(player, character)
 	setAgent(player, "Alive")
@@ -174,8 +241,9 @@ local function accept(player: Player, entry: Entry, character: Model)
 end
 
 -- The one spawn path. Runs in its own thread; everything after LoadCharacterAsync returns is synchronous.
-local function load(player: Player, entry: Entry)
-	entry.attempted = true
+local function load(player: Player, entry: Entry, pad: SpawnLocation)
+	local token = {}
+	entry.load, entry.loadBy = token, os.clock() + Round.SpawnDeadline
 	loading[player] = true
 	local epoch = RoundState.Epoch()
 	task.spawn(function()
@@ -194,20 +262,16 @@ local function load(player: Player, entry: Entry)
 		loading[player] = nil
 		-- Loads never overlap for one player, so the character present now is the one this load produced (if any).
 		local character = player.Character
-		local current = epoch == RoundState.Epoch()
-			and step == "Spawn"
-			and entry.status == "Pending"
-			and eligible(player)
+		local current = epoch == RoundState.Epoch() and entry.load == token and eligible(player)
 		if not ok then
 			warn(`[Round] LoadCharacterAsync failed for {player.Name}: {err}`)
 		end
-		if ok and current and character then
-			accept(player, entry, character)
+		if ok and current and character and character ~= entry.character then -- not the body they died in
+			accept(player, entry, character, pad)
 			return
 		end
 		if current then
-			Expedition.Mark(roster, player.UserId, "Failed")
-			setAgent(player, "Waiting")
+			noBody(player, entry)
 		elseif ok then
 			print(`[Round] late spawn of {player.Name} (expedition {epoch}) discarded`)
 		end
@@ -217,12 +281,14 @@ local function load(player: Player, entry: Entry)
 	end)
 end
 
-local function startLoads()
+local function startLoads(now: number)
 	for _, userId in roster.order do
 		local entry = roster.entries[userId]
 		local player = entry.player :: Player
-		if entry.status == "Pending" and not entry.attempted and not loading[player] then
-			load(player, entry)
+		local wanted = entry.status == "Pending" or (entry.status == "Returning" and now >= entry.loadAt :: number)
+		local pad = if wanted and not entry.load and not loading[player] then aim() else nil
+		if pad then
+			load(player, entry, pad)
 		end
 	end
 end
@@ -236,12 +302,85 @@ local function reconcile()
 		end
 		local player = entry.player :: Player
 		if not eligible(player) then
-			Expedition.Leave(roster, entry.userId)
-			RoundState.SetAgent(player, nil)
+			depart(entry)
 		elseif CharacterService.GetAlive(player) ~= entry.character then
 			onDied(player, entry.character)
+		else
+			entry.hunted = ListenerService.Hunting(player)
 		end
 	end
+end
+
+local function returnConfig(): Returns.Config
+	local override = ServerStorage:GetAttribute("RoundReturnDelay")
+	if IS_STUDIO and type(override) == "number" then
+		return {
+			Reserve = Round.Reserve,
+			ReturnDelay = { Solo = override, Group = override },
+			TriggersPerPlayer = Round.TriggersPerPlayer,
+		}
+	end
+	return Round
+end
+
+local function sendBack(entry: Entry, at: number)
+	entry.loadAt, entry.loadBy = at, at + Round.SpawnDeadline
+	setAgent(entry.player :: Player, "Returning")
+end
+
+-- Everything that brings somebody back. Runs in the tick, Expedition only, with no yield, so a charge is spent once.
+-- Returns whether anyone who is dead can still come back.
+local function bringBack(now: number): boolean
+	for _, player in Players:GetPlayers() do -- participants who left and came back
+		local entry = roster.entries[player.UserId]
+		if entry and not entry.connected and eligible(player) and Expedition.Rejoin(roster, player.UserId) then
+			entry.player, entry.character = player, nil
+			if entry.status == "Returning" then
+				sendBack(entry, now + Round.RejoinDelay)
+			else
+				setAgent(player, "Dead")
+			end
+			print(`[Round] {player.Name} rejoined expedition {RoundState.Epoch()}: {entry.status}`)
+		end
+	end
+	local waiting, team = {}, 0
+	for _, userId in roster.order do
+		local entry = roster.entries[userId]
+		if entry.status == "Returning" and now >= entry.loadBy :: number then -- even if an old load still hangs
+			warn(`[Round] return of {entry.name} missed the deadline; still owed`)
+			noBody(entry.player :: Player, entry)
+		end
+		if entry.connected and (entry.status == "Alive" or entry.status == "Returning" or entry.status == "Dead") then
+			team += 1
+			if entry.status == "Dead" then
+				table.insert(waiting, userId)
+			end
+		end
+	end
+	table.sort(waiting, function(a, b)
+		return (roster.entries[a].diedAt or 0) < (roster.entries[b].diedAt or 0)
+	end)
+	local view = { waiting = waiting, living = team - #waiting, team = team, now = now }
+	local config = returnConfig()
+	local due = Returns.Due(returns, view, config)
+	-- One return at a time, none while the lift is leaving, none beside the Listener.
+	if due and now >= due and departure == 0 and Expedition.Count(roster, "Returning") == 0 and aim() then
+		for _, userId in Returns.Take(returns, view, config) do
+			Expedition.Return(roster, userId)
+			sendBack(roster.entries[userId], now)
+		end
+		due = nil
+		workspace:SetAttribute("Returns", returns.reserve)
+		print(`[Round] return at {ChapterService.Checkpoint()}: {returns.reserve} left`)
+	end
+	if due ~= returnAt then
+		returnAt = due
+		workspace:SetAttribute("ReturnAt", if due then workspace:GetServerTimeNow() + (due - now) else nil)
+	end
+	if departure == 0 then
+		startLoads(now)
+	end
+	return Returns.Possible(returns, waiting)
 end
 
 local function setLift(status: string?, endsAt: number?, reason: string?)
@@ -250,29 +389,48 @@ local function setLift(status: string?, endsAt: number?, reason: string?)
 	workspace:SetAttribute("LiftReason", reason)
 end
 
-local function aboard(player: Player): boolean
+local function inside(player: Player, volume: BasePart): boolean
 	local _, _, root = CharacterService.GetAlive(player)
 	if not root then
 		return false
 	end
-	local offset = cage.CFrame:PointToObjectSpace(root.Position)
-	local half = cage.Size / 2
+	local offset = volume.CFrame:PointToObjectSpace(root.Position)
+	local half = volume.Size / 2
 	return math.abs(offset.X) <= half.X and math.abs(offset.Y) <= half.Y and math.abs(offset.Z) <= half.Z
+end
+
+-- A checkpoint is secured by everyone living, so nobody is carried forward by a runner.
+local function secureCheckpoints()
+	for id, zone in zones do
+		local together = Expedition.Count(roster, "Alive") > 0
+		for _, entry in roster.entries do
+			if
+				entry.status == "Returning"
+				or entry.status == "Alive" and (entry.hunted or not inside(entry.player :: Player, zone))
+			then
+				together = false
+				break
+			end
+		end
+		if together then
+			ChapterService.Secure(id)
+		end
+	end
 end
 
 -- Why the lift may not leave now (nil: it may). Reads the reconciled roster and the world; never yields.
 local function eligibility(): Expedition.Refusal?
 	local holder = VaultService.GetHolder()
-	local inside = {}
+	local aboard = {}
 	for _, entry in roster.entries do
 		if entry.status == "Alive" then
-			inside[entry.userId] = aboard(entry.player :: Player)
+			aboard[entry.userId] = inside(entry.player :: Player, cage)
 		end
 	end
 	return Expedition.Eligibility(roster, {
 		vaultOpen = VaultService.GetState() == "Open",
 		carrier = if holder and RoundState.CanAct(holder) then holder.UserId else nil,
-		aboard = inside,
+		aboard = aboard,
 	})
 end
 
@@ -337,6 +495,10 @@ local function reset()
 	table.clear(connections)
 	roster = Expedition.NewRoster()
 	results = nil
+	returns, returnAt = Returns.New(Round), nil
+	runId = HttpService:GenerateGUID(false)
+	workspace:SetAttribute("Returns", returns.reserve)
+	workspace:SetAttribute("ReturnAt", nil)
 	departure, rearmAt = 0, 0
 	setLift(nil)
 	workspace:SetAttribute("Outcome", nil)
@@ -379,7 +541,7 @@ local function beginSpawn(now: number)
 	step = "Spawn"
 	setDeadline(now + Round.SpawnDeadline)
 	print(`[Round] admission closed: {#roster.order} agent(s)`)
-	startLoads()
+	startLoads(now)
 end
 
 local function timeout()
@@ -387,8 +549,7 @@ local function timeout()
 		local entry = roster.entries[userId]
 		if entry.status == "Pending" then
 			local player = entry.player :: Player
-			Expedition.Mark(roster, userId, "Failed")
-			setAgent(player, "Waiting")
+			noBody(player, entry)
 			local why = if loading[player] then "load still in flight" else "load not started"
 			warn(`[Round] spawn of {entry.name} missed the deadline ({why}); not deployed`)
 		end
@@ -420,8 +581,18 @@ local function enterResults(now: number, snapshot: Expedition.Snapshot)
 	workspace:SetAttribute("Outcome", snapshot.outcome)
 end
 
+local function snapshotOf(outcome: Expedition.Outcome, now: number, cargo: Expedition.Cargo?): Expedition.Snapshot
+	local facts, escape = ChapterService.Summary()
+	return Expedition.Snapshot(roster, outcome, RoundState.Epoch(), now - startedAt, cargo, {
+		id = runId,
+		facts = facts,
+		escape = escape,
+		returns = returns.used,
+	})
+end
+
 local function finish(now: number)
-	local snapshot = Expedition.Snapshot(roster, "Failed", RoundState.Epoch(), now - startedAt)
+	local snapshot = snapshotOf("Failed", now)
 	departure, rearmAt = 0, 0 -- a wipe ends any countdown; the lift never leaves after results
 	setLift(nil)
 	enterResults(now, snapshot)
@@ -448,7 +619,7 @@ local function extract(now: number)
 		end
 	end
 	local cargo = { id = artifact.Id, name = artifact.Name, rarity = artifact.Rarity, carrier = carrier.UserId }
-	local snapshot = Expedition.Snapshot(roster, "Success", RoundState.Epoch(), now - startedAt, cargo)
+	local snapshot = snapshotOf("Success", now, cargo)
 	enterResults(now, snapshot)
 	print(
 		`[Round] expedition {snapshot.epoch} extracted after {math.round(snapshot.duration)} s: {artifact.Id} `
@@ -462,8 +633,12 @@ local function tick()
 	if phase == "Preparing" or phase == "Expedition" then
 		reconcile()
 	end
+	local returnable = false
 	if phase == "Preparing" and step == "Spawn" then
-		startLoads() -- a load still in flight from an earlier expedition delays this player's attempt
+		startLoads(now) -- a load still in flight from an earlier expedition delays this player's attempt
+	elseif phase == "Expedition" then
+		secureCheckpoints()
+		returnable = bringBack(now)
 	end
 	if rearmAt > 0 and now >= rearmAt then
 		rearmAt = 0
@@ -479,6 +654,7 @@ local function tick()
 		cap = Round.MaxAgents,
 		departure = departure,
 		extractable = refusal == nil,
+		returnable = returnable,
 	})
 	if action == "Reset" then
 		if phase == "Preparing" and step == "Spawn" then
@@ -513,7 +689,9 @@ local function inspect(): any
 			Name = entry.name,
 			Status = entry.status,
 			Connected = entry.connected,
-			Attempted = entry.attempted == true,
+			Loading = entry.load ~= nil and entry.status ~= "Alive",
+			Hunted = entry.hunted == true,
+			Owed = returns.owed[userId] == true,
 		})
 	end
 	local inFlight = 0
@@ -531,6 +709,9 @@ local function inspect(): any
 		Connections = #connections,
 		FailedStarts = failedStarts,
 		Results = results,
+		Returns = returns.reserve,
+		ReturnIn = if returnAt then returnAt - os.clock() else nil,
+		RunId = runId,
 		Departure = if departure > 0 then departure - os.clock() else nil,
 		Rearm = if rearmAt > 0 then rearmAt - os.clock() else nil,
 		Eligibility = if RoundState.Phase() == "Expedition" then eligibility() or "eligible" else nil,
@@ -551,6 +732,18 @@ function RoundService.Init()
 	assert(prompt, "RoundService: LiftLever has no ProximityPrompt (places/recovery/M6_LiftLever_Patch.luau)")
 	leverPrompt = prompt
 	leverPrompt.Triggered:Connect(onLever)
+	local chapter = workspace:FindFirstChild("M8Chapter")
+	assert(chapter, "RoundService: Workspace.M8Chapter is missing (places/recovery/M8_B2_Patch.luau)")
+	for _, pad in chapter.Checkpoints:GetChildren() do
+		pads[pad.Name] = pad :: SpawnLocation
+	end
+	for _, zone in chapter.Zones:GetChildren() do
+		zones[zone.Name] = zone :: BasePart
+	end
+	for _, checkpoint in ChapterConfig.Checkpoints do
+		assert(pads[checkpoint.Pad], `RoundService: checkpoint pad {checkpoint.Pad} missing`)
+		assert(pads[checkpoint.VentingPad or checkpoint.Pad], `RoundService: pad of {checkpoint.Id} missing`)
+	end
 	Players.PlayerAdded:Connect(function(player: Player)
 		setAgent(player, "Waiting")
 		admit(player)
@@ -563,7 +756,7 @@ function RoundService.Init()
 			-- While admission is open a departure frees the slot; after it closes the roster keeps the entry (Left).
 			local open = RoundState.Phase() == "Preparing" and step == "Admit"
 			if not (open and Expedition.Withdraw(roster, player.UserId)) then
-				Expedition.Leave(roster, player.UserId)
+				depart(entry)
 			end
 		end
 		RoundState.SetAgent(player, nil)
@@ -579,6 +772,22 @@ function RoundService.Init()
 				for _, player in arg do
 					onLever(player)
 				end
+			elseif command == "Kill" then -- arg: { Player }; all in one frame
+				for _, player in arg do
+					local _, humanoid = CharacterService.GetAlive(player)
+					if humanoid then
+						humanoid.Health = 0
+					end
+				end
+			elseif command == "Leave" then -- arg: Player; as if they disconnected (a local test cannot rejoin one user)
+				departing[arg] = true
+				depart(roster.entries[arg.UserId])
+				if arg.Character then
+					arg.Character:Destroy()
+				end
+			elseif command == "Back" then -- arg: Player; the same user joins again
+				departing[arg] = nil
+				setAgent(arg, "Waiting")
 			end
 			return inspect()
 		end

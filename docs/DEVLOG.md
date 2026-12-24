@@ -12,6 +12,15 @@ Entry template:
 
 ---
 
+## 2026-12-24: M8-B2.0 to B2.2, lift prototype, chapter rules, death and returns (#083)
+- **Done:** the paired-car lift is proven with two clients; chapter facts, door rules, circuits and escape states with a softlock search; shared returns, checkpoints and rejoining. Detail: [CURRENT_MILESTONE](CURRENT_MILESTONE.md), [M8_B2_PLAN_083](M8_B2_PLAN_083.md).
+- **Files:** new `Chapter`, `Returns`, `ChapterService`, `Config/Chapter`, two specs, `places/recovery/M8_B2_Patch.luau`; changed `Expedition`, `RoundService`, `ListenerService`, `Debrief`, `RoundController`, `Config/Round`, `Config/Listener`.
+- **Studio changes:** `Workspace.M8Chapter` (6 pads, 2 zones), `RoadSpawn` disabled; M8_WORKING saved as `95bdd35c…`.
+- **Decisions:** [DECISIONS](DECISIONS.md) #083. The Listener is off during B2 (`Config/Listener.Enabled`).
+- **Tests:** Passed: 191 of 191 specs, live solo runs (simulated input), two real local clients. Untested: the same user really rejoining (needs a published test place), four players, phones. Manual: none.
+- **Known issues:** see the handoff list in CURRENT_MILESTONE. Doors and the lift are not connected to the chapter yet.
+- **Next:** B2.3 in a new session.
+
 ## 2026-12-22: M7-P3 #076C, lift and antechamber final candidate (at the owner's review gate)
 - **Done:** Level 8 over-brightness fixed with darker antechamber paint, checkpoint tube 2 to 1.2 and terminal lamp 2.4 to 3; test modules removed; raw captures ignored by Git. Detail: [M7_P3_HANDOFF_076C](M7_P3_HANDOFF_076C.md).
 - **Files:** `places/recovery/M7_LiftSA076_Patch.luau`, `.gitignore`, `docs/screenshots/M7_P3_liftsa_076C/BOARD_*`, the experiment place (`e255385d…`).

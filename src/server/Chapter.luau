@@ -137,8 +137,8 @@ function Chapter.Secure(state: State, id: string): string?
 	return nil
 end
 
--- Where a return appears: the pad of the secured checkpoint. blocked: checkpoints with a monster close by. Those fall
--- back to an earlier checkpoint on the same level only, so a return can never land behind the seal; nil: wait.
+-- Where a return appears: the pad of the secured checkpoint. blocked: pads with a monster close by. Those fall back to
+-- an earlier checkpoint on the same level only, so a return can never land behind the seal; nil: wait.
 function Chapter.ReturnPad(state: State, blocked: { [string]: boolean }?): string?
 	local current = checkpointIndex(state.checkpoint) :: number
 	local level = Config.Checkpoints[current].Level
@@ -147,8 +147,11 @@ function Chapter.ReturnPad(state: State, blocked: { [string]: boolean }?): strin
 		if checkpoint.Level ~= level then
 			break
 		end
-		if not (blocked and blocked[checkpoint.Id]) then
-			return if state.escape == "Venting" and checkpoint.VentingPad then checkpoint.VentingPad else checkpoint.Pad
+		local pad = if state.escape == "Venting" and checkpoint.VentingPad
+			then checkpoint.VentingPad
+			else checkpoint.Pad
+		if not (blocked and blocked[pad]) then
+			return pad
 		end
 	end
 	return nil

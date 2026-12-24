@@ -528,10 +528,10 @@ return function(t: any)
 	t.test("a return falls back on its own level only, and otherwise waits", function()
 		local state = with(TO_POWER)
 		expect.equal(Chapter.ReturnPad(state), "Landing")
-		expect.equal(Chapter.ReturnPad(state, { landing = true }), nil) -- never the gatehouse above the seal
+		expect.equal(Chapter.ReturnPad(state, { Landing = true }), nil) -- never the gatehouse above the seal
 		Chapter.Secure(state, "archive")
-		expect.equal(Chapter.ReturnPad(state, { archive = true }), "Landing")
-		expect.equal(Chapter.ReturnPad(state, { archive = true, landing = true }), nil)
+		expect.equal(Chapter.ReturnPad(state, { Archive = true }), "Landing")
+		expect.equal(Chapter.ReturnPad(state, { Archive = true, Landing = true }), nil)
 		expect.equal(Chapter.ReturnPad(with(join(TO_EVIDENCE, { "surfaced" }), "Venting")), "StairHouse")
 		expect.equal(Chapter.ReturnPad(with(join(TO_EVIDENCE, { "surfaced" }), "Lockdown")), "Headworks")
 	end)

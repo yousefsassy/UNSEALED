@@ -295,6 +295,19 @@ return function(t: any)
 		end)
 	end)
 
+	t.test("the run record is frozen with the results and stays out of a record without one", function()
+		local run = { id = "run-1", facts = { "duet" }, escape = "Venting", returns = 2 }
+		local snapshot: any = Expedition.Snapshot(roster({ "Dead" }), "Failed", 1, 10, nil, run)
+		run.returns = 9
+		table.insert(run.facts, "evidence")
+		expect.equal(snapshot.run.id, "run-1")
+		expect.equal(snapshot.run.returns, 2)
+		expect.equal(#snapshot.run.facts, 1)
+		expect.truthy(table.isfrozen(snapshot.run))
+		expect.truthy(table.isfrozen(snapshot.run.facts))
+		expect.equal(Expedition.Snapshot(roster({ "Dead" }), "Failed", 1, 10).run, nil)
+	end)
+
 	t.test("subsystem seeds are deterministic, distinct and in range", function()
 		local a = Expedition.Derive(123456, "loot")
 		expect.equal(a, Expedition.Derive(123456, "loot"))

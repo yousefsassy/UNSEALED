@@ -79,6 +79,15 @@ return function(t: any)
 		end
 	)
 
+	t.test("returns used are shown when the record has them", function()
+		local r = Expedition.NewRoster()
+		Expedition.Admit(r, 1, "Agent1", 4)
+		local snapshot = Expedition.Snapshot(r, "Failed", 7, 1, nil, { id = "x", facts = {}, returns = 3 })
+		local view = Debrief.Build(HttpService:JSONDecode(HttpService:JSONEncode(snapshot))) :: any
+		expect.equal(row(view, "RETURNS USED"), "3")
+		expect.equal(row(Debrief.Build(record({ "Dead" }, "Failed")), "RETURNS USED"), nil)
+	end)
+
 	t.test("malformed or missing records build nothing", function()
 		expect.equal(Debrief.Build(nil), nil)
 		expect.equal(Debrief.Build("x"), nil)

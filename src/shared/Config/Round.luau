@@ -20,6 +20,15 @@ return {
 	RearmTime = 3,
 	LeverSlack = 2,
 	LeverRate = { Burst = 3, PerSecond = 1 },
+	-- Returns (M8-B2). Provisional values (owner, #083). One charge brings back everyone who waits (src/server/Returns).
+	Reserve = 3,
+	ReturnDelay = { Solo = 10, Group = 40 },
+	-- How many returns one player's deaths may start in a group. No limit alone, or while nobody is alive.
+	TriggersPerPlayer = 2,
+	-- A player who left alive and comes back gets a free body after this.
+	RejoinDelay = 5,
+	-- Studs the Listener must be from a checkpoint before anyone appears there.
+	ReturnClearance = 40,
 	-- The one lifecycle tick that makes every transition.
 	TickInterval = 0.2,
 }

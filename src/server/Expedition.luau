@@ -4,17 +4,19 @@
 --   them); the tick's decision; the admission window; extraction eligibility; the immutable results snapshot;
 --   per-subsystem seeds.
 -- Roster statuses: Pending (admitted, not spawned) -> Alive (spawned) | Failed (spawn failed) | Left;
--- Alive -> Dead | Left | Extracted. Dead, Failed, Left and Extracted are final: nothing revives an agent.
--- `connected` turns false when the player leaves, whatever the status. A user is admitted at most once per roster,
--- so a rejoin waits for the next expedition; only a departure while admission is still open (Withdraw) frees the slot.
+-- Alive -> Dead | Left | Extracted. Failed and Extracted are final. Mark never revives anyone: a way back starts only
+-- with Return (Dead -> Returning; paid for by src/server/Returns) or Rejoin (Left -> Returning; Dead stays Dead), and a
+-- Returning agent becomes Alive when the body is ready, or Dead again when it is not.
+-- `connected` turns false when the player leaves, whatever the status. A user is admitted at most once per roster:
+-- only a departure while admission is still open (Withdraw) frees the slot.
 local Expedition = {}
 
 export type Phase = "Idle" | "Resetting" | "Preparing" | "Expedition" | "Results"
 export type Step = "Admit" | "Spawn"
-export type Status = "Pending" | "Alive" | "Dead" | "Failed" | "Left" | "Extracted"
+export type Status = "Pending" | "Alive" | "Dead" | "Failed" | "Left" | "Extracted" | "Returning"
 export type Outcome = "Success" | "Failed" | "Abandoned"
 export type Action = "Reset" | "Admit" | "Spawn" | "Timeout" | "Start" | "Results" | "Cancel" | "Extract"
--- player, character and attempted are RoundService bookkeeping; the rules here never read them.
+-- player and everything after it is RoundService bookkeeping; the rules here never read it.
 export type Entry = {
 	userId: number,
 	name: string,
@@ -22,10 +24,15 @@ export type Entry = {
 	connected: boolean,
 	player: any?,
 	character: any?,
-	attempted: boolean?,
+	load: any?, -- the token of the body being loaded; nil: none
+	loadAt: number?, -- a Returning agent's body may be loaded from here on
+	loadBy: number?, -- and is given up here
+	diedAt: number?,
+	hunted: boolean?, -- as of the last tick
 }
 export type Roster = { order: { number }, entries: { [number]: Entry } }
 -- departure: when the lift leaves (0: no countdown); extractable: Eligibility holds now (read only while departing).
+-- returnable: a dead, connected agent can still come back (Returns.Possible).
 export type View = {
 	phase: Phase,
 	step: Step?,
@@ -35,16 +42,20 @@ export type View = {
 	cap: number,
 	departure: number?,
 	extractable: boolean?,
+	returnable: boolean?,
 }
 -- What extraction needs to know about the world: the vault is Open, who carries the artifact, who is in the cage.
 export type Lift = { vaultOpen: boolean, carrier: number?, aboard: { [number]: boolean } }
 export type Refusal = "sealed" | "cargo" | "aboard"
 export type Cargo = { id: string, name: string, rarity: string, carrier: number }
+-- What a run leaves behind: a unique id, the facts it set, its escape state and the returns it used.
+export type Run = { id: string, facts: { string }, escape: string?, returns: number }
 export type Snapshot = {
 	epoch: number,
 	outcome: Outcome,
 	duration: number,
 	cargo: Cargo?,
+	run: Run?,
 	agents: { { userId: number, name: string, status: Status, connected: boolean } },
 }
 
@@ -59,6 +70,7 @@ local TRANSITIONS: { [Phase]: { [Phase]: boolean } } = {
 local NEXT: { [Status]: { [Status]: boolean } } = {
 	Pending = { Alive = true, Failed = true, Left = true },
 	Alive = { Dead = true, Left = true, Extracted = true },
+	Returning = { Alive = true, Dead = true },
 }
 
 function Expedition.CanTransition(from: Phase, to: Phase): boolean
@@ -103,7 +115,30 @@ function Expedition.Mark(roster: Roster, userId: number, status: Status): boolea
 	return true
 end
 
--- The user disconnected: Pending and Alive become Left; Dead and Failed keep their status.
+-- A dead, connected agent gets a new body.
+function Expedition.Return(roster: Roster, userId: number): boolean
+	local entry = roster.entries[userId]
+	if not entry or entry.status ~= "Dead" or not entry.connected then
+		return false
+	end
+	entry.status = "Returning"
+	return true
+end
+
+-- The user came back. Whoever left alive is Returning; whoever was dead still is. False for anyone else.
+function Expedition.Rejoin(roster: Roster, userId: number): boolean
+	local entry = roster.entries[userId]
+	if not entry or entry.connected or (entry.status ~= "Left" and entry.status ~= "Dead") then
+		return false
+	end
+	entry.connected = true
+	if entry.status == "Left" then
+		entry.status = "Returning"
+	end
+	return true
+end
+
+-- The user disconnected: Pending and Alive become Left, Returning becomes Dead; the others keep their status.
 function Expedition.Leave(roster: Roster, userId: number)
 	local entry = roster.entries[userId]
 	if not entry then
@@ -112,6 +147,8 @@ function Expedition.Leave(roster: Roster, userId: number)
 	entry.connected = false
 	if entry.status == "Pending" or entry.status == "Alive" then
 		entry.status = "Left"
+	elseif entry.status == "Returning" then
+		entry.status = "Dead"
 	end
 end
 
@@ -125,22 +162,26 @@ function Expedition.Count(roster: Roster, status: Status): number
 	return n
 end
 
--- nil while any agent is alive. Otherwise Failed (a wipe) if a fallen agent is still connected to see the results,
--- else Abandoned (every deployed agent left): no results.
-function Expedition.Outcome(roster: Roster): Outcome?
+-- nil while any agent is alive or has a body on its way, and while somebody can still come back (returnable). Otherwise
+-- Failed (a wipe) if a fallen agent is still connected to see the results, else Abandoned (everyone left): no results.
+function Expedition.Outcome(roster: Roster, returnable: boolean?): Outcome?
 	local present = 0
 	for _, entry in roster.entries do
-		if entry.status == "Alive" then
+		if entry.status == "Alive" or entry.status == "Returning" then
 			return nil
 		elseif entry.status == "Dead" and entry.connected then
 			present += 1
 		end
 	end
+	if present > 0 and returnable then
+		return nil
+	end
 	return if present > 0 then "Failed" else "Abandoned"
 end
 
 -- Whether the lift may leave now: nil, or why not. Every agent still Alive must be aboard, and one of them carries
--- the artifact out of the Open vault. The dead, the failed and the departed never block it.
+-- the artifact out of the Open vault. A body on its way counts as somebody not aboard. The dead, the failed and the
+-- departed never block it.
 function Expedition.Eligibility(roster: Roster, lift: Lift): Refusal?
 	if not lift.vaultOpen then
 		return "sealed"
@@ -150,7 +191,7 @@ function Expedition.Eligibility(roster: Roster, lift: Lift): Refusal?
 		return "cargo"
 	end
 	for _, entry in roster.entries do
-		if entry.status == "Alive" and not lift.aboard[entry.userId] then
+		if entry.status == "Returning" or (entry.status == "Alive" and not lift.aboard[entry.userId]) then
 			return "aboard"
 		end
 	end
@@ -179,7 +220,7 @@ function Expedition.Decide(roster: Roster, v: View): Action?
 		end
 		return if Expedition.Count(roster, "Alive") > 0 then "Start" else "Reset"
 	elseif v.phase == "Expedition" then
-		local outcome = Expedition.Outcome(roster)
+		local outcome = Expedition.Outcome(roster, v.returnable)
 		if outcome == "Failed" then
 			return "Results"
 		elseif outcome == "Abandoned" then
@@ -206,7 +247,14 @@ function Expedition.AdmitTime(fromIdle: boolean, failedStarts: number, config: a
 end
 
 -- The expedition's final record, frozen: later roster changes cannot alter it. cargo: the extracted artifact.
-function Expedition.Snapshot(roster: Roster, outcome: Outcome, epoch: number, duration: number, cargo: Cargo?): Snapshot
+function Expedition.Snapshot(
+	roster: Roster,
+	outcome: Outcome,
+	epoch: number,
+	duration: number,
+	cargo: Cargo?,
+	run: Run?
+): Snapshot
 	local agents = {}
 	for _, userId in roster.order do
 		local entry = roster.entries[userId]
@@ -225,6 +273,14 @@ function Expedition.Snapshot(roster: Roster, outcome: Outcome, epoch: number, du
 		outcome = outcome,
 		duration = duration,
 		cargo = if cargo then table.freeze(table.clone(cargo)) else nil,
+		run = if run
+			then table.freeze({
+				id = run.id,
+				facts = table.freeze(table.clone(run.facts)),
+				escape = run.escape,
+				returns = run.returns,
+			})
+			else nil,
 		agents = table.freeze(agents),
 	})
 end

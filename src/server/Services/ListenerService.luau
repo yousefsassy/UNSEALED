@@ -108,6 +108,16 @@ function ListenerService.InSafeZone(position: Vector3): boolean
 	return math.abs(rel.X) <= half.X and math.abs(rel.Y) <= half.Y and math.abs(rel.Z) <= half.Z
 end
 
+-- Hunting this player, or about to: the warning is out.
+function ListenerService.Hunting(player: Player): boolean
+	local b = brain
+	return b ~= nil and (b.target == player or (b.warning ~= nil and b.warning.player == player))
+end
+
+function ListenerService.Near(position: Vector3, distance: number): boolean
+	return root ~= nil and (root.Position - position).Magnitude < distance
+end
+
 -- True when nothing collidable lies between a and b (characters never block).
 local function clearLine(a: Vector3, b: Vector3): boolean
 	local ignore: { Instance } = { model :: Instance }

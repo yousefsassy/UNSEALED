@@ -208,7 +208,7 @@ Owner-approved in #040–#042 ([DECISIONS](DECISIONS.md), M6 entries). Code: `Ro
 - **Epoch:** `RoundState.NextEpoch()` at the start of every reset. Async work (character loads) captures the epoch and is judged against it on completion.
 - **Roster:** up to 4 agents per expedition (`MaxAgents`). Admission: 10 s from Idle, 3 s after a round, closing early when full. Late arrivals and same-user rejoins wait for the next expedition (`Agent = Waiting`). A player who leaves while admission is still open is withdrawn (`Expedition.Withdraw`): the entry and its slot are freed, as if never admitted. Once admission closes the roster is closed and a departure only marks the entry Left (#043). Status graph: `Pending → Alive | Failed | Left`, `Alive → Dead | Left | Extracted`; Dead, Failed, Left and Extracted are final.
 - **Spawning:** `Players.CharacterAutoLoads = false` (in `default.project.json` and set at runtime by `Init`), so `RoundService` is the only spawn path: one `LoadCharacterAsync` per admitted player per expedition, never two in flight for one player. The Spawn step has a 10 s deadline. Missing it marks the agent Failed; it does not cancel the load. A completion that is stale (other epoch, not Spawn, not Pending, player leaving) destroys only the character it produced, never an accepted one. If nobody became Alive, the start counts as failed and the next admission waits longer (`AdmitNext + min(5 s × failures, 30 s)`).
-- **Death** is final: no respawn, the reset button is disabled, and bodies stay until the reset. When no agent is Alive, the round ends. The outcome is `Failed` if at least one dead agent is still connected, which leads to Results (12 s, then automatic reset). It is `Abandoned` if every agent has left, which skips Results. `reconcile` runs before every decision, so a living state the events missed (died without the signal, character swapped, left) is settled before the outcome. Death or departure during Preparing never finalizes the round.
+- **Death** (M6 rule; since M8-B2 see "Returns and checkpoints") is final: no respawn, the reset button is disabled, and bodies stay until the reset. When no agent is Alive, the round ends. The outcome is `Failed` if at least one dead agent is still connected, which leads to Results (12 s, then automatic reset). It is `Abandoned` if every agent has left, which skips Results. `reconcile` runs before every decision, so a living state the events missed (died without the signal, character swapped, left) is settled before the outcome. Death or departure during Preparing never finalizes the round.
 - **Outcome snapshot:** `Expedition.Snapshot` is deep-frozen and kept on the server: `epoch`, `outcome` (`Failed` | `Success`), `duration` (s since the expedition started), `cargo` (Success only: artifact `id`, `name`, `rarity` and the carrier's `userId`) and `agents` (`userId`, `name`, `status`, `connected`; survivors are `Extracted`).
 - **Extraction (P2, #043):** in `RoundService`, no ExtractionService.
   - The Studio-owned `FreightElevator.Props.LiftLever` carries the prompt (`places/recovery/M6_LiftLever_Patch.luau`: Pull / FREIGHT LIFT, 1 s hold, distance 8, line of sight). The prompt only asks; its hold, distance and line of sight are presentation.
@@ -265,12 +265,25 @@ Owner-approved in #040–#042 ([DECISIONS](DECISIONS.md), M6 entries). Code: `Ro
 - **Listener switch:** `Config/Listener.Enabled = false` during B2: he is not spawned; everything else about him is unchanged.
 - **Studio only:** `ServerStorage` attributes `EscapeState`, `ListenerEnabled`; BindableFunction `ServerStorage.ChapterTest` (`Complete`, `Circuit`, `Secure`).
 
+### Returns and checkpoints (M8-B2)
+Rules: `src/server/Returns.luau` (pure) and `Expedition.Return` / `Rejoin`. Owner: `RoundService`. Values: `Config/Round`. Where this differs from "Round lifecycle (M6)" above, this wins.
+- **Death is no longer final.** One charge of the shared reserve (3) brings back everyone who is waiting, 10 s after the first death alone, 40 s in a group. A wipe is the same rule. In a group one player's deaths start at most two returns; while nobody is alive the wait always runs.
+- **Statuses:** `Dead → Returning → Alive`, or back to `Dead` when no usable body came. Such a player is *owed*: the next return is free. `Expedition.Mark` still never revives.
+- **One charge, once:** `Returns.Take` is the only place that spends one, called in the 0.2 s tick with no yield, never while a body is on its way or the lift is leaving.
+- **Loads:** each has its own token and a 10 s deadline. A late result, or the body somebody died in, is never accepted.
+- **Failure** needs nobody alive, no body on its way and no return to come.
+- **Leaving:** alive: free body 5 s after rejoining. Dead, hunted or on the way back: rejoins as dead (hunted: as of the last tick).
+- **Checkpoints:** `Workspace.M8Chapter.Checkpoints` holds one `SpawnLocation` per pad and exactly one is enabled; each roster slot gets a corner of it, because the engine puts every body on the centre of a small pad. `Zones.<checkpoint>` is secured when every living, unhunted player is inside. With the Listener within 40 studs a return uses an earlier checkpoint of the same level, or waits.
+- **Results** carry `run = { id, facts, escape, returns }`; `id` is a GUID made at every reset (M9 can refuse a duplicate).
+- **Replicated:** Workspace `Returns`, `ReturnAt` (server time); Player `Agent` adds `Returning`. Whoever has no body streams around the checkpoint pad instead of the lift.
+- **Studio only:** attribute `RoundReturnDelay`; `RoundTest` commands `Kill`, `Leave`, `Back`.
+
 ### Planned for M8 (not implemented)
 Copied on 2026-12-23 from [M8_DESIGN](M8_DESIGN.md) §9.1 and §9.2, which wins if they differ. Untested defaults: nothing below exists in code. New systems: [M8_DESIGN](M8_DESIGN.md) §9.3.
 
 1. **Acts are chapter facts, not round phases.** The phase graph in `src/server/Expedition.luau` stays as it is. The finale becomes facts such as `evidence`, `surfaced`, `broadcast`, `answered`, `gate`. Adding him later adds a fact and a routine.
 2. **The lift becomes transport; the gate becomes the exit.** Both reuse today's tested eligibility rule: ready, the case with a living carrier, everyone living aboard.
-3. **Dead is no longer final.** One new allowed step, Dead to Alive, only through a return. `Outcome` reports failure only when the reserve is empty.
+3. **Dead is no longer final.** Built in B2.2 ("Returns and checkpoints" above).
 4. **Monsters accept an ordered routine** (walk to markers, hold, ignore senses, cannot strike). Built for the recognition scene in C1, so it is proven long before the finale needs it.
 5. **No monster is tied to a zone in code.** The Listener's single `SafeZoneRoom` and fixed room list become data. Each brain starts a hunt in one place, where the hunter limit is a setting that can be raised later (7.6).
 6. **The melody is stored once, as two separate halves,** each with a sound, a caption and a visual sign.

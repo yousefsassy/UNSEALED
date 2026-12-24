@@ -7,11 +7,13 @@
 --   Alive in Expedition -> a short deployment line, then the lift line: countdown, cancellation, refused pull
 --   Dead or Waiting in Expedition -> spectating (below) after a short signal-lost cut, or a signal-lost blackout
 --     when nobody can be watched (opaque at once: the camera may still be on a body)
+--   Dead also shows when the next return comes and how many are left (Workspace ReturnAt, Returns)
+--   Returning -> blackout card until the new body stands at the checkpoint
 --   Results -> about 2 s fade to black, then the debrief dossier (Shared/Debrief) and the next-expedition countdown;
 --     project audio is isolated (AudioBus.Isolate) until the phase leaves Results
 --   Lift departing, and a successful Results -> the freight lift's own lights shift to sodium amber (local tweens of
 --     the Studio-owned lights); anything else restores the values they had before the shift
--- Death is final for an expedition, so the standard reset-character button is disabled.
+-- Dying costs the team a return, so the standard reset-character button is disabled.
 -- Spectating (P3; rules in Shared/Spectate): the camera's subject is the target's Humanoid; SpectatorView then shows
 -- the target from a third-person camera that follows the target's own view direction (#049, third person M7 #059).
 -- Q/E, gamepad L1/R1 and two touch buttons cycle living participants. Bindings
@@ -494,6 +496,16 @@ local function liftLine(): string?
 	return nil
 end
 
+-- What a dead player is waiting for.
+local function returnLine(): string
+	local left = workspace:GetAttribute("Returns")
+	local at = workspace:GetAttribute("ReturnAt")
+	if type(at) == "number" then
+		return `RETURN IN {math.max(0, math.ceil(at - workspace:GetServerTimeNow()))} — {left} LEFT`
+	end
+	return if left == 0 then "NO RETURNS LEFT" else "WAITING FOR A TEAM RETURN"
+end
+
 local function livingHumanoid(other: Player): Humanoid?
 	local character = other.Character
 	local humanoid = character and character.Parent and character:FindFirstChildOfClass("Humanoid")
@@ -666,14 +678,19 @@ local function render()
 		if target then
 			observing = true
 			bannerText = `{status} — OBSERVING {string.upper(target.DisplayName)}`
+			if agent == "Dead" then
+				bannerText ..= `\n{returnLine()}`
+			end
 			if workspace:GetAttribute("Lift") == "Departing" then -- the countdown only, as the lift shows it
 				hintText, hintColor = `LIFT DEPARTING IN {liftLeft()}`, AMBER
 			else
 				hintText = HINTS[UserInputService.PreferredInput] or "Q / E — SWITCH AGENT"
 			end
 		else
-			heading, detailText = status, "NO AGENT SIGNAL"
+			heading, detailText = status, if agent == "Dead" then returnLine() else "NO AGENT SIGNAL"
 		end
+	elseif agent == "Returning" then
+		heading, detailText = "SIGNAL REACQUIRED", "RETURNING TO THE LAST CHECKPOINT"
 	elseif agent == "Pending" then
 		heading = `EXPEDITION {serial}`
 		detailText = `PREPARING — AGENTS ASSIGNED {assigned()} / {Round.MaxAgents}`
@@ -735,7 +752,9 @@ function RoundController.Start()
 	build()
 	task.spawn(disableReset)
 	task.spawn(SpectatorView.Start)
-	for _, name in { "Phase", "PhaseEndsAt", "Expedition", "Outcome", "Results", "Lift", "LiftEndsAt" } do
+	for _, name in
+		{ "Phase", "PhaseEndsAt", "Expedition", "Outcome", "Results", "Lift", "LiftEndsAt", "Returns", "ReturnAt" }
+	do
 		workspace:GetAttributeChangedSignal(name):Connect(render)
 	end
 	player:GetAttributeChangedSignal("Agent"):Connect(render)
