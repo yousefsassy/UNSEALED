@@ -32,7 +32,7 @@ return {
 		evidence = { Label = "THE EVIDENCE", Needs = { "facilityPower", "clearanceA", "clearanceB" } }, -- starts the final act
 		-- The way out
 		surfaced = { Label = "RETURN TO THE SURFACE", Needs = { "evidence" } }, -- every living player and the case are up
-		broadcastStarted = { Label = "BROADCAST STARTED", Needs = { "evidence" } },
+		broadcastStarted = { Label = "BROADCAST STARTED", Needs = { "surfaced" } }, -- so nobody gets ahead of the lift
 		broadcastDone = { Label = "BROADCAST FINISHED", Needs = { "broadcastStarted" } },
 		escaped = { Label = "ESCAPE", Needs = { "broadcastDone" } },
 	} :: { [string]: { Label: string, Needs: { string }, Optional: boolean? } },
@@ -82,6 +82,9 @@ return {
 	DoorColumns = { "Exploration", "Recognition", "Underground", "Blackout", "Lockdown", "Venting", "Broadcast" },
 	Bolts = { Culvert = "culvertBolt", Lane = "laneBolt", LandingPassage = "landingBolt" } :: { [string]: string },
 	DoorCircuits = { RecordsEntry = "records", GalleryMain = "gallery" } :: { [string]: string },
+
+	-- Above this height a position is above ground, except in the maintenance stair (Workspace.M8Chapter.Stairwell).
+	SurfaceY = -60,
 
 	-- In order; the secured checkpoint only moves forward. Pad: where a return appears (Workspace.M8Chapter.Checkpoints).
 	-- With: secured in the same step as this fact (the lift's arrival), so a return can never appear on the level the team

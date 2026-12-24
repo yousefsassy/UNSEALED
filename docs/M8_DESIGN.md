@@ -108,9 +108,16 @@ VAULT = power + A + B -> evidence (guaranteed) + one optional artifact -> FINAL 
 Altered facility -> surface -> broadcast at the Signals hut -> gate opens -> escape
 ```
 - **[DEFAULT]** (preliminary, 7.5) **Preliminary paper check:** every step can be reached, there are no loops, and the flashlight, batteries and music box are never required, so losing them cannot end a run.
-- **[DEFAULT]** **The two circuits** make a real decision (dark corridor, or one door at a time) and never force half the team to wait. Doors always open from inside.
+- **[DEFAULT]**, **provisional since #084A:** **the two circuits** make a real decision (dark corridor, or one door at a time) and never force half the team to wait. Doors always open from inside. B2 keeps them as a working prototype; they are not the terminal's final puzzle (§5.1).
 - **[CONFIRMED]** **Fixed in every run:** the duet, the map, all essential story.
 - **[CONFIRMED]** that missing portions, clue places and paths vary; **[DEFAULT]** for this list. **Varies by seed:** which two of her notes are missing, which two of three places hold them, where the hammers are, codes, lockers, item and battery spots, escape state, optional artifact and discoveries. The melody part alone has 108 layouts, none of them circular.
+
+### 5.1 The Security Terminal: direction under review (owner, #084A)
+- **[DIRECTION]** It should feel like the real computer of an abandoned listening and intelligence station, not a switch panel for electricity. It should serve investigation, environmental storytelling, progression and psychological horror.
+- **[DIRECTION]** Quality references for the design philosophy only: SOMA, Alien: Isolation, Resident Evil. Their interfaces, puzzles and content are not copied.
+- **[OPEN]** Possible functions, none of them approved or canon: security access and authorisation; classified documents and archives; personnel records and correspondence; archived transmissions and signal investigation; incident reports and diagnostics; discoveries that connect the station with the Mourner, the Listener and the story.
+- **[OPEN]** Whether the circuit mechanic stays, is simplified or goes.
+- **[CONFIRMED]** Nothing of this is built before the design review in C2 ([ROADMAP](ROADMAP.md) "C2: Security Terminal design review"). The review also questions these directions.
 
 ---
 

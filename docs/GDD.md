@@ -70,7 +70,7 @@ Untested defaults. Dependency graph and rules: [M8_DESIGN](M8_DESIGN.md) §5 and
 | Her answer | Complete the score from clues around the compound and find the piano's missing hammers |
 | The duet | Perform both halves. Only the order of notes counts, never rhythm or speed |
 | The seal | Station power, the keeper's key and the lever order on his release card |
-| Security terminal | Two circuits for three uses: Records door, Gallery door, corridor lights |
+| Security terminal | **Under review (#084A), decided in C2.** B2 prototype: two circuits for three uses (Records door, Gallery door, corridor lights) |
 | Records Archive | Staff number → index card → case file |
 | Listening Gallery | Match the station map's bearing to the right horn |
 

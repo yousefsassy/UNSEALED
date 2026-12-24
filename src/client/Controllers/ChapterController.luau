@@ -2,6 +2,7 @@
 -- One line of chapter text at a time, from replicated state only:
 --   a new fact (Workspace Chapter)                         -> everybody sees what the team just did
 --   the local Player's Refusal and RefusalAt (server Tell) -> why the server refused this player's request
+--   the evidence case's State and Holder                   -> who has it, or where it went
 -- The journal and the objective line come in B2.5.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -22,6 +23,9 @@ local REASONS: { [string]: string } = {
 	clues = "THE MELODY IS INCOMPLETE: REPAIR TICKET AND TWO CLUES NEEDED",
 	overload = `OVERLOAD: {Chapter.Circuits.Max} CIRCUITS AT MOST`,
 	override = "OVERRIDE ACTIVE: ALL POWERED DOORS RELEASED",
+	case = "THE EVIDENCE MUST BE IN YOUR HANDS",
+	nospace = "NO ROOM TO SET IT DOWN HERE",
+	nobody = "NO TEAMMATE CLOSE ENOUGH",
 }
 
 local ChapterController = {}
@@ -48,6 +52,32 @@ local function reason(code: string): string
 		return `REQUIRES {Chapter.Facts[fact].Label}`
 	end
 	return REASONS[code] or "NOT POSSIBLE NOW"
+end
+
+-- The case's two attributes change together; the line is worked out once both have arrived.
+local function watchCase()
+	local case = workspace:WaitForChild("M8Chapter"):WaitForChild("Evidence"):WaitForChild("Case")
+	local last = `{case:GetAttribute("State")}{case:GetAttribute("Holder")}`
+	local function update()
+		local state, holder = case:GetAttribute("State"), case:GetAttribute("Holder")
+		if `{state}{holder}` == last then
+			return
+		end
+		last = `{state}{holder}`
+		if state == "Held" then
+			local carrier = Players:GetPlayerByUserId(holder)
+			show(`EVIDENCE CARRIED BY {string.upper(if carrier then carrier.DisplayName else "UNKNOWN")}`, STENCIL)
+		elseif state == "Dropped" then
+			show("EVIDENCE ON THE GROUND", AMBER)
+		elseif state == "Safe" then
+			show("EVIDENCE SAFE: AT THE CHECKPOINT OR THE TRANSMITTER", STENCIL)
+		end
+	end
+	for _, name in { "State", "Holder" } do
+		case:GetAttributeChangedSignal(name):Connect(function()
+			task.defer(update)
+		end)
+	end
 end
 
 local function build()
@@ -96,6 +126,7 @@ function ChapterController.Start()
 			show(reason(code), AMBER)
 		end
 	end)
+	watchCase()
 end
 
 return ChapterController

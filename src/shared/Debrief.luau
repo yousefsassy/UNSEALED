@@ -1,7 +1,8 @@
 --!strict
 -- Pure debrief text (M6 P4) from the replicated results record (Workspace Results: the server's frozen
 -- Expedition.Snapshot as JSON). No Instances. Spec: tests/Debrief.spec.luau.
--- Shows only what the record holds: the cargo exists only on Success, so a failed expedition never names loot.
+-- The evidence is the result; the artifact is optional. Shows only what the record holds: the cargo exists only on
+-- Success, so a failed expedition never names loot.
 local Debrief = {}
 
 export type View = {
@@ -44,8 +45,9 @@ function Debrief.Build(record: any): View?
 	then
 		return nil
 	end
-	local cargo = record.cargo
-	local success = record.outcome == "Success" and type(cargo) == "table"
+	local run = if type(record.run) == "table" then record.run else {}
+	local success = record.outcome == "Success" and type(run.carrier) == "number"
+	local cargo = if success and type(record.cargo) == "table" then record.cargo else nil
 	local agents, recovered, deployed = {}, 0, 0
 	local carrier = "UNKNOWN"
 	for _, agent in record.agents do
@@ -57,23 +59,26 @@ function Debrief.Build(record: any): View?
 		if agent.status == "Extracted" then
 			recovered += 1
 		end
-		if success and agent.userId == cargo.carrier then
+		if success and agent.userId == run.carrier then
 			carrier = name
 		end
 	end
 	local rows = { { "DURATION", Debrief.Clock(record.duration) } }
 	if success then
-		table.insert(
-			rows,
-			{ "ARTIFACT", `{string.upper(tostring(cargo.name))} · CLASS {string.upper(tostring(cargo.rarity))}` }
-		)
+		table.insert(rows, { "EVIDENCE", "RECOVERED" })
 		table.insert(rows, { "CARRIER", carrier })
 	else
-		table.insert(rows, { "ARTIFACT", "NOT RECOVERED" })
+		table.insert(rows, { "EVIDENCE", "NOT RECOVERED" })
 	end
+	table.insert(rows, {
+		"ARTIFACT",
+		if cargo
+			then `{string.upper(tostring(cargo.name))} · CLASS {string.upper(tostring(cargo.rarity))}`
+			else "NOT RECOVERED",
+	})
 	table.insert(rows, { "PERSONNEL RECOVERED", `{recovered} / {deployed}` })
-	if type(record.run) == "table" and type(record.run.returns) == "number" then
-		table.insert(rows, { "RETURNS USED", tostring(record.run.returns) })
+	if type(run.returns) == "number" then
+		table.insert(rows, { "RETURNS USED", tostring(run.returns) })
 	end
 	return {
 		serial = Debrief.Serial(record.epoch),

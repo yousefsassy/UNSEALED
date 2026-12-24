@@ -1,18 +1,19 @@
 --!strict
 -- Round presentation (M6 P1-P4), drawn only from replicated attributes: Workspace Phase, PhaseEndsAt, Expedition,
--- Outcome, Results (the frozen snapshot as JSON), Lift, LiftEndsAt, LiftReason, every Player's Agent, and the local
--- Player's LiftRefusal and LiftRefusalAt (see RoundService). It observes; it never decides an outcome or a time.
+-- Outcome, Results (the frozen snapshot as JSON), Gate*, Lift*, every Player's Agent, and the local Player's LiftRefusal
+-- and LiftRefusalAt (see RoundService and TransportService). It observes; it never decides an outcome or a time.
 --   Pending, or no expedition running -> blackout card: the expedition being prepared, or awaiting the next one
 --   Alive while Preparing -> a stand-by line; the blackout fades out on the own spawn
---   Alive in Expedition -> a short deployment line, then the lift line: countdown, cancellation, refused pull
+--   Alive in Expedition -> a short deployment line, then the lift line (countdown, ride, cancellation, refused pull) or,
+--     once the broadcast has ended, the gate line (who or what is missing, countdown)
 --   Dead or Waiting in Expedition -> spectating (below) after a short signal-lost cut, or a signal-lost blackout
 --     when nobody can be watched (opaque at once: the camera may still be on a body)
 --   Dead also shows when the next return comes and how many are left (Workspace ReturnAt, Returns)
 --   Returning -> blackout card until the new body stands at the checkpoint
 --   Results -> about 2 s fade to black, then the debrief dossier (Shared/Debrief) and the next-expedition countdown;
 --     project audio is isolated (AudioBus.Isolate) until the phase leaves Results
---   Lift departing, and a successful Results -> the freight lift's own lights shift to sodium amber (local tweens of
---     the Studio-owned lights); anything else restores the values they had before the shift
+--   Lift departing or moving -> the lights of both lift cars shift to sodium amber (local tweens of the Studio-owned
+--     lights); anything else restores the values they had before the shift
 -- Dying costs the team a return, so the standard reset-character button is disabled.
 -- Spectating (P3; rules in Shared/Spectate): the camera's subject is the target's Humanoid; SpectatorView then shows
 -- the target from a third-person camera that follows the target's own view direction (#049, third person M7 #059).
@@ -57,10 +58,13 @@ local REVEAL = 1.2 -- a blackout lifting (own spawn, a spectator view arriving)
 local SIGNAL_CUT = 1.5 -- own death: signal-lost cut before the spectator view
 local STAMP_TIME = 4 -- the deployment line at the start of an expedition
 local LIFT_SHIFT, LIFT_RESTORE, LIFT_GAIN = 1.5, 0.8, 1.25 -- lift lights: to amber, back, brightness factor
-local LIFT_REASONS = {
-	sealed = "VAULT STILL SEALED",
-	cargo = "NO ARTIFACT ABOARD",
-	aboard = "EVERYONE AND THE ARTIFACT MUST BE ABOARD",
+local REASONS: { [string]: string } = { -- lift and gate
+	sealed = "SEAL NOT RELEASED",
+	finished = "NOTHING LEFT TO DO BELOW",
+	evidence = "THE EVIDENCE IS STILL DOWN HERE",
+	dead = "LIFT DEAD, USE THE MAINTENANCE STAIR",
+	cargo = "SOMEONE MUST CARRY THE EVIDENCE",
+	aboard = "EVERYONE MUST BE HERE",
 	rearming = "LIFT REARMING",
 }
 local PREV, NEXT = "UnsealedSpectatePrev", "UnsealedSpectateNext"
@@ -253,10 +257,14 @@ local function setLiftLights(on: boolean)
 	liftAmber = on
 	local facility = workspace:FindFirstChild("Facility")
 	local rooms = facility and facility:FindFirstChild("Rooms")
-	local lift = rooms and rooms:FindFirstChild("FreightElevator")
-	local lights = lift and lift:FindFirstChild("Lights")
-	if not lights then
-		return
+	local room = rooms and rooms:FindFirstChild("FreightElevator")
+	local chapter = workspace:FindFirstChild("M8Chapter")
+	local cars = chapter and chapter:FindFirstChild("Lift")
+	local items = {}
+	for _, root in { room and room:FindFirstChild("Lights") or false, cars and cars:FindFirstChild("Upper") or false } do
+		if root then
+			table.move(root:GetDescendants(), 1, #root:GetDescendants(), #items + 1, items)
+		end
 	end
 	for item in liftOriginals do
 		if not item:IsDescendantOf(workspace) then
@@ -264,7 +272,7 @@ local function setLiftLights(on: boolean)
 		end
 	end
 	local info = TweenInfo.new(if on then LIFT_SHIFT else LIFT_RESTORE, Enum.EasingStyle.Sine)
-	for _, item in lights:GetDescendants() do
+	for _, item in items do
 		local goal: { [string]: any }? = nil
 		if item:IsA("Light") then
 			local original = liftOriginals[item] or { Color = item.Color, Brightness = item.Brightness }
@@ -475,23 +483,46 @@ local function assigned(): number
 	return count
 end
 
-local function liftLeft(): number
-	local ends = workspace:GetAttribute("LiftEndsAt")
+local function secondsTo(name: string): number
+	local ends = workspace:GetAttribute(name)
 	return if type(ends) == "number" then math.max(0, math.ceil(ends - workspace:GetServerTimeNow())) else 0
+end
+
+local function why(reason: any, missing: any): string
+	if type(missing) == "string" then
+		return `WAITING FOR {string.upper(missing)}`
+	end
+	return REASONS[reason] or "NOT POSSIBLE NOW"
 end
 
 local function liftLine(): string?
 	local now = workspace:GetServerTimeNow()
-	local left = liftLeft()
+	local left = secondsTo("LiftEndsAt")
 	local lift = workspace:GetAttribute("Lift")
 	if lift == "Departing" then
 		return `LIFT DEPARTING IN {left} — STAY IN THE CAGE`
+	elseif lift == "Moving" then
+		return `LIFT MOVING — {left}`
 	elseif lift == "Cancelled" and left > 0 then
-		return `DEPARTURE CANCELLED — {LIFT_REASONS[workspace:GetAttribute("LiftReason")] or "CHECK THE CAGE"}`
+		return `DEPARTURE CANCELLED — {why(
+			workspace:GetAttribute("LiftReason"),
+			workspace:GetAttribute("LiftMissing")
+		)}`
 	end
 	local at = player:GetAttribute("LiftRefusalAt")
 	if type(at) == "number" and now - at < REFUSAL_TIME then
-		return `LIFT LOCKED — {LIFT_REASONS[player:GetAttribute("LiftRefusal")] or "UNAVAILABLE"}`
+		return `LIFT LOCKED — {why(player:GetAttribute("LiftRefusal"), workspace:GetAttribute("LiftMissing"))}`
+	end
+	return nil
+end
+
+-- The way out of the chapter, from the end of the broadcast on.
+local function gateLine(): string?
+	local gate = workspace:GetAttribute("Gate")
+	if gate == "Leaving" then
+		return `LEAVING IN {secondsTo("GateEndsAt")} — STAY ON THE ROAD`
+	elseif gate == "Open" then
+		return `OUTER GATE OPEN — {why(workspace:GetAttribute("GateReason"), workspace:GetAttribute("GateMissing"))}`
 	end
 	return nil
 end
@@ -631,9 +662,8 @@ local function render()
 	end
 	local inResults = phase == "Results"
 	AudioBus.Isolate(inResults)
-	setLiftLights(
-		workspace:GetAttribute("Lift") == "Departing" or (inResults and workspace:GetAttribute("Outcome") == "Success")
-	)
+	local lift = workspace:GetAttribute("Lift")
+	setLiftLights(phase == "Expedition" and (lift == "Departing" or lift == "Moving"))
 	local ends = workspace:GetAttribute("PhaseEndsAt")
 	local remaining = if type(ends) == "number"
 		then math.max(0, math.ceil(ends - workspace:GetServerTimeNow()))
@@ -665,9 +695,9 @@ local function render()
 		if phase == "Preparing" then
 			bannerText = `EXPEDITION {serial} — STAND BY FOR DEPLOYMENT`
 		else
-			local lift = liftLine()
-			if lift then
-				bannerText, bannerColor = lift, AMBER
+			local travel = liftLine() or gateLine()
+			if travel then
+				bannerText, bannerColor = travel, AMBER
 			elseif now - deployedAt < STAMP_TIME then
 				bannerText = `EXPEDITION {serial} — AGENTS DEPLOYED`
 			end
@@ -681,8 +711,8 @@ local function render()
 			if agent == "Dead" then
 				bannerText ..= `\n{returnLine()}`
 			end
-			if workspace:GetAttribute("Lift") == "Departing" then -- the countdown only, as the lift shows it
-				hintText, hintColor = `LIFT DEPARTING IN {liftLeft()}`, AMBER
+			if lift == "Departing" then -- the countdown only, as the lift shows it
+				hintText, hintColor = `LIFT DEPARTING IN {secondsTo("LiftEndsAt")}`, AMBER
 			else
 				hintText = HINTS[UserInputService.PreferredInput] or "Q / E — SWITCH AGENT"
 			end
@@ -753,7 +783,20 @@ function RoundController.Start()
 	task.spawn(disableReset)
 	task.spawn(SpectatorView.Start)
 	for _, name in
-		{ "Phase", "PhaseEndsAt", "Expedition", "Outcome", "Results", "Lift", "LiftEndsAt", "Returns", "ReturnAt" }
+		{
+			"Phase",
+			"PhaseEndsAt",
+			"Expedition",
+			"Outcome",
+			"Results",
+			"Lift",
+			"LiftEndsAt",
+			"Gate",
+			"GateReason",
+			"GateMissing",
+			"Returns",
+			"ReturnAt",
+		}
 	do
 		workspace:GetAttributeChangedSignal(name):Connect(render)
 	end

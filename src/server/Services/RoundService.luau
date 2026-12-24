@@ -1,6 +1,6 @@
 --!strict
--- Round lifecycle (M6): the phase, the expedition epoch and seed, the roster, spawning, death, outcomes, freight-lift
--- extraction and the coordinated reset. Contract: docs/ARCHITECTURE.md "Round lifecycle (M6)".
+-- Round lifecycle (M6): the phase, the expedition epoch and seed, the roster, spawning, death, outcomes, the way out
+-- and the coordinated reset. Contract: docs/ARCHITECTURE.md "Round lifecycle (M6)".
 --   Resetting -> Preparing (Admit, then Spawn) -> Expedition -> Results(Failed | Success) -> Resetting
 --   Abandoned (no deployed agent left) or unable to start: Resetting -> Preparing, or Idle when nobody is connected.
 --   Idle holds an expedition the reset already prepared; the first arrival opens its admission (no second reset).
@@ -16,11 +16,11 @@
 -- Replicated (server-written): Workspace Phase and Expedition (RoundState), PhaseEndsAt (server time), Outcome;
 -- Player attribute Agent = Waiting | Pending | Alive | Dead | Returning. The seed stays on the server.
 -- Workspace Returns (charges left) and ReturnAt (server time of the next return; nil: none is coming).
--- Extraction: the LiftLever prompt (Studio-owned) only asks; the server checks rate, reach (CanAct, distance, line of
--- sight) and Expedition.Eligibility, then starts the departure countdown. The tick re-checks eligibility every step
--- (cancel, then a rearm cooldown) and alone finalizes, synchronously: reconcile, final check, Secure, snapshot.
--- Replicated: Workspace Lift = Departing | Cancelled, LiftEndsAt (server time: departure or rearm), LiftReason;
--- Player LiftRefusal (a refused pull's reason) and LiftRefusalAt (server time).
+-- Leaving (M8-B2.4): the lift is transport (TransportService). The chapter ends at the outer gate alone: everyone living on
+-- the road with the evidence starts a countdown; the tick re-checks it every step (cancel) and alone finalizes,
+-- synchronously: reconcile, final check, Secure, snapshot. No body is loaded while the lift boards or moves.
+-- Replicated: Workspace Gate = Open | Leaving (nil before the broadcast ended), GateEndsAt (server time), GateReason and
+-- GateMissing (names).
 -- Results (P4): Workspace Results = the frozen snapshot as JSON, for the debrief; the vault timeline halts and every
 -- living character is anchored (server-set) until the reset removes them.
 -- Studio only: ServerStorage attributes ExpeditionSeed, RoundAdmitTime, RoundReturnDelay, RoundTestLoadDelay (also per
@@ -35,15 +35,17 @@ local ServerStorage = game:GetService("ServerStorage")
 local ChapterConfig = require(ReplicatedStorage.Shared.Config.Chapter)
 local Round = require(ReplicatedStorage.Shared.Config.Round)
 local Expedition = require(script.Parent.Parent.Expedition)
-local RateLimit = require(script.Parent.Parent.RateLimit)
 local Returns = require(script.Parent.Parent.Returns)
 local RoundState = require(script.Parent.Parent.RoundState)
+local Within = require(script.Parent.Parent.Within)
 local CharacterService = require(script.Parent.CharacterService)
 local NoiseService = require(script.Parent.NoiseService)
 local InteractionService = require(script.Parent.InteractionService)
 local ChapterService = require(script.Parent.ChapterService)
 local VaultService = require(script.Parent.VaultService)
 local TaskService = require(script.Parent.TaskService)
+local EvidenceService = require(script.Parent.EvidenceService)
+local TransportService = require(script.Parent.TransportService)
 local ListenerService = require(script.Parent.ListenerService)
 
 type Phase = Expedition.Phase
@@ -74,13 +76,7 @@ local accepted: { [Model]: boolean } = {}
 -- Players leaving (PlayerRemoving fires while Parent is still Players). Weak on purpose: a departed Player is never
 -- reused, and once its proxy is collected nothing can ask about it; eligible() also checks Parent.
 local departing: { [Player]: boolean } = setmetatable({}, { __mode = "k" }) :: any
--- Extraction.
-local lever: BasePart
-local leverPrompt: ProximityPrompt
-local cage: BasePart -- Facility.Markers.ExtractionPoint: the volume everyone must be inside
-local leverLimit = RateLimit.new(Round.LeverRate.Burst, Round.LeverRate.PerSecond)
-local departure = 0 -- os.clock() time the lift leaves (0: no countdown)
-local rearmAt = 0 -- os.clock() time the lever rearms after a cancel (0: armed)
+local departure = 0 -- os.clock() time the team leaves through the gate (0: no countdown)
 
 -- Enables the pad a body may appear on now, and that one alone. nil: the Listener is close, wait.
 local function aim(): SpawnLocation?
@@ -343,9 +339,13 @@ local function bringBack(now: number): boolean
 			print(`[Round] {player.Name} rejoined expedition {RoundState.Epoch()}: {entry.status}`)
 		end
 	end
+	local held = departure > 0 or TransportService.Busy() -- nobody appears while the team is leaving
 	local waiting, team = {}, 0
 	for _, userId in roster.order do
 		local entry = roster.entries[userId]
+		if entry.status == "Returning" and held and not entry.load then
+			entry.loadBy = math.max(entry.loadBy :: number, now + Round.SpawnDeadline) -- it has not started yet
+		end
 		if entry.status == "Returning" and now >= entry.loadBy :: number then -- even if an old load still hangs
 			warn(`[Round] return of {entry.name} missed the deadline; still owed`)
 			noBody(entry.player :: Player, entry)
@@ -363,8 +363,8 @@ local function bringBack(now: number): boolean
 	local view = { waiting = waiting, living = team - #waiting, team = team, now = now }
 	local config = returnConfig()
 	local due = Returns.Due(returns, view, config)
-	-- One return at a time, none while the lift is leaving, none beside the Listener.
-	if due and now >= due and departure == 0 and Expedition.Count(roster, "Returning") == 0 and aim() then
+	-- One return at a time, none while the team is leaving, none beside the Listener.
+	if due and now >= due and not held and Expedition.Count(roster, "Returning") == 0 and aim() then
 		for _, userId in Returns.Take(returns, view, config) do
 			Expedition.Return(roster, userId)
 			sendBack(roster.entries[userId], now)
@@ -377,26 +377,15 @@ local function bringBack(now: number): boolean
 		returnAt = due
 		workspace:SetAttribute("ReturnAt", if due then workspace:GetServerTimeNow() + (due - now) else nil)
 	end
-	if departure == 0 then
+	if not held then
 		startLoads(now)
 	end
 	return Returns.Possible(returns, waiting)
 end
 
-local function setLift(status: string?, endsAt: number?, reason: string?)
-	workspace:SetAttribute("Lift", status)
-	workspace:SetAttribute("LiftEndsAt", if endsAt then workspace:GetServerTimeNow() + (endsAt - os.clock()) else nil)
-	workspace:SetAttribute("LiftReason", reason)
-end
-
 local function inside(player: Player, volume: BasePart): boolean
 	local _, _, root = CharacterService.GetAlive(player)
-	if not root then
-		return false
-	end
-	local offset = volume.CFrame:PointToObjectSpace(root.Position)
-	local half = volume.Size / 2
-	return math.abs(offset.X) <= half.X and math.abs(offset.Y) <= half.Y and math.abs(offset.Z) <= half.Z
+	return root ~= nil and Within(volume, root.Position)
 end
 
 -- A checkpoint is secured by everyone living, so nobody is carried forward by a runner.
@@ -418,58 +407,15 @@ local function secureCheckpoints()
 	end
 end
 
--- Why the lift may not leave now (nil: it may). Reads the reconciled roster and the world; never yields.
-local function eligibility(): Expedition.Refusal?
-	local holder = VaultService.GetHolder()
-	local aboard = {}
-	for _, entry in roster.entries do
-		if entry.status == "Alive" then
-			aboard[entry.userId] = inside(entry.player :: Player, cage)
-		end
+local function publishGate(status: string?, reason: string?, names: { string }?)
+	workspace:SetAttribute("Gate", status)
+	if status ~= "Leaving" then
+		workspace:SetAttribute("GateEndsAt", nil)
+	elseif not workspace:GetAttribute("GateEndsAt") then -- once per countdown: the two clocks drift a little
+		workspace:SetAttribute("GateEndsAt", workspace:GetServerTimeNow() + (departure - os.clock()))
 	end
-	return Expedition.Eligibility(roster, {
-		vaultOpen = VaultService.GetState() == "Open",
-		carrier = if holder and RoundState.CanAct(holder) then holder.UserId else nil,
-		aboard = aboard,
-	})
-end
-
--- A refused pull. notify: tell the puller why (eligibility and rearm reasons; not rate or reach).
-local function refuseLever(player: Player, reason: string, notify: boolean)
-	if notify then
-		player:SetAttribute("LiftRefusal", reason)
-		player:SetAttribute("LiftRefusalAt", workspace:GetServerTimeNow())
-	end
-	if IS_STUDIO then
-		leverPrompt:SetAttribute("LastRejection", reason)
-		leverPrompt:SetAttribute("Rejected", ((leverPrompt:GetAttribute("Rejected") :: number?) or 0) + 1)
-	end
-end
-
--- Lever pulled (prompt Triggered, or the Studio hook). Starts the countdown only if every check passes; check and
--- set happen with no yield in between, so one pull starts it and the rest are refused.
-local function onLever(player: Player)
-	if not leverLimit:Allow(player) then
-		return refuseLever(player, "rate", false)
-	end
-	local reachable, why = InteractionService.CanReach(player, lever, Round.LeverSlack)
-	if not reachable then -- CanAct inside: Expedition, an Alive participant on the character this round spawned
-		return refuseLever(player, why :: string, false)
-	end
-	if departure > 0 then
-		return refuseLever(player, "departing", false)
-	end
-	if os.clock() < rearmAt then
-		return refuseLever(player, "rearming", true)
-	end
-	reconcile()
-	local refusal = eligibility()
-	if refusal then
-		return refuseLever(player, refusal, true)
-	end
-	departure = os.clock() + Round.DepartureTime
-	setLift("Departing", departure)
-	print(`[Round] lift departure in {Round.DepartureTime} s, pulled by {player.Name}`)
+	workspace:SetAttribute("GateReason", reason)
+	workspace:SetAttribute("GateMissing", if names and #names > 0 then table.concat(names, ", ") else nil)
 end
 
 -- Opens admission on the expedition the last reset prepared (from Resetting, or from Idle on the first arrival).
@@ -499,15 +445,17 @@ local function reset()
 	runId = HttpService:GenerateGUID(false)
 	workspace:SetAttribute("Returns", returns.reserve)
 	workspace:SetAttribute("ReturnAt", nil)
-	departure, rearmAt = 0, 0
-	setLift(nil)
+	departure = 0
+	publishGate(nil)
 	workspace:SetAttribute("Outcome", nil)
 	workspace:SetAttribute("Results", nil)
 	seed = newSeed()
 	InteractionService.Reset()
 	ChapterService.Reset()
-	-- The vault resets before characters go, so a carrier's drop callbacks are cut rather than fired.
+	-- What people carry resets before characters go, so a carrier's drop callbacks are cut rather than fired.
 	VaultService.Reset(Expedition.Derive(seed, "loot"))
+	EvidenceService.Reset()
+	TransportService.Reset()
 	TaskService.Reset(Expedition.Derive(seed, "electrical"))
 	ListenerService.Reset(Expedition.Derive(seed, "listener"))
 	table.clear(accepted)
@@ -581,49 +529,53 @@ local function enterResults(now: number, snapshot: Expedition.Snapshot)
 	workspace:SetAttribute("Outcome", snapshot.outcome)
 end
 
-local function snapshotOf(outcome: Expedition.Outcome, now: number, cargo: Expedition.Cargo?): Expedition.Snapshot
-	local facts, escape = ChapterService.Summary()
+local function snapshotOf(
+	outcome: Expedition.Outcome,
+	now: number,
+	cargo: Expedition.Cargo?,
+	carrier: number?
+): Expedition.Snapshot
+	local facts, state = ChapterService.Summary()
 	return Expedition.Snapshot(roster, outcome, RoundState.Epoch(), now - startedAt, cargo, {
 		id = runId,
 		facts = facts,
-		escape = escape,
+		escape = state,
 		returns = returns.used,
+		carrier = carrier,
 	})
 end
 
 local function finish(now: number)
 	local snapshot = snapshotOf("Failed", now)
-	departure, rearmAt = 0, 0 -- a wipe ends any countdown; the lift never leaves after results
-	setLift(nil)
+	departure = 0 -- a wipe ends any countdown
+	publishGate(nil)
 	enterResults(now, snapshot)
 	print(`[Round] expedition {snapshot.epoch} failed after {math.round(snapshot.duration)} s: all agents lost`)
 end
 
-local function cancel(now: number, reason: string)
+-- The team leaves through the gate. Called only by the tick, in the same synchronous step that reconciled the roster and
+-- found it still eligible, so no event can intervene between the final check and the commit.
+local function escape(now: number)
+	assert(ChapterService.Complete("escaped") == nil, "RoundService: the chapter does not end here")
+	local carrier = EvidenceService.Secure()
+	assert(carrier, "RoundService: the team left without the evidence")
 	departure = 0
-	rearmAt = now + Round.RearmTime
-	setLift("Cancelled", rearmAt, reason)
-	print(`[Round] lift departure cancelled: {reason}`)
-end
-
--- The lift leaves. Called only by the tick, in the same synchronous step that reconciled the roster and found the
--- expedition still eligible, so no event can intervene between the final check and the commit.
-local function extract(now: number)
-	local carrier, artifact = VaultService.Secure()
-	assert(carrier and artifact, "RoundService: extraction committed without a carried artifact")
-	departure = 0
-	setLift(nil)
+	publishGate(nil)
 	for _, entry in roster.entries do
 		if entry.status == "Alive" and Expedition.Mark(roster, entry.userId, "Extracted") then
 			RoundState.SetAgent(entry.player :: Player, nil)
 		end
 	end
-	local cargo = { id = artifact.Id, name = artifact.Name, rarity = artifact.Rarity, carrier = carrier.UserId }
-	local snapshot = snapshotOf("Success", now, cargo)
+	local holder, artifact = VaultService.Secure() -- optional
+	local cargo = if holder and artifact
+		then { id = artifact.Id, name = artifact.Name, rarity = artifact.Rarity, carrier = holder.UserId }
+		else nil
+	local snapshot = snapshotOf("Success", now, cargo, carrier.UserId)
 	enterResults(now, snapshot)
 	print(
-		`[Round] expedition {snapshot.epoch} extracted after {math.round(snapshot.duration)} s: {artifact.Id} `
-			.. `carried by {carrier.Name}, {Expedition.Count(roster, "Extracted")} agent(s) out`
+		`[Round] expedition {snapshot.epoch} escaped after {math.round(snapshot.duration)} s: evidence carried by `
+			.. `{carrier.Name}, artifact {if artifact then artifact.Id else "none"}, `
+			.. `{Expedition.Count(roster, "Extracted")} agent(s) out`
 	)
 end
 
@@ -638,13 +590,18 @@ local function tick()
 		startLoads(now) -- a load still in flight from an earlier expedition delays this player's attempt
 	elseif phase == "Expedition" then
 		secureCheckpoints()
+		TransportService.Step(roster)
+		EvidenceService.Step(Expedition.Count(roster, "Alive"))
 		returnable = bringBack(now)
 	end
-	if rearmAt > 0 and now >= rearmAt then
-		rearmAt = 0
-		setLift(nil)
+	local refusal, missing = nil :: string?, {} :: { string }
+	if phase == "Expedition" and ChapterService.Has("broadcastDone") then
+		refusal, missing = TransportService.Gate(roster)
+		if not refusal and departure == 0 then
+			departure = now + Round.GateTime
+			print(`[Round] leaving through the gate in {Round.GateTime} s`)
+		end
 	end
-	local refusal = if phase == "Expedition" and departure > 0 then eligibility() else nil
 	local action = Expedition.Decide(roster, {
 		phase = phase,
 		step = step,
@@ -675,9 +632,13 @@ local function tick()
 	elseif action == "Results" then
 		finish(now)
 	elseif action == "Cancel" then
-		cancel(now, refusal :: string)
+		departure = 0
+		print(`[Round] leaving cancelled: {refusal}`)
 	elseif action == "Extract" then
-		extract(now)
+		return escape(now)
+	end
+	if RoundState.Phase() == "Expedition" and ChapterService.Has("broadcastDone") then
+		publishGate(if departure > 0 then "Leaving" else "Open", refusal, missing)
 	end
 end
 
@@ -713,25 +674,13 @@ local function inspect(): any
 		ReturnIn = if returnAt then returnAt - os.clock() else nil,
 		RunId = runId,
 		Departure = if departure > 0 then departure - os.clock() else nil,
-		Rearm = if rearmAt > 0 then rearmAt - os.clock() else nil,
-		Eligibility = if RoundState.Phase() == "Expedition" then eligibility() or "eligible" else nil,
+		Gate = if RoundState.Phase() == "Expedition" then TransportService.Gate(roster) or "eligible" else nil,
 	}
 end
 
 function RoundService.Init()
 	-- Paired with the spawn path above (also set in default.project.json, so no character loads before this runs).
 	Players.CharacterAutoLoads = false
-	local facility = workspace:WaitForChild("Facility")
-	cage = facility:WaitForChild("Markers"):WaitForChild("ExtractionPoint") :: BasePart
-	lever = facility
-		:WaitForChild("Rooms")
-		:WaitForChild("FreightElevator")
-		:WaitForChild("Props")
-		:WaitForChild("LiftLever") :: BasePart
-	local prompt = lever:FindFirstChildWhichIsA("ProximityPrompt", true)
-	assert(prompt, "RoundService: LiftLever has no ProximityPrompt (places/recovery/M6_LiftLever_Patch.luau)")
-	leverPrompt = prompt
-	leverPrompt.Triggered:Connect(onLever)
 	local chapter = workspace:FindFirstChild("M8Chapter")
 	assert(chapter, "RoundService: Workspace.M8Chapter is missing (places/recovery/M8_B2_Patch.luau)")
 	for _, pad in chapter.Checkpoints:GetChildren() do
@@ -750,7 +699,6 @@ function RoundService.Init()
 	end)
 	Players.PlayerRemoving:Connect(function(player: Player)
 		departing[player] = true
-		leverLimit:Forget(player)
 		local entry = roster.entries[player.UserId]
 		if entry and entry.player == player then
 			-- While admission is open a departure frees the slot; after it closes the roster keeps the entry (Left).
@@ -768,10 +716,6 @@ function RoundService.Init()
 		hook.OnInvoke = function(command: string?, arg: any): any
 			if command == "Reset" then
 				runReset()
-			elseif command == "Lever" then -- arg: { Player }; every server check applies, all in one frame
-				for _, player in arg do
-					onLever(player)
-				end
 			elseif command == "Kill" then -- arg: { Player }; all in one frame
 				for _, player in arg do
 					local _, humanoid = CharacterService.GetAlive(player)

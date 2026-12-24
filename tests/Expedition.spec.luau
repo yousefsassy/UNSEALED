@@ -42,13 +42,13 @@ return function(t: any)
 		})
 	end
 
-	-- Lift view: vault open, carrier 1, and everyone listed aboard.
-	local function lift(carrier: number?, aboard: { number }, vaultOpen: boolean?): any
+	-- A way out that needs the evidence: who carries it, and who is aboard (or on the road).
+	local function exit(carrier: number?, aboard: { number }, locked: string?): any
 		local set = {}
 		for _, id in aboard do
 			set[id] = true
 		end
-		return { vaultOpen = vaultOpen ~= false, carrier = carrier, aboard = set }
+		return { locked = locked, cargo = true, carrier = carrier, aboard = set }
 	end
 
 	t.test("only the lifecycle transitions are allowed", function()
@@ -159,23 +159,37 @@ return function(t: any)
 		expect.equal(r.entries[1].status, "Alive")
 	end)
 
-	t.test("extraction eligibility: open vault, a living carrier, every living agent aboard", function()
+	t.test("leaving: a usable way out, a living carrier of the evidence, every living agent aboard", function()
 		local r = roster({ "Alive", "Alive" })
-		expect.equal(Expedition.Eligibility(r, lift(1, { 1, 2 })), nil)
-		expect.equal(Expedition.Eligibility(r, lift(1, { 1, 2 }, false)), "sealed")
-		expect.equal(Expedition.Eligibility(r, lift(nil, { 1, 2 })), "cargo") -- not taken, or dropped
-		expect.equal(Expedition.Eligibility(r, lift(99, { 1, 2 })), "cargo") -- not a participant
-		expect.equal(Expedition.Eligibility(r, lift(1, { 1 })), "aboard") -- a teammate outside
-		expect.equal(Expedition.Eligibility(r, lift(1, { 2 })), "aboard") -- the carrier outside
-		expect.equal(Expedition.Eligibility(Expedition.NewRoster(), lift(1, {})), "cargo")
+		expect.equal(Expedition.Eligibility(r, exit(1, { 1, 2 })), nil)
+		expect.equal(Expedition.Eligibility(r, exit(1, { 1, 2 }, "sealed")), "sealed")
+		expect.equal(Expedition.Eligibility(r, exit(nil, { 1, 2 })), "cargo") -- not taken, or dropped
+		expect.equal(Expedition.Eligibility(r, exit(99, { 1, 2 })), "cargo") -- not a participant
+		expect.equal(Expedition.Eligibility(r, exit(1, { 1 })), "aboard") -- a teammate outside
+		expect.equal(Expedition.Eligibility(r, exit(1, { 2 })), "aboard") -- the carrier outside
+		expect.equal(Expedition.Eligibility(Expedition.NewRoster(), exit(1, {})), "cargo")
+	end)
+
+	t.test("leaving without cargo: the way down asks for everyone alone, and for at least one", function()
+		local down: any = { cargo = false, aboard = { [1] = true } }
+		local r = roster({ "Alive", "Alive" })
+		expect.equal(Expedition.Eligibility(r, down), "aboard")
+		expect.equal(table.concat(Expedition.Missing(r, down.aboard), ","), r.entries[2].name)
+		down.aboard[2] = true
+		expect.equal(Expedition.Eligibility(r, down), nil)
+		expect.equal(#Expedition.Missing(r, down.aboard), 0)
+		expect.equal(Expedition.Eligibility(roster({ "Dead" }), down), "aboard") -- never an empty car
+		r.entries[2].status = "Returning"
+		expect.equal(Expedition.Eligibility(r, down), "aboard") -- a body on its way holds everybody up
+		expect.equal(#Expedition.Missing(r, down.aboard), 1)
 	end)
 
 	t.test("the dead, the failed and the departed never block extraction; a dead carrier does", function()
 		local r = roster({ "Alive", "Dead", "Failed", "Alive" })
 		Expedition.Leave(r, 4)
-		expect.equal(Expedition.Eligibility(r, lift(1, { 1 })), nil)
-		expect.equal(Expedition.Eligibility(r, lift(2, { 1 })), "cargo")
-		expect.equal(Expedition.Eligibility(r, lift(4, { 1 })), "cargo")
+		expect.equal(Expedition.Eligibility(r, exit(1, { 1 })), nil)
+		expect.equal(Expedition.Eligibility(r, exit(2, { 1 })), "cargo")
+		expect.equal(Expedition.Eligibility(r, exit(4, { 1 })), "cargo")
 	end)
 
 	t.test("countdown: eligibility loss cancels at once, the lift leaves at the departure time", function()
@@ -279,10 +293,14 @@ return function(t: any)
 		expect.equal((snapshot.cargo :: any).carrier, snapshot.agents[2].userId)
 	end)
 
-	t.test("a success snapshot freezes its cargo and personnel", function()
+	t.test("a success snapshot freezes the evidence's carrier, an optional artifact and the personnel", function()
 		local r = roster({ "Extracted", "Dead" })
 		local cargo = { id = "a", name = "A", rarity = "Rare", carrier = 1 }
-		local snapshot = Expedition.Snapshot(r, "Success", 4, 300, cargo)
+		local run = { id = "run-1", facts = { "escaped" }, returns = 0, carrier = 1 }
+		expect.equal(Expedition.Snapshot(r, "Success", 4, 300, nil, run).cargo, nil)
+		local snapshot = Expedition.Snapshot(r, "Success", 4, 300, cargo, run)
+		run.carrier = 2
+		expect.equal((snapshot.run :: any).carrier, 1)
 		cargo.id = "changed"
 		expect.equal(snapshot.outcome, "Success")
 		expect.equal((snapshot.cargo :: any).id, "a")

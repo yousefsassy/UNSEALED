@@ -36,7 +36,7 @@ Rules:
 - **Locations:** services in `src/server/Services/`, controllers in `src/client/Controllers/`, config in `src/shared/Config/`.
   Helper modules that are not services (`src/server/RateLimit`, `src/server/Remote`, `src/client/TouchButton`) are required directly and are not in a Boot list.
 
-### Current module list (M6, #049)
+### Current module list (M8-B2.4)
 | Boot order | Module | Studio path | Role |
 |---|---|---|---|
 | Server 1 | `CharacterService` | `ServerScriptService.Server.Services.CharacterService` | Stance and Flashlight attributes, WalkSpeed, respawn defaults, `GetAlive` |
@@ -47,18 +47,22 @@ Rules:
 | Server 6 | `VaultService` | `…Services.VaultService` | Vault lifecycle, loot roll, reveal, carry and drop (M4) |
 | Server 7 | `TaskService` | `…Services.TaskService` | Electrical task (M3): puzzle state, operator lock, breaker (sets `facilityPower`) |
 | Server 8 | `StandInService` | `…Services.StandInService` | Temporary prompts for steps that C1 and C2 build (M8-B2.3) |
-| Server 9 | `ListenerService` | `…Services.ListenerService` | The Listener (M5): senses, navigation, strikes, animation and audio relay; owns the body and the `ListenerCue` relay |
-| Server 10 | `RoundService` | `…Services.RoundService` | Round lifecycle (M6): phase, epoch, seed, roster, the only spawn path, death, outcomes, freight-lift extraction (P2), coordinated reset |
-| Server 11 | `SpectatorService` | `…Services.SpectatorService` | Checks living agents' view angles and relays them to spectators (M6 #049); presentation only |
+| Server 9 | `EvidenceService` | `…Services.EvidenceService` | The one evidence case: carrying, setting down, handing over, the broadcast (M8-B2.4) |
+| Server 10 | `TransportService` | `…Services.TransportService` | The lift as transport, the way up in Venting, who may leave through the gate (M8-B2.4) |
+| Server 11 | `ListenerService` | `…Services.ListenerService` | The Listener (M5): senses, navigation, strikes, animation and audio relay; owns the body and the `ListenerCue` relay |
+| Server 12 | `RoundService` | `…Services.RoundService` | Round lifecycle (M6): phase, epoch, seed, roster, the only spawn path, death, returns, outcomes, leaving through the gate, coordinated reset |
+| Server 13 | `SpectatorService` | `…Services.SpectatorService` | Checks living agents' view angles and relays them to spectators (M6 #049); presentation only |
 | Client 1 | `CharacterController` | `StarterPlayer.StarterPlayerScripts.Client.Controllers.CharacterController` | Sprint/crouch input, speed and camera easing, Studio noise readout |
 | Client 2 | `FlashlightController` | `…Controllers.FlashlightController` | Draws own and teammates' lights from attributes |
 | Client 3 | `ChapterController` | `…Controllers.ChapterController` | One line for a new fact or a refusal (M8-B2.3) |
 | Client 4 | `InteractionController` | `…Controllers.InteractionController` | Terminal circuit panel |
 | Client 5 | `ElectricalTaskController` | `…Controllers.ElectricalTaskController` | Junction box panel UI, drawn only from replicated attributes |
 | Client 6 | `VaultController` | `…Controllers.VaultController` | Vault captions and carry line, from `VaultDoor` attributes only |
-| Client 7 | `MovementAudioController` | `…Controllers.MovementAudioController` | Stance footsteps and landing from the `Stance` attribute; removes the default character sounds (M5) |
-| Client 8 | `ListenerAudioController` | `…Controllers.ListenerAudioController` | Critical cue playback (`ListenerCue`) and the Listener creature audio (M5) |
-| Client 9 | `RoundController` | `…Controllers.RoundController` | Round presentation (M6 P1–P4): preparation and waiting cards, deployment line, lift countdown/cancel/refusal line, freight-lift amber lighting, signal-lost cut, spectating (camera, Q/E/L1/R1/touch switching, observing HUD), Results fade and debrief dossier, audio isolation; disables the reset button |
+| Client 7 | `EvidenceController` | `…Controllers.EvidenceController` | Carry line of the case, G / H, D-pad and touch buttons (M8-B2.4) |
+| Client 8 | `RideController` | `…Controllers.RideController` | Moves this player's own body at the agreed moment of a lift ride (M8-B2.4) |
+| Client 9 | `MovementAudioController` | `…Controllers.MovementAudioController` | Stance footsteps and landing from the `Stance` attribute; removes the default character sounds (M5) |
+| Client 10 | `ListenerAudioController` | `…Controllers.ListenerAudioController` | Critical cue playback (`ListenerCue`) and the Listener creature audio (M5) |
+| Client 11 | `RoundController` | `…Controllers.RoundController` | Round presentation (M6 P1–P4): preparation and waiting cards, deployment line, lift countdown/cancel/refusal line, freight-lift amber lighting, signal-lost cut, spectating (camera, Q/E/L1/R1/touch switching, observing HUD), Results fade and debrief dossier, audio isolation; disables the reset button |
 | helper | `Expedition`, `RoundState` | `ServerScriptService.Server.Expedition`, `.RoundState` | Pure round rules (transitions, roster, `Decide`, outcome, frozen snapshot, seed derivation; spec-tested); authoritative phase/epoch and the `CanAct` gate (requires nothing, written only by RoundService) |
 | helper | `Step`, `Tell`, `Within` | `ServerScriptService.Server.*` | Prompt that sets one chapter fact; tells one player why they were refused; point in a box (M8-B2.3) |
 | helper | `ChapterState` | `StarterPlayer.StarterPlayerScripts.Client.ChapterState` | Decodes `Workspace.Chapter` for the client |
@@ -126,6 +130,10 @@ Rules:
   `RobotoMono`, 44 px buttons, max width 380 px; `Modal` buttons free the mouse in first person.
 - **The one interactable is the Security Terminal (M8-B2.3).** Actions: `Close`, or a circuit name with the wanted state.
   Any number of players may have it open; a request says "on" or "off", never "toggle". A change emits Moderate "terminal" noise.
+- **Prototype, replaced in C2 (#084A).** The circuit mechanic is in four places; `SiteService` and the client's chapter view only read the result:
+  `Config/Chapter` (`Circuits`, `CircuitLabels`, `CircuitLamps`, `DoorCircuits`, two `circuit` cells in `Doors`), `Chapter.SetCircuit`
+  and the `circuit` door rule, one branch in `InteractionService`, and the panel in `InteractionController`. Sessions, reach, noise,
+  doors, clearances and the vault do not depend on it. Removing it means giving `RecordsEntry` and `GalleryMain` another rule.
 
 ### Electrical task (M3)
 - Studio objects in `PowerRoom.Props` (see §7): `JunctionBoxWall` (panel prompt, `TerminalLamp1..5`, `CircuitLamp`) and
@@ -165,7 +173,7 @@ Rules:
 - **Roll:** integer weights, total 1000 (`Config/Artifacts`), `ArtifactRoll` with a per-vault `Random`; seed logged.
 - **Carry:** one carrier. Take = prompt trigger with rate, `CanReach` +2, `Open`, no holder, alive. The model is unparented while carried.
 - **Drop and recovery:** death, respawn or leaving drops the same model once (idempotent) at the carrier's last valid sample: a `Shell` floor facing up with a clear box above (sampled every 0.5 s). Otherwise it returns to the pedestal. A drop faces world −Z. A dropped artifact's prompt has `RequiresLineOfSight = false` (#046): the engine's check counts character limbs, so the dead carrier's body hid it; `CanReach` still refuses a Take through geometry. After `Halt` (Results) no drop happens until `Reset`.
-- **API:** `GetHolder(): Player?`, `GetState()`, `Secure()` (extraction), `Halt()` (Results), `Reset(seed)`. `Reset` is server-only and cancels the timeline, tweens, collision check and drop callbacks. `RoundService` resets TaskService in the same step ("Round lifecycle (M6)").
+- **API:** `GetState()`, `Secure()` (the way out; the artifact and its carrier, if any), `Settle(level)` (an artifact lying in the lift comes along), `Halt()` (Results), `Reset(seed)`. `Reset` is server-only and cancels the timeline, tweens, collision check and drop callbacks. `RoundService` resets TaskService in the same step ("Round lifecycle (M6)").
 - **Noise:** `Structural` (heard at any distance), source `"vault"`, at 0 s and 4.4 s of the opening, from the door's rest position, no player.
 - **Effects:** `Config/Artifacts.Effect = {Key, Needs}` is data only. No benefit or curse is implemented.
 - **Template contract** (`ServerStorage.Artifacts.<Model>`): PrimaryPart `Base`; pivot = bottom centre (`Base.PivotOffset`); front = −Z; all parts anchored, no CanCollide/CanTouch; only `Base` CanQuery; disabled Take prompt on `Base.PromptAttachment`.
@@ -215,7 +223,7 @@ Owner-approved in #040–#042 ([DECISIONS](DECISIONS.md), M6 entries). Code: `Ro
 - **Spawning:** `Players.CharacterAutoLoads = false` (in `default.project.json` and set at runtime by `Init`), so `RoundService` is the only spawn path: one `LoadCharacterAsync` per admitted player per expedition, never two in flight for one player. The Spawn step has a 10 s deadline. Missing it marks the agent Failed; it does not cancel the load. A completion that is stale (other epoch, not Spawn, not Pending, player leaving) destroys only the character it produced, never an accepted one. If nobody became Alive, the start counts as failed and the next admission waits longer (`AdmitNext + min(5 s × failures, 30 s)`).
 - **Death** (M6 rule; since M8-B2 see "Returns and checkpoints") is final: no respawn, the reset button is disabled, and bodies stay until the reset. When no agent is Alive, the round ends. The outcome is `Failed` if at least one dead agent is still connected, which leads to Results (12 s, then automatic reset). It is `Abandoned` if every agent has left, which skips Results. `reconcile` runs before every decision, so a living state the events missed (died without the signal, character swapped, left) is settled before the outcome. Death or departure during Preparing never finalizes the round.
 - **Outcome snapshot:** `Expedition.Snapshot` is deep-frozen and kept on the server: `epoch`, `outcome` (`Failed` | `Success`), `duration` (s since the expedition started), `cargo` (Success only: artifact `id`, `name`, `rarity` and the carrier's `userId`) and `agents` (`userId`, `name`, `status`, `connected`; survivors are `Extracted`).
-- **Extraction (P2, #043):** in `RoundService`, no ExtractionService.
+- **Extraction (P2, #043): replaced in M8-B2.4** by "Evidence, transport and the way out" below. Kept here as the history of the rule; the lift no longer ends a round.
   - The Studio-owned `FreightElevator.Props.LiftLever` carries the prompt (`places/recovery/M6_LiftLever_Patch.luau`: Pull / FREIGHT LIFT, 1 s hold, distance 8, line of sight). The prompt only asks; its hold, distance and line of sight are presentation.
   - **A pull** (prompt `Triggered`) is checked in order: rate (`Round.LeverRate`, 3 burst, 1/s) → `InteractionService.CanReach(lever, LeverSlack 2)` (CanAct: Expedition and an Alive participant on their spawned character; distance; server line of sight) → no countdown running → not rearming → `reconcile()` → `Expedition.Eligibility`. Check and set happen with no yield, so one pull starts the countdown and every other is refused.
   - **Eligibility** (pure, spec-tested): the vault is `Open` (else `sealed`); the carrier (`VaultService.GetHolder`, and `CanAct`) is an Alive participant (else `cargo`); every Alive participant's root is inside `Facility.Markers.ExtractionPoint` (its oriented box, 19.2×10×19.2; else `aboard`). Dead, Failed and Left entries never block.
@@ -277,7 +285,7 @@ Owner-approved in #040–#042 ([DECISIONS](DECISIONS.md), M6 entries). Code: `Ro
 - **`Step`** wires one prompt to one fact: rate, `CanReach`, the fact's needs, then `Complete`. Bolts and levers are `M8Chapter.Steps` (permanent); `M8Chapter.StandIns` are B2's placeholders. A real puzzle calls `ChapterService.Complete` itself and its stand-in part is deleted.
 - **Refusals** reach one player through the attributes `Refusal` and `RefusalAt`.
 - **Corridor lights** (circuit `lights`): `Tube1`, `Tube3`, `JunctionCageLamp`; off in Blackout. The red lamp stays.
-- **Proof on the real place:** `docs/m8_b2/site_check.luau` drives 13 chapter columns and compares door parts, the way through each door and the connections between all places with the rules.
+- **Proof on the real place:** `tests/SiteCheck.luau` drives 13 chapter columns and compares door parts, the way through each door and the connections between all places with the rules.
 - **Studio only:** BindableFunction `ServerStorage.StepTest(fact, { Player })`.
 
 ### Returns and checkpoints (M8-B2)
@@ -293,11 +301,29 @@ Rules: `src/server/Returns.luau` (pure) and `Expedition.Return` / `Rejoin`. Owne
 - **Replicated:** Workspace `Returns`, `ReturnAt` (server time); Player `Agent` adds `Returning`. Whoever has no body streams around the checkpoint pad instead of the lift.
 - **Studio only:** attribute `RoundReturnDelay`; `RoundTest` commands `Kill`, `Leave`, `Back`.
 
+### Evidence, transport and the way out (M8-B2.4)
+Code: `EvidenceService`, `TransportService`, `Carry`, `DropSpot`, `Expedition.Eligibility`, `Shared/Ride`, `Config/Evidence`, `Config/Lift`. Place: `Workspace.M8Chapter` (`Evidence`, `Lift`, `Exit`, `Stairwell`).
+- **One case.** A single part that is moved, never copied. `State`: `InVault`, `Held`, `Dropped`, `Safe`, `InMachine`, `Gone`. Only its first pickup sets `evidence`.
+- **It is never lost.** Its carrier dies or leaves: it stays on their last good ground. No such ground, nobody alive, 90 s untouched, or lost during a ride: it goes to the checkpoint. Nobody can take it from a living carrier.
+- **`Carry`** holds who carries something and reports the loss once; the case and the artifact share it. The artifact is optional and may leave with its carrier.
+- **Broadcast.** Needs `surfaced` and the carrier. After that it ends at the server's 10 s deadline, whoever dies or leaves, and the case lies beside the machine.
+- **Two cars, one ride.** The upper car is an exact copy 64 studs above the accepted one; neither moves. `Boarding` (5 s, cancels when somebody steps out) → `Moving` (8 s) → idle on the other level. Down once, up once.
+- **Who moves whom.** The passengers are everyone living at departure, all aboard. Each gets a ticket (`Ride`: token, time, direction) written by the server. At that time their own client moves their own body by the fixed offset; a server move of a walking player is visibly thrown back. The client sends nothing. 1.7 s later, and again on arrival, the server looks where each body is and moves whoever is not in the other car.
+- **Nothing to forge.** A client cannot ask for a ride, a destination or a passenger. Moving its own body by itself sets no fact: `descended` and `surfaced` are set only by the arrival of a ride that everybody living boarded.
+- **Struck off:** a passenger who dies or leaves. Nobody left alive: the car goes back and the ride never happened. Items lying in the car come along on arrival.
+- **Returns wait** while the lift boards or moves, so nobody appears on the level the team is leaving.
+- **Seal:** open only while the upper car stands in it; the car's floor is solid first.
+- **Venting:** the lift is dead. `surfaced` is set when everyone living and the case are above ground and out of the stair.
+- **The end:** after `broadcastDone`, everyone living on the road with the evidence starts a 5 s countdown (`Round.GateTime`), re-checked every tick. Only this ends the chapter with success.
+- **Replicated:** Workspace `Lift` (`Departing`, `Moving`, `Cancelled`), `LiftEndsAt`, `LiftReason`, `LiftMissing`, `Gate` (`Open`, `Leaving`), `GateEndsAt`, `GateReason`, `GateMissing`; Player `Ride`, `LiftRefusal`, `LiftRefusalAt`; the case's `State` and `Holder`.
+- **Run record:** `run.carrier` is the user id of who carried the evidence out.
+- **Studio only:** `ServerStorage.EvidenceTest`, `ServerStorage.TransportTest`; `tests/ChapterRun.luau` walks a real body from the road to the gate.
+
 ### Planned for M8 (not implemented)
 Copied on 2026-12-23 from [M8_DESIGN](M8_DESIGN.md) §9.1 and §9.2, which wins if they differ. Untested defaults: nothing below exists in code. New systems: [M8_DESIGN](M8_DESIGN.md) §9.3.
 
 1. **Acts are chapter facts, not round phases.** The phase graph in `src/server/Expedition.luau` stays as it is. The finale becomes facts such as `evidence`, `surfaced`, `broadcast`, `answered`, `gate`. Adding him later adds a fact and a routine.
-2. **The lift becomes transport; the gate becomes the exit.** Both reuse today's tested eligibility rule: ready, the case with a living carrier, everyone living aboard.
+2. **The lift becomes transport; the gate becomes the exit.** Built in B2.4 ("Evidence, transport and the way out" above).
 3. **Dead is no longer final.** Built in B2.2 ("Returns and checkpoints" above).
 4. **Monsters accept an ordered routine** (walk to markers, hold, ignore senses, cannot strike). Built for the recognition scene in C1, so it is proven long before the finale needs it.
 5. **No monster is tied to a zone in code.** The Listener's single `SafeZoneRoom` and fixed room list become data. Each brain starts a hunt in one place, where the hunter limit is a setting that can be raised later (7.6).
@@ -341,6 +367,8 @@ Client: CameraController, CharacterController (stance, flashlight), TaskUIContro
 | `Interaction` | S→C | `"Open" \| "Close", target` | server-built values only | — |
 | (ProximityPrompt `Triggered`) | engine → S | player | alive; within prompt distance + 4 studs; line of sight; no other panel open | 3, 1 per player |
 | `ElectricalTask` | C→S | `session: int, action: "Patch" \| "Close", feed: int 0..N, terminal: int 0..N, revision: int ≥ 0` | exact count (5); finite whole integers in range; then in order: current session, `CanReach` (prompt distance + 2, line of sight; failure closes the session), `Close` always allowed, `State == "Wiring"`, sender is the operator, `revision` is current, `ElectricalPuzzle.Patch` (no-change and out-of-range refused). Solved is computed on the server only | 6, 4 |
+| `Evidence` (M8-B2.4) | C→S | `action: "SetDown" \| "HandOver"` | exact count, enum; the caller carries the case, `CanAct`, not riding. The server picks the ground or the nearest teammate (8 studs, nothing solid between) | 3, 1 |
+| (Case / transmitter prompt `Triggered`, M8-B2.4) | engine → S | player | rate, `CanReach` (+2, line of sight); case: at rest, vault `Open` for the first pickup; transmitter: `surfaced`, the caller carries the case | 3, 1 per player |
 | `ElectricalTask` | S→C | `"Open", session, box` · `"Close", session` · `"Powered"` (all clients) | server-built values only | — |
 | `ListenerCue` | S→C | `kind: "Warning" \| "Retarget" \| "Telegraph" \| "Cancel" \| "Clear", epoch: int, cueId: int, serverTime: number, attackId: int?` | server-built values only; no `OnServerEvent` (clients cannot call it); audio is presentation and cannot alter gameplay | — |
 | `SpectatorView` (unreliable, M6 #049) | C→S | `epoch: number, sentAt: number, yaw: number, pitch: number` | exact count; all finite; yaw within ±π, pitch within ±π/2; current epoch; `CanAct` (Expedition, Alive participant, own spawned character); `sentAt` newer than the last one and within 2 s of the server clock. Rejections are counted in Studio but never warned (late packets are normal) | 10, 30 |
@@ -348,7 +376,7 @@ Client: CameraController, CharacterController (stance, flashlight), TaskUIContro
 | (Panel / breaker prompt `Triggered`) | engine → S | player | panel: rate, no other panel open, `CanReach` (+2), not locked by another operator. Breaker: rate, `CanReach` (+2), `State == "Ready"` | 3, 1 per player |
 | (Chapter step prompts `Triggered`, M8-B2.3) | engine → S | player | rate, `CanReach` (+4, line of sight), the fact's needs, phase and `CanAct`. No remote | 3, 1 per player |
 | (Vault door / Take prompt `Triggered`) | engine → S | player | rate, `CanReach` (+2, line of sight); door: `Authorized`; take: `Open`, no holder, alive. M4 adds no remote | 3, 1 per player |
-| (LiftLever prompt `Triggered`, M6) | engine → S | player | rate, `CanReach` (+2, line of sight; CanAct covers phase and participation), no countdown, not rearming, then `Expedition.Eligibility` on the reconciled roster. No remote | 3, 1 per player |
+| (Both lift lever prompts `Triggered`, M8-B2.4) | engine → S | player | rate, `CanReach` (+2, line of sight; `CanAct`), the car stands on this lever's level and is idle. The pull only asks; the next tick decides with `Expedition.Eligibility` on the reconciled roster. No remote | 3, 1 per player |
 
 ## 6. Randomness and reproducibility
 - Each expedition has one seed. Every subsystem gets its own generator: `Random.new(hash(seed, "map" | "loot" | "director"))`.
@@ -417,7 +445,7 @@ Workspace.Facility                      Folder
 | Playtest | MCP runs `start_stop_play`, then `get_console_output`, `screen_capture` and `execute_luau` on Server or Client, then stops. |
 | Multi-client | Default: Studio → Test → Clients and Servers with 2 players and reduced graphics quality, resource use monitored, steps in the DEVLOG. A full 4-player test is required before the slice is release-ready (stable test environment, owner approval). Systems are still designed and budgeted for 4 players. |
 | Static | `selene src tests`, `stylua --check src tests`, plus the fwjelaa Luau-check hook (advisory) |
-| Round hooks (M6) | `ServerStorage.RoundTest:Invoke("Reset")` forces a reset; `Invoke("Lever", {player})` pulls the lift lever through the server checks (Studio input cannot drive a ProximityPrompt hold: `InputHoldBegin` and synthetic keys did nothing in #043). The Studio-only attributes are listed in §3 "Round lifecycle (M6)". `execute_luau` has its own require cache, so read round state from the replicated attributes or the hook's return value, not from `require(RoundState)`. |
+| Round hooks (M6) | `ServerStorage.RoundTest:Invoke("Reset")` forces a reset; since M8-B2.4 the levers are pulled with `ServerStorage.TransportTest:Invoke("Lever", {player}, "Top" \| "Bottom")` through the server checks (Studio input cannot drive a ProximityPrompt hold: `InputHoldBegin` and synthetic keys did nothing in #043). The Studio-only attributes are listed in §3 "Round lifecycle (M6)". `execute_luau` has its own require cache, so read round state from the replicated attributes or the hook's return value, not from `require(RoundState)`. |
 | Camera checks (M6 P3) | A Client `execute_luau` call that is still running when the camera type changes (a spawn turns Fixed into Custom) makes the MCP tool restore the old type at the end of the call ("The execute_luau changed camera type. Resetting…"), leaving the camera Fixed. Keep client calls short across spawns: start a recorder thread (log to a Camera attribute) in one call and read it later, and wait on the Server instead. Synthetic keys reach `ContextActionService` through `user_keyboard_input`; `CAS:CallFunction` is not allowed from `execute_luau`. |
 | Presentation checks (M6 P4) | `screen_capture` lands 1–3 s after it is requested, longer than the 5 s countdown's useful window when chained after a server call: do the timing-critical step inside the server call, then capture, or lengthen admission with `RoundAdmitTime`. Sample short-lived UI states (the 1.5 s signal-lost cut) with a client recorder started before the event (a `task.spawn` thread writing to `_G` survives the call), not with a call started after it. In a 2-client session one client may be unreachable from MCP (`DMN_ID_PLAYCLIENT` not reachable); restart the session if both are needed. |
 

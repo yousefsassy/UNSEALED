@@ -33,12 +33,25 @@ Approved plan: [M8_STRATEGIC_PLAN_077B](M8_STRATEGIC_PLAN_077B.md) (frozen). Wor
 | **M8-B1** | Coarse, disposable blockout of the whole chapter, both exits; navigation checks | **Closed 2026-12-24:** the owner walked #080 and accepted layout, geometry, architectural identity and provisional navigation |
 | **M8-B2** | Chapter facts, items, locks, journal, objective, checkpoints and returns, zones | Chapter completable without monsters; graph, return and evidence specs pass |
 | **M8-C1** | Surface act: full melody sequence, the Mourner, hiding | Friends play it uncoached, solo and together |
-| **M8-C2** | Underground act: Archive, Gallery, terminal, vault, Listener changes | Same |
+| **M8-C2** | Underground act: Archive, Gallery, terminal (its design review comes first, below), vault, Listener changes | Same |
 | **M8-C3a** | Three escape states, return, broadcast, her response, gate | Same; M8's mandatory content is complete |
 | **M8-C3b** | The Listener on the surface, two threats, the full reunion in placeholders | Only if C1 to C3a pass; not required for M8 |
 | **M8-D** | Whole chapter: solo, real 2 and 4 players, latency, softlocks, unfamiliar groups | M8 exit |
 
 This replaces "whole graybox, then all systems, then testing". People play from C1 on. After uncoached playtests, decide whether the map needs more places, and expand only for a demonstrated purpose.
+
+### C2: Security Terminal design review (owner, #084A)
+Before the final terminal is built, C2 answers these and the owner decides. Direction and open ideas: [M8_DESIGN](M8_DESIGN.md) §5.1. The agent challenges the ideas independently and does not simply build every suggestion.
+
+1. What the computer was for in the listening station.
+2. Which functions are mandatory, which optional.
+3. How it connects physical exploration with the investigation of the story.
+4. Whether the electrical allocation stays, is simplified or is removed. If it goes, the Records and Gallery doors need another opening rule, and the softlock search and the place check run again.
+5. Its relationship with the Records Archive, the Listening Gallery and the vault.
+6. Cooperative play, and full access when playing alone.
+7. Vulnerability and tension while somebody operates it.
+8. A believable, immersive and original computer interface, with its desktop and phone checks.
+9. Replayability and variation of its puzzles.
 
 ### Graybox validation list
 All route results so far are paper checks and stay preliminary until these pass in the real graybox ([M8_DESIGN](M8_DESIGN.md) §7.5).
@@ -72,16 +85,18 @@ Accepting the graybox settled none of these. Each item is closed only by the pha
 | 6 | Piano encounter when the players are separated | Open, no rule written | **C1**; four players in **D** |
 | 7 | Parlour windows: intact, broken, and whether players may climb through | Open; both are plain openings now | **C1** |
 | 8 | Listener snags on some door and furniture corners | Unresolved, cause unknown | **C2**, real Listener at a normal frame rate |
-| 9 | Lift car rails: a player can squeeze through | Unresolved defect from M7 | **B2**, when the catch blocks that hide it are removed |
-| 10 | TEST ladder and `TestCatch` blocks | Temporary | **B2** replaces them with the real lift |
+| 9 | Lift car rails: a player can squeeze through | **Closed in B2.4** (simulated input, one real client): closed sides on both cars; 22 attempts, none got out | Done |
+| 10 | TEST ladder and `TestCatch` blocks | **Closed in B2.4:** removed after the lift passed its tests | Done |
 | 11 | One-way entrance: snowbank, raised walls, invisible `WallTopStop` | Provisional | **B2** keeps it and re-tests it with two clients; real people from **C1**; final look M10 |
-| 12 | Door permissions and progression rules | Not implemented | **B2** |
-| 13 | Seal shut behind the lift: accepted in principle if it reopens reliably, stays in sync for all players and never traps anyone for good | Conditions not tested | **B2** builds and tests it; split parties in **C3a** |
+| 12 | Door permissions and progression rules | **Closed in B2.3 and B2.4** (simulated; two real clients for the one-way doors) | Done |
+| 13 | Seal shut behind the lift: accepted in principle if it reopens reliably, stays in sync for all players and never traps anyone for good | **Built and tested in B2.4** with one and two clients: reopens for the ride up, traps nobody | Split parties in **C3a** |
 | 14 | Frame rate and light count (67 lights in the place) | Untested | **B2** first measurement and zones; **D** full |
 | 15 | Real multiplayer | Untested | Two clients in every phase from **B2**; four real players in **D** |
 | 16 | Chapter pacing: road, terrace, maintenance stair, horn hall | Untested | **C1** to **C3a**; whole chapter in **D** |
 | 17 | Mourner's body size; how the Listener comes up | Provisional | **C1**; **C3b** |
 | 18 | One player refuses to board, stays away from the gate or keeps the evidence: endless waiting (#083) | Open multiplayer risk; B2 is strictly cooperative on purpose | Policy before **C3a**; proven in **D** |
+| 19 | A player whose first character load fails waits for the next expedition (#084) | Open, separate from item 20 | **B2.6** considers one bounded automatic retry |
+| 20 | A player who arrives late waits for the next expedition, which is long in a chapter (#084) | Open by design (M6 rule) | Settle before **D** |
 
 ## After M8 (order confirmed by the owner; numbering and detailed scope are recommendations)
 | # | Milestone | Content |

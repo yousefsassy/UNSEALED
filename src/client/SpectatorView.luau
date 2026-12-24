@@ -42,6 +42,7 @@ local tracksEpoch: any = nil
 local watched: Humanoid? = nil
 local watchedId = 0
 local yaw, pitch = 0, 0 -- the agent's replayed view
+local LEVEL_CHANGE = 30 -- studs of height between two frames that no body falls or climbs
 local camYaw, camPitch, pivotY, boom = 0, 0, 0, 0 -- the camera's eased state
 local fresh = true -- the next frame places the camera without easing (a new target)
 local drop = 0 -- eased crouch drop of the pivot
@@ -137,6 +138,9 @@ local function show(dt: number)
 	drop = Spectate.Ease(drop, dropGoal(subject), Movement.TransitionRate, dt)
 	local goalPitch = math.clamp(pitch, -CAMERA.PitchLimit, CAMERA.PitchLimit)
 	local origin = root.Position
+	if math.abs(origin.Y - pivotY) > LEVEL_CHANGE then
+		fresh = true -- the watched agent rode the lift: cut to the other level instead of flying there
+	end
 	if fresh then
 		camYaw, camPitch, pivotY = yaw, goalPitch, origin.Y
 	else

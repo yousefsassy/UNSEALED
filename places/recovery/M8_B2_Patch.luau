@@ -121,6 +121,166 @@ step(standIns, "musicBox", V(-104.5, -32.5, 121), V(-104.5, 0, 117.5), "Take", "
 step(standIns, "clearanceA", V(50, -96.5, -61.5), V(50, 0, -58), "Read", "CASE FILE", 1)
 step(standIns, "clearanceB", V(-94, -95.5, -121.7), V(-94, 0, -118), "Listen", "HORN 3", 1)
 
+-- The way out (TransportService, RoundService). Exit: the road outside the outer gate. Stairwell: the maintenance stair,
+-- which is neither above nor below ground yet.
+local function volume(name, x0, x1, y0, y1, z0, z1)
+	local size = V(x1 - x0, y1 - y0, z1 - z0)
+	hidden("Part", name, size, CFrame.new((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), chapter)
+end
+volume("Exit", -52, 52, -37, -16, 195, 246)
+volume("Stairwell", -122, -92, -101, -14, -56, -32)
+
+-- The evidence case (EvidenceService): one part, a stand in the vault cell beside the accepted pedestal, the transmitter
+-- on the hut's desk, and the places the case rests at.
+local evidence = folder("Evidence")
+local function box(parent, name, size, at, color, material, solid)
+	local part = Instance.new("Part")
+	part.Name, part.Size, part.CFrame, part.Anchored = name, size, at, true
+	part.Color, part.Material = Color3.fromHex(color), material
+	part.CanCollide, part.CanQuery, part.CanTouch, part.CastShadow = solid, solid, false, false
+	part.TopSurface, part.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
+	part.Parent = parent
+	return part
+end
+local function promptOn(part, offset, action, object, hold)
+	local point = Instance.new("Attachment")
+	point.Position = offset
+	point.Parent = part
+	local prompt = Instance.new("ProximityPrompt")
+	prompt.ActionText, prompt.ObjectText, prompt.HoldDuration = action, object, hold
+	prompt.MaxActivationDistance = 8
+	prompt.Parent = point
+	return prompt
+end
+box(evidence, "Stand", V(2.2, 2, 1.6), CFrame.new(-5, -99, -210), "2f3336", Enum.Material.Metal, true)
+local spots = Instance.new("Folder")
+spots.Name = "Spots"
+spots.Parent = evidence
+hidden("Part", "Vault", V(0.2, 0.2, 0.2), CFrame.new(-5, -98, -210), spots)
+hidden("Part", "Machine", V(0.2, 0.2, 0.2), CFrame.new(-56.6, -32.4, 27.2), spots)
+hidden("Part", "Beside", V(0.2, 0.2, 0.2), CFrame.new(-54.9, -33, 28.2), spots)
+local case = box(evidence, "Case", V(1.5, 1, 0.5), CFrame.new(-5, -97.5, -210), "b08a3c", Enum.Material.Metal, false)
+case.CanQuery, case.Massless = false, true
+-- The carrier's dead body lies beside a dropped case and would hide the prompt; the server checks sight itself.
+promptOn(case, V(0, 0, 0), "Take", "THE EVIDENCE", 0.5).RequiresLineOfSight = false
+local weld = Instance.new("WeldConstraint")
+weld.Part1 = case
+weld.Parent = case
+local machine =
+	box(evidence, "Machine", V(2.4, 0.6, 1.6), CFrame.new(-56.6, -32.7, 27.2), "4a4f52", Enum.Material.Metal, false)
+promptOn(machine, V(0, 0.6, 0.9), "Insert the evidence", "TRANSMITTER", 1)
+
+-- The paired lift car (TransportService, Config/Lift). The accepted car below stays as it is and gets closed sides, which
+-- also end the squeeze between its rails, and a gate. Upper is a copy of its look exactly 64 studs higher, open to the
+-- south, with its own floor and lever. Shrouds hide the world during a ride. TransportService shows and hides them.
+local RAISE = V(0, 64, 0)
+local lift = folder("Lift")
+local room = workspace.Facility.Rooms.FreightElevator
+local METAL, DARK = Enum.Material.Metal, "0b0c0d"
+local function group(parent, name)
+	local new = Instance.new("Folder")
+	new.Name = name
+	new.Parent = parent
+	return new
+end
+local function wall(parent, name, x, y, z, sx, sy, sz)
+	hidden("Part", name, V(sx, sy, sz), CFrame.new(x, y, z), parent).CanCollide = true
+end
+local function shell(name, y)
+	local car = group(lift, name)
+	local body = group(car, "Body")
+	wall(body, "West", -9.6, y + 8, 12, 0.8, 16, 20)
+	wall(body, "East", 9.6, y + 8, 12, 0.8, 16, 20)
+	wall(body, "SouthEast", 4.8, y + 8, 21.6, 9.6, 16, 0.8)
+	wall(body, "NorthWest", -7.95, y + 8, 2.4, 3.3, 16, 0.8)
+	wall(body, "NorthEast", 7.95, y + 8, 2.4, 3.3, 16, 0.8)
+	local gate = group(car, "Gate")
+	local shroud = group(car, "Shroud")
+	box(shroud, "West", V(0.2, 16, 21), CFrame.new(-10.4, y + 8, 12), DARK, Enum.Material.SmoothPlastic, false)
+	box(shroud, "East", V(0.2, 16, 21), CFrame.new(10.4, y + 8, 12), DARK, Enum.Material.SmoothPlastic, false)
+	box(shroud, "South", V(21, 16, 0.2), CFrame.new(0, y + 8, 22.3), DARK, Enum.Material.SmoothPlastic, false)
+	box(shroud, "North", V(21, 16, 0.1), CFrame.new(0, y + 8, 1.5), DARK, Enum.Material.SmoothPlastic, false)
+	box(shroud, "Top", V(21, 0.1, 21), CFrame.new(0, y + 15.95, 12), DARK, Enum.Material.SmoothPlastic, false)
+	return body, gate
+end
+-- Slats in front of a solid plate: a gate that is plainly shut.
+local function gatePlate(gate, x, y, z, width, height)
+	box(gate, "Plate", V(width, height, 0.2), CFrame.new(x, y + height / 2, z), "3d4144", METAL, true)
+	for n = 0, math.floor(width / 1.2) do
+		local at = CFrame.new(x - width / 2 + 0.1 + n * (width - 0.2) / math.floor(width / 1.2), y + height / 2, z)
+		box(gate, "Slat", V(0.25, height, 0.36), at, "5b6266", METAL, false)
+	end
+end
+local lowerBody, lowerGate = shell("Lower", -100)
+wall(lowerBody, "SouthWest", -4.8, -92, 21.6, 9.6, 16, 0.8)
+gatePlate(lowerGate, 0, -100, 2.4, 11.8, 11)
+local body, gate = shell("Upper", -36)
+wall(gate, "Doorway", -4.8, -28, 21.6, 9.6, 16, 0.8)
+wall(body, "NorthClosed", 0, -28, 2.4, 12.6, 16, 0.8) -- the accepted opening; upstairs the wall behind it is a drop
+gatePlate(body, 0, -36, 2.4, 11.8, 11)
+box(body, "Floor", V(20, 1, 20), CFrame.new(0, -36.5, 12), "2b2e30", Enum.Material.DiamondPlate, true)
+
+-- parent: the gate, for what closes the south-west doorway during a ride; otherwise the body.
+local function raise(item, size, at, parent)
+	local copy = item:Clone()
+	for _, part in copy:GetDescendants() do
+		if part:IsA("ProximityPrompt") then
+			part:Destroy()
+		end
+	end
+	copy.CFrame = (if at then item.CFrame.Rotation + at else item.CFrame) + RAISE
+	copy.Size = size or item.Size
+	copy.CanCollide, copy.CanQuery, copy.CanTouch = false, false, false
+	copy.Parent = parent or body
+	return copy
+end
+local art = room.Art076
+for _, item in art["3_Car"]:GetChildren() do
+	if item.Name ~= "Crosshead" then -- it does not fit under the headworks roof
+		local doorway = item.Name == "MeshPanel" and item.Position.Z > 21 and item.Position.X < 0
+		raise(item, nil, nil, if doorway then gate else body)
+	end
+end
+for _, item in art["4_Control"]:GetChildren() do
+	raise(item)
+end
+for _, item in room.Props.Cage:GetChildren() do
+	if item.Name == "KickSouth" or item.Name == "RailSouth" then
+		raise(item, V(9.6, item.Size.Y, item.Size.Z), V(4.8, item.Position.Y, item.Position.Z))
+		raise(item, V(9.6, item.Size.Y, item.Size.Z), V(-4.8, item.Position.Y, item.Position.Z), gate)
+	elseif item.Name ~= "Chain" and item.Transparency < 1 then
+		raise(item)
+	end
+end
+for _, item in art["6_Landing"]:GetChildren() do
+	if (item.Name == "LampRod" or item.Name == "CageLamp_PassageLamp_Housing") and item.Position.Z > 10 then
+		raise(item)
+	end
+end
+for _, item in room.Lights.Art076:GetChildren() do
+	if item:IsA("BasePart") and item.Position.Z > 10 then
+		raise(item)
+	end
+end
+for _, item in room.Lights.CageLamp:GetDescendants() do
+	if item:IsA("BasePart") and item:FindFirstChildWhichIsA("Light", true) then
+		raise(item)
+	end
+end
+local lever = raise(room.Props.LiftLever)
+lever.Name, lever.CanQuery = "Lever", true
+local below = room.Props.LiftLever:FindFirstChildWhichIsA("ProximityPrompt", true)
+local above = below:Clone()
+above.Parent = lever:FindFirstChildWhichIsA("Attachment", true)
+
+-- B1's walking aids: the lift replaces the ladder, the car's sides replace the catch blocks. M8_Blockout.luau brings
+-- them back.
+for _, item in blockout.Doors:GetChildren() do
+	if string.find(item.Name, "^TestLadder") or item.Name == "TestCatch" then
+		item:Destroy()
+	end
+end
+
 chapter.Parent = workspace
 return `M8Chapter: {#pads:GetChildren()} pads, {#zones:GetChildren()} zones, {#inner:GetChildren()} inner sides, `
-	.. `{#steps:GetChildren()} steps, {#standIns:GetChildren()} stand-ins`
+	.. `{#steps:GetChildren()} steps, {#standIns:GetChildren()} stand-ins, {#lift:GetDescendants()} lift instances`

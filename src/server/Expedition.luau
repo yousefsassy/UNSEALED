@@ -1,7 +1,7 @@
 --!strict
 -- Pure round rules for RoundService (no Instances, no clock). Spec: tests/Expedition.spec.luau.
 --   Phases and the only allowed transitions; the roster of one expedition (who was admitted and what became of
---   them); the tick's decision; the admission window; extraction eligibility; the immutable results snapshot;
+--   them); the tick's decision; the admission window; who may leave (lift and gate); the immutable results snapshot;
 --   per-subsystem seeds.
 -- Roster statuses: Pending (admitted, not spawned) -> Alive (spawned) | Failed (spawn failed) | Left;
 -- Alive -> Dead | Left | Extracted. Failed and Extracted are final. Mark never revives anyone: a way back starts only
@@ -31,7 +31,8 @@ export type Entry = {
 	hunted: boolean?, -- as of the last tick
 }
 export type Roster = { order: { number }, entries: { [number]: Entry } }
--- departure: when the lift leaves (0: no countdown); extractable: Eligibility holds now (read only while departing).
+-- departure: when the team leaves through the gate (0: no countdown); extractable: Eligibility holds now (read only
+-- while departing).
 -- returnable: a dead, connected agent can still come back (Returns.Possible).
 export type View = {
 	phase: Phase,
@@ -44,12 +45,13 @@ export type View = {
 	extractable: boolean?,
 	returnable: boolean?,
 }
--- What extraction needs to know about the world: the vault is Open, who carries the artifact, who is in the cage.
-export type Lift = { vaultOpen: boolean, carrier: number?, aboard: { [number]: boolean } }
-export type Refusal = "sealed" | "cargo" | "aboard"
+-- What leaving together needs to know about the world, for a lift ride and for the gate alike. locked: why this way out
+-- is not usable at all. cargo: the evidence must come along. aboard: who stands in the car, or on the road.
+export type Exit = { locked: string?, cargo: boolean, carrier: number?, aboard: { [number]: boolean } }
 export type Cargo = { id: string, name: string, rarity: string, carrier: number }
--- What a run leaves behind: a unique id, the facts it set, its escape state and the returns it used.
-export type Run = { id: string, facts: { string }, escape: string?, returns: number }
+-- What a run leaves behind: a unique id, the facts it set, its escape state, the returns it used and who carried the
+-- evidence out (nil: nobody).
+export type Run = { id: string, facts: { string }, escape: string?, returns: number, carrier: number? }
 export type Snapshot = {
 	epoch: number,
 	outcome: Outcome,
@@ -179,23 +181,31 @@ function Expedition.Outcome(roster: Roster, returnable: boolean?): Outcome?
 	return if present > 0 then "Failed" else "Abandoned"
 end
 
--- Whether the lift may leave now: nil, or why not. Every agent still Alive must be aboard, and one of them carries
--- the artifact out of the Open vault. A body on its way counts as somebody not aboard. The dead, the failed and the
--- departed never block it.
-function Expedition.Eligibility(roster: Roster, lift: Lift): Refusal?
-	if not lift.vaultOpen then
-		return "sealed"
+-- Whether the team may leave now: nil, or why not. Every agent still Alive must be aboard, and one of them carries the
+-- evidence if it must come along. A body on its way counts as somebody not aboard. The dead, the failed and the departed never do.
+function Expedition.Eligibility(roster: Roster, exit: Exit): string?
+	if exit.locked then
+		return exit.locked
 	end
-	local carrier = lift.carrier and roster.entries[lift.carrier]
-	if not carrier or carrier.status ~= "Alive" then
+	local carrier = exit.carrier and roster.entries[exit.carrier]
+	if exit.cargo and (not carrier or carrier.status ~= "Alive") then
 		return "cargo"
 	end
-	for _, entry in roster.entries do
-		if entry.status == "Returning" or (entry.status == "Alive" and not lift.aboard[entry.userId]) then
-			return "aboard"
+	return if Expedition.Count(roster, "Alive") == 0 or #Expedition.Missing(roster, exit.aboard) > 0
+		then "aboard"
+		else nil
+end
+
+-- The names of everyone the team has to wait for, in roster order: alive and not aboard, or on the way back.
+function Expedition.Missing(roster: Roster, aboard: { [number]: boolean }): { string }
+	local names = {}
+	for _, userId in roster.order do
+		local entry = roster.entries[userId]
+		if entry.status == "Returning" or (entry.status == "Alive" and not aboard[userId]) then
+			table.insert(names, entry.name)
 		end
 	end
-	return nil
+	return names
 end
 
 -- The lifecycle tick's decision. `players` counts connected players that are not leaving.
@@ -203,7 +213,7 @@ end
 --   Admit   leave Idle: open admission on the expedition Idle already prepared (no second reset)
 --   Spawn   close admission, start spawning      Timeout  spawns past the deadline fail
 --   Start   enter Expedition                     Results  enter Results (Failed)
---   Cancel  the departure countdown lost eligibility   Extract  the lift leaves: Results (Success)
+--   Cancel  the departure countdown lost eligibility   Extract  the team leaves: Results (Success)
 function Expedition.Decide(roster: Roster, v: View): Action?
 	if v.phase == "Idle" then
 		return if v.players > 0 then "Admit" else nil
@@ -246,7 +256,7 @@ function Expedition.AdmitTime(fromIdle: boolean, failedStarts: number, config: a
 	return config.AdmitNext + math.min(failedStarts * config.FailedStartBackoff, config.FailedStartBackoffMax)
 end
 
--- The expedition's final record, frozen: later roster changes cannot alter it. cargo: the extracted artifact.
+-- The expedition's final record, frozen: later roster changes cannot alter it. cargo: the artifact, if it came along.
 function Expedition.Snapshot(
 	roster: Roster,
 	outcome: Outcome,
@@ -279,6 +289,7 @@ function Expedition.Snapshot(
 				facts = table.freeze(table.clone(run.facts)),
 				escape = run.escape,
 				returns = run.returns,
+				carrier = run.carrier,
 			})
 			else nil,
 		agents = table.freeze(agents),

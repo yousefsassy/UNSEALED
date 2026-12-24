@@ -12,6 +12,15 @@ Entry template:
 
 ---
 
+## 2026-12-24: M8-B2.3 and B2.4, doors, evidence, lift, broadcast, gate (#084, #084A)
+- **Done:** Chapter 1 runs from the road to the outer gate in all three escape states. Doors and circuits follow the chapter; the evidence case, paired lift, maintenance stair, broadcast and final gate replace the M7 extraction. Detail: [CURRENT_MILESTONE](CURRENT_MILESTONE.md), [ARCHITECTURE](ARCHITECTURE.md) "Evidence, transport and the way out".
+- **Files:** new `EvidenceService`, `TransportService`, `Carry`, `Shared/Ride`, `Config/Evidence`, `Config/Lift`, `EvidenceController`, `RideController`, `Carry.spec`, `Ride.spec`, `tests/ChapterRun.luau`; `tests/SiteCheck.luau` moved from `docs/m8_b2`; changed `RoundService` (lift code out), `VaultService`, `SiteService`, `DropSpot`, `Expedition`, `Debrief` and their specs.
+- **Studio changes:** `M8Chapter` gains `Evidence`, `Lift`, `Exit`, `Stairwell`; TEST ladder and catch blocks removed; M8_WORKING saved as `61db7654…`.
+- **Decisions:** the Security Terminal's circuits are a prototype until its C2 design review (#084A, [DECISIONS](DECISIONS.md)).
+- **Tests:** Passed: 204 of 204 specs, three full walked runs, failure and reset batches (simulated input, one real client), two real local clients including a real disconnect during a ride. Untested: the same user really rejoining, four players, phones, frame rate. Manual: none yet.
+- **Known issues:** the lift has no sound (needs a real recording); stand-in prompts and placeholder station power remain by plan.
+- **Next:** the owner's review of the build, then B2.5 in a new session.
+
 ## 2026-12-24: M8-B2.0 to B2.2, lift prototype, chapter rules, death and returns (#083)
 - **Done:** the paired-car lift is proven with two clients; chapter facts, door rules, circuits and escape states with a softlock search; shared returns, checkpoints and rejoining. Detail: [CURRENT_MILESTONE](CURRENT_MILESTONE.md), [M8_B2_PLAN_083](M8_B2_PLAN_083.md).
 - **Files:** new `Chapter`, `Returns`, `ChapterService`, `Config/Chapter`, two specs, `places/recovery/M8_B2_Patch.luau`; changed `Expedition`, `RoundService`, `ListenerService`, `Debrief`, `RoundController`, `Config/Round`, `Config/Listener`.

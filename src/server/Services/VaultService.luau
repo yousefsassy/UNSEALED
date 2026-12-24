@@ -13,7 +13,8 @@
 -- Server-only: the seed, the rolled artifact before Open, the timeline and the drop samples.
 -- Each expedition's loot seed comes from RoundService (Reset(seed), derived from the expedition seed).
 -- Prompts are gated by InteractionService.CanReach, so only an acting agent (RoundState) can open or take.
--- Extraction (RoundService) calls Secure(): the carried artifact has left, so it can never drop back into the world.
+-- The way out (RoundService) calls Secure(): the carried artifact has left, so it can never drop back into the world.
+-- The artifact is optional: the evidence case (EvidenceService) is what the chapter is about. Settle: after a lift ride.
 -- Studio only: ServerStorage attributes VaultSeed (seed) and VaultForceRoll (1..total) override the roll, and the
 -- BindableFunction ServerStorage.VaultTest drives tests. Neither exists outside Studio.
 local Players = game:GetService("Players")
@@ -23,8 +24,10 @@ local ServerStorage = game:GetService("ServerStorage")
 local TweenService = game:GetService("TweenService")
 
 local Artifacts = require(ReplicatedStorage.Shared.Config.Artifacts)
+local Ride = require(ReplicatedStorage.Shared.Ride)
 local Vault = require(ReplicatedStorage.Shared.Config.Vault)
 local ArtifactRoll = require(script.Parent.Parent.ArtifactRoll)
+local Carry = require(script.Parent.Parent.Carry)
 local DropSpot = require(script.Parent.Parent.DropSpot)
 local RateLimit = require(script.Parent.Parent.RateLimit)
 local Tell = require(script.Parent.Parent.Tell)
@@ -45,6 +48,7 @@ local VaultService = {}
 
 -- Studio objects (asserted at Init).
 local rooms: Instance
+local graybox: { Instance } -- M8's own floors
 local props: Instance
 local door: Model
 local doorPrompt: ProximityPrompt
@@ -74,10 +78,8 @@ local rng: Random
 local rolled: Artifact? = nil
 local artifact: Model? = nil
 local artifactPrompt: ProximityPrompt? = nil
-local holder: Player? = nil
-local holderConnections: { RBXScriptConnection } = {}
-local lastSpot: Vector3? = nil
-local secured = false -- extracted this expedition: no drop until Reset
+local carry: Carry.Carry
+local secured = false -- left with its carrier this expedition: no drop until Reset
 local halted = false -- Results began: the vault is frozen (no timeline, no drop) until Reset
 local timeline: RBXScriptConnection? = nil
 local tweens: { Tween } = {}
@@ -185,22 +187,17 @@ local function writePlacard(lines: { string })
 end
 
 local function clearHolder()
-	for _, connection in holderConnections do
-		connection:Disconnect()
-	end
-	table.clear(holderConnections)
-	holder = nil
-	lastSpot = nil
+	carry.Clear()
 	door:SetAttribute("Holder", 0)
 end
 
--- Puts the carried artifact back into the world. Idempotent: only the current carrier's first call does anything.
-local function drop(player: Player)
-	if secured or halted or holder ~= player or not artifact or not artifactPrompt then
+-- The carrier is gone (Carry calls this once): the artifact goes back into the world.
+local function drop(player: Player, last: Vector3?)
+	door:SetAttribute("Holder", 0)
+	if not artifact or not artifactPrompt then
 		return
 	end
-	local spot = lastSpot and DropSpot(rooms, lastSpot)
-	clearHolder()
+	local spot = last and DropSpot(rooms, last, graybox)
 	artifact:PivotTo(spot or pedestalSpot)
 	artifact.Parent = props
 	-- The carrier's body lies beside the drop until the reset and would hide the prompt from about half the angles (the
@@ -222,7 +219,7 @@ local function onTake(player: Player)
 	if not reachable then
 		return refuse(prompt, why :: string)
 	end
-	if state ~= "Open" or holder ~= nil or artifact.Parent == nil then
+	if state ~= "Open" or carry.Holder() ~= nil or artifact.Parent == nil then
 		return refuse(prompt, "state")
 	end
 	local character, humanoid, root = CharacterService.GetAlive(player)
@@ -230,23 +227,10 @@ local function onTake(player: Player)
 		return refuse(prompt, "dead")
 	end
 	-- Check and set with no yield in between: exactly one player becomes the carrier.
-	holder = player
-	lastSpot = root.Position
+	carry.Take(player, humanoid, root.Position)
 	artifact.Parent = nil
 	prompt.Enabled = false
 	door:SetAttribute("Holder", player.UserId)
-	table.insert(
-		holderConnections,
-		humanoid.Died:Connect(function()
-			drop(player)
-		end)
-	)
-	table.insert(
-		holderConnections,
-		player.CharacterRemoving:Connect(function()
-			drop(player)
-		end)
-	)
 	print(`[Vault] artifact taken by {player.UserId}`)
 end
 
@@ -362,27 +346,27 @@ local function authorize()
 	end
 end
 
--- The current carrier, if any (M6 extraction).
-function VaultService.GetHolder(): Player?
-	return holder
-end
-
 function VaultService.GetState(): State
 	return state
 end
 
--- Extraction (RoundService, non-yielding): the carrier's artifact left with the lift. Returns what was carried, or nil
+-- The way out (RoundService, non-yielding): the carrier's artifact left with the team. Returns what was carried, or nil
 -- when nobody carries it. Holder and Artifact stay as they are for the results; only Reset clears them.
 function VaultService.Secure(): (Player?, Artifact?)
+	local holder = carry.Holder()
 	if not holder or not rolled or state ~= "Open" then
 		return nil, nil
 	end
 	secured = true
-	for _, connection in holderConnections do
-		connection:Disconnect()
-	end
-	table.clear(holderConnections)
+	carry.Freeze()
 	return holder, rolled
+end
+
+-- A lift ride ended on this level (TransportService): an artifact lying in the other car came along.
+function VaultService.Settle(level: Ride.Level)
+	if artifact and artifact.Parent and Ride.Within(Ride.Other(level), artifact:GetPivot().Position) then
+		artifact:PivotTo(artifact:GetPivot() + Ride.Shift(level))
+	end
 end
 
 -- Results (RoundService): the expedition is over, so the opening timeline and the light tweens stop where they are:
@@ -390,6 +374,7 @@ end
 -- after Results began leaves the artifact where it is). Reset restores every value afterwards. Never yields.
 function VaultService.Halt()
 	halted = true
+	carry.Freeze()
 	if timeline then
 		timeline:Disconnect()
 		timeline = nil
@@ -401,7 +386,7 @@ function VaultService.Halt()
 end
 
 -- Server-only, never yields. Returns the vault to Locked with the loot seed `seed`: cancels the timeline, tweens,
--- the collision check and the carrier's drop callbacks, destroys the artifact and restores every Studio value.
+-- the collision check and the carrier's callbacks, destroys the artifact and restores every Studio value.
 -- Production resets go through RoundService, which resets the chapter first (its facts authorize the vault) and removes
 -- characters only after this has run.
 function VaultService.Reset(seed: number)
@@ -427,7 +412,9 @@ function VaultService.Reset(seed: number)
 end
 
 function VaultService.Init()
+	carry = Carry(drop)
 	rooms = workspace:WaitForChild("Facility"):WaitForChild("Rooms")
+	graybox = { workspace:WaitForChild("M8Blockout"), workspace:WaitForChild("M8Chapter"):WaitForChild("Lift") }
 	local room = child(rooms, "VaultChamber")
 	props = child(room, "Props")
 	door = child(props, "VaultDoor") :: Model
@@ -496,7 +483,7 @@ function VaultService.Init()
 		end
 	end)
 	Players.PlayerRemoving:Connect(function(player: Player)
-		drop(player)
+		carry.Lose(player)
 		triggerLimit:Forget(player)
 	end)
 
@@ -517,12 +504,13 @@ function VaultService.Init()
 			elseif command == "Reset" then -- a vault-only reset for tests; rounds reset through RoundService
 				VaultService.Reset(Random.new():NextInteger(1, MAX_SEED))
 			elseif command == "DropFrom" then -- arg: Vector3, used as the carrier's last sample
-				local carrier = holder
+				local carrier = carry.Holder()
 				if carrier then
-					lastSpot = arg
-					drop(carrier)
+					carry.Sample(arg)
+					carry.Lose(carrier)
 				end
 			end
+			local holder = carry.Holder()
 			return {
 				State = state,
 				Holder = if holder then holder.UserId else 0,
@@ -543,11 +531,11 @@ end
 function VaultService.Start()
 	while true do
 		task.wait(Vault.Drop.SampleInterval)
-		local carrier = holder
+		local carrier = carry.Holder()
 		if carrier then
 			local _, _, root = CharacterService.GetAlive(carrier)
-			if root and DropSpot(rooms, root.Position) then
-				lastSpot = root.Position
+			if root and DropSpot(rooms, root.Position, graybox) then
+				carry.Sample(root.Position)
 			end
 		end
 	end

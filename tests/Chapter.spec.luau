@@ -82,6 +82,15 @@ do
 	UNDERGROUND[name] = true
 end
 
+local PLACE: { [any]: boolean } = {}
+local SURFACE: { [any]: boolean } = {} -- above ground and out of the maintenance stair
+for _, edge in PLACES do
+	for _, place in { edge.from, edge.to } do
+		PLACE[place] = true
+		SURFACE[place] = not UNDERGROUND[place] and place ~= "stair"
+	end
+end
+
 local function copy(state: State): State
 	return {
 		facts = table.clone(state.facts),
@@ -231,7 +240,7 @@ local function newSearch(escape: string)
 				end
 			end
 			if case == i then
-				put(state, at, place) -- set down
+				put(state, at, place) -- set down, handed over (taken by another) or lost
 				if place == "hut" then
 					local after = copy(state)
 					if Chapter.Complete(after, "broadcastStarted") == nil then
@@ -245,6 +254,9 @@ local function newSearch(escape: string)
 			if case == i then
 				put(state, moved(i, "dead"), pad)
 			end
+		end
+		if PLACE[case] then -- untouched for too long, or everyone dead: the checkpoint
+			put(state, at, PAD_AT[Chapter.ReturnPad(state) :: string])
 		end
 		if case == "machine" then -- runs to its deadline with nobody near
 			local after = copy(state)
@@ -279,7 +291,14 @@ local function newSearch(escape: string)
 				put(after, all("headworks"), case)
 			end
 		end
-		if held and together("terrace") and state.escape == "Venting" then
+		-- Venting: by the stair. Everyone living and the case are above ground, wherever that is, held or not.
+		local above = SURFACE[if held then at[case] else case] == true
+		local living = 0
+		for _, place in at do
+			living += if place == "dead" then 0 else 1
+			above = above and (place == "dead" or SURFACE[place] == true)
+		end
+		if above and living > 0 and state.escape == "Venting" then
 			local after = copy(state)
 			if Chapter.Complete(after, "surfaced") == nil then
 				put(after, at, case)
@@ -460,6 +479,8 @@ return function(t: any)
 			expect.equal(Chapter.Door(state, "StairLower"), if escape == "Venting" then "open" else "shut")
 			expect.equal(Chapter.Door(state, "Seal"), if escape == "Venting" then "shut" else "lift")
 			expect.equal(Chapter.Door(state, "OuterGate"), "shut")
+			expect.equal(Chapter.Complete(state, "broadcastStarted"), "needs surfaced") -- nobody gets ahead of the lift
+			Chapter.Complete(state, "surfaced")
 			Chapter.Complete(state, "broadcastStarted")
 			expect.equal(Chapter.Door(state, "OuterGate"), "shut") -- started is not finished
 			Chapter.Complete(state, "broadcastDone")

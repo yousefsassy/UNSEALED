@@ -2,7 +2,8 @@
 -- Server-derived noise for The Listener (M5). Client claims never set noise.
 -- Footsteps: every SampleInterval each living character is sampled from server-observed root positions.
 --   Horizontal ground speed + the server-accepted Stance give the tier (see Classify).
---   Respawns and server teleports restart the track (call Reset before moving a player on purpose).
+--   Respawns and server teleports restart the track (call Reset before moving a player on purpose). A lift passenger
+--   (Player attribute Ride) makes no footsteps.
 --   An unexplained jump in position counts as High. In the air (server raycast, not the humanoid state the
 --   client reports) the take-off tier holds briefly, then a long fall goes silent.
 -- Landings (M5): a fall of at least Landing.MinDrop from the highest airborne sample emits one "landing" event.
@@ -191,7 +192,7 @@ local function sample(now: number)
 			tracks[player] = track
 		end
 		local character, humanoid, root = CharacterService.GetAlive(player)
-		if not character or not humanoid or not root then
+		if not character or not humanoid or not root or player:GetAttribute("Ride") then
 			track.body, track.speed, track.tier = nil, 0, "None"
 			continue
 		end

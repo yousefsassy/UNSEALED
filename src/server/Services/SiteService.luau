@@ -29,7 +29,8 @@ local SiteService = {}
 
 local doors: { [string]: BasePart } = {}
 local inner: { [string]: BasePart } = {}
-local waiting: { [BasePart]: boolean } = {} -- shut as soon as nobody stands in them
+local waiting: { [BasePart]: Vector3 } = {} -- shut as soon as nobody stands in them (or this close)
+local panels: Instance
 local leaving: { [Player]: string } = {} -- the one-way door each player may walk out of
 local lamps: { { light: Light, lens: BasePart, material: Enum.Material } } = {}
 local carAtTop = false
@@ -44,7 +45,9 @@ end
 
 local function setSolid(part: BasePart, solid: boolean)
 	part.CanCollide, part.CanQuery = solid, solid
-	part.Transparency = if solid then 0 else 1
+	if part.Parent == panels then -- the lift's parts keep their own look
+		part.Transparency = if solid then 0 else 1
+	end
 end
 
 local function shutWaiting()
@@ -55,8 +58,8 @@ local function shutWaiting()
 	for _, player in Players:GetPlayers() do
 		table.insert(living, (CharacterService.GetAlive(player)))
 	end
-	for part in waiting do
-		if #living == 0 or not overlaps(part, MARGIN, living) then
+	for part, margin in waiting do
+		if #living == 0 or not overlaps(part, margin, living) then
 			waiting[part] = nil
 			setSolid(part, true)
 		end
@@ -71,7 +74,7 @@ local function apply()
 			waiting[part] = nil
 			setSolid(part, false)
 		elseif not part.CanCollide then
-			waiting[part] = true
+			waiting[part] = MARGIN
 		end
 	end
 	shutWaiting()
@@ -109,6 +112,17 @@ local function updateLeaving()
 	end
 end
 
+-- TransportService: a part of the lift car. Solid now, or as soon as nobody living is inside it; or not solid at all.
+function SiteService.SetSolid(part: BasePart, solid: boolean)
+	if solid and not part.CanCollide then
+		waiting[part] = Vector3.zero
+		shutWaiting()
+	elseif not solid then
+		waiting[part] = nil
+		setSolid(part, false)
+	end
+end
+
 -- TransportService: the upper car stands in the seal's opening and is its floor, or has left it.
 function SiteService.CarAtTop(there: boolean)
 	carAtTop = there
@@ -119,7 +133,7 @@ function SiteService.Init()
 	PhysicsService:RegisterCollisionGroup(ONE_WAY)
 	PhysicsService:RegisterCollisionGroup(LEAVING)
 	PhysicsService:CollisionGroupSetCollidable(ONE_WAY, LEAVING, false)
-	local panels = workspace:WaitForChild("M8Blockout"):WaitForChild("Doors")
+	panels = workspace:WaitForChild("M8Blockout"):WaitForChild("Doors")
 	local site = workspace:WaitForChild("M8Chapter")
 	for name, row in Chapter.Doors do
 		doors[name] = panels:WaitForChild(name) :: BasePart

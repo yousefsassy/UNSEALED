@@ -11,7 +11,7 @@ local Expedition = require(ServerScriptService.Server.Expedition)
 return function(t: any)
 	local expect = t.expect
 
-	local function record(statuses: { string }, outcome: string, cargo: any?, left: { number }?): any
+	local function record(statuses: { string }, outcome: string, cargo: any?, left: { number }?, carrier: number?): any
 		local r = Expedition.NewRoster()
 		for i, status in statuses do
 			Expedition.Admit(r, -i, `Agent{i}`, 4) -- Studio test players have negative ids
@@ -20,7 +20,8 @@ return function(t: any)
 		for _, i in left or {} do
 			Expedition.Leave(r, -i)
 		end
-		local snapshot = Expedition.Snapshot(r, outcome :: any, 7, 461.8, cargo)
+		local run = if carrier then { id = "x", facts = {}, returns = 0, carrier = carrier } else nil
+		local snapshot = Expedition.Snapshot(r, outcome :: any, 7, 461.8, cargo, run)
 		return HttpService:JSONDecode(HttpService:JSONEncode(snapshot))
 	end
 
@@ -43,14 +44,15 @@ return function(t: any)
 		expect.equal(Debrief.Serial(12345), "12345")
 	end)
 
-	t.test("success: artifact, rarity, carrier by user id, statuses and personnel", function()
-		local cargo = { id = "x", name = "Hollow Compass", rarity = "Rare", carrier = -2 }
-		local view = Debrief.Build(record({ "Extracted", "Extracted", "Dead" }, "Success", cargo)) :: any
+	t.test("success: the evidence and its carrier by user id, the artifact, statuses and personnel", function()
+		local cargo = { id = "x", name = "Hollow Compass", rarity = "Rare", carrier = -1 }
+		local view = Debrief.Build(record({ "Extracted", "Extracted", "Dead" }, "Success", cargo, nil, -2)) :: any
 		expect.truthy(view)
 		expect.truthy(view.success)
 		expect.equal(view.serial, "0007")
 		expect.equal(view.outcome, "EXTRACTION COMPLETE")
 		expect.equal(row(view, "DURATION"), "07:41")
+		expect.equal(row(view, "EVIDENCE"), "RECOVERED")
 		expect.equal(row(view, "ARTIFACT"), "HOLLOW COMPASS · CLASS RARE")
 		expect.equal(row(view, "CARRIER"), "Agent2")
 		expect.equal(row(view, "PERSONNEL RECOVERED"), "2 / 3")
@@ -59,10 +61,18 @@ return function(t: any)
 		expect.equal(view.agents[3][2], "KIA")
 	end)
 
+	t.test("success without an artifact is a success", function()
+		local view = Debrief.Build(record({ "Extracted" }, "Success", nil, nil, -1)) :: any
+		expect.truthy(view.success)
+		expect.equal(row(view, "EVIDENCE"), "RECOVERED")
+		expect.equal(row(view, "ARTIFACT"), "NOT RECOVERED")
+	end)
+
 	t.test("failure discloses no loot and has no carrier", function()
 		local view = Debrief.Build(record({ "Dead", "Dead" }, "Failed")) :: any
 		expect.falsy(view.success)
 		expect.equal(view.outcome, "EXPEDITION FAILED")
+		expect.equal(row(view, "EVIDENCE"), "NOT RECOVERED")
 		expect.equal(row(view, "ARTIFACT"), "NOT RECOVERED")
 		expect.equal(row(view, "CARRIER"), nil)
 		expect.equal(row(view, "PERSONNEL RECOVERED"), "0 / 2")

@@ -14,12 +14,8 @@ return {
 	-- cancelled: a late completion is discarded).
 	SpawnDeadline = 10,
 	ResultsTime = 12,
-	-- Freight-lift extraction (P2). The lever prompt (Studio-owned, ~1 s hold) starts a departure countdown; any loss of
-	-- eligibility cancels it, and the lever rearms after RearmTime. Lever slack: studs beyond the prompt's distance.
-	DepartureTime = 5,
-	RearmTime = 3,
-	LeverSlack = 2,
-	LeverRate = { Burst = 3, PerSecond = 1 },
+	-- Everyone living on the road with the evidence, for this long, ends the chapter (M8-B2.4). Stepping back cancels.
+	GateTime = 5,
 	-- Returns (M8-B2). Provisional values (owner, #083). One charge brings back everyone who waits (src/server/Returns).
 	Reserve = 3,
 	ReturnDelay = { Solo = 10, Group = 40 },
