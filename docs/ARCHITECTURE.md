@@ -130,10 +130,12 @@ Rules:
   `RobotoMono`, 44 px buttons, max width 380 px; `Modal` buttons free the mouse in first person.
 - **The one interactable is the Security Terminal (M8-B2.3).** Actions: `Close`, or a circuit name with the wanted state.
   Any number of players may have it open; a request says "on" or "off", never "toggle". A change emits Moderate "terminal" noise.
-- **Prototype, replaced in C2 (#084A).** The circuit mechanic is in four places; `SiteService` and the client's chapter view only read the result:
-  `Config/Chapter` (`Circuits`, `CircuitLabels`, `CircuitLamps`, `DoorCircuits`, two `circuit` cells in `Doors`), `Chapter.SetCircuit`
-  and the `circuit` door rule, one branch in `InteractionService`, and the panel in `InteractionController`. Sessions, reach, noise,
-  doors, clearances and the vault do not depend on it. Removing it means giving `RecordsEntry` and `GalleryMain` another rule.
+- **Prototype until the C2 design review (#084A).** The review decides whether the circuits stay, are simplified or go.
+  The mechanic is in four places; `SiteService` and the client's chapter view only read the result: `Config/Chapter`
+  (`Circuits`, `CircuitLabels`, `CircuitLamps`, `DoorCircuits`, two `circuit` cells in `Doors`), `Chapter.SetCircuit` and the
+  `circuit` door rule, one branch in `InteractionService`, and the panel in `InteractionController`. Sessions, reach, noise,
+  clearances and the vault do not depend on it. Two doors do, `RecordsEntry` and `GalleryMain`: without circuits they need
+  another opening rule.
 
 ### Electrical task (M3)
 - Studio objects in `PowerRoom.Props` (see §7): `JunctionBoxWall` (panel prompt, `TerminalLamp1..5`, `CircuitLamp`) and
