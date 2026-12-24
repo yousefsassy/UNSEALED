@@ -112,6 +112,11 @@ function Chapter.Door(state: State, door: string): Door
 	return rule :: Door
 end
 
+-- The corridor lights: their circuit, until Blackout takes them.
+function Chapter.Lit(state: State): boolean
+	return state.circuits.lights == true and state.escape ~= "Blackout"
+end
+
 local function checkpointIndex(id: string): number?
 	for i, checkpoint in Config.Checkpoints do
 		if checkpoint.Id == id then

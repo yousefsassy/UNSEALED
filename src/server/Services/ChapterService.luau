@@ -95,6 +95,11 @@ function ChapterService.Secure(checkpoint: string): string?
 	return nil
 end
 
+-- Why the fact cannot be set now, by the chapter's rules alone; nil: it can.
+function ChapterService.Refusal(fact: string): string?
+	return Chapter.Refusal(state, fact)
+end
+
 function ChapterService.Has(fact: string): boolean
 	return state.facts[fact] == true
 end
@@ -105,6 +110,10 @@ end
 
 function ChapterService.Door(door: string): Chapter.Door
 	return Chapter.Door(state, door)
+end
+
+function ChapterService.Lit(): boolean
+	return Chapter.Lit(state)
 end
 
 function ChapterService.ReturnPad(near: { [string]: boolean }?): string?

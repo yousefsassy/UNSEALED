@@ -3,27 +3,30 @@
 -- contains a ProximityPrompt (Studio-owned). Flow:
 --   1. Prompt triggered -> server checks rate, a living character and distance -> opens a session for that
 --      player and fires Interaction("Open", target) to that client, which shows the panel.
---   2. Panel buttons fire Interaction(target, action) -> Remote checks rate and argument types -> handler checks
+--   2. Panel buttons fire Interaction(target, action, on) -> Remote checks rate and argument types -> handler checks
 --      the session matches, the player is alive and in range -> acts.
 --   3. The server closes a session (and tells the client) on death, range loss, leaving or a removed target.
--- Actions: "Activate" counts Activations on the target and emits machinery noise; "Close" ends the session.
+-- Actions: "Close" ends the session; a circuit's name (Config/Chapter) sets that circuit on or off and makes machinery
+-- noise. The one interactable is the Security Terminal. Any number of players may have it open: a request says what it
+-- wants, not "toggle", so two of them cannot undo each other, and the rules (ChapterService) decide.
 -- One panel per player: the server-owned Player attribute OpenPanel names the open panel ("Interaction" here,
 -- "Electrical" in TaskService); a trigger is refused while another panel is open.
 -- CanReach (an acting agent per RoundState, alive, in prompt range, server line of sight) is shared with TaskService
 -- and VaultService, so every prompt and panel action is refused outside Expedition and for non-participants.
--- Reset (RoundService): closes every session and clears the targets' Activations counts.
+-- Reset (RoundService): closes every session.
 local CollectionService = game:GetService("CollectionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
+local Chapter = require(ReplicatedStorage.Shared.Config.Chapter)
 local Interaction = require(ReplicatedStorage.Shared.Config.Interaction)
 local RateLimit = require(script.Parent.Parent.RateLimit)
 local Remote = require(script.Parent.Parent.Remote)
 local RoundState = require(script.Parent.Parent.RoundState)
+local Tell = require(script.Parent.Parent.Tell)
+local ChapterService = require(script.Parent.ChapterService)
 local CharacterService = require(script.Parent.CharacterService)
 local NoiseService = require(script.Parent.NoiseService)
-
-local ACTIONS = { Activate = true, Close = true }
 
 local InteractionService = {}
 
@@ -52,7 +55,11 @@ local function isInteractable(value: any): boolean
 end
 
 local function isAction(value: any): boolean
-	return type(value) == "string" and ACTIONS[value] == true
+	return value == "Close" or (type(value) == "string" and table.find(Chapter.Circuits.Names, value) ~= nil)
+end
+
+local function isBoolean(value: any): boolean
+	return type(value) == "boolean"
 end
 
 local sightParams = RaycastParams.new()
@@ -132,13 +139,10 @@ local function onTriggered(target: Instance, player: Player)
 	remote:FireClient(player, "Open", target)
 end
 
--- Server-only, never yields (RoundService reset): closes every open panel and zeroes the Activations counts.
+-- Server-only, never yields (RoundService reset): closes every open panel.
 function InteractionService.Reset()
 	for player in sessions do
 		close(player)
-	end
-	for _, target in CollectionService:GetTagged(Interaction.Tag) do
-		target:SetAttribute("Activations", nil)
 	end
 end
 
@@ -158,8 +162,8 @@ function InteractionService.Init()
 	remote = Remote.Listen(
 		"Interaction",
 		Interaction.ActionRate,
-		{ isInteractable, isAction },
-		function(player: Player, target: Instance, action: string): string?
+		{ isInteractable, isAction, isBoolean },
+		function(player: Player, target: Instance, action: string, on: boolean): string?
 			if sessions[player] ~= target then
 				return "nosession"
 			end
@@ -173,7 +177,13 @@ function InteractionService.Init()
 				player:SetAttribute("OpenPanel", nil)
 				return nil
 			end
-			target:SetAttribute("Activations", ((target:GetAttribute("Activations") :: number?) or 0) + 1)
+			local refusal = ChapterService.SetCircuit(action, on, player)
+			if refusal == "done" then
+				return nil -- a teammate asked for the same thing first
+			elseif refusal then
+				Tell(player, refusal)
+				return refusal
+			end
 			local prompt = getPrompt(target)
 			local position = prompt and promptPosition(prompt)
 			if position then

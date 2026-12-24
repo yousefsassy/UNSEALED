@@ -10,8 +10,8 @@ Active phase and open items only, so work survives context compaction (CLAUDE.md
 | B2.0 Baseline and lift prototype | **Passed** (simulated + two real local clients) |
 | B2.1 Chapter rules | **Passed** (simulated); saved and committed |
 | B2.2 Death, returns, checkpoints, rejoin | **Passed** (simulated + two real local clients); saved and committed. Then report and handoff; new session |
-| B2.3 Doors, circuits, stand-ins | **Next** (new session). Handoff below |
-| B2.4 Evidence, lift, broadcast, gate | Not started. Then report and handoff; new session |
+| B2.3 Doors, circuits, stand-ins | **Passed** (simulated, and one real client); saved and committed. The two-client part runs with B2.4 |
+| B2.4 Evidence, lift, broadcast, gate | **In progress** (#084). Then report and handoff; stop for the owner's review |
 | B2.5 Flashlight, journal, zones | Not started |
 | B2.6 Regression, two clients | Not started; final acceptance is the owner's |
 
@@ -38,23 +38,33 @@ Active phase and open items only, so work survives context compaction (CLAUDE.md
 - **Defects found and fixed here:** two players returned on the same spot on small pads (now one corner each); a player's second return never started; one hanging load would have blocked everybody's returns.
 - **Memory:** lowest free 8.5 GB with two clients.
 
-### Handoff for B2.3 and B2.4
+### B2.3 results (passed)
+- **Built:** `SiteService`, `StandInService`, `Step`, `Tell`, `Within`; terminal circuit panel; `ChapterController` notices; the vault follows the facts; the patch adds four inner sides, five steps and 13 stand-ins to `Workspace.M8Chapter`.
+- **Specs:** 194 of 194 (simulated).
+- **Real place against the rules** ([site_check](m8_b2/site_check.luau), simulated): 13 chapter columns, each with 12 doors and 171 pairs of places. **0 differences.** This includes the terminal and both ways out of the Records Archive with its circuit off.
+- **Walking, one real client, 0 failures:** the four one-way doors let people out and nobody in; a door switched shut over a player stays open and shuts once they are clear.
+- **Steps, solo, 0 failures:** every refusal in order, seal without key or map, duet clue rule, bolts from the wrong side, dead player, vault with only A or only B, three vault triggers in one frame.
+- **Real input:** junction box, breaker (refused before the descent, accepted after), terminal. Seven bad terminal requests refused, two circuits at most.
+- **My reading, please check:** "the corridor lamps" of the `lights` circuit are `Tube1`, `Tube3` and `JunctionCageLamp`.
+- **Placeholder:** station power is one held breaker prompt; its gauge and valve puzzle has no approved spec.
+
+### Handoff for B2.4 (written after B2.2)
 1. **Read:** [M8_B2_PLAN_083](M8_B2_PLAN_083.md) §4.2, §4.5 to §4.7 and §6; [ARCHITECTURE](ARCHITECTURE.md) "Chapter 1 state" and "Returns and checkpoints".
-2. **B2.3:** `SiteService` applies `ChapterService.Door(id)` on `OnChanged` to `Workspace.M8Blockout.Doors` (never closes on a body: pattern `VaultService.restoreCollision`); bolts and one-way doors; circuits on the terminal; `StandInService` calling `ChapterService.Complete(fact, player)`; the vault authorised by facility power + A + B (`TaskService` line 211 stops calling `VaultService.Authorize`).
+2. **B2.3:** done, see above.
 3. **B2.4:** `Carry`, `EvidenceService`, `TransportService` (takes the lift code out of `RoundService`), seal, stair, broadcast, gate. Lift method and its rules: plan §4.5.
-4. **Not connected yet, on purpose:** doors still show their fixed TEST state, and the lift still ends the round by the M7 rule (artifact aboard), leaving waiting dead players behind. The place cannot be played as a chapter before B2.4.
+4. **Not connected yet, on purpose:** the lift still ends the round by the M7 rule (artifact aboard), leaving waiting dead players behind. The place cannot be played as a chapter before B2.4.
 5. **Known limits, no decision needed now:** the "wait grows each time" idea (M8_DESIGN §8.2) is not built, because the approved values are fixed; a player whose very first load fails, or who arrives late, waits for the next expedition, which is long in a chapter (settle before D); a dead body disappears when its player returns.
 6. **Not built:** spectators streaming around a living player. The streaming radius is 1024 and covers the whole map; check it with the lights in B2.5.
 7. **Studio practice:** a connected Rojo renames the open session to `UNSEALED`, and the place patches then refuse to run: run them before connecting, or save and reopen. Changing a config table from a Studio command does not reach the server: use the `RoundAdmitTime`, `RoundReturnDelay`, `EscapeState` and `ListenerEnabled` attributes.
 
 ## State
 - **Start of B2:** read-only `UNSEALED_M8_B2_BEFORE.rbxl`, `8a92ce14…`.
-- **M8 working place:** `UNSEALED_M8_WORKING.rbxl`, 493,376 B, `95bdd35c52a1d413d0128624bd6203f680e0fbae786858a83bf5bf1fca6916f6` (B2.2). 71 scripts `2953:f49ed3dc` (= repo) plus the graybox's `TestNamesKey`. Against `UNSEALED_M8_B2_BEFORE.rbxl`: six modules, and `Workspace.M8Chapter` (3 folders, 6 pads, 2 zones); `RoadSpawn` is disabled.
-- **Stale window warning:** a Studio window opened before the #081 save still holds #079 under the same file name. Close it **without saving**; saving it would overwrite #080 (recover from the APPROVED copy).
+- **M8 working place:** `UNSEALED_M8_WORKING.rbxl`, 498,918 B, `5c2f86eea36b62529b0d60952647b24c749dbdcec37d43e613b54a3f1208cee1` (B2.3). 78 scripts `3230:ac772e3d` (= repo) plus the graybox's `TestNamesKey`.
+- **Stale window recovery (updated #084):** any Studio window opened before the last save of `UNSEALED_M8_WORKING.rbxl` holds an older state under the same name: no `Workspace.M8Chapter` means older than B2.2. Close it **without saving**. If one was saved, restore the working file from the newest B2 backup on D: (below) and check its hash. **Never recover it from `GRAYBOX080_APPROVED`:** #080 is the spatial baseline only and holds none of B2's code or objects.
 - **#079 layout:** read-only `UNSEALED_M8_B1_GRAYBOX080_BEFORE.rbxl`. Start of M8: read-only `UNSEALED_M8_BEFORE.rbxl`. Finished-art reference: read-only `UNSEALED_M7_P3_LIFTSA076_APPROVED.rbxl`. History: [places/README](../places/README.md).
 - **Git:** `main`, local commits only since #075B. Not pushed.
-- **Backups (D:):** the newest is `D:/UNSEALED_Backups/2026-12-24_081_M8B1_CLOSEOUT` (Git bundle at `3f1cb6b`, all 50 place files, key documents, `SHA256SUMS.txt`; verified). Older ones are in the same folder.
-- **Tests:** 191 of 191 specs passed (B2.2, simulated).
+- **Backups (D:):** the newest is `D:/UNSEALED_Backups/2026-12-24_084_M8B2.2_INCREMENTAL` (Git bundle `3f1cb6b` to `c6a0e4a`, the B2.2 working place `95bdd35c…`, key documents; verified by a test restore). It builds on the full `2026-12-24_081_M8B1_CLOSEOUT` in the same folder.
+- **Tests:** 194 of 194 specs passed (B2.3, simulated).
 - **M7:** suspended, not completed. Obligations: [ROADMAP](ROADMAP.md) "M7 obligations: suspended, not done".
 
 ## Standing notes

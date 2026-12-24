@@ -4,37 +4,38 @@
 return {
 	-- Every fact of an expedition; permanent once set. Needs: facts that must be set first, whoever asks. Nothing here may
 	-- depend on having read a clue: a B2 stand-in may ask for clues, the duet itself never refuses (owner, #083).
+	-- Label: how the screen names it, both as "requires" and once it is done.
 	-- Optional: never needed by any fact or door that the way out depends on (checked by the spec).
 	Facts = {
 		-- Surface
-		keepersKey = { Needs = {} },
-		map = { Needs = {} },
-		stationPower = { Needs = {} }, -- the generator house: hut and headworks
-		hisCall = { Needs = { "stationPower" } },
-		hammers = { Needs = {} },
-		duet = { Needs = { "hisCall", "hammers" } },
-		card = { Needs = { "duet" } },
-		sealReleased = { Needs = { "stationPower", "keepersKey", "card", "map" } },
-		clueTicket = { Needs = {}, Optional = true },
-		clueInscription = { Needs = {}, Optional = true },
-		cluePhotograph = { Needs = {}, Optional = true },
-		clueSongbook = { Needs = {}, Optional = true },
-		musicBox = { Needs = { "duet" }, Optional = true },
-		culvertBolt = { Needs = {}, Optional = true },
-		laneBolt = { Needs = {}, Optional = true },
+		keepersKey = { Label = "KEEPER'S KEY", Needs = {} },
+		map = { Label = "STATION MAP", Needs = {} },
+		stationPower = { Label = "STATION POWER", Needs = {} }, -- the generator house: hut and headworks
+		hisCall = { Label = "HIS CALL", Needs = { "stationPower" } },
+		hammers = { Label = "PIANO HAMMERS", Needs = {} },
+		duet = { Label = "THE DUET", Needs = { "hisCall", "hammers" } },
+		card = { Label = "RELEASE CARD", Needs = { "duet" } },
+		sealReleased = { Label = "SEAL RELEASE", Needs = { "stationPower", "keepersKey", "card", "map" } },
+		clueTicket = { Label = "REPAIR TICKET", Needs = {}, Optional = true },
+		clueInscription = { Label = "MIRROR INSCRIPTION", Needs = {}, Optional = true },
+		cluePhotograph = { Label = "PHOTOGRAPH", Needs = {}, Optional = true },
+		clueSongbook = { Label = "SONGBOOK", Needs = {}, Optional = true },
+		musicBox = { Label = "MUSIC BOX", Needs = { "duet" }, Optional = true },
+		culvertBolt = { Label = "CULVERT BOLT", Needs = {}, Optional = true },
+		laneBolt = { Label = "LANE BOLT", Needs = {}, Optional = true },
 		-- Underground
-		descended = { Needs = { "sealReleased" } }, -- the lift arrived below with someone alive
-		facilityPower = { Needs = { "descended" } }, -- the main breaker; not the same power as stationPower
-		landingBolt = { Needs = { "descended" }, Optional = true },
-		clearanceA = { Needs = { "facilityPower" } },
-		clearanceB = { Needs = { "facilityPower", "map" } }, -- the map's bearing picks the horn
-		evidence = { Needs = { "facilityPower", "clearanceA", "clearanceB" } }, -- starts the final act
+		descended = { Label = "DESCENT", Needs = { "sealReleased" } }, -- the lift arrived below with someone alive
+		facilityPower = { Label = "FACILITY POWER", Needs = { "descended" } }, -- the main breaker; not the same power as stationPower
+		landingBolt = { Label = "PASSAGE BOLT", Needs = { "descended" }, Optional = true },
+		clearanceA = { Label = "CLEARANCE A", Needs = { "facilityPower" } },
+		clearanceB = { Label = "CLEARANCE B", Needs = { "facilityPower", "map" } }, -- the map's bearing picks the horn
+		evidence = { Label = "THE EVIDENCE", Needs = { "facilityPower", "clearanceA", "clearanceB" } }, -- starts the final act
 		-- The way out
-		surfaced = { Needs = { "evidence" } }, -- every living player and the case are up
-		broadcastStarted = { Needs = { "evidence" } },
-		broadcastDone = { Needs = { "broadcastStarted" } },
-		escaped = { Needs = { "broadcastDone" } },
-	} :: { [string]: { Needs: { string }, Optional: boolean? } },
+		surfaced = { Label = "RETURN TO THE SURFACE", Needs = { "evidence" } }, -- every living player and the case are up
+		broadcastStarted = { Label = "BROADCAST STARTED", Needs = { "evidence" } },
+		broadcastDone = { Label = "BROADCAST FINISHED", Needs = { "broadcastStarted" } },
+		escaped = { Label = "ESCAPE", Needs = { "broadcastDone" } },
+	} :: { [string]: { Label: string, Needs: { string }, Optional: boolean? } },
 
 	-- The escape state is fixed once, when the evidence is taken. C3a replaces Default with a seeded choice.
 	-- Studio only: ServerStorage attribute EscapeState picks another.
@@ -43,6 +44,14 @@ return {
 	-- The terminal: at most Max circuits at a time. "lights" starts on: the corridor lamps are already lit before power,
 	-- so the accepted look changes only when the players choose.
 	Circuits = { Names = { "records", "gallery", "lights" }, Max = 2, AtStart = { "lights" } },
+	CircuitLabels = {
+		records = "RECORDS ARCHIVE DOOR",
+		gallery = "LISTENING GALLERY DOOR",
+		lights = "CORRIDOR LIGHTS",
+	} :: { [string]: string },
+	-- Facility.Rooms.MainCorridor.Lights on the "lights" circuit; they fail in Blackout. The red lamp and the glow from the
+	-- checkpoint are emergency light and stay.
+	CircuitLamps = { "Tube1", "Tube3", "JunctionCageLamp" },
 
 	-- docs/M8_B1_PLAN_078B.md section 8. One rule per chapter column:
 	--   shut | open

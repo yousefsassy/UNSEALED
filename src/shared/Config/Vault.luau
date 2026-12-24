@@ -32,7 +32,7 @@ return {
 
 	-- Prompt texts (ObjectText). The door prompt is enabled only while Locked (refused) and Authorized.
 	DoorText = {
-		Locked = "VAULT DOOR — NO POWER",
+		Locked = "VAULT DOOR — LOCKED",
 		Authorized = "VAULT DOOR — AUTHORIZED",
 	},
 

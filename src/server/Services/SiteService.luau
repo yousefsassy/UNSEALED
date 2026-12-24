@@ -1,0 +1,152 @@
+--!strict
+-- The place side of the door table: panels, bolts, one-way passages and the corridor lights. It decides nothing:
+-- ChapterService.Door says what a door is, and this makes the part in Workspace.M8Blockout.Doors behave that way.
+--   open          not solid, not visible
+--   shut, bolt    solid
+--   inside        solid, but whoever comes from its inner side walks through it. The server puts that character in a
+--                 collision group the door ignores, until they are clear of it. So nobody outside can slip in behind
+--                 them, and there is no open door left to close.
+--   lift          the seal: shut unless the upper lift car stands in it (CarAtTop, from TransportService)
+-- A door never becomes solid while somebody living stands in it: it stays open until they have left.
+-- Inner sides: zones in Workspace.M8Chapter.Inside, named after the door. Prompts for real steps: M8Chapter.Steps.
+local PhysicsService = game:GetService("PhysicsService")
+local Players = game:GetService("Players")
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Chapter = require(ReplicatedStorage.Shared.Config.Chapter)
+local Step = require(script.Parent.Parent.Step)
+local Within = require(script.Parent.Parent.Within)
+local ChapterService = require(script.Parent.ChapterService)
+local CharacterService = require(script.Parent.CharacterService)
+
+local TICK = 0.1
+-- Studs around a panel that must be clear before it becomes solid: a sprinting player's own screen is that far ahead.
+local MARGIN = Vector3.new(4, 0, 4)
+local ONE_WAY, LEAVING = "OneWayDoor", "LeavingInside"
+
+local SiteService = {}
+
+local doors: { [string]: BasePart } = {}
+local inner: { [string]: BasePart } = {}
+local waiting: { [BasePart]: boolean } = {} -- shut as soon as nobody stands in them
+local leaving: { [Player]: string } = {} -- the one-way door each player may walk out of
+local lamps: { { light: Light, lens: BasePart, material: Enum.Material } } = {}
+local carAtTop = false
+
+local params = OverlapParams.new()
+params.FilterType = Enum.RaycastFilterType.Include
+
+local function overlaps(part: BasePart, margin: Vector3, bodies: { Instance }): boolean
+	params.FilterDescendantsInstances = bodies
+	return #workspace:GetPartBoundsInBox(part.CFrame, part.Size + margin, params) > 0
+end
+
+local function setSolid(part: BasePart, solid: boolean)
+	part.CanCollide, part.CanQuery = solid, solid
+	part.Transparency = if solid then 0 else 1
+end
+
+local function shutWaiting()
+	if next(waiting) == nil then
+		return
+	end
+	local living = {}
+	for _, player in Players:GetPlayers() do
+		table.insert(living, (CharacterService.GetAlive(player)))
+	end
+	for part in waiting do
+		if #living == 0 or not overlaps(part, MARGIN, living) then
+			waiting[part] = nil
+			setSolid(part, true)
+		end
+	end
+end
+
+local function apply()
+	for name, part in doors do
+		local rule = ChapterService.Door(name)
+		part.CollisionGroup = if rule == "inside" then ONE_WAY else "Default"
+		if rule == "open" or (rule == "lift" and carAtTop) then
+			waiting[part] = nil
+			setSolid(part, false)
+		elseif not part.CanCollide then
+			waiting[part] = true
+		end
+	end
+	shutWaiting()
+	local lit = ChapterService.Lit()
+	for _, lamp in lamps do
+		lamp.light.Enabled = lit
+		lamp.lens.Material = if lit then lamp.material else Enum.Material.SmoothPlastic
+	end
+end
+
+-- Who may walk through a one-way door now: anyone on its inner side, and then until they are clear of the panel.
+local function updateLeaving()
+	for _, player in Players:GetPlayers() do
+		local character, _, root = CharacterService.GetAlive(player)
+		local before = leaving[player]
+		local now: string? = nil
+		if character and root then
+			for name, zone in inner do
+				if Within(zone, root.Position) then
+					now = name
+				end
+			end
+			if not now and before and overlaps(doors[before], Vector3.zero, { character }) then
+				now = before
+			end
+		end
+		if now ~= before then
+			leaving[player] = now :: string
+			for _, part in if character then character:GetDescendants() else {} do
+				if part:IsA("BasePart") then
+					part.CollisionGroup = if now then LEAVING else "Default"
+				end
+			end
+		end
+	end
+end
+
+-- TransportService: the upper car stands in the seal's opening and is its floor, or has left it.
+function SiteService.CarAtTop(there: boolean)
+	carAtTop = there
+	apply()
+end
+
+function SiteService.Init()
+	PhysicsService:RegisterCollisionGroup(ONE_WAY)
+	PhysicsService:RegisterCollisionGroup(LEAVING)
+	PhysicsService:CollisionGroupSetCollidable(ONE_WAY, LEAVING, false)
+	local panels = workspace:WaitForChild("M8Blockout"):WaitForChild("Doors")
+	local site = workspace:WaitForChild("M8Chapter")
+	for name, row in Chapter.Doors do
+		doors[name] = panels:WaitForChild(name) :: BasePart
+		if table.find(row, "inside") or table.find(row, "circuit") then
+			inner[name] = site.Inside:WaitForChild(name) :: BasePart
+		end
+	end
+	for _, name in Chapter.CircuitLamps do
+		local lens = workspace:WaitForChild("Facility").Rooms.MainCorridor.Lights[name].Lens :: BasePart
+		local light = lens:FindFirstChildWhichIsA("Light") :: Light
+		table.insert(lamps, { light = light, lens = lens, material = lens.Material })
+	end
+	for _, part in site.Steps:GetChildren() do
+		Step(part)
+	end
+	ChapterService.OnChanged(apply)
+	Players.PlayerRemoving:Connect(function(player: Player)
+		leaving[player] = nil
+	end)
+end
+
+function SiteService.Start()
+	while true do
+		task.wait(TICK)
+		shutWaiting()
+		updateLeaving()
+	end
+end
+
+return SiteService

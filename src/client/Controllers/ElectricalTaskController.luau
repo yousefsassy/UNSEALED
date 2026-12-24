@@ -221,7 +221,7 @@ local function render()
 	if snapshot.state == "Ready" then
 		status.Text = "CIRCUIT CLOSED. ENGAGE THE MAIN BREAKER: SWITCHGEAR, NORTH WALL."
 	elseif snapshot.state == "Powered" then
-		status.Text = "POWER RESTORED. VAULT ACCESS AUTHORIZED."
+		status.Text = "POWER RESTORED. SECURITY TERMINAL ONLINE."
 	elseif not editable then
 		status.Text = "READ-ONLY: ANOTHER OPERATOR HOLDS THE PANEL."
 	elseif selected then
@@ -513,7 +513,7 @@ local function build()
 	caption.FontFace = MONO_BOLD
 	caption.TextSize = 18
 	caption.TextColor3 = ElectricalTask.Green
-	caption.Text = "POWER RESTORED  /  VAULT ACCESS AUTHORIZED"
+	caption.Text = "POWER RESTORED  /  SECURITY TERMINAL ONLINE"
 	caption.Visible = false
 	caption.Parent = gui
 

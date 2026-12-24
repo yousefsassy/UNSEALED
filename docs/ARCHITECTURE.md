@@ -41,22 +41,27 @@ Rules:
 |---|---|---|---|
 | Server 1 | `CharacterService` | `ServerScriptService.Server.Services.CharacterService` | Stance and Flashlight attributes, WalkSpeed, respawn defaults, `GetAlive` |
 | Server 2 | `NoiseService` | `…Services.NoiseService` | Server-derived footstep noise, `Emit`/`OnNoise` events |
-| Server 3 | `InteractionService` | `…Services.InteractionService` | ProximityPrompt → session → validated panel actions; exports `CanReach` |
-| Server 4 | `ChapterService` | `…Services.ChapterService` | Chapter 1 facts, circuits, escape state, checkpoint (M8-B2) |
-| Server 5 | `VaultService` | `…Services.VaultService` | Vault lifecycle, loot roll, reveal, carry and drop (M4) |
-| Server 6 | `TaskService` | `…Services.TaskService` | Electrical task (M3): puzzle state, operator lock, breaker, calls `VaultService.Authorize()` |
-| Server 7 | `ListenerService` | `…Services.ListenerService` | The Listener (M5): senses, navigation, strikes, animation and audio relay; owns the body and the `ListenerCue` relay |
-| Server 8 | `RoundService` | `…Services.RoundService` | Round lifecycle (M6): phase, epoch, seed, roster, the only spawn path, death, outcomes, freight-lift extraction (P2), coordinated reset |
-| Server 9 | `SpectatorService` | `…Services.SpectatorService` | Checks living agents' view angles and relays them to spectators (M6 #049); presentation only |
+| Server 3 | `ChapterService` | `…Services.ChapterService` | Chapter 1 facts, circuits, escape state, checkpoint (M8-B2) |
+| Server 4 | `InteractionService` | `…Services.InteractionService` | ProximityPrompt → session → validated terminal requests; exports `CanReach` |
+| Server 5 | `SiteService` | `…Services.SiteService` | Doors, bolts, one-way passages and corridor lights follow the chapter (M8-B2.3) |
+| Server 6 | `VaultService` | `…Services.VaultService` | Vault lifecycle, loot roll, reveal, carry and drop (M4) |
+| Server 7 | `TaskService` | `…Services.TaskService` | Electrical task (M3): puzzle state, operator lock, breaker (sets `facilityPower`) |
+| Server 8 | `StandInService` | `…Services.StandInService` | Temporary prompts for steps that C1 and C2 build (M8-B2.3) |
+| Server 9 | `ListenerService` | `…Services.ListenerService` | The Listener (M5): senses, navigation, strikes, animation and audio relay; owns the body and the `ListenerCue` relay |
+| Server 10 | `RoundService` | `…Services.RoundService` | Round lifecycle (M6): phase, epoch, seed, roster, the only spawn path, death, outcomes, freight-lift extraction (P2), coordinated reset |
+| Server 11 | `SpectatorService` | `…Services.SpectatorService` | Checks living agents' view angles and relays them to spectators (M6 #049); presentation only |
 | Client 1 | `CharacterController` | `StarterPlayer.StarterPlayerScripts.Client.Controllers.CharacterController` | Sprint/crouch input, speed and camera easing, Studio noise readout |
 | Client 2 | `FlashlightController` | `…Controllers.FlashlightController` | Draws own and teammates' lights from attributes |
-| Client 3 | `InteractionController` | `…Controllers.InteractionController` | Terminal panel UI |
-| Client 4 | `ElectricalTaskController` | `…Controllers.ElectricalTaskController` | Junction box panel UI, drawn only from replicated attributes |
-| Client 5 | `VaultController` | `…Controllers.VaultController` | Vault captions and carry line, from `VaultDoor` attributes only |
-| Client 6 | `MovementAudioController` | `…Controllers.MovementAudioController` | Stance footsteps and landing from the `Stance` attribute; removes the default character sounds (M5) |
-| Client 7 | `ListenerAudioController` | `…Controllers.ListenerAudioController` | Critical cue playback (`ListenerCue`) and the Listener creature audio (M5) |
-| Client 8 | `RoundController` | `…Controllers.RoundController` | Round presentation (M6 P1–P4): preparation and waiting cards, deployment line, lift countdown/cancel/refusal line, freight-lift amber lighting, signal-lost cut, spectating (camera, Q/E/L1/R1/touch switching, observing HUD), Results fade and debrief dossier, audio isolation; disables the reset button |
+| Client 3 | `ChapterController` | `…Controllers.ChapterController` | One line for a new fact or a refusal (M8-B2.3) |
+| Client 4 | `InteractionController` | `…Controllers.InteractionController` | Terminal circuit panel |
+| Client 5 | `ElectricalTaskController` | `…Controllers.ElectricalTaskController` | Junction box panel UI, drawn only from replicated attributes |
+| Client 6 | `VaultController` | `…Controllers.VaultController` | Vault captions and carry line, from `VaultDoor` attributes only |
+| Client 7 | `MovementAudioController` | `…Controllers.MovementAudioController` | Stance footsteps and landing from the `Stance` attribute; removes the default character sounds (M5) |
+| Client 8 | `ListenerAudioController` | `…Controllers.ListenerAudioController` | Critical cue playback (`ListenerCue`) and the Listener creature audio (M5) |
+| Client 9 | `RoundController` | `…Controllers.RoundController` | Round presentation (M6 P1–P4): preparation and waiting cards, deployment line, lift countdown/cancel/refusal line, freight-lift amber lighting, signal-lost cut, spectating (camera, Q/E/L1/R1/touch switching, observing HUD), Results fade and debrief dossier, audio isolation; disables the reset button |
 | helper | `Expedition`, `RoundState` | `ServerScriptService.Server.Expedition`, `.RoundState` | Pure round rules (transitions, roster, `Decide`, outcome, frozen snapshot, seed derivation; spec-tested); authoritative phase/epoch and the `CanAct` gate (requires nothing, written only by RoundService) |
+| helper | `Step`, `Tell`, `Within` | `ServerScriptService.Server.*` | Prompt that sets one chapter fact; tells one player why they were refused; point in a box (M8-B2.3) |
+| helper | `ChapterState` | `StarterPlayer.StarterPlayerScripts.Client.ChapterState` | Decodes `Workspace.Chapter` for the client |
 | helper | `ArtifactRoll` | `ServerScriptService.Server.ArtifactRoll` | Pure weighted roll, spec-tested |
 | helper | `RateLimit`, `Remote` | `ServerScriptService.Server.RateLimit`, `.Remote` | Token bucket; validated RemoteEvent factory |
 | helper | `ElectricalPuzzle` | `ServerScriptService.Server.ElectricalPuzzle` | Pure puzzle logic (generate, patch, reading, solved); server-only so the solution never replicates |
@@ -108,7 +113,7 @@ Rules:
 - Studio-owned interactables: any Workspace instance tagged `Interactable` that contains a `ProximityPrompt`
   (optional `DisplayName` attribute). The server wires every tagged prompt.
 - Prompt `Triggered` (server) → rate, alive and distance checks → session `player → target` → `Interaction("Open", target)`
-  to that client. Panel buttons send `Interaction(target, action)`; the server requires the matching session, a living
+  to that client. Panel buttons send `Interaction(target, action, on)`; the server requires the matching session, a living
   character and range. A 0.5 s watchdog closes sessions on death, range loss or a removed target (`Interaction("Close", target)`).
 - **Reach (M3):** `InteractionService.CanReach(player, target, slack?)` = alive, within `MaxActivationDistance + slack`
   (default `Interaction.DistanceSlack` = 4), and always (#046, whatever the prompt's `RequiresLineOfSight`) a server raycast from the head
@@ -119,8 +124,8 @@ Rules:
   open and cleared on every exit (Close, watchdog, death, leaving). Each service refuses to open while the other's panel is set.
 - The panel (`PlayerGui.InteractionUI`) uses the VISUAL_DIRECTION palette (shadow, concrete, CRT green, sodium amber),
   `RobotoMono`, 44 px buttons, max width 380 px; `Modal` buttons free the mouse in first person.
-- M1 actions: `Activate` (counts `Activations` on the target and emits Moderate "terminal" noise) and `Close`. Task
-  mechanics (M3) replace `Activate` with real interactions; the session and validation pattern stays.
+- **The one interactable is the Security Terminal (M8-B2.3).** Actions: `Close`, or a circuit name with the wanted state.
+  Any number of players may have it open; a request says "on" or "off", never "toggle". A change emits Moderate "terminal" noise.
 
 ### Electrical task (M3)
 - Studio objects in `PowerRoom.Props` (see §7): `JunctionBoxWall` (panel prompt, `TerminalLamp1..5`, `CircuitLamp`) and
@@ -144,7 +149,7 @@ Rules:
 - **Client recovery:** after a send the UI waits for a new revision, or 1 s (`ResyncTimeout`) for a lost, rejected or
   rate-limited request, then redraws from the current snapshot.
 - **Breaker:** the 0.5 s hold is presentation only. The server checks rate, `CanReach` (slack 2) and `State == "Ready"`,
-  then without yielding sets `Powered`, disables the prompt, calls `VaultService.Authorize()`, emits one `High`
+  then without yielding sets the chapter fact `facilityPower` (refused before the descent) and `Powered`, disables the prompt, emits one `High`
   "breaker" noise and fires `ElectricalTask("Powered")` to all clients (4 s caption). Lever, lamps and a 0.2 s tube
   dropout follow as runtime effects. A second trigger fails the state check, so the transition and noise happen once.
 - TaskService never writes the vault: see Vault below.
@@ -152,7 +157,7 @@ Rules:
 ### Vault (M4)
 - **Ownership:** `VaultService` is the only writer of `VaultChamber.Props.VaultDoor` attributes and the door's parts.
 - **States** (`State`): `Locked → Authorized → Opening → Open`, forward only until `Reset()`.
-  - `Authorize()`: `Locked → Authorized` (TaskService, on the breaker). No-op otherwise.
+  - `Locked → Authorized` when the chapter has everything the evidence needs: facility power and clearances A and B (M8-B2.3). A locked door tells the player what is missing.
   - A valid door-prompt trigger (rate, `CanReach` +2, `Authorized`; no yield between check and set) rolls once and starts `Opening`.
   - A server Heartbeat timeline (11 s, `Config/Vault`) moves the real parts and ends in `Open`, with or without players.
 - **Collision:** the disc stops colliding while it moves; the invisible `Plug` blocks the entrance until `Open`; the disc collides again once no character overlaps it.
@@ -160,7 +165,7 @@ Rules:
 - **Roll:** integer weights, total 1000 (`Config/Artifacts`), `ArtifactRoll` with a per-vault `Random`; seed logged.
 - **Carry:** one carrier. Take = prompt trigger with rate, `CanReach` +2, `Open`, no holder, alive. The model is unparented while carried.
 - **Drop and recovery:** death, respawn or leaving drops the same model once (idempotent) at the carrier's last valid sample: a `Shell` floor facing up with a clear box above (sampled every 0.5 s). Otherwise it returns to the pedestal. A drop faces world −Z. A dropped artifact's prompt has `RequiresLineOfSight = false` (#046): the engine's check counts character limbs, so the dead carrier's body hid it; `CanReach` still refuses a Take through geometry. After `Halt` (Results) no drop happens until `Reset`.
-- **API:** `Authorize()`, `GetHolder(): Player?`, `GetState()`, `Secure()` (extraction), `Halt()` (Results), `Reset(seed)`. `Reset` is server-only and cancels the timeline, tweens, collision check and drop callbacks. `RoundService` resets TaskService in the same step ("Round lifecycle (M6)").
+- **API:** `GetHolder(): Player?`, `GetState()`, `Secure()` (extraction), `Halt()` (Results), `Reset(seed)`. `Reset` is server-only and cancels the timeline, tweens, collision check and drop callbacks. `RoundService` resets TaskService in the same step ("Round lifecycle (M6)").
 - **Noise:** `Structural` (heard at any distance), source `"vault"`, at 0 s and 4.4 s of the opening, from the door's rest position, no player.
 - **Effects:** `Config/Artifacts.Effect = {Key, Needs}` is data only. No benefit or curse is implemented.
 - **Template contract** (`ServerStorage.Artifacts.<Model>`): PrimaryPart `Base`; pivot = bottom centre (`Base.PivotOffset`); front = −Z; all parts anchored, no CanCollide/CanTouch; only `Base` CanQuery; disabled Take prompt on `Base.PromptAttachment`.
@@ -265,6 +270,16 @@ Owner-approved in #040–#042 ([DECISIONS](DECISIONS.md), M6 entries). Code: `Ro
 - **Listener switch:** `Config/Listener.Enabled = false` during B2: he is not spawned; everything else about him is unchanged.
 - **Studio only:** `ServerStorage` attributes `EscapeState`, `ListenerEnabled`; BindableFunction `ServerStorage.ChapterTest` (`Complete`, `Circuit`, `Secure`).
 
+### Doors, circuits and steps (M8-B2.3)
+- **`SiteService`** makes each part in `Workspace.M8Blockout.Doors` behave as `ChapterService.Door` says, after every change. It decides nothing.
+- **Never closes on a body:** a door becomes solid only when no living character is within its box plus 4 studs. Until then it stays open.
+- **One-way doors** (rule `inside`) are always solid. A living character on the inner side (`M8Chapter.Inside.<door>`) is put in the collision group `LeavingInside`, which the door's group `OneWayDoor` ignores, until clear of the panel. Nobody can follow from outside, and no opened door has to be closed again.
+- **`Step`** wires one prompt to one fact: rate, `CanReach`, the fact's needs, then `Complete`. Bolts and levers are `M8Chapter.Steps` (permanent); `M8Chapter.StandIns` are B2's placeholders. A real puzzle calls `ChapterService.Complete` itself and its stand-in part is deleted.
+- **Refusals** reach one player through the attributes `Refusal` and `RefusalAt`.
+- **Corridor lights** (circuit `lights`): `Tube1`, `Tube3`, `JunctionCageLamp`; off in Blackout. The red lamp stays.
+- **Proof on the real place:** `docs/m8_b2/site_check.luau` drives 13 chapter columns and compares door parts, the way through each door and the connections between all places with the rules.
+- **Studio only:** BindableFunction `ServerStorage.StepTest(fact, { Player })`.
+
 ### Returns and checkpoints (M8-B2)
 Rules: `src/server/Returns.luau` (pure) and `Expedition.Return` / `Rejoin`. Owner: `RoundService`. Values: `Config/Round`. Where this differs from "Round lifecycle (M6)" above, this wins.
 - **Death is no longer final.** One charge of the shared reserve (3) brings back everyone who is waiting, 10 s after the first death alone, 40 s in a group. A wipe is the same rule. In a group one player's deaths start at most two returns; while nobody is alive the wait always runs.
@@ -322,7 +337,7 @@ Client: CameraController, CharacterController (stance, flashlight), TaskUIContro
 |---|---|---|---|---|
 | `SetStance` | C→S | `stance: "Walk" \| "Crouch" \| "Sprint"` | exact count, enum; character alive | 10, 8 |
 | `SetFlashlight` | C→S | `on: boolean` | exact count, boolean; character alive | 6, 4 |
-| `Interaction` | C→S | `target: Instance, action: "Activate" \| "Close"` | exact count; target tagged `Interactable` and in Workspace; action enum; open session for that target; alive; within prompt distance + 4 studs; line of sight (M3) | 5, 2 |
+| `Interaction` | C→S | `target: Instance, action: "Close" \| circuit name, on: boolean` | exact count; target tagged `Interactable` and in Workspace; action enum; boolean; open session for that target; alive; within prompt distance + 4 studs; line of sight (M3); then the circuit rules (power, two at most, not after the evidence) | 5, 2 |
 | `Interaction` | S→C | `"Open" \| "Close", target` | server-built values only | — |
 | (ProximityPrompt `Triggered`) | engine → S | player | alive; within prompt distance + 4 studs; line of sight; no other panel open | 3, 1 per player |
 | `ElectricalTask` | C→S | `session: int, action: "Patch" \| "Close", feed: int 0..N, terminal: int 0..N, revision: int ≥ 0` | exact count (5); finite whole integers in range; then in order: current session, `CanReach` (prompt distance + 2, line of sight; failure closes the session), `Close` always allowed, `State == "Wiring"`, sender is the operator, `revision` is current, `ElectricalPuzzle.Patch` (no-change and out-of-range refused). Solved is computed on the server only | 6, 4 |
@@ -331,6 +346,7 @@ Client: CameraController, CharacterController (stance, flashlight), TaskUIContro
 | `SpectatorView` (unreliable, M6 #049) | C→S | `epoch: number, sentAt: number, yaw: number, pitch: number` | exact count; all finite; yaw within ±π, pitch within ±π/2; current epoch; `CanAct` (Expedition, Alive participant, own spawned character); `sentAt` newer than the last one and within 2 s of the server clock. Rejections are counted in Studio but never warned (late packets are normal) | 10, 30 |
 | `SpectatorView` (unreliable) | S→C | `userId, epoch, sentAt, yaw, pitch` | sent only to Dead or Waiting players during Expedition; server-built from validated numbers; presentation only | — |
 | (Panel / breaker prompt `Triggered`) | engine → S | player | panel: rate, no other panel open, `CanReach` (+2), not locked by another operator. Breaker: rate, `CanReach` (+2), `State == "Ready"` | 3, 1 per player |
+| (Chapter step prompts `Triggered`, M8-B2.3) | engine → S | player | rate, `CanReach` (+4, line of sight), the fact's needs, phase and `CanAct`. No remote | 3, 1 per player |
 | (Vault door / Take prompt `Triggered`) | engine → S | player | rate, `CanReach` (+2, line of sight); door: `Authorized`; take: `Open`, no holder, alive. M4 adds no remote | 3, 1 per player |
 | (LiftLever prompt `Triggered`, M6) | engine → S | player | rate, `CanReach` (+2, line of sight; CanAct covers phase and participation), no countdown, not rearming, then `Expedition.Eligibility` on the reconciled roster. No remote | 3, 1 per player |
 

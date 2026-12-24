@@ -8,10 +8,12 @@ local Boot = require(ReplicatedStorage.Shared.Boot)
 Boot("Server", {
 	script.Parent.Services.CharacterService,
 	script.Parent.Services.NoiseService,
-	script.Parent.Services.InteractionService,
 	script.Parent.Services.ChapterService,
+	script.Parent.Services.InteractionService,
+	script.Parent.Services.SiteService,
 	script.Parent.Services.VaultService,
 	script.Parent.Services.TaskService,
+	script.Parent.Services.StandInService,
 	script.Parent.Services.ListenerService,
 	script.Parent.Services.RoundService,
 	script.Parent.Services.SpectatorService,

@@ -1,6 +1,6 @@
 --!strict
 -- Vault and artifact (M4). The only writer of VaultDoor.State; see docs/ARCHITECTURE.md "Vault" for the contract.
---   Locked -> Authorized   Authorize(), called by TaskService when the main breaker restores power.
+--   Locked -> Authorized   the chapter has everything the evidence needs: facility power and both clearances (M8-B2).
 --   Authorized -> Opening  a valid door-prompt trigger; the artifact is rolled here, once (server-only).
 --   Opening -> Open        the server timeline ends (Config/Vault.Duration); it does not depend on any player.
 -- The opening is server-driven: a Heartbeat timeline moves the real door parts, so collision and replication stay
@@ -27,6 +27,8 @@ local Vault = require(ReplicatedStorage.Shared.Config.Vault)
 local ArtifactRoll = require(script.Parent.Parent.ArtifactRoll)
 local DropSpot = require(script.Parent.Parent.DropSpot)
 local RateLimit = require(script.Parent.Parent.RateLimit)
+local Tell = require(script.Parent.Parent.Tell)
+local ChapterService = require(script.Parent.ChapterService)
 local CharacterService = require(script.Parent.CharacterService)
 local InteractionService = require(script.Parent.InteractionService)
 local NoiseService = require(script.Parent.NoiseService)
@@ -332,6 +334,7 @@ local function onDoorTriggered(player: Player)
 		return refuse(doorPrompt, why :: string)
 	end
 	if state ~= "Authorized" then
+		Tell(player, ChapterService.Refusal("evidence") or "state")
 		return refuse(doorPrompt, "state")
 	end
 	-- Check and set with no yield in between: exactly one trigger opens the vault and rolls, once.
@@ -352,8 +355,8 @@ local function lootSeed(seed: number): number
 	return value
 end
 
--- Locked -> Authorized (main breaker). Any other state: no change.
-function VaultService.Authorize()
+-- Locked -> Authorized. Any other state: no change.
+local function authorize()
 	if state == "Locked" then
 		setState("Authorized")
 	end
@@ -399,8 +402,8 @@ end
 
 -- Server-only, never yields. Returns the vault to Locked with the loot seed `seed`: cancels the timeline, tweens,
 -- the collision check and the carrier's drop callbacks, destroys the artifact and restores every Studio value.
--- Production resets go through RoundService, which resets TaskService in the same step (the breaker re-authorizes
--- the vault) and removes characters only after this has run.
+-- Production resets go through RoundService, which resets the chapter first (its facts authorize the vault) and removes
+-- characters only after this has run.
 function VaultService.Reset(seed: number)
 	generation += 1
 	VaultService.Halt()
@@ -487,6 +490,11 @@ function VaultService.Init()
 	door:SetAttribute("Holder", 0)
 	setState("Locked") -- the loot seed comes with RoundService's boot reset (Reset)
 	doorPrompt.Triggered:Connect(onDoorTriggered)
+	ChapterService.OnChanged(function()
+		if ChapterService.Refusal("evidence") == nil then
+			authorize()
+		end
+	end)
 	Players.PlayerRemoving:Connect(function(player: Player)
 		drop(player)
 		triggerLimit:Forget(player)
@@ -504,8 +512,8 @@ function VaultService.Init()
 				for _, player in arg do
 					onTake(player)
 				end
-			elseif command == "Authorize" then
-				VaultService.Authorize()
+			elseif command == "Authorize" then -- without the chapter: tests of the door alone
+				authorize()
 			elseif command == "Reset" then -- a vault-only reset for tests; rounds reset through RoundService
 				VaultService.Reset(Random.new():NextInteger(1, MAX_SEED))
 			elseif command == "DropFrom" then -- arg: Vector3, used as the carrier's last sample

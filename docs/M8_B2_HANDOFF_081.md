@@ -26,7 +26,7 @@ For a fresh, standalone Claude session. **B2 makes the accepted graybox work as 
 | Graybox script | `places/recovery/M8_Blockout.luau`, 47,026 B, adler32 `707dba8c`, builds fingerprint `2416 3c57133a`. The saved file reads `2416 adec0935` when loaded, because saving rounds numbers |
 
 - **Before the first change:** take a read-only `UNSEALED_M8_B2_BEFORE.rbxl` (copy of the working file) and record it in [places/README](../places/README.md).
-- **Stale window:** a Studio window opened before 2026-12-24 02:27 still holds #079 under the working file's name. If the graybox has no `Identity` folder, close it without saving.
+- **Stale window (superseded by B2, #084):** the rule for the current working file, and where to recover it from, is in [CURRENT_MILESTONE](CURRENT_MILESTONE.md) "State". `GRAYBOX080_APPROVED` is the spatial baseline, not the latest B2 state.
 
 ## 3. Read in this order
 1. [CLAUDE.md](../CLAUDE.md), [CURRENT_MILESTONE](CURRENT_MILESTONE.md), [INDEX](INDEX.md).

@@ -1,11 +1,15 @@
 --!strict
 -- Client side of the interaction pattern (see InteractionService). The ProximityPrompt (E / tap) is handled on
--- the server; when the server answers Interaction("Open", target), this shows a minimal terminal panel.
--- Buttons send Interaction(target, "Activate" | "Close"). The server may close the panel at any time
+-- the server; when the server answers Interaction("Open", target), this shows the Security Terminal: one button per
+-- circuit, drawn from the replicated chapter state, so every open panel shows the same thing.
+-- Buttons send Interaction(target, circuit | "Close", on). The server may close the panel at any time
 -- (death, range). While open: the panel frees the mouse (Modal), the prompt hides locally, E closes.
 local ContextActionService = game:GetService("ContextActionService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local ChapterState = require(script.Parent.Parent:WaitForChild("ChapterState"))
+local Chapter = require(ReplicatedStorage.Shared.Config.Chapter)
 
 local player = Players.LocalPlayer
 
@@ -22,9 +26,9 @@ local remote: RemoteEvent
 local panel: Frame
 local title: TextLabel
 local status: TextLabel
+local circuits: { [string]: TextButton } = {}
 local current: Instance? = nil
 local hiddenPrompt: ProximityPrompt? = nil
-local watch: RBXScriptConnection? = nil
 
 local function label(parent: Instance, name: string, order: number, size: number, color: Color3): TextLabel
 	local text = Instance.new("TextLabel")
@@ -44,7 +48,7 @@ end
 local function button(parent: Instance, name: string, text: string, color: Color3, onClick: () -> ()): TextButton
 	local b = Instance.new("TextButton")
 	b.Name = name
-	b.Size = UDim2.new(0.5, -4, 0, 44) -- 44 px: minimum comfortable touch target
+	b.Size = UDim2.new(1, 0, 0, 44) -- 44 px: minimum comfortable touch target
 	b.BackgroundColor3 = SHADOW
 	b.AutoButtonColor = true
 	b.FontFace = MONO
@@ -62,21 +66,24 @@ local function button(parent: Instance, name: string, text: string, color: Color
 	return b
 end
 
-local function refreshStatus()
-	local target = current
-	if target then
-		local cycles = (target:GetAttribute("Activations") :: number?) or 0
-		status.Text = `STATUS  ONLINE    CYCLES  {cycles}`
+local function refresh()
+	local state = ChapterState()
+	local load = 0
+	for name, row in circuits do
+		local on = state.circuits[name] == true
+		load += if on then 1 else 0
+		row.Text = `{Chapter.CircuitLabels[name]}  [{if on then "ON" else "OFF"}]`
+		row.TextColor3 = if on then CRT_GREEN else AMBER
 	end
+	status.Text = if not state.facts.facilityPower
+		then "NO FACILITY POWER"
+		elseif state.escape then "OVERRIDE: ALL POWERED DOORS RELEASED"
+		else `CIRCUIT LOAD  {load} OF {Chapter.Circuits.Max}`
 end
 
 local function hide()
 	panel.Visible = false
 	current = nil
-	if watch then
-		watch:Disconnect()
-		watch = nil
-	end
 	if hiddenPrompt then
 		hiddenPrompt.Enabled = true
 		hiddenPrompt = nil
@@ -87,7 +94,7 @@ end
 local function requestClose()
 	local target = current
 	if target then
-		remote:FireServer(target, "Close")
+		remote:FireServer(target, "Close", false)
 	end
 	hide()
 end
@@ -99,8 +106,7 @@ local function show(target: Instance)
 	current = target
 	local name = target:GetAttribute("DisplayName")
 	title.Text = if type(name) == "string" then name else string.upper(target.Name)
-	refreshStatus()
-	watch = target:GetAttributeChangedSignal("Activations"):Connect(refreshStatus)
+	refresh()
 	local prompt = target:FindFirstChildWhichIsA("ProximityPrompt", true)
 	if prompt then
 		prompt.Enabled = false -- local only: the server's prompt stays enabled for everyone else
@@ -152,25 +158,16 @@ local function build()
 	status = label(panel, "Status", 2, 14, CRT_GREEN)
 	status.TextTransparency = 0.25
 
-	local row = Instance.new("Frame")
-	row.Name = "Buttons"
-	row.LayoutOrder = 3
-	row.Size = UDim2.new(1, 0, 0, 44)
-	row.BackgroundTransparency = 1
-	local rowLayout = Instance.new("UIListLayout")
-	rowLayout.FillDirection = Enum.FillDirection.Horizontal
-	rowLayout.Padding = UDim.new(0, 8)
-	rowLayout.SortOrder = Enum.SortOrder.LayoutOrder
-	rowLayout.Parent = row
-	row.Parent = panel
-	local run = button(row, "Activate", "RUN CYCLE", AMBER, function()
-		if current then
-			remote:FireServer(current, "Activate")
-		end
-	end)
-	run.LayoutOrder = 1
-	local closeButton = button(row, "Close", "CLOSE", CRT_GREEN, requestClose)
-	closeButton.LayoutOrder = 2
+	for i, name in Chapter.Circuits.Names do
+		local row = button(panel, name, "", AMBER, function()
+			if current then
+				remote:FireServer(current, name, ChapterState().circuits[name] ~= true)
+			end
+		end)
+		row.LayoutOrder = 2 + i
+		circuits[name] = row
+	end
+	button(panel, "Close", "CLOSE", CRT_GREEN, requestClose).LayoutOrder = 9
 
 	panel.Parent = gui
 	gui.Parent = player:WaitForChild("PlayerGui")
@@ -179,6 +176,7 @@ end
 function InteractionController.Start()
 	remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Interaction") :: RemoteEvent
 	build()
+	workspace:GetAttributeChangedSignal("Chapter"):Connect(refresh)
 	remote.OnClientEvent:Connect(function(kind: string, target: Instance?)
 		if kind == "Open" and target then
 			show(target)

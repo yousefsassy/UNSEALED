@@ -2,7 +2,7 @@
 -- Electrical restoration (M3): wire-routing puzzle at the power-room junction box, then the main breaker.
 -- Server-authoritative; see docs/ARCHITECTURE.md "Electrical task" for the full contract.
 --   Task  JunctionBoxWall.State: Wiring -> Ready -> Powered (forward only).
---   Vault: the breaker calls VaultService.Authorize() in the same step as Powered (VaultService owns VaultDoor.State).
+--   The breaker sets the chapter fact facilityPower in the same step as Powered. The vault follows from the facts.
 -- The seed and solution stay on the server. Reset(seed) (RoundService, from the expedition seed) builds each
 -- expedition's puzzle and restores the breaker, lever, tube and lamps; work from before a reset (the power-on
 -- dropout) is generation-guarded. The revision keeps counting across resets, so an old request is always stale.
@@ -22,9 +22,9 @@ local ElectricalTask = require(ReplicatedStorage.Shared.Config.ElectricalTask)
 local ElectricalPuzzle = require(script.Parent.Parent.ElectricalPuzzle)
 local RateLimit = require(script.Parent.Parent.RateLimit)
 local Remote = require(script.Parent.Parent.Remote)
+local ChapterService = require(script.Parent.ChapterService)
 local InteractionService = require(script.Parent.InteractionService)
 local NoiseService = require(script.Parent.NoiseService)
-local VaultService = require(script.Parent.VaultService)
 
 type State = "Wiring" | "Ready" | "Powered"
 
@@ -206,12 +206,15 @@ local function onBreakerTriggered(player: Player)
 		return refuse(breakerPrompt, "state")
 	end
 	-- Check and set with no yield in between: exactly one trigger performs the transition.
+	local refusal = ChapterService.Complete("facilityPower", player)
+	if refusal then
+		return refuse(breakerPrompt, refusal)
+	end
 	state = "Powered"
 	breakerPrompt.Enabled = false
-	VaultService.Authorize()
 	publish()
 	NoiseService.Emit(hinge.WorldPosition, ElectricalTask.BreakerNoise :: NoiseService.Tier, "breaker", player)
-	print(`[Task] power restored by {player.UserId}; vault Authorized`)
+	print(`[Task] power restored by {player.UserId}`)
 	remote:FireAllClients("Powered")
 	task.spawn(powerOnEffects, generation)
 end

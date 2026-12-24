@@ -9,6 +9,6 @@ return {
 	ActionRate = { Burst = 5, PerSecond = 2 },
 	-- Seconds between server checks that open panels are still in range.
 	SessionCheckInterval = 0.5,
-	-- Noise tier an activation emits (terminal machinery).
+	-- Noise tier of a switched circuit (terminal machinery).
 	ActivateNoise = "Moderate",
 }

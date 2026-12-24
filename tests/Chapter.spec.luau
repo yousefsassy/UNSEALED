@@ -482,6 +482,36 @@ return function(t: any)
 		end
 	end)
 
+	t.test("the evidence, and so the vault, needs facility power and both clearances, in any order", function()
+		local needs = { "facilityPower", "clearanceA", "clearanceB" }
+		expect.equal(#Config.Facts.evidence.Needs, #needs)
+		for _, missing in { "clearanceA", "clearanceB" } do
+			local facts = join(TO_POWER, { if missing == "clearanceA" then "clearanceB" else "clearanceA" })
+			expect.equal(Chapter.Refusal(with(facts), "evidence"), `needs {missing}`)
+		end
+		expect.equal(Chapter.Refusal(with(TO_SEAL), "evidence"), "needs facilityPower")
+		expect.equal(Chapter.Refusal(with(join(TO_POWER, { "clearanceB", "clearanceA" })), "evidence"), nil)
+	end)
+
+	t.test("the corridor lights follow their circuit and fail in Blackout alone", function()
+		expect.truthy(Chapter.Lit(Chapter.New()))
+		local state = with(TO_POWER)
+		Chapter.SetCircuit(state, "lights", false)
+		expect.falsy(Chapter.Lit(state))
+		expect.falsy(Chapter.Lit(with(TO_EVIDENCE, "Blackout")))
+		expect.truthy(Chapter.Lit(with(TO_EVIDENCE, "Lockdown")))
+		expect.truthy(Chapter.Lit(with(TO_EVIDENCE, "Venting")))
+	end)
+
+	t.test("every fact and circuit has a name for the screen", function()
+		for _, rule in Config.Facts do
+			expect.truthy(#rule.Label > 0)
+		end
+		for _, name in Config.Circuits.Names do
+			expect.truthy(Config.CircuitLabels[name])
+		end
+	end)
+
 	-- Runs only where the graybox is loaded.
 	t.test("the door table matches the parts in the place", function()
 		local blockout = workspace:FindFirstChild("M8Blockout")
