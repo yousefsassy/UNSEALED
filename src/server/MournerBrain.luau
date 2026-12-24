@@ -1,0 +1,566 @@
+--!strict
+-- The Mourner's decisions (pure: no Instances, no clock of its own, no position she did not see). Spec:
+-- tests/MournerBrain.spec. Values: Config/Mourner. MournerService feeds it what she sees and calls Tick; it reads back
+-- goal, speed, look, hums, cues and strikes. She shares nothing with ListenerBrain: he hears, she sees.
+--
+-- She is waiting for her husband, not searching for players: Routine walks her errands. One activity at a time:
+--   Routine -> Alerted (stops, silent, turns to a player or a light) -> Approach -> Search -> Return -> Routine
+--   Alerted | Approach | Search -> Hunt (certain of a body) -> Search | Closet (she saw them hide) | Watch (safe place)
+-- A stronger activity drops the weaker one; nothing is queued.
+--
+-- Rules that must hold:
+--   * Only a body she sees fills certainty, and only certainty starts a hunt. A light makes her curious, never more.
+--   * Pursuit goes to the last seen position. Hiding is known only as "I saw this person go in there" (Entered).
+--   * Before any strike on a player: a Warning cue to that player that is due (src/server/Warnings), then a Windup cue that
+--     is due. A new target always gets a new Warning. The Warning ends with the activity it belongs to.
+--   * Once she winds up, the target is fixed.
+--   * Humming means only that she is hunting nobody now.
+local Warnings = require(script.Parent.Warnings)
+
+export type State = "Routine" | "Alerted" | "Approach" | "Search" | "Hunt" | "Closet" | "Watch" | "Return"
+export type Stop = { position: Vector3, facing: Vector3 }
+export type Errand = { name: string, stops: { Stop } }
+export type Person = { certainty: number, rate: number, position: Vector3, seenAt: number, distance: number }
+export type Attack = { id: number, target: any, facing: Vector3, cue: Warnings.Entry }
+export type Cue = { kind: string, player: any, entry: Warnings.Entry? }
+
+local Brain = {}
+
+local function flat(v: Vector3): Vector3
+	return Vector3.new(v.X, 0, v.Z)
+end
+
+function Brain.new(config: any, rng: Random, errands: { Errand }, places: { Vector3 }, position: Vector3)
+	return {
+		config = config,
+		rng = rng,
+		errands = errands,
+		places = places,
+		position = position,
+		facing = Vector3.new(0, 0, -1),
+		warnings = Warnings.new(config.Cues, config.Allowance),
+		state = "Return" :: State,
+		since = 0,
+		last = nil :: number?, -- time of the previous tick
+		-- What the body should do.
+		goal = nil :: Vector3?,
+		arrive = config.ArriveDistance,
+		speed = 0,
+		look = nil :: Vector3?, -- a place to turn to; nil: ahead
+		hums = true,
+		cues = {} :: { Cue },
+		-- What she knows.
+		people = {} :: { [any]: Person },
+		hiding = {} :: { [any]: string }, -- player -> closet she saw them enter
+		watched = {} :: { [any]: number }, -- how often, in this hunt
+		lights = {} :: { { position: Vector3, at: number } },
+		-- What she is doing.
+		errand = nil :: Errand?,
+		stop = 0,
+		stayUntil = nil :: number?,
+		quietUntil = 0,
+		visited = {} :: { [string]: number },
+		attention = nil :: any?, -- the player she turned to
+		interest = nil :: Vector3?, -- where that was, or a light
+		lightClose = false,
+		warning = nil :: Warnings.Entry?, -- to `attention` or `target`
+		target = nil :: any?,
+		seenFor = 0, -- seconds of sight in this hunt, for her speed
+		switchedAt = -math.huge,
+		attack = nil :: Attack?,
+		attacks = 0,
+		restUntil = 0,
+		closet = nil :: string?,
+		search = {} :: { Vector3 },
+		searchUntil = 0,
+		lookUntil = nil :: number?,
+	}
+end
+
+export type Brain = typeof(Brain.new(nil, Random.new(), {}, {}, Vector3.zero))
+
+local function closeWarning(b: Brain)
+	local warning = b.warning
+	if warning then
+		Warnings.Close(b.warnings, warning)
+		table.insert(b.cues, { kind = "Clear", player = warning.player })
+		b.warning = nil
+	end
+end
+
+-- She turns to `player`: they are told, and only their own answer starts the clock.
+local function warn(b: Brain, player: any, now: number)
+	if b.warning and b.warning.player == player then
+		return
+	end
+	closeWarning(b)
+	b.warning = Warnings.Send(b.warnings, "Warning", player, now)
+	table.insert(b.cues, { kind = "Warning", player = player, entry = b.warning })
+end
+
+local function endAttack(b: Brain)
+	if b.attack then
+		Warnings.Close(b.warnings, b.attack.cue)
+		b.attack = nil
+	end
+end
+
+local function enter(b: Brain, state: State, now: number)
+	b.state, b.since = state, now
+	b.goal, b.speed, b.look, b.lookUntil = nil, 0, nil, nil
+	b.arrive = b.config.ArriveDistance
+	b.hums = state == "Routine" or state == "Return"
+	if state ~= "Closet" then
+		b.closet = nil
+	end
+	if state ~= "Hunt" and state ~= "Closet" then
+		endAttack(b)
+		b.target, b.seenFor = nil, 0
+	end
+end
+
+-- Back to her evening. Everything about a finished hunt is forgotten.
+local function calm(b: Brain, now: number)
+	closeWarning(b)
+	b.attention, b.interest = nil, nil
+	table.clear(b.hiding)
+	table.clear(b.watched)
+	enter(b, "Return", now)
+end
+
+local function startSearch(b: Brain, centre: Vector3, count: number, now: number)
+	closeWarning(b)
+	b.attention = nil
+	enter(b, "Search", now)
+	b.interest = centre
+	b.searchUntil = now + b.config.SearchTime
+	local near: { { position: Vector3, order: number } } = {}
+	for _, place in b.places do
+		local away = flat(place - centre).Magnitude
+		if away <= b.config.SearchReach and math.abs(place.Y - centre.Y) < 8 then
+			table.insert(near, { position = place, order = away * b.rng:NextNumber(0.6, 1.4) })
+		end
+	end
+	table.sort(near, function(x, y)
+		return x.order < y.order
+	end)
+	b.search = { centre }
+	for i = 1, math.min(count, #near) do
+		table.insert(b.search, near[i].position)
+	end
+end
+
+local function startHunt(b: Brain, player: any, now: number)
+	local person = b.people[player]
+	enter(b, "Hunt", now)
+	b.target, b.attention = player, nil
+	b.switchedAt = now
+	b.interest = person.position
+	b.watched[player] = b.watched[player] or 0
+	warn(b, player, now)
+end
+
+local function startCloset(b: Brain, player: any, closet: string, now: number)
+	enter(b, "Closet", now)
+	b.target, b.closet, b.attention = player, closet, nil
+	b.speed = b.config.Speed.Approach
+	b.watched[player] = (b.watched[player] or 0) + 1
+	warn(b, player, now)
+end
+
+-- Senses, called by the service before Tick ------------------------------------------------------------------------------
+
+-- She sees this body now; rate: certainty per second (Sight).
+function Brain.See(b: Brain, player: any, position: Vector3, rate: number, now: number)
+	local person = b.people[player]
+	if not person then
+		person = { certainty = 0, rate = 0, position = position, seenAt = now, distance = 0 }
+		b.people[player] = person
+	end
+	person.rate, person.position, person.seenAt = rate, position, now
+	person.distance = (position - b.position).Magnitude
+end
+
+-- She sees a light burning at a place where she would not expect one.
+function Brain.Light(b: Brain, position: Vector3, now: number)
+	local again, known = false, false
+	for index = #b.lights, 1, -1 do
+		local light = b.lights[index]
+		if now - light.at > b.config.LightMemory then
+			table.remove(b.lights, index)
+		elseif (light.position - position).Magnitude <= b.config.SamePlace then
+			known = true
+			again = now - light.at > b.config.LightLook + 2 -- not the visit it is part of
+			if again then
+				light.at = now
+			end
+		end
+	end
+	if (known and not again) or not (b.state == "Routine" or b.state == "Return") then
+		return
+	end
+	if not known then
+		table.insert(b.lights, { position = position, at = now })
+	end
+	b.attention, b.interest, b.lightClose = nil, position, again
+	enter(b, "Alerted", now)
+	b.look = position
+end
+
+-- She watched this player go into a closet, from the opening of the door until it shut.
+function Brain.Entered(b: Brain, player: any, closet: string, now: number)
+	b.hiding[player] = closet
+	local person = b.people[player]
+	if b.target == player or b.attention == player or (person and person.certainty >= b.config.Notice) then
+		startCloset(b, player, closet, now)
+	end
+end
+
+-- Coats moved or a face showed at a closet she can see. It tells her somebody is in there.
+function Brain.Disturbed(b: Brain, player: any, closet: string, now: number)
+	if b.state == "Closet" or (b.state == "Hunt" and b.target ~= player) or b.state == "Watch" then
+		return
+	end
+	b.hiding[player] = closet
+	startCloset(b, player, closet, now)
+end
+
+-- The player left the closet. seen: in her view while the door was open.
+function Brain.Left(b: Brain, player: any, seen: boolean, now: number)
+	if seen then
+		b.hiding[player] = nil
+		if b.state == "Closet" and b.target == player and b.people[player] then
+			-- The same hunt and the same warning go on.
+			b.people[player].certainty = 1
+			b.people[player].seenAt = now
+			b.closet = nil
+			b.state, b.since = "Hunt", now
+			b.interest = b.people[player].position
+		end
+	end
+end
+
+-- The closet confrontation or the empty closet is over; she knows nothing more about it.
+function Brain.ClosetDone(b: Brain, now: number)
+	local player = b.target
+	if player ~= nil then
+		b.hiding[player] = nil
+		if b.people[player] then
+			b.people[player].certainty = 0
+		end
+	end
+	startSearch(b, b.position, 1, now)
+end
+
+-- Somebody else is in there, unseen: she stops before it, leaves it shut and searches the room.
+function Brain.ClosetWrong(b: Brain, now: number)
+	Brain.ClosetDone(b, now)
+end
+
+-- A hunted player reached a place she does not enter.
+function Brain.Safe(b: Brain, player: any, position: Vector3, now: number)
+	if b.target ~= player then
+		return
+	end
+	local person = b.people[player]
+	closeWarning(b)
+	enter(b, "Watch", now)
+	b.interest, b.look = position, position
+	if person then
+		person.certainty = 0
+	end
+end
+
+-- Dead, gone, or no longer above ground: she keeps nothing about them.
+function Brain.Drop(b: Brain, player: any, now: number)
+	b.people[player], b.hiding[player], b.watched[player] = nil, nil, nil
+	if b.warning and b.warning.player == player then
+		closeWarning(b)
+	end
+	Warnings.Forget(b.warnings, player)
+	if b.attack and b.attack.target == player then
+		b.attack = nil
+	end
+	if b.target == player or b.attention == player then
+		calm(b, now)
+	end
+end
+
+function Brain.Killed(b: Brain, player: any, now: number)
+	Brain.Drop(b, player, now)
+	calm(b, now)
+	b.hums = false
+	b.restUntil = now + b.config.AfterKill
+end
+
+function Brain.Answer(b: Brain, player: any, id: number, now: number): string?
+	return Warnings.Answer(b.warnings, player, id, now)
+end
+
+-- The service cannot get her to b.goal.
+function Brain.Unreachable(b: Brain, now: number)
+	if b.state == "Routine" or b.state == "Return" then
+		if b.errand then
+			b.visited[b.errand.name] = now
+		end
+		b.errand = nil
+	elseif b.state == "Search" then
+		table.remove(b.search, 1)
+	elseif b.state == "Closet" then
+		Brain.ClosetDone(b, now)
+	elseif b.state == "Hunt" then
+		startSearch(b, b.position, b.config.SearchPlaces, now)
+	else
+		calm(b, now)
+	end
+end
+
+-- Decisions --------------------------------------------------------------------------------------------------------------
+
+local function arrived(b: Brain): boolean
+	local goal = b.goal
+	return goal ~= nil and flat(goal - b.position).Magnitude <= b.arrive and math.abs(goal.Y - b.position.Y) < 8
+end
+
+local function chooseErrand(b: Brain, now: number): Errand
+	local total, weights = 0, {}
+	for i, errand in b.errands do
+		local waited = math.min(now - (b.visited[errand.name] or now - 120), 120)
+		local fresh = if b.errand and b.errand.name == errand.name and #b.errands > 1 then 0 else 1
+		weights[i] = b.config.Errands[errand.name].Weight * (10 + math.max(waited, 0)) * fresh
+		total += weights[i]
+	end
+	local pick = b.rng:NextNumber(0, total)
+	for i, errand in b.errands do
+		pick -= weights[i]
+		if pick <= 0 and weights[i] > 0 then
+			return errand
+		end
+	end
+	return b.errands[1]
+end
+
+local function routine(b: Brain, now: number)
+	if now < b.restUntil then
+		b.goal, b.speed = nil, 0
+		return
+	end
+	b.hums = now >= b.quietUntil
+	local errand = b.errand
+	if not errand or b.stop > #errand.stops then
+		errand = chooseErrand(b, now)
+		b.errand, b.stop, b.stayUntil = errand, 1, nil
+	end
+	local plan = b.config.Errands[(errand :: Errand).name]
+	local stop = (errand :: Errand).stops[b.stop]
+	b.goal, b.speed, b.look = stop.position, b.config.Speed.Walk, nil
+	if not b.stayUntil then
+		if not arrived(b) then
+			return
+		end
+		b.state = "Routine"
+		b.stayUntil = now + b.rng:NextNumber(plan.Stay[1], plan.Stay[2])
+		if plan.Silent and b.config.SilentErrands then -- she listens for him
+			b.quietUntil = now + b.rng:NextNumber(b.config.SilentTime[1], b.config.SilentTime[2])
+		end
+	end
+	b.goal, b.speed = nil, 0
+	b.look = stop.position + stop.facing * 10
+	if now >= b.stayUntil :: number then
+		b.visited[(errand :: Errand).name] = now
+		b.stop += 1
+		b.stayUntil = nil
+	end
+end
+
+local function speedInHunt(b: Brain): number
+	local speed = b.config.Speed
+	return speed.Hunt + (speed.HuntMost - speed.Hunt) * math.clamp(b.seenFor / speed.HuntRise, 0, 1)
+end
+
+local function hunt(b: Brain, now: number, dt: number)
+	local config = b.config
+	local person = b.people[b.target]
+	if not person then
+		calm(b, now)
+		return
+	end
+	local unseen = now - person.seenAt
+	if unseen <= 0 then
+		b.seenFor += dt
+		b.interest = person.position
+	elseif unseen > config.LoseAfter then
+		b.seenFor = if config.FadeSpeed then math.max(0, b.seenFor - 2 * dt) else 0
+	end
+	b.speed = speedInHunt(b)
+	b.goal, b.look = b.interest, person.position
+
+	-- Somebody else, seen, certain and clearly closer. Their own warning starts from nothing.
+	if now - b.switchedAt >= config.SwitchLock then
+		local best, distance = nil, person.distance * config.SwitchCloser
+		for other, seen in b.people do
+			if other ~= b.target and seen.certainty >= 1 and now - seen.seenAt <= 0 and seen.distance < distance then
+				best, distance = other, seen.distance
+			end
+		end
+		if best ~= nil then
+			b.target, b.switchedAt = best, now
+			b.interest = b.people[best].position
+			b.watched[best] = b.watched[best] or 0
+			warn(b, best, now)
+			return
+		end
+	end
+
+	if unseen > config.LoseAfter and arrived(b) or unseen > config.HuntMemory then
+		startSearch(b, b.interest :: Vector3, config.SearchPlaces, now)
+		return
+	end
+	local warning = b.warning
+	if
+		unseen <= 0
+		and person.distance <= config.AttackTrigger
+		and now >= b.restUntil
+		and warning
+		and now >= warning.due
+	then
+		b.attacks += 1
+		local offset = flat(person.position - b.position)
+		b.attack = {
+			id = b.attacks,
+			target = b.target,
+			facing = if offset.Magnitude > 1e-3 then offset.Unit else b.facing,
+			cue = Warnings.Send(b.warnings, "Windup", b.target, now),
+		}
+		table.insert(b.cues, { kind = "Windup", player = b.target, entry = (b.attack :: Attack).cue })
+	end
+end
+
+-- She turns to whoever she has noticed most.
+local function notice(b: Brain, now: number): boolean
+	local best, most = nil, b.config.Notice
+	for player, person in b.people do
+		if person.certainty >= most and now - person.seenAt <= 0 then
+			best, most = player, person.certainty
+		end
+	end
+	if best == nil then
+		return false
+	end
+	if most >= 1 then
+		startHunt(b, best, now)
+		return true
+	end
+	if b.attention ~= best then
+		enter(b, "Alerted", now)
+		b.attention = best
+		warn(b, best, now)
+	end
+	b.interest, b.look = b.people[best].position, b.people[best].position
+	return b.state == "Alerted"
+end
+
+local function search(b: Brain, now: number)
+	local place = b.search[1]
+	if not place or now >= b.searchUntil then
+		calm(b, now)
+		return
+	end
+	b.goal, b.speed = place, b.config.Speed.Search
+	if not b.lookUntil then
+		if not arrived(b) then
+			return
+		end
+		b.lookUntil = now + b.config.SearchLook
+	end
+	b.goal, b.speed = nil, 0
+	-- She turns through the room once.
+	local turned = 1 - (b.lookUntil - now) / b.config.SearchLook
+	local angle = math.atan2(b.facing.X, b.facing.Z) + (if turned < 0.5 then 1.2 else -1.2)
+	b.look = b.position + Vector3.new(math.sin(angle), 0, math.cos(angle)) * 10
+	if now >= b.lookUntil :: number then
+		table.remove(b.search, 1)
+		b.lookUntil = nil
+	end
+end
+
+-- Every tick. Returns a finished attack for the service to judge, or nil.
+function Brain.Tick(b: Brain, now: number): Attack?
+	local dt = now - (b.last or now)
+	b.last = now
+	for player, person in b.people do
+		if now - person.seenAt <= 0 then
+			person.certainty = math.min(1, person.certainty + person.rate * dt)
+		else
+			person.certainty -= dt / b.config.Sight.Fade
+			if person.certainty <= 0 and player ~= b.target then
+				b.people[player] = nil
+			end
+		end
+	end
+
+	local attack = b.attack
+	if attack then
+		if now < attack.cue.due then
+			return nil -- committed: neither target nor activity changes
+		end
+		Warnings.Close(b.warnings, attack.cue)
+		b.attack = nil
+		b.restUntil = now + b.config.AttackCooldown
+		return attack
+	end
+
+	local state = b.state
+	if state == "Hunt" then
+		hunt(b, now, dt)
+	elseif state == "Closet" then
+		-- The service walks her there and runs the visit. A body she sees outside is stronger than a closet.
+		for player, person in b.people do
+			if player ~= b.target and person.certainty >= 1 and now - person.seenAt <= 0 then
+				startHunt(b, player, now)
+				break
+			end
+		end
+	elseif state == "Watch" then
+		if now - b.since >= b.config.SafeWatch then
+			calm(b, now)
+		end
+	elseif not notice(b, now) then
+		if state == "Alerted" then
+			local person = if b.attention then b.people[b.attention] else nil
+			if b.attention and (not person or person.certainty < b.config.LoseInterest) then
+				calm(b, now) -- nothing there after all
+			elseif now - b.since >= b.config.AlertTime then
+				local interest, close = b.interest, b.attention ~= nil or b.lightClose
+				enter(b, "Approach", now)
+				b.goal, b.speed, b.look = interest, b.config.Speed.Approach, interest
+				b.arrive = if close then b.config.ArriveDistance else b.config.LightDistance
+			end
+		elseif state == "Approach" then
+			if b.lookUntil then
+				if now >= b.lookUntil then
+					calm(b, now)
+				end
+			elseif arrived(b) then
+				b.goal, b.speed = nil, 0
+				b.lookUntil = now + (if b.attention then b.config.LookTime else b.config.LightLook)
+			end
+		elseif state == "Search" then
+			search(b, now)
+		else
+			routine(b, now)
+		end
+	elseif state == "Alerted" and b.attention and now - b.since >= b.config.AlertTime then
+		-- Still in view and not yet certain: she comes closer while she looks.
+		b.goal, b.speed = b.interest, b.config.Speed.Approach
+	end
+	return nil
+end
+
+function Brain.TakeCues(b: Brain): { Cue }
+	local cues = b.cues
+	b.cues = {}
+	return cues
+end
+
+return Brain

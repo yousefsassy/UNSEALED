@@ -1,0 +1,333 @@
+--!strict
+-- Contract: src/server/MournerBrain.luau header and docs/m8_c1a/ACCEPTANCE_NOTES_088B.md. Players are plain tables; time
+-- is explicit; the body is a point that walks straight to the goal.
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerScriptService = game:GetService("ServerScriptService")
+
+local Config = require(ReplicatedStorage.Shared.Config.Mourner)
+local Brain = require(ServerScriptService.Server.MournerBrain)
+
+local V = Vector3.new
+local TICK = 0.1
+
+local ERRANDS = {
+	{ name = "gate", stops = { { position = V(0, 0, 60), facing = V(0, 0, 1) } } },
+	{ name = "cabinet", stops = { { position = V(-60, 0, 0), facing = V(0, 0, -1) } } },
+	{ name = "step", stops = { { position = V(20, 0, 0), facing = V(1, 0, 0) } } },
+}
+local PLACES = { V(5, 0, 5), V(-8, 0, 10), V(12, 0, -4), V(200, 0, 0) }
+
+return function(t: any)
+	local expect = t.expect
+	local alice, bob = { name = "alice" }, { name = "bob" }
+
+	local function fresh(seed: number?): any
+		local b = Brain.new(Config, Random.new(seed or 1), ERRANDS, PLACES, V(0, 0, 0))
+		b.last = 0
+		return b
+	end
+
+	-- Runs from `from` for `seconds`. each(now, b) before every tick; stops when it returns true. Collects cues and strikes.
+	local function run(b: any, from: number, seconds: number, each: ((number, any) -> boolean?)?): (number, any)
+		local got = { cues = {}, strikes = {}, states = { b.state } }
+		local now = from
+		while now < from + seconds do
+			now += TICK
+			if each and each(now, b) then
+				break
+			end
+			local strike = Brain.Tick(b, now)
+			if strike then
+				table.insert(got.strikes, { at = now, target = strike.target, cue = strike.cue })
+			end
+			for _, cue in Brain.TakeCues(b) do
+				table.insert(got.cues, { at = now, kind = cue.kind, player = cue.player, entry = cue.entry })
+			end
+			if b.state ~= got.states[#got.states] then
+				table.insert(got.states, b.state)
+			end
+			if b.goal and b.speed > 0 then
+				local offset = b.goal - b.position
+				local step = math.min(offset.Magnitude, b.speed * TICK)
+				if step > 0 then
+					b.position += offset.Unit * step
+					b.facing = offset.Unit
+				end
+			end
+		end
+		return now, got
+	end
+
+	local function first(got: any, kind: string, player: any?): any?
+		for _, cue in got.cues do
+			if cue.kind == kind and (player == nil or cue.player == player) then
+				return cue
+			end
+		end
+		return nil
+	end
+
+	-- In view all the time, at a fixed place; answers every cue `delay` after it was sent (nil: never).
+	local function standing(player: any, at: Vector3, delay: number?, rate: number?): (number, any) -> boolean?
+		local answered = {}
+		return function(now, b)
+			Brain.See(b, player, at, rate or 1, now)
+			for id, entry in b.warnings.open do
+				if delay and entry.player == player and not answered[id] and now - entry.sentAt >= delay then
+					answered[id] = true
+					Brain.Answer(b, player, id, now)
+				end
+			end
+			return nil
+		end
+	end
+
+	t.test("an evening without players: every errand, never the same twice running, humming", function()
+		local b = fresh()
+		local seen, order, silent = {}, {}, 0
+		run(b, 0, 600, function(_, brain)
+			local errand = brain.errand and brain.errand.name
+			if errand and errand ~= order[#order] then
+				table.insert(order, errand)
+				seen[errand] = true
+			end
+			silent += if brain.hums then 0 else 1
+			return nil
+		end)
+		expect.truthy(seen.gate and seen.cabinet and seen.step)
+		expect.truthy(#order > 8)
+		expect.truthy(silent > 0) -- she listens for him at the gate
+		expect.truthy(b.state == "Routine" or b.state == "Return")
+	end)
+
+	t.test("the order differs between expeditions and repeats with the seed", function()
+		local function order(seed: number): string
+			local b, names = fresh(seed), {}
+			run(b, 0, 400, function(_, brain)
+				local errand = brain.errand and brain.errand.name
+				if errand and errand ~= names[#names] then
+					table.insert(names, errand)
+				end
+				return nil
+			end)
+			return table.concat(names, ",")
+		end
+		expect.equal(order(5), order(5))
+		local different = false
+		for seed = 6, 12 do
+			different = different or order(seed) ~= order(5)
+		end
+		expect.truthy(different)
+	end)
+
+	t.test("noticing somebody: she stops, falls silent and warns that player alone", function()
+		local b = fresh()
+		local _, got = run(b, 0, 0.6, standing(alice, V(10, 0, 0), 0.1, 1))
+		expect.equal(b.state, "Alerted")
+		expect.falsy(b.hums)
+		expect.truthy(first(got, "Warning", alice))
+		expect.falsy(first(got, "Warning", bob))
+	end)
+
+	t.test("a glimpse leads to nothing: she turns back to her evening", function()
+		local b = fresh()
+		run(b, 0, 0.6, standing(alice, V(10, 0, 0), 0.1, 1))
+		local _, got = run(b, 0.6, 3)
+		expect.truthy(b.state == "Return" or b.state == "Routine")
+		expect.truthy(b.hums)
+		expect.truthy(first(got, "Clear", alice))
+		expect.equal(#got.strikes, 0)
+	end)
+
+	t.test("no strike before the victim's answered warning and windup have run their full lead", function()
+		for _, delay in { 0.1, 0.3, 0.6, 0.9 } do
+			local b = fresh()
+			local _, got = run(b, 0, 20, standing(alice, V(3, 0, 0), delay, 2))
+			local warning, windup = first(got, "Warning", alice), first(got, "Windup", alice)
+			expect.truthy(warning and windup and got.strikes[1])
+			local entry, blow = warning.entry, got.strikes[1]
+			expect.truthy(windup.at - entry.answeredAt >= Config.Cues.Warning.Lead - 1e-6)
+			expect.truthy(blow.at - blow.cue.answeredAt >= Config.Cues.Windup.Lead - 1e-6)
+			expect.truthy(blow.at - blow.cue.sentAt >= Config.Cues.Windup.Least - 1e-6)
+		end
+	end)
+
+	t.test("silence buys one second, not immunity, and the strike is marked unconfirmed", function()
+		local b = fresh()
+		local _, got = run(b, 0, 20, standing(alice, V(3, 0, 0), nil, 2))
+		local warning, blow = first(got, "Warning", alice), got.strikes[1]
+		expect.truthy(blow)
+		expect.equal(warning.entry.answeredAt, nil)
+		expect.equal(blow.cue.answeredAt, nil)
+		expect.truthy(blow.at - warning.at <= 4 + 1.8 + 3 * TICK)
+	end)
+
+	t.test("a new target gets a new warning with its own full lead; nothing carries over", function()
+		local b = fresh()
+		local seeAlice, seeBob = standing(alice, V(300, 0, 0), 0.2, 2), nil :: any
+		run(b, 0, 5, seeAlice) -- long enough for alice's lead to have passed
+		expect.equal(b.target, alice)
+		seeBob = standing(bob, b.position + V(15, 0, 0), 0.2, 2)
+		local _, got = run(b, 5, 15, function(now, brain)
+			seeAlice(now, brain)
+			seeBob(now, brain)
+			return nil
+		end)
+		local warning = first(got, "Warning", bob)
+		expect.truthy(warning)
+		expect.equal(got.strikes[1].target, bob)
+		expect.truthy(got.strikes[1].at - warning.entry.answeredAt >= Config.Cues.Warning.Lead)
+	end)
+
+	t.test("a missing answer during a change of target still leaves the new target the whole fallback", function()
+		local b = fresh()
+		local seeAlice = standing(alice, V(300, 0, 0), 0.2, 2)
+		run(b, 0, 5, seeAlice)
+		local seeBob = standing(bob, b.position + V(15, 0, 0), nil, 2)
+		local _, got = run(b, 5, 15, function(now, brain)
+			seeAlice(now, brain)
+			seeBob(now, brain)
+			return nil
+		end)
+		local warning = first(got, "Warning", bob)
+		expect.truthy(got.strikes[1].at - warning.at >= Config.Cues.Warning.Wait + Config.Cues.Warning.Lead)
+		expect.equal(warning.entry.answeredAt, nil)
+	end)
+
+	t.test("once she winds up the target is fixed, however close somebody else comes", function()
+		local b = fresh()
+		local seeAlice, seeBob = standing(alice, V(3, 0, 0), 0.1, 2), standing(bob, V(1, 0, 0), 0.1, 5)
+		local _, got = run(b, 0, 20, function(now, brain)
+			seeAlice(now, brain)
+			if brain.attack then
+				seeBob(now, brain)
+				expect.equal(brain.attack.target, alice)
+			end
+			return nil
+		end)
+		expect.equal(got.strikes[1].target, alice)
+	end)
+
+	t.test("she hunts to the last place she saw, not to where the player went", function()
+		local b = fresh()
+		run(b, 0, 2, standing(alice, V(25, 0, 0), 0.1, 2))
+		expect.equal(b.state, "Hunt")
+		run(b, 2, 10, function(_, brain)
+			if brain.goal and brain.state == "Hunt" then
+				expect.truthy((brain.goal - V(25, 0, 0)).Magnitude < 1e-3)
+			end
+			return nil
+		end)
+		expect.truthy(b.state ~= "Hunt")
+	end)
+
+	t.test("she gets faster in sight and slower once you are gone", function()
+		local b = fresh()
+		run(b, 0, 9, standing(alice, V(400, 0, 0), 0.1, 2))
+		local fast = b.speed
+		expect.truthy(fast > Config.Speed.Hunt and fast <= Config.Speed.HuntMost)
+		run(b, 9, Config.LoseAfter - 0.2)
+		expect.truthy(b.speed >= fast - 1e-6) -- a corner alone does not reset her
+		run(b, 9 + Config.LoseAfter - 0.2, 2)
+		expect.truthy(b.speed < fast)
+	end)
+
+	t.test("a light makes her curious, never certain; the same place again and she comes close", function()
+		local b = fresh()
+		local at = V(40, 0, 0)
+		Brain.Light(b, at, 0.1)
+		expect.equal(b.state, "Alerted")
+		local _, got = run(b, 0.1, 25, function(now, brain)
+			if brain.state == "Approach" and brain.goal then
+				Brain.Light(brain, at, now)
+			end
+			return brain.state == "Return"
+		end)
+		expect.equal(#got.cues, 0) -- nobody is warned by a light
+		expect.truthy((b.position - at).Magnitude > Config.LightDistance - 2)
+		Brain.Light(b, at, 30)
+		run(b, 30, 25, function(_, brain)
+			return brain.state == "Return"
+		end)
+		expect.truthy((b.position - at).Magnitude <= Config.ArriveDistance + 1)
+	end)
+
+	t.test("she knows a closet only through the person she saw enter it", function()
+		local b = fresh()
+		run(b, 0, 2, standing(alice, V(20, 0, 0), 0.1, 2))
+		Brain.Entered(b, alice, "hall", 2)
+		expect.equal(b.state, "Closet")
+		expect.equal(b.closet, "hall")
+		Brain.ClosetDone(b, 5)
+		expect.equal(b.hiding[alice], nil)
+		expect.equal(b.closet, nil)
+		expect.equal(b.state, "Search")
+	end)
+
+	t.test("vanishing without a watched entry leaves no closet in her mind", function()
+		local b = fresh()
+		run(b, 0, 2, standing(alice, V(20, 0, 0), 0.1, 2))
+		run(b, 2, 40)
+		expect.equal(next(b.hiding), nil)
+		expect.equal(b.closet, nil)
+	end)
+
+	t.test("a body she sees is stronger than a closet", function()
+		local b = fresh()
+		run(b, 0, 2, standing(alice, V(20, 0, 0), 0.1, 2))
+		Brain.Entered(b, alice, "hall", 2)
+		local _, got = run(b, 2, 2, standing(bob, V(25, 0, 0), 0.1, 2))
+		expect.equal(b.state, "Hunt")
+		expect.equal(b.target, bob)
+		expect.truthy(first(got, "Warning", bob))
+	end)
+
+	t.test("leaving the closet in her sight goes on with the same hunt and no second warning", function()
+		local b = fresh()
+		run(b, 0, 2, standing(alice, V(20, 0, 0), 0.1, 2))
+		local warning = b.warning
+		Brain.Entered(b, alice, "hall", 2)
+		Brain.Left(b, alice, true, 4)
+		expect.equal(b.state, "Hunt")
+		expect.equal(b.warning, warning)
+	end)
+
+	t.test("in a safe place: she watches from outside, then goes", function()
+		local b = fresh()
+		run(b, 0, 2, standing(alice, V(20, 0, 0), 0.1, 2))
+		Brain.Safe(b, alice, V(20, 0, 0), 2)
+		expect.equal(b.state, "Watch")
+		local _, got = run(b, 2, Config.SafeWatch + 1)
+		expect.truthy(b.state == "Return" or b.state == "Routine")
+		expect.equal(#got.strikes, 0)
+	end)
+
+	t.test("dead or gone: nothing about them stays, in any state", function()
+		for _, seconds in { 0.6, 2, 5 } do
+			local b = fresh()
+			run(b, 0, seconds, standing(alice, V(3, 0, 0), 0.1, 1))
+			Brain.Drop(b, alice, seconds)
+			expect.equal(b.people[alice], nil)
+			expect.equal(b.target, nil)
+			expect.equal(b.attack, nil)
+			expect.equal(b.warning, nil)
+			expect.equal(next(b.warnings.open), nil)
+			local _, got = run(b, seconds, 10)
+			expect.equal(#got.strikes, 0)
+		end
+	end)
+
+	t.test("a search ends by itself and visits only places near the last sight", function()
+		local b = fresh()
+		run(b, 0, 2, standing(alice, V(10, 0, 0), 0.1, 2))
+		local far = false
+		run(b, 2, Config.HuntMemory + Config.SearchTime + 2, function(_, brain)
+			if brain.state == "Search" and brain.goal and brain.goal.X > 100 then
+				far = true
+			end
+			return nil
+		end)
+		expect.falsy(far)
+		expect.truthy(b.state == "Return" or b.state == "Routine")
+	end)
+end

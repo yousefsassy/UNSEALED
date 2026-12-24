@@ -7,6 +7,7 @@
 -- line of sight, safe zone, attack id). A failed check is a miss; no other player is ever substituted.
 -- Navigation: bounded asynchronous PathfindingService requests, stale results dropped by request id and
 -- generation; progress-based stuck detection; never paths into or through the safe zone. No teleport recovery.
+-- Shared with the Mourner: Walker (computing and following a path) and Strike (reach, arc, cover). The rest is his.
 -- Replicated: the entity model's State attribute and cue attributes (Cue, CueId). Optional placeholder Sounds
 -- named Cue_<name> under the root play on cues.
 -- Animation: ListenerAnimation (server Animator, cosmetic only), updated after navigation each tick.
@@ -18,7 +19,6 @@
 -- Studio only: ServerStorage attributes ListenerSeed and ListenerEnabled (overrides) and BindableFunction
 -- ServerStorage.ListenerTest.
 local Players = game:GetService("Players")
-local PathfindingService = game:GetService("PathfindingService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
@@ -32,6 +32,8 @@ local Zones = require(ReplicatedStorage.Shared.Zones)
 local NoiseService = require(script.Parent.NoiseService)
 local Remote = require(script.Parent.Parent.Remote)
 local RoundState = require(script.Parent.Parent.RoundState)
+local Strike = require(script.Parent.Parent.Strike)
+local Walker = require(script.Parent.Parent.Walker)
 
 local IS_STUDIO = RunService:IsStudio()
 local MAX_SEED = 2 ^ 31 - 1
@@ -70,10 +72,6 @@ local safeBounds: BasePart
 local markers: Instance
 local template: Model
 local patrol: { Brain.PatrolPoint } = {}
-
-local losParams = RaycastParams.new()
-losParams.FilterType = Enum.RaycastFilterType.Exclude
-losParams.RespectCanCollide = true
 
 local function newNav(): Nav
 	return {
@@ -119,16 +117,8 @@ function ListenerService.Near(position: Vector3, distance: number): boolean
 	return root ~= nil and (root.Position - position).Magnitude < distance
 end
 
--- True when nothing collidable lies between a and b (characters never block).
 local function clearLine(a: Vector3, b: Vector3): boolean
-	local ignore: { Instance } = { model :: Instance }
-	for _, player in Players:GetPlayers() do
-		if player.Character then
-			table.insert(ignore, player.Character)
-		end
-	end
-	losParams.FilterDescendantsInstances = ignore
-	return workspace:Raycast(a, b - a, losParams) == nil
+	return Strike.ClearLine(a, b, model)
 end
 
 local function listenerSeed(given: number): number
@@ -163,46 +153,6 @@ local function stop()
 	end
 end
 
-local function pathValid(waypoints: { PathWaypoint }): boolean
-	for _, waypoint in waypoints do
-		if ListenerService.InSafeZone(waypoint.Position) then
-			return false
-		end
-	end
-	return #waypoints > 0
-end
-
--- Yields. Tries the goal, then up to AlternativeGoals points around it. Returns waypoints or nil.
-local function compute(from: Vector3, goal: Vector3): { PathWaypoint }?
-	local candidates = { goal }
-	for i = 1, Listener.AlternativeGoals do
-		local angle = (i / Listener.AlternativeGoals) * 2 * math.pi
-		table.insert(candidates, goal + Vector3.new(math.cos(angle), 0, math.sin(angle)) * Listener.AlternativeRadius)
-	end
-	for _, candidate in candidates do
-		if ListenerService.InSafeZone(candidate) then
-			continue
-		end
-		local path = PathfindingService:CreatePath({
-			AgentRadius = Listener.AgentRadius,
-			AgentHeight = Listener.AgentHeight,
-			AgentCanJump = false,
-			AgentCanClimb = false,
-			Costs = Listener.PathCosts,
-		})
-		local ok = pcall(function()
-			path:ComputeAsync(from, candidate)
-		end)
-		if ok and path.Status == Enum.PathStatus.Success then
-			local waypoints = path:GetWaypoints()
-			if pathValid(waypoints) then
-				return waypoints
-			end
-		end
-	end
-	return nil
-end
-
 local function unreachable(b: Brain.Brain, now: number)
 	nav.failures = 0
 	stop()
@@ -215,7 +165,7 @@ local function requestPath(b: Brain.Brain, goal: Vector3, now: number)
 	local id, gen = nav.request, generation
 	nav.computing, nav.goal, nav.computedAt = true, goal, now
 	task.spawn(function()
-		local waypoints = compute(r.Position, goal)
+		local waypoints = Walker.Compute(r.Position, goal, Listener, ListenerService.InSafeZone)
 		if gen ~= generation or id ~= nav.request then
 			return -- reset, or a newer request replaced this one
 		end
@@ -241,21 +191,11 @@ local function follow()
 	if not waypoints or not h or not r then
 		return
 	end
-	while
-		nav.index < #waypoints
-		and flat(waypoints[nav.index].Position - r.Position).Magnitude < Listener.WaypointReach
-	do
-		nav.index += 1
-	end
-	h:MoveTo(waypoints[nav.index].Position)
+	nav.index = Walker.Follow(waypoints, nav.index, h, r, Listener.WaypointReach)
 end
 
 local function atPathEnd(): boolean
-	local waypoints, r = nav.waypoints, root
-	return waypoints ~= nil
-		and r ~= nil
-		and nav.index >= #waypoints
-		and flat(waypoints[nav.index].Position - r.Position).Magnitude < 2
+	return Walker.AtEnd(nav.waypoints, nav.index, root)
 end
 
 local function navigate(b: Brain.Brain, now: number)
@@ -336,12 +276,9 @@ local function resolve(b: Brain.Brain, attack: Brain.Attack, now: number): strin
 	if ListenerService.InSafeZone(targetRoot.Position) or ListenerService.InSafeZone(r.Position) then
 		return "safezone"
 	end
-	local offset = targetRoot.Position - r.Position
-	if flat(offset).Magnitude > Listener.StrikeHorizontal or math.abs(offset.Y) > Listener.StrikeVertical then
-		return "range"
-	end
-	if flat(offset).Magnitude > 1e-3 and attack.facing:Dot(flat(offset).Unit) < Listener.FrontArcDot then
-		return "arc"
+	local miss = Strike.Miss(r.Position, targetRoot.Position, attack.facing, Listener)
+	if miss then
+		return miss
 	end
 	if not clearLine(r.Position, targetRoot.Position) then
 		return "blocked"

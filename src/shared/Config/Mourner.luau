@@ -1,0 +1,138 @@
+--!strict
+-- The Mourner's tuning (pure data; seconds, studs, studs/s). Starting values for M8-C1a, not balance.
+-- Rules: src/server/MournerBrain, Sight, Warnings, Coats. Body and senses: Services/MournerService. She lives above ground.
+return {
+	-- Off: she, the doors, the closets and the night light do not exist and Workspace is the B2 place. Read when the server
+	-- starts. Studio only: ServerStorage attribute MournerEnabled (boolean) overrides it.
+	Enabled = false,
+
+	TickInterval = 0.1,
+
+	-- Body. The agent size is the widest and tallest she may be drawn in the graybox (ROADMAP open item 17).
+	Eye = 8, -- eye height above the floor
+	AgentRadius = 2.5,
+	AgentHeight = 9,
+	PathCosts = {} :: { [string]: number },
+	AlternativeGoals = 6,
+	AlternativeRadius = 4,
+	WaypointReach = 1.5,
+	RepathInterval = 0.5,
+	RepathDistance = 3,
+	StuckWindow = 1.5,
+	StuckProgress = 1,
+	PathRetries = 3,
+	ArriveDistance = 3,
+	BodyTurn = 200, -- degrees per second
+	HeadTurn = 260,
+	HeadLimit = 75, -- degrees the head turns away from the body
+
+	Speed = { Walk = 7, Approach = 9, Search = 8, Hunt = 17, HuntMost = 23, HuntRise = 10 },
+
+	-- Seeing a body. Range by what the player does; light in their hand beats everything. Fill: seconds of clear sight until
+	-- she is certain, at arm's length, at half the range and at its edge.
+	Sight = {
+		Range = { Crouch = 12, Walk = 30, Sprint = 45, Light = 70 },
+		LitFactor = 1.6, -- a body standing in lamp light
+		Cone = 110, -- degrees, whole
+		Close = 5, -- noticed from any side
+		Fill = { Near = 0.5, Half = 2, Edge = 4 },
+		IndoorFill = 1, -- multiplies the fill time; tuned apart from outdoors
+		OutdoorFill = 1,
+		Fade = 3, -- seconds from certain to nothing once out of sight
+		-- A lit flashlight: the lens shows to anyone it points at, the lit spot to anyone who can see that place.
+		LensDot = 0.5,
+		SpotRange = 45,
+	},
+
+	-- Attention.
+	Notice = 0.35, -- of certainty: she stops, falls silent and turns to that player, who is warned
+	LoseInterest = 0.1,
+	AlertTime = 3, -- standing and looking before she comes closer
+	LookTime = 4, -- at a place she walked to
+	LightLook = 5,
+	LightDistance = 18, -- how close she comes to a light the first time
+	LightMemory = 60, -- the same place again within this: she goes all the way in
+	SamePlace = 12,
+
+	-- Hunting.
+	LoseAfter = 2, -- unseen this long: her speed fades and she may lose you
+	FadeSpeed = true, -- experiment (C1a.6): false resets the speed at once
+	HuntMemory = 6, -- unseen this long: she stops hunting and searches
+	SwitchLock = 2,
+	SwitchCloser = 0.6, -- another player counts only when this much closer than the target
+	SearchTime = 25,
+	SearchPlaces = 3,
+	SearchReach = 30,
+	SearchLook = 3,
+	SafeWatch = 8, -- she sees somebody in a safe place
+	AfterKill = 4,
+
+	-- Striking. Instantly lethal; every death has had its full warning (src/server/Warnings).
+	AttackTrigger = 7,
+	StrikeHorizontal = 6,
+	StrikeVertical = 5,
+	FrontArcDot = 0.5,
+	MovingWindup = true, -- experiment (C1a.6): false stands still, as he does
+	WindupTurn = 45, -- degrees per second while winding up
+	AttackCooldown = 1.5,
+
+	-- Cues to one player. Lead: how long it must be up after that player's client answered. Wait: how long an answer is
+	-- waited for. Least: never sooner than this after sending. Allowance: extra seconds one player can gain in an
+	-- expedition by answering later than Wait.
+	Cues = {
+		Warning = { Lead = 3, Wait = 1, Least = 3 },
+		Windup = { Lead = 0.8, Wait = 1, Least = 1.2 },
+		Look = { Lead = 0.8, Wait = 1, Least = 1 },
+		Final = { Lead = 1.2, Wait = 1, Least = 1.2 },
+	} :: { [string]: { Lead: number, Wait: number, Least: number } },
+	Allowance = 3,
+	AnswerRate = { Burst = 8, PerSecond = 6 },
+
+	-- Humming: how far it counts as near. A5: she also listens for him at Silent errands, humming or not is then no signal.
+	Near = 45,
+	SilentErrands = true,
+
+	-- Ordinary errands: Workspace.M8Night.Errands.<name>, one part per stop, facing the way she looks. Weight times the
+	-- time since the last visit decides; never the same twice running.
+	Errands = {
+		gate = { Weight = 1, Stay = { 8, 14 }, Silent = true },
+		hut = { Weight = 0.8, Stay = { 7, 12 }, Silent = true },
+		step = { Weight = 1, Stay = { 6, 10 } },
+		cabinet = { Weight = 1.2, Stay = { 8, 14 } },
+		window = { Weight = 1.2, Stay = { 8, 14 } },
+		garden = { Weight = 1, Stay = { 3, 5 } },
+	} :: { [string]: { Weight: number, Stay: { number }, Silent: boolean? } },
+	SilentTime = { 4, 6 },
+
+	-- Where players may be seen but never hunted or struck: zones of Workspace.M8Night.Safe.
+
+	-- Hiding (Services/HidingService).
+	Closet = {
+		EntryTime = 0.6, -- from the accepted prompt until the door is shut
+		WitnessTime = 0.25, -- of unbroken sight during that: she knows who went in
+		Slow = 1.5,
+		Fast = 4.5,
+		LeanTime = 0.35,
+		MoveRate = { Burst = 20, PerSecond = 20 },
+	},
+
+	-- Between the Coats (src/server/Coats). Off: she opens a closet she saw somebody enter, after the full warning.
+	Coats = {
+		Enabled = true,
+		Body = 0.55, -- half the width of a body
+		Rail = 1.9, -- depth of the body behind the door
+		LeanRail = 0.7,
+		EyeBack = 1.2, -- her eye in front of the door
+		-- As shares of the inner width, so both wardrobes work alike.
+		EyeSide = 0.235,
+		Gap = 0.0735, -- half the width of the gap she opens
+		Clear = 0.4, -- share of the body she must see
+		Discover = 0.7, -- seconds of that until she is sure
+		Swing = 1, -- seconds the coats swing after a fast move
+		Step = 1.1, -- seconds she takes to another side
+		Look = { 1.6, 2.4 },
+		Least = 2, -- looks
+		Most = 4,
+		SeenAt = 14, -- distance at which she can notice coats or a face at the slats
+	},
+}
