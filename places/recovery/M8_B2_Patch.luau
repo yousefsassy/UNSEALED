@@ -87,7 +87,7 @@ local function step(parent, name, at, toward, action, object, hold)
 	prop.Size = Vector3.new(0.9, 0.9, 0.4)
 	prop.CFrame = CFrame.lookAt(at, flat)
 	prop.Anchored, prop.CanCollide, prop.CanTouch, prop.CastShadow = true, false, false, false
-	prop.Color = Color3.fromHex(if parent == steps then "e8a64a" else "6fb7ff")
+	prop.Color = Color3.fromHex(if parent == standIns then "6fb7ff" else "e8a64a")
 	prop.Material = Enum.Material.Metal
 	prop.TopSurface, prop.BottomSurface = Enum.SurfaceType.Smooth, Enum.SurfaceType.Smooth
 	local point = Instance.new("Attachment")
@@ -100,6 +100,7 @@ local function step(parent, name, at, toward, action, object, hold)
 	prompt.RequiresLineOfSight = true
 	prompt.Parent = point
 	prop.Parent = parent
+	return prop
 end
 local V = Vector3.new
 step(steps, "stationPower", V(101, -23, 63.6), V(101, 0, 68), "Engage", "STATION GENERATOR", 1)
@@ -120,6 +121,21 @@ step(standIns, "card", V(-107.5, -32.5, 121), V(-107.5, 0, 117.5), "Take", "RELE
 step(standIns, "musicBox", V(-104.5, -32.5, 121), V(-104.5, 0, 117.5), "Take", "MUSIC BOX", 0)
 step(standIns, "clearanceA", V(50, -96.5, -61.5), V(50, 0, -58), "Read", "CASE FILE", 1)
 step(standIns, "clearanceB", V(-94, -95.5, -121.7), V(-94, 0, -118), "Listen", "HORN 3", 1)
+
+-- Personal gear (EquipmentService): the flashlight and one battery per spot for each player. Pile: the hidden model of a
+-- dead player's spares; its owner's body would hide the prompt, and the server checks sight itself.
+local gear = folder("Gear")
+step(gear, "Flashlight", V(10, -31, 160.9), V(10, 0, 157), "Take", "FLASHLIGHT", 0)
+step(gear, "BatteryGatehouse", V(14, -31, 160.9), V(14, 0, 157), "Take", "BATTERY", 0)
+step(gear, "BatteryWorkshop", V(88, -32.5, 102.4), V(88, 0, 99), "Take", "BATTERY", 0)
+step(gear, "BatteryHut", V(-63.4, -32.5, 28), V(-63.4, 0, 31.5), "Take", "BATTERY", 0)
+step(gear, "BatteryCellar", V(-94.5, -46, 77.3), V(-94.5, 0, 81), "Take", "BATTERY", 0)
+step(gear, "BatteryArchive", V(53, -96.5, -61.5), V(53, 0, -58), "Take", "BATTERY", 0)
+step(gear, "BatteryWorkstation", V(-58, -96.5, -54.5), V(-58, 0, -51), "Take", "BATTERY", 0)
+local pile = step(gear, "Pile", V(0, -200, 0), V(0, 0, -1), "Take", "SPARE BATTERIES", 0)
+pile.Transparency = 1
+local pilePrompt = pile:FindFirstChildWhichIsA("ProximityPrompt", true)
+pilePrompt.Enabled, pilePrompt.RequiresLineOfSight = false, false
 
 -- The way out (TransportService, RoundService). Exit: the road outside the outer gate. Stairwell: the maintenance stair,
 -- which is neither above nor below ground yet.
@@ -283,4 +299,5 @@ end
 
 chapter.Parent = workspace
 return `M8Chapter: {#pads:GetChildren()} pads, {#zones:GetChildren()} zones, {#inner:GetChildren()} inner sides, `
-	.. `{#steps:GetChildren()} steps, {#standIns:GetChildren()} stand-ins, {#lift:GetDescendants()} lift instances`
+	.. `{#steps:GetChildren()} steps, {#standIns:GetChildren()} stand-ins, {#gear:GetChildren() - 1} supplies, `
+	.. `{#lift:GetDescendants()} lift instances`

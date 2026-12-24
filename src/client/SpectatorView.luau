@@ -225,7 +225,9 @@ function SpectatorView.Start()
 			remote:FireServer(workspace:GetAttribute("Expedition"), workspace:GetServerTimeNow(), ownYaw, ownPitch)
 		end
 	end)
-	CameraOccluders.Mirror(workspace:WaitForChild("Facility"))
+	for _, name in { "Facility", "M8Blockout", "M8Chapter" } do
+		CameraOccluders.Mirror(workspace:WaitForChild(name))
+	end
 end
 
 return SpectatorView

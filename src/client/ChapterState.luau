@@ -7,10 +7,11 @@ export type View = {
 	circuits: { [string]: boolean },
 	escape: string?,
 	checkpoint: string?,
+	since: number, -- server time of the last new fact
 }
 
 local source: any = nil
-local view: View = { facts = {}, circuits = {} }
+local view: View = { facts = {}, circuits = {}, since = 0 }
 
 local function set(list: any): { [string]: boolean }
 	local names = {}
@@ -30,6 +31,7 @@ return function(): View
 			circuits = set(raw.circuits),
 			escape = raw.escape,
 			checkpoint = raw.checkpoint,
+			since = raw.since or 0,
 		}
 	end
 	return view

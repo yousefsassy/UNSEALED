@@ -12,6 +12,14 @@ Entry template:
 
 ---
 
+## 2026-12-24: M8-B2.5, flashlight, journal, objective, zones, spectators' streaming (#085)
+- **Done:** personal flashlight with battery and spares, objective line with stall hints, shared journal, Listener deaf to the surface, spectators stream around teammates, frame cost measured per place. Detail: [CURRENT_MILESTONE](CURRENT_MILESTONE.md), [ARCHITECTURE](ARCHITECTURE.md) "Equipment, objective and journal, spectators' streaming".
+- **Files:** new `EquipmentService`, `Gear`, `EquipmentController`, `JournalController`, `Notice`, `Shared/Objective`, `Shared/Zones`, `Config/Journal`, two specs, `tests/ClientRun.luau`; changed `RoundService`, `CharacterService` (its flashlight remote moved), `ListenerService`, `StandInService`, `TransportService`, `ChapterService`, `ChapterController`, `FlashlightController`, `SpectatorView`, `Config/Flashlight`.
+- **Studio changes:** `M8Chapter.Gear` (7 supply spots and a hidden pile).
+- **Tests:** Passed: 218 of 218 specs; a full Venting run through real prompts and panel requests (simulated input); two real local clients (supplies, pile, spectator streaming, separated objectives). Measured: 60 FPS in all 26 places. Untested: phones (B2.6), four players, the same user really rejoining. Manual: none yet.
+- **Known issues:** all journal and objective texts are provisional.
+- **Next:** B2.6.
+
 ## 2026-12-24: M8-B2.3 and B2.4, doors, evidence, lift, broadcast, gate (#084, #084A)
 - **Done:** Chapter 1 runs from the road to the outer gate in all three escape states. Doors and circuits follow the chapter; the evidence case, paired lift, maintenance stair, broadcast and final gate replace the M7 extraction. Detail: [CURRENT_MILESTONE](CURRENT_MILESTONE.md), [ARCHITECTURE](ARCHITECTURE.md) "Evidence, transport and the way out".
 - **Files:** new `EvidenceService`, `TransportService`, `Carry`, `Shared/Ride`, `Config/Evidence`, `Config/Lift`, `EvidenceController`, `RideController`, `Carry.spec`, `Ride.spec`, `tests/ChapterRun.luau`; `tests/SiteCheck.luau` moved from `docs/m8_b2`; changed `RoundService` (lift code out), `VaultService`, `SiteService`, `DropSpot`, `Expedition`, `Debrief` and their specs.

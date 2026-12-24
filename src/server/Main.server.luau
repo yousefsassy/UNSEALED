@@ -15,6 +15,7 @@ Boot("Server", {
 	script.Parent.Services.TaskService,
 	script.Parent.Services.StandInService,
 	script.Parent.Services.EvidenceService,
+	script.Parent.Services.EquipmentService,
 	script.Parent.Services.TransportService,
 	script.Parent.Services.ListenerService,
 	script.Parent.Services.RoundService,

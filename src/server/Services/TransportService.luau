@@ -20,9 +20,9 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local ServerStorage = game:GetService("ServerStorage")
 
-local Chapter = require(ReplicatedStorage.Shared.Config.Chapter)
 local Lift = require(ReplicatedStorage.Shared.Config.Lift)
 local Ride = require(ReplicatedStorage.Shared.Ride)
+local Zones = require(ReplicatedStorage.Shared.Zones)
 local Expedition = require(script.Parent.Parent.Expedition)
 local RateLimit = require(script.Parent.Parent.RateLimit)
 local Within = require(script.Parent.Parent.Within)
@@ -258,7 +258,7 @@ local function climbed(roster: Expedition.Roster)
 		return
 	end
 	local function outside(position: Vector3): boolean
-		return position.Y > Chapter.SurfaceY and not Within(stairwell, position)
+		return not Zones.Underground(position) and not Within(stairwell, position)
 	end
 	local above = who(roster, outside)
 	if

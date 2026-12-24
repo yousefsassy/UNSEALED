@@ -90,7 +90,7 @@ Accepting the graybox settled none of these. Each item is closed only by the pha
 | 11 | One-way entrance: snowbank, raised walls, invisible `WallTopStop` | Provisional | **B2** keeps it and re-tests it with two clients; real people from **C1**; final look M10 |
 | 12 | Door permissions and progression rules | **Closed in B2.3 and B2.4** (simulated; two real clients for the one-way doors) | Done |
 | 13 | Seal shut behind the lift: accepted in principle if it reopens reliably, stays in sync for all players and never traps anyone for good | **Built and tested in B2.4** with one and two clients: reopens for the ride up, traps nobody | Split parties in **C3a** |
-| 14 | Frame rate and light count (67 lights in the place) | Untested | **B2** first measurement and zones; **D** full |
+| 14 | Frame rate and light count (68 lights in the place) | **First measurement passed in B2.5:** 60 FPS in all 26 places at Level 21, solo, this PC; no zone lighting needed ([ARCHITECTURE](ARCHITECTURE.md) §9) | Again with the surface art; **D** full |
 | 15 | Real multiplayer | Untested | Two clients in every phase from **B2**; four real players in **D** |
 | 16 | Chapter pacing: road, terrace, maintenance stair, horn hall | Untested | **C1** to **C3a**; whole chapter in **D** |
 | 17 | Mourner's body size; how the Listener comes up | Provisional | **C1**; **C3b** |

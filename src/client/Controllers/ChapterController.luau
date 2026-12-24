@@ -1,23 +1,18 @@
 --!strict
--- One line of chapter text at a time, from replicated state only:
---   a new fact (Workspace Chapter)                         -> everybody sees what the team just did
+-- Turns replicated chapter state into notices (client/Notice):
+--   a new fact or checkpoint (Workspace Chapter)           -> everybody sees what the team just did
 --   the local Player's Refusal and RefusalAt (server Tell) -> why the server refused this player's request
 --   the evidence case's State and Holder                   -> who has it, or where it went
--- The journal and the objective line come in B2.5.
+-- The objective line and the journal are JournalController's.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local ChapterState = require(script.Parent.Parent:WaitForChild("ChapterState"))
+local Notice = require(script.Parent.Parent:WaitForChild("Notice"))
 local Chapter = require(ReplicatedStorage.Shared.Config.Chapter)
+local Flashlight = require(ReplicatedStorage.Shared.Config.Flashlight)
 
 local player = Players.LocalPlayer
-
--- VISUAL_DIRECTION palette: shadow plate, stencil grey, sodium amber.
-local SHADOW = Color3.fromHex("07090B")
-local STENCIL = Color3.fromHex("B8C0C6")
-local AMBER = Color3.fromHex("E8A64A")
-local MONO_BOLD = Font.new("rbxasset://fonts/families/RobotoMono.json", Enum.FontWeight.Bold)
-local SHOW_TIME = 4
 
 local REASONS: { [string]: string } = {
 	clues = "THE MELODY IS INCOMPLETE: REPAIR TICKET AND TWO CLUES NEEDED",
@@ -26,25 +21,11 @@ local REASONS: { [string]: string } = {
 	case = "THE EVIDENCE MUST BE IN YOUR HANDS",
 	nospace = "NO ROOM TO SET IT DOWN HERE",
 	nobody = "NO TEAMMATE CLOSE ENOUGH",
+	full = `YOU CAN CARRY {Flashlight.Battery.MaxSpares} SPARE BATTERIES AT MOST`,
+	taken = "NOTHING LEFT HERE FOR YOU",
 }
 
 local ChapterController = {}
-
-local notice: TextLabel
-local shown = 0
-
-local function show(text: string, color: Color3)
-	shown += 1
-	local token = shown
-	notice.Text = text
-	notice.TextColor3 = color
-	notice.Visible = true
-	task.delay(SHOW_TIME, function()
-		if token == shown then
-			notice.Visible = false
-		end
-	end)
-end
 
 local function reason(code: string): string
 	local fact = string.match(code, "^needs (%w+)$")
@@ -66,11 +47,11 @@ local function watchCase()
 		last = `{state}{holder}`
 		if state == "Held" then
 			local carrier = Players:GetPlayerByUserId(holder)
-			show(`EVIDENCE CARRIED BY {string.upper(if carrier then carrier.DisplayName else "UNKNOWN")}`, STENCIL)
+			Notice(`EVIDENCE CARRIED BY {string.upper(if carrier then carrier.DisplayName else "UNKNOWN")}`)
 		elseif state == "Dropped" then
-			show("EVIDENCE ON THE GROUND", AMBER)
+			Notice("EVIDENCE ON THE GROUND", true)
 		elseif state == "Safe" then
-			show("EVIDENCE SAFE: AT THE CHECKPOINT OR THE TRANSMITTER", STENCIL)
+			Notice("EVIDENCE SAFE: AT THE CHECKPOINT OR THE TRANSMITTER")
 		end
 	end
 	for _, name in { "State", "Holder" } do
@@ -80,50 +61,30 @@ local function watchCase()
 	end
 end
 
-local function build()
-	local gui = Instance.new("ScreenGui")
-	gui.Name = "ChapterUI"
-	gui.ResetOnSpawn = false
-	notice = Instance.new("TextLabel")
-	notice.Name = "Notice"
-	notice.AnchorPoint = Vector2.new(0.5, 1)
-	notice.Position = UDim2.new(0.5, 0, 1, -176) -- above the artifact and power captions
-	notice.Size = UDim2.new(1, -32, 0, 32)
-	notice.AutomaticSize = Enum.AutomaticSize.Y
-	notice.BackgroundColor3 = SHADOW
-	notice.BackgroundTransparency = 0.3
-	notice.FontFace = MONO_BOLD
-	notice.TextSize = 18
-	notice.TextWrapped = true
-	notice.Visible = false
-	notice.Parent = gui
-	local limit = Instance.new("UISizeConstraint")
-	limit.MaxSize = Vector2.new(560, math.huge)
-	limit.Parent = notice
-	gui.Parent = player:WaitForChild("PlayerGui")
-end
-
 function ChapterController.Start()
-	build()
-	local known = ChapterState().facts -- a late joiner is not told what happened before
+	local known = ChapterState() -- a late joiner is not told what happened before
 	workspace:GetAttributeChangedSignal("Chapter"):Connect(function()
-		local facts = ChapterState().facts
+		local state = ChapterState()
 		local new = {}
-		for fact in facts do
-			if not known[fact] and Chapter.Facts[fact] then
+		for fact in state.facts do
+			if not known.facts[fact] and Chapter.Facts[fact] then
 				table.insert(new, Chapter.Facts[fact].Label)
 			end
 		end
-		known = facts
 		if #new > 0 then
 			table.sort(new)
-			show(`+ {table.concat(new, ", ")}`, STENCIL)
+			Notice(`+ {table.concat(new, ", ")}`)
 		end
+		local checkpoint = state.checkpoint
+		if checkpoint and checkpoint ~= known.checkpoint and checkpoint ~= Chapter.Checkpoints[1].Id then
+			Notice(`CHECKPOINT SECURED: {string.upper(checkpoint)}`)
+		end
+		known = state
 	end)
 	player:GetAttributeChangedSignal("RefusalAt"):Connect(function()
 		local code = player:GetAttribute("Refusal")
 		if type(code) == "string" then
-			show(reason(code), AMBER)
+			Notice(reason(code), true)
 		end
 	end)
 	watchCase()

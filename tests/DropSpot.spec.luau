@@ -47,6 +47,23 @@ return function(t: any)
 		end)
 	end)
 
+	t.test("graybox parts count as a floor by name, and as an obstacle whatever their name", function()
+		withRoom(function(rooms, graybox)
+			local above = AT + Vector3.new(0, 20, 0)
+			local floor = part(graybox, Vector3.new(20, 1, 20), above - Vector3.new(0, 0.5, 0))
+			local from = above + Vector3.new(0, 3, 0)
+			expect.equal(DropSpot(rooms, from, { graybox }), nil) -- "Part": a roof, a bench, a crate
+			for _, name in { "Floor", "Ground", "Landing", "Porch" } do
+				floor.Name = name
+				local spot = DropSpot(rooms, from, { graybox }) :: CFrame
+				expect.truthy(spot and (spot.Position - above).Magnitude < 0.01)
+			end
+			expect.equal(DropSpot(rooms, from), nil) -- not without the graybox: nothing within reach below
+			part(graybox, Vector3.new(1, 1, 1), above + Vector3.new(1, 1, 0))
+			expect.equal(DropSpot(rooms, from, { graybox }), nil)
+		end)
+	end)
+
 	t.test("facility geometry in the clearance box or a non-Shell floor gives no spot", function()
 		withRoom(function(rooms)
 			part(rooms, Vector3.new(1, 1, 1), AT + Vector3.new(1, 1, 0))

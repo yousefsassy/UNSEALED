@@ -2,7 +2,8 @@
 -- Draws every character's flashlight from its server-set "Flashlight" attribute.
 -- Own light: a local part that follows the camera. Toggle predicts locally for responsiveness, only while the own
 -- character is alive (dead or characterless: no request, no prediction); the attribute wins once the server answers
--- (or after PredictionTimeout if it rejected the request). Losing the character drops any prediction.
+-- (or after PredictionTimeout if it rejected the request). Losing the character drops any prediction. Without a
+-- flashlight, or with no battery left (EquipmentService's Player attributes), it says so and asks for nothing.
 -- Teammates' lights: a local SpotLight on their Head. F / touch button sends SetFlashlight to the server.
 local ContextActionService = game:GetService("ContextActionService")
 local Players = game:GetService("Players")
@@ -10,6 +11,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Flashlight = require(ReplicatedStorage.Shared.Config.Flashlight)
+local Notice = require(script.Parent.Parent:WaitForChild("Notice"))
 local TouchButton = require(script.Parent.Parent:WaitForChild("TouchButton"))
 
 local LIGHT_NAME = "UnsealedFlashlight"
@@ -52,9 +54,24 @@ local function alive(): boolean
 	return humanoid ~= nil and humanoid.Health > 0
 end
 
+-- Why the light cannot be switched on; nil: it can (an empty battery is replaced by a spare).
+local function dark(): string?
+	if player:GetAttribute("Light") ~= true then
+		return "YOU HAVE NO FLASHLIGHT"
+	elseif player:GetAttribute("Charge") == 0 and player:GetAttribute("Spares") == 0 then
+		return "BATTERY DEAD, NO SPARES LEFT"
+	end
+	return nil
+end
+
 local function onToggle(_: string, state: Enum.UserInputState): Enum.ContextActionResult
 	if state == Enum.UserInputState.Begin and alive() then
 		local want = not ownLight.Enabled
+		local why = if want then dark() else nil
+		if why then
+			Notice(why, true)
+			return Enum.ContextActionResult.Sink
+		end
 		predicted, predictedUntil = want, os.clock() + Flashlight.PredictionTimeout
 		remote:FireServer(want)
 	end

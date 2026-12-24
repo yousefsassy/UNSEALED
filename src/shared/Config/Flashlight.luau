@@ -20,4 +20,15 @@ return {
 	-- Client prediction lasts this long (s) before the server-set attribute wins.
 	PredictionTimeout = 1,
 	ToggleRate = { Burst = 6, PerSecond = 4 },
+
+	-- Batteries (M8-B2.5, provisional; rules: src/server/Gear.luau). Seconds of light. Nothing in the chapter needs a
+	-- light, so running out can never end a run.
+	Battery = {
+		Life = 300,
+		Start = 120, -- what is left in the battery the flashlight is found with
+		MaxSpares = 2,
+		Low = 0.2, -- at this share of Life the screen warns
+	},
+	PickUpSlack = 2, -- studs beyond the prompt's distance
+	PickUpRate = { Burst = 3, PerSecond = 1 },
 }

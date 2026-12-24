@@ -6,6 +6,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
 
 local Config = require(ReplicatedStorage.Shared.Config.Chapter)
+local Objective = require(ReplicatedStorage.Shared.Objective)
 local Chapter = require(ServerScriptService.Server.Chapter)
 
 type State = Chapter.State
@@ -363,6 +364,28 @@ local function explore(escape: string, first: World, check: ((World) -> ())?): (
 	return #worlds, stuck, example
 end
 
+-- The objective line of one living player in this world: there is always one, and it never names a step that the chapter
+-- would refuse now.
+local function guided(world: World, expect: any)
+	local state, at, case = world.state, world.at[1], world.case
+	local leads = Objective.Leads({
+		facts = state.facts,
+		escape = state.escape,
+		outside = at == "road",
+		underground = UNDERGROUND[at] == true,
+		case = if case == "vault"
+			then "InVault"
+			elseif case == "machine" then "InMachine"
+			else if type(case) == "number" then "Held" else "Dropped",
+	})
+	expect.truthy(#leads > 0)
+	for _, lead in leads do
+		if lead.Fact and lead.Fact ~= "descended" then
+			expect.equal(Chapter.Refusal(state, lead.Fact), nil)
+		end
+	end
+end
+
 local function with(facts: { string }, escape: string?): State
 	local state = Chapter.New()
 	for _, fact in facts do
@@ -598,6 +621,9 @@ return function(t: any)
 					if not world.state.facts.evidence and world.at[1] ~= "dead" then
 						local pad = PAD_AT[Chapter.ReturnPad(world.state) :: string]
 						expect.equal(UNDERGROUND[pad] == true, UNDERGROUND[world.at[1]] == true)
+					end
+					if world.at[1] ~= "dead" then
+						guided(world, expect)
 					end
 				end
 			)

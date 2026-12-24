@@ -1,12 +1,11 @@
 --!strict
--- Owns the character state a client may ask to change, stored as Attributes on the character model:
---   Stance ("Walk" | "Crouch" | "Sprint")  and  Flashlight (boolean).
--- Requests arrive through validated remotes; the server applies WalkSpeed from config itself.
--- Every new character starts at Walk with the light off, and the light turns off on death.
+-- Owns the character's Stance ("Walk" | "Crouch" | "Sprint"), an attribute on the character model that a client may ask to
+-- change through a validated remote; the server applies WalkSpeed from config itself.
+-- Every new character starts at Walk with the light off, and the light turns off on death (attribute Flashlight; who may
+-- light it is EquipmentService's business).
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Flashlight = require(ReplicatedStorage.Shared.Config.Flashlight)
 local Movement = require(ReplicatedStorage.Shared.Config.Movement)
 local Remote = require(script.Parent.Parent.Remote)
 
@@ -34,10 +33,6 @@ end
 
 local function isStance(value: any): boolean
 	return type(value) == "string" and SPEEDS[value] ~= nil
-end
-
-local function isBoolean(value: any): boolean
-	return type(value) == "boolean"
 end
 
 local function onCharacter(character: Model)
@@ -68,15 +63,6 @@ function CharacterService.Init()
 		end
 		character:SetAttribute("Stance", stance)
 		humanoid.WalkSpeed = SPEEDS[stance]
-		return nil
-	end)
-
-	Remote.Listen("SetFlashlight", Flashlight.ToggleRate, { isBoolean }, function(player: Player, on: boolean): string?
-		local character = CharacterService.GetAlive(player)
-		if not character then
-			return "dead"
-		end
-		character:SetAttribute("Flashlight", on)
 		return nil
 	end)
 

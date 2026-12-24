@@ -36,10 +36,10 @@ Rules:
 - **Locations:** services in `src/server/Services/`, controllers in `src/client/Controllers/`, config in `src/shared/Config/`.
   Helper modules that are not services (`src/server/RateLimit`, `src/server/Remote`, `src/client/TouchButton`) are required directly and are not in a Boot list.
 
-### Current module list (M8-B2.4)
+### Current module list (M8-B2.5)
 | Boot order | Module | Studio path | Role |
 |---|---|---|---|
-| Server 1 | `CharacterService` | `ServerScriptService.Server.Services.CharacterService` | Stance and Flashlight attributes, WalkSpeed, respawn defaults, `GetAlive` |
+| Server 1 | `CharacterService` | `ServerScriptService.Server.Services.CharacterService` | Stance attribute, WalkSpeed, respawn defaults, `GetAlive` |
 | Server 2 | `NoiseService` | `…Services.NoiseService` | Server-derived footstep noise, `Emit`/`OnNoise` events |
 | Server 3 | `ChapterService` | `…Services.ChapterService` | Chapter 1 facts, circuits, escape state, checkpoint (M8-B2) |
 | Server 4 | `InteractionService` | `…Services.InteractionService` | ProximityPrompt → session → validated terminal requests; exports `CanReach` |
@@ -48,24 +48,29 @@ Rules:
 | Server 7 | `TaskService` | `…Services.TaskService` | Electrical task (M3): puzzle state, operator lock, breaker (sets `facilityPower`) |
 | Server 8 | `StandInService` | `…Services.StandInService` | Temporary prompts for steps that C1 and C2 build (M8-B2.3) |
 | Server 9 | `EvidenceService` | `…Services.EvidenceService` | The one evidence case: carrying, setting down, handing over, the broadcast (M8-B2.4) |
-| Server 10 | `TransportService` | `…Services.TransportService` | The lift as transport, the way up in Venting, who may leave through the gate (M8-B2.4) |
-| Server 11 | `ListenerService` | `…Services.ListenerService` | The Listener (M5): senses, navigation, strikes, animation and audio relay; owns the body and the `ListenerCue` relay |
-| Server 12 | `RoundService` | `…Services.RoundService` | Round lifecycle (M6): phase, epoch, seed, roster, the only spawn path, death, returns, outcomes, leaving through the gate, coordinated reset |
-| Server 13 | `SpectatorService` | `…Services.SpectatorService` | Checks living agents' view angles and relays them to spectators (M6 #049); presentation only |
+| Server 10 | `EquipmentService` | `…Services.EquipmentService` | Personal flashlight, battery and spares; supply spots and dropped piles; the `SetFlashlight` remote (M8-B2.5) |
+| Server 11 | `TransportService` | `…Services.TransportService` | The lift as transport, the way up in Venting, who may leave through the gate (M8-B2.4) |
+| Server 12 | `ListenerService` | `…Services.ListenerService` | The Listener (M5): senses, navigation, strikes, animation and audio relay; owns the body and the `ListenerCue` relay |
+| Server 13 | `RoundService` | `…Services.RoundService` | Round lifecycle (M6): phase, epoch, seed, roster, the only spawn path, death, returns, outcomes, leaving through the gate, coordinated reset |
+| Server 14 | `SpectatorService` | `…Services.SpectatorService` | Checks living agents' view angles and relays them to spectators (M6 #049); presentation only |
 | Client 1 | `CharacterController` | `StarterPlayer.StarterPlayerScripts.Client.Controllers.CharacterController` | Sprint/crouch input, speed and camera easing, Studio noise readout |
 | Client 2 | `FlashlightController` | `…Controllers.FlashlightController` | Draws own and teammates' lights from attributes |
-| Client 3 | `ChapterController` | `…Controllers.ChapterController` | One line for a new fact or a refusal (M8-B2.3) |
-| Client 4 | `InteractionController` | `…Controllers.InteractionController` | Terminal circuit panel |
-| Client 5 | `ElectricalTaskController` | `…Controllers.ElectricalTaskController` | Junction box panel UI, drawn only from replicated attributes |
-| Client 6 | `VaultController` | `…Controllers.VaultController` | Vault captions and carry line, from `VaultDoor` attributes only |
-| Client 7 | `EvidenceController` | `…Controllers.EvidenceController` | Carry line of the case, G / H, D-pad and touch buttons (M8-B2.4) |
-| Client 8 | `RideController` | `…Controllers.RideController` | Moves this player's own body at the agreed moment of a lift ride (M8-B2.4) |
-| Client 9 | `MovementAudioController` | `…Controllers.MovementAudioController` | Stance footsteps and landing from the `Stance` attribute; removes the default character sounds (M5) |
-| Client 10 | `ListenerAudioController` | `…Controllers.ListenerAudioController` | Critical cue playback (`ListenerCue`) and the Listener creature audio (M5) |
-| Client 11 | `RoundController` | `…Controllers.RoundController` | Round presentation (M6 P1–P4): preparation and waiting cards, deployment line, lift countdown/cancel/refusal line, freight-lift amber lighting, signal-lost cut, spectating (camera, Q/E/L1/R1/touch switching, observing HUD), Results fade and debrief dossier, audio isolation; disables the reset button |
+| Client 3 | `EquipmentController` | `…Controllers.EquipmentController` | Battery line, gear notices, hides supply spots this player has used (M8-B2.5) |
+| Client 4 | `ChapterController` | `…Controllers.ChapterController` | Notices for a new fact, a secured checkpoint or a refusal (M8-B2.3) |
+| Client 5 | `JournalController` | `…Controllers.JournalController` | Objective line, stall hints and the shared journal, J / Select / tap (M8-B2.5) |
+| Client 6 | `InteractionController` | `…Controllers.InteractionController` | Terminal circuit panel |
+| Client 7 | `ElectricalTaskController` | `…Controllers.ElectricalTaskController` | Junction box panel UI, drawn only from replicated attributes |
+| Client 8 | `VaultController` | `…Controllers.VaultController` | Vault captions and carry line, from `VaultDoor` attributes only |
+| Client 9 | `EvidenceController` | `…Controllers.EvidenceController` | Carry line of the case, G / H, D-pad and touch buttons (M8-B2.4) |
+| Client 10 | `RideController` | `…Controllers.RideController` | Moves this player's own body at the agreed moment of a lift ride (M8-B2.4) |
+| Client 11 | `MovementAudioController` | `…Controllers.MovementAudioController` | Stance footsteps and landing from the `Stance` attribute; removes the default character sounds (M5) |
+| Client 12 | `ListenerAudioController` | `…Controllers.ListenerAudioController` | Critical cue playback (`ListenerCue`) and the Listener creature audio (M5) |
+| Client 13 | `RoundController` | `…Controllers.RoundController` | Round presentation (M6 P1–P4): preparation and waiting cards, deployment line, lift countdown/cancel/refusal line, freight-lift amber lighting, signal-lost cut, spectating (camera, Q/E/L1/R1/touch switching, observing HUD), Results fade and debrief dossier, audio isolation; disables the reset button |
 | helper | `Expedition`, `RoundState` | `ServerScriptService.Server.Expedition`, `.RoundState` | Pure round rules (transitions, roster, `Decide`, outcome, frozen snapshot, seed derivation; spec-tested); authoritative phase/epoch and the `CanAct` gate (requires nothing, written only by RoundService) |
 | helper | `Step`, `Tell`, `Within` | `ServerScriptService.Server.*` | Prompt that sets one chapter fact; tells one player why they were refused; point in a box (M8-B2.3) |
-| helper | `ChapterState` | `StarterPlayer.StarterPlayerScripts.Client.ChapterState` | Decodes `Workspace.Chapter` for the client |
+| helper | `ChapterState`, `Notice` | `StarterPlayer.StarterPlayerScripts.Client.*` | Decodes `Workspace.Chapter` for the client; the one stack of short notice lines (M8-B2.5) |
+| helper | `Gear` | `ServerScriptService.Server.Gear` | Pure rules of the flashlight, battery and spares; spec-tested (M8-B2.5) |
+| helper | `Objective`, `Zones` | `ReplicatedStorage.Shared.*` | Pure: what the team can do next; which level a position is on (M8-B2.5) |
 | helper | `ArtifactRoll` | `ServerScriptService.Server.ArtifactRoll` | Pure weighted roll, spec-tested |
 | helper | `RateLimit`, `Remote` | `ServerScriptService.Server.RateLimit`, `.Remote` | Token bucket; validated RemoteEvent factory |
 | helper | `ElectricalPuzzle` | `ServerScriptService.Server.ElectricalPuzzle` | Pure puzzle logic (generate, patch, reading, solved); server-only so the solution never replicates |
@@ -76,7 +81,7 @@ Rules:
 | helper | `CameraOccluders` | `StarterPlayer.StarterPlayerScripts.Client.CameraOccluders` | Keeps the spectator camera out of visual-only art through a client-only mirror (M7 #075A; spec-tested) |
 | helper | `Debrief` | `ReplicatedStorage.Shared.Debrief` | Pure debrief text from the replicated results record (labels, clock, personnel; spec-tested) |
 | helper | `TouchButton` | `StarterPlayer.StarterPlayerScripts.Client.TouchButton` | Places CAS touch buttons beside the jump button |
-| config | `Movement`, `Noise`, `Flashlight`, `Interaction`, `ElectricalTask`, `Vault`, `Artifacts`, `Listener`, `ListenerAudio`, `PlayerAudio`, `Round`, `SpectatorView` | `ReplicatedStorage.Shared.Config.*` | Tunable data |
+| config | `Movement`, `Noise`, `Flashlight`, `Interaction`, `ElectricalTask`, `Vault`, `Artifacts`, `Listener`, `ListenerAudio`, `PlayerAudio`, `Round`, `SpectatorView`, `Chapter`, `Evidence`, `Lift`, `Journal` | `ReplicatedStorage.Shared.Config.*` | Tunable data |
 
 ### Character state (M1)
 - Attributes on the character model, written by the server only: `Stance` (`Walk`/`Crouch`/`Sprint`), `Flashlight` (bool).
@@ -105,6 +110,7 @@ Rules:
   subscribers never see the game's events.
 
 ### Flashlight
+- **Ownership and battery (M8-B2.5):** see "Equipment" below. `EquipmentService` writes the `Flashlight` attribute; nobody starts with a light.
 - The server only owns the `Flashlight` attribute. Each client draws lights: its own on a local part under the Camera that
   follows the camera; teammates' on a local SpotLight in their Head (no pitch: heads don't replicate look pitch).
 - Shadows (M2): the **own** light casts shadows (`LocalShadows = true`); teammates' lights do not (`RemoteShadows =
@@ -321,6 +327,18 @@ Code: `EvidenceService`, `TransportService`, `Carry`, `DropSpot`, `Expedition.El
 - **Run record:** `run.carrier` is the user id of who carried the evidence out.
 - **Studio only:** `ServerStorage.EvidenceTest`, `ServerStorage.TransportTest`; `tests/ChapterRun.luau` walks a real body from the road to the gate.
 
+### Equipment, objective and journal, spectators' streaming (M8-B2.5)
+- **Gear is personal.** Each player finds an own flashlight and spare batteries. Every supply spot (`M8Chapter.Gear`, 7 spots) gives each player one thing per expedition, so nobody can empty a spot for the others and one player cannot collect everything. Rules: `Gear.luau`; values: `Config/Flashlight.Battery` (`Life` 300 s of light, `Start` 120 s, `MaxSpares` 2, `Low` 20%).
+- **Keyed by user id**, not by character: death, a return and rejoining keep the flashlight and its charge. Spares drop in one pile where the player died; any teammate can take it as far as they have room. A reset clears everything.
+- **Battery** drains on the server only while the light is on. Empty: the light goes out; switching it on again loads a spare. Darkness never blocks progress: the light is a tool, no rule asks for it.
+- **Replicated:** Player `Light` (owns one), `Charge` (0 to 1 in steps of 0.05, 0 only when empty), `Spares`, `GearTaken`.
+- **Objective and journal are derived, never stored.** `Objective.Leads(view)` turns the chapter's facts, the escape state, the case and the player's own level into the open leads; `Config/Journal` holds all texts (provisional). The headline is the first open lead in story order; the journal lists all of them and one entry per known fact. Each client works it out for its own body, so separated players get different lines in Venting; a spectator reads the watched team's state.
+- **No answers.** A goal names a place or a purpose. After `StallTime` (240 s without a new fact, `Workspace.Chapter.since`) a hint says where to look. `tests/Chapter.spec.luau` walks every reachable state and requires an objective in each, and no lead that the chapter would refuse.
+- **Levels:** `Zones.Underground(position)` (below Y −60). The Listener ignores noise from the surface, structural noise included.
+- **Spectators stream around whoever they can watch:** `RoundService` gives Dead and Waiting players an extra replication focus (`Player:AddReplicationFocus`) on every living agent's root and takes it back afterwards. Without it, the world around a teammate far away is not on the spectator's client.
+- **Zone lighting was not built:** at graphics Level 21 all 26 places ran at 60 FPS with 68 lights (§9, M8-B2.5).
+- **Studio only:** `ServerStorage.EquipmentTest` (`Take` { players }, spot name or pile; `Charge` { players }, seconds). `tests/ClientRun.luau` plays the chapter on the client through real prompts and panel requests and reports the frame cost per place.
+
 ### Planned for M8 (not implemented)
 Copied on 2026-12-23 from [M8_DESIGN](M8_DESIGN.md) §9.1 and §9.2, which wins if they differ. Untested defaults: nothing below exists in code. New systems: [M8_DESIGN](M8_DESIGN.md) §9.3.
 
@@ -364,7 +382,8 @@ Client: CameraController, CharacterController (stance, flashlight), TaskUIContro
 | Remote | Direction | Arguments | Validation | Rate (burst, /s) |
 |---|---|---|---|---|
 | `SetStance` | C→S | `stance: "Walk" \| "Crouch" \| "Sprint"` | exact count, enum; character alive | 10, 8 |
-| `SetFlashlight` | C→S | `on: boolean` | exact count, boolean; character alive | 6, 4 |
+| `SetFlashlight` | C→S | `on: boolean` | exact count, boolean; `CanAct`; owns a flashlight with charge or a spare (M8-B2.5, `EquipmentService`) | 6, 4 |
+| (Supply and pile prompts `Triggered`, M8-B2.5) | engine → S | player | rate, `CanReach` (+2, line of sight; `CanAct`); spot not used yet by this player, room for a spare. No remote | 3, 1 per player |
 | `Interaction` | C→S | `target: Instance, action: "Close" \| circuit name, on: boolean` | exact count; target tagged `Interactable` and in Workspace; action enum; boolean; open session for that target; alive; within prompt distance + 4 studs; line of sight (M3); then the circuit rules (power, two at most, not after the evidence) | 5, 2 |
 | `Interaction` | S→C | `"Open" \| "Close", target` | server-built values only | — |
 | (ProximityPrompt `Triggered`) | engine → S | player | alive; within prompt distance + 4 studs; line of sight; no other panel open | 3, 1 per player |
@@ -468,6 +487,8 @@ Results are reported as Passed, Failed, Untested or Requires Manual Verification
 | Draw calls per view | ≤ 400 | max 132 (vault view) |
 | Client FPS (Studio playtest, focused) | ≥ 60 avg at the worst view | 60.0 avg at all 6 views (capped); worst frame 53.4–54.4 |
 | MeshParts / textures / decals / particles | 0 in M2 | 0 / 0 / 0 / 0 |
+
+**M8-B2.5, the whole chapter (2026-12-24, this PC, Studio window focused, 1475 × 764, graphics Level 21, solo, walking the Venting run from road to gate, no light switched on):** 60.0 FPS in all 26 places. Frame: 99% within 18.6 ms, worst 20.6 ms. GPU: mean 2.2 to 3.6 ms, worst 10.3 ms (vault). Render CPU: mean 2.1 to 3.1 ms. Worst view 155 draw calls and 52,736 triangles (facility corridor); surface at most 60 and 8,124. 68 lights stand in the place, 31 above and 37 below (more than the 32 of the table, at no measurable cost), 7 with shadows. **So no zone lighting was built.** Measure again when the surface gets its art. Method: `tests/ClientRun.luau`, `Zones()`.
 
 Triangles and draw calls come from `SceneAnalysisService:GetTriangleCompositionAsync()` (view-dependent) at eye height.
 

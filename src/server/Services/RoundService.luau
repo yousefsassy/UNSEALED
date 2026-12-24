@@ -34,6 +34,7 @@ local ServerStorage = game:GetService("ServerStorage")
 
 local ChapterConfig = require(ReplicatedStorage.Shared.Config.Chapter)
 local Round = require(ReplicatedStorage.Shared.Config.Round)
+local Spectate = require(ReplicatedStorage.Shared.Spectate)
 local Expedition = require(script.Parent.Parent.Expedition)
 local Returns = require(script.Parent.Parent.Returns)
 local RoundState = require(script.Parent.Parent.RoundState)
@@ -45,6 +46,7 @@ local ChapterService = require(script.Parent.ChapterService)
 local VaultService = require(script.Parent.VaultService)
 local TaskService = require(script.Parent.TaskService)
 local EvidenceService = require(script.Parent.EvidenceService)
+local EquipmentService = require(script.Parent.EquipmentService)
 local TransportService = require(script.Parent.TransportService)
 local ListenerService = require(script.Parent.ListenerService)
 
@@ -77,6 +79,7 @@ local accepted: { [Model]: boolean } = {}
 -- reused, and once its proxy is collected nothing can ask about it; eligible() also checks Parent.
 local departing: { [Player]: boolean } = setmetatable({}, { __mode = "k" }) :: any
 local departure = 0 -- os.clock() time the team leaves through the gate (0: no countdown)
+local watching: { [Player]: { [BasePart]: boolean } } = {} -- the bodies each spectator also streams around
 
 -- Enables the pad a body may appear on now, and that one alone. nil: the Listener is close, wait.
 local function aim(): SpawnLocation?
@@ -102,6 +105,37 @@ local function setAgent(player: Player, value: string)
 		player.ReplicationFocus = if value == "Alive" or (value == "Dead" and player.Character)
 			then nil
 			else pads[ChapterService.ReturnPad() :: string]
+	end
+end
+
+-- A spectator streams around every living agent as well, so the one they watch is there however far away the spectator's
+-- own body or checkpoint is. The client picks whom to watch and tells nobody.
+local function streamSpectators()
+	local phase = RoundState.Phase()
+	for _, player in Players:GetPlayers() do
+		local foci = watching[player] or {}
+		watching[player] = foci
+		local wanted = {}
+		if Spectate.Active(phase, player:GetAttribute("Agent")) then
+			for _, other in Players:GetPlayers() do
+				local _, _, root = CharacterService.GetAlive(other)
+				if other ~= player and root and other:GetAttribute("Agent") == "Alive" then
+					wanted[root] = true
+				end
+			end
+		end
+		for root in foci do
+			if not wanted[root] then
+				foci[root] = nil
+				player:RemoveReplicationFocus(root)
+			end
+		end
+		for root in wanted do
+			if not foci[root] then
+				foci[root] = true
+				player:AddReplicationFocus(root)
+			end
+		end
 	end
 end
 
@@ -171,6 +205,7 @@ local function onDied(player: Player, character: Model)
 	local entry = roster.entries[player.UserId]
 	if entry and entry.character == character and Expedition.Mark(roster, player.UserId, "Dead") then
 		entry.diedAt = os.clock()
+		EquipmentService.Drop(player, character)
 		RoundState.SetAgent(player, nil)
 		setAgent(player, "Dead")
 		print(`[Round] {player.Name} KIA in expedition {RoundState.Epoch()}`)
@@ -194,8 +229,11 @@ local function depart(entry: Entry)
 	if entry.status == "Returning" then
 		returns.owed[entry.userId] = true
 	end
-	if entry.status == "Returning" or entry.hunted and Expedition.Mark(roster, entry.userId, "Dead") then
+	if entry.status == "Returning" then
 		entry.diedAt = entry.diedAt or os.clock()
+	elseif entry.hunted and Expedition.Mark(roster, entry.userId, "Dead") then
+		entry.diedAt = entry.diedAt or os.clock()
+		EquipmentService.Drop(entry.player :: Player, entry.character)
 	end
 	Expedition.Leave(roster, entry.userId)
 	entry.load = nil
@@ -455,6 +493,7 @@ local function reset()
 	-- What people carry resets before characters go, so a carrier's drop callbacks are cut rather than fired.
 	VaultService.Reset(Expedition.Derive(seed, "loot"))
 	EvidenceService.Reset()
+	EquipmentService.Reset()
 	TransportService.Reset()
 	TaskService.Reset(Expedition.Derive(seed, "electrical"))
 	ListenerService.Reset(Expedition.Derive(seed, "listener"))
@@ -509,6 +548,7 @@ local function start(now: number)
 	failedStarts = 0
 	startedAt = now
 	setPhase("Expedition")
+	ChapterService.Begin()
 	print(`[Round] expedition {RoundState.Epoch()} started with {Expedition.Count(roster, "Alive")} agent(s)`)
 end
 
@@ -585,6 +625,7 @@ local function tick()
 	if phase == "Preparing" or phase == "Expedition" then
 		reconcile()
 	end
+	streamSpectators()
 	local returnable = false
 	if phase == "Preparing" and step == "Spawn" then
 		startLoads(now) -- a load still in flight from an earlier expedition delays this player's attempt
@@ -699,6 +740,7 @@ function RoundService.Init()
 	end)
 	Players.PlayerRemoving:Connect(function(player: Player)
 		departing[player] = true
+		watching[player] = nil
 		local entry = roster.entries[player.UserId]
 		if entry and entry.player == player then
 			-- While admission is open a departure frees the slot; after it closes the roster keeps the entry (Left).

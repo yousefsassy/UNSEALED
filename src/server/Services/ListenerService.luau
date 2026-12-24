@@ -1,7 +1,7 @@
 --!strict
 -- The Listener (M5): server-owned entity driven by the pure ListenerBrain (src/server/ListenerBrain.luau).
--- Senses: NoiseService events (filtered here: nothing from inside the safe zone) and touch-range contact with a clear
--- line between the bodies. It never reads a player's live position to track them: pursuit follows the brain's last
+-- Senses: NoiseService events (filtered here: nothing from inside the safe zone and nothing from above ground, not even
+-- Structural noise, which ignores distance) and touch-range contact with a clear line between the bodies. It never reads a player's live position to track them: pursuit follows the brain's last
 -- known position. Live positions are read only to protect players (safe zone, death) and to resolve a strike.
 -- Strikes: the brain decides; the server validates the intended target only (same character, alive, range, arc,
 -- line of sight, safe zone, attack id). A failed check is a miss; no other player is ever substituted.
@@ -28,6 +28,7 @@ local ListenerAnimation = require(script.Parent.Parent.ListenerAnimation)
 local ListenerAudio = require(script.Parent.Parent.ListenerAudio)
 local CharacterService = require(script.Parent.CharacterService)
 local Listener = require(ReplicatedStorage.Shared.Config.Listener)
+local Zones = require(ReplicatedStorage.Shared.Zones)
 local NoiseService = require(script.Parent.NoiseService)
 local Remote = require(script.Parent.Parent.Remote)
 local RoundState = require(script.Parent.Parent.RoundState)
@@ -598,6 +599,7 @@ function ListenerService.Init()
 			b
 			and RoundState.Active()
 			and (source == nil or RoundState.CanAct(source))
+			and Zones.Underground(event.position)
 			and not ListenerService.InSafeZone(event.position)
 		then
 			Brain.Hear(b, event :: any, os.clock())

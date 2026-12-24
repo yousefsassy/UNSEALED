@@ -3,8 +3,9 @@
 -- Rules: src/server/Chapter.luau. It touches no parts, players or phases; others read it or subscribe (OnChanged).
 -- Complete is the whole contract for a puzzle or scene: C1, C2 and C3a replace B2's stand-ins and call the same function.
 -- The caller checks reach; this checks the round, the player and the rules, and changes state with no yield in between.
--- Replicated (server-written): Workspace Chapter = one JSON snapshot { facts, circuits, escape, checkpoint }.
--- Reset() (RoundService) starts a new expedition.
+-- Replicated (server-written): Workspace Chapter = one JSON snapshot { facts, circuits, escape, checkpoint, since }. since:
+-- server time of the last new fact, for the objective's hints after a long stall.
+-- RoundService: Reset() prepares a new expedition, Begin() when it starts.
 -- Studio only: ServerStorage attribute EscapeState (Blackout | Lockdown | Venting) and BindableFunction
 -- ServerStorage.ChapterTest. Neither has any effect outside Studio.
 local HttpService = game:GetService("HttpService")
@@ -21,6 +22,7 @@ local IS_STUDIO = RunService:IsStudio()
 local ChapterService = {}
 
 local state = Chapter.New()
+local since = 0
 local listeners: { () -> () } = {}
 
 local function keys(set: { [string]: any }): { string }
@@ -40,6 +42,7 @@ local function changed()
 			circuits = keys(state.circuits),
 			escape = state.escape,
 			checkpoint = state.checkpoint,
+			since = since,
 		})
 	)
 	for _, listener in listeners do
@@ -70,6 +73,7 @@ function ChapterService.Complete(fact: string, player: Player?): string?
 	if refusal then
 		return refusal
 	end
+	since = workspace:GetServerTimeNow()
 	print(`[Chapter] {fact}{if fact == "evidence" then ` ({state.escape})` else ""}`)
 	changed()
 	return nil
@@ -104,6 +108,11 @@ function ChapterService.Has(fact: string): boolean
 	return state.facts[fact] == true
 end
 
+-- Read only.
+function ChapterService.Facts(): { [string]: boolean }
+	return state.facts
+end
+
 function ChapterService.Checkpoint(): string
 	return state.checkpoint
 end
@@ -132,6 +141,11 @@ end
 
 function ChapterService.Reset()
 	state = Chapter.New()
+	changed()
+end
+
+function ChapterService.Begin()
+	since = workspace:GetServerTimeNow()
 	changed()
 end
 

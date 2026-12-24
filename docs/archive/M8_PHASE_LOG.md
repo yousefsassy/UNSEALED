@@ -14,7 +14,7 @@ Detail of closed M8 phases, moved out of [CURRENT_MILESTONE](../CURRENT_MILESTON
 Open items were not closed by the acceptance: [ROADMAP](../ROADMAP.md) "Open after M8-B1".
 
 ## M8-B2: finished steps (2026-12-24, #083 and #084)
-Moved from CURRENT_MILESTONE at the end of B2.4.
+Moved from CURRENT_MILESTONE at the end of B2.4 (B2.0 to B2.3) and of B2.5 (B2.4).
 
 ### B2.0 results (passed)
 - **Baseline:** 156 of 156 specs, `selene` clean, checkpoint hashes as documented.
@@ -44,3 +44,28 @@ Moved from CURRENT_MILESTONE at the end of B2.4.
 - **Real input:** junction box, breaker (refused before the descent, accepted after), terminal. Seven bad terminal requests refused, two circuits at most.
 - **My reading, please check:** "the corridor lamps" of the `lights` circuit are `Tube1`, `Tube3` and `JunctionCageLamp`.
 - **Placeholder:** station power is one held breaker prompt; its gauge and valve puzzle has no approved spec.
+
+### B2.4 results (passed)
+**Built:** see [ARCHITECTURE](../ARCHITECTURE.md) "Evidence, transport and the way out". Tools: [ChapterRun](../../tests/ChapterRun.luau) walks the whole chapter, [SiteCheck](../../tests/SiteCheck.luau) compares the place with the rules.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Specs | 204 of 204; every reachable chapter state has a way out | Simulated |
+| Road to gate, walked, no teleport | Blackout 648 s, Lockdown 653 s, Venting 689 s; no server correction | One real client body, simulated input; breaker set by hook |
+| Place against the rules | 13 columns, 171 pairs of places each, 0 differences | Simulated |
+| Lift: refusals, cancel, death while boarding, before and after the change of level | 0 failures | One real client |
+| Client that refuses to move | Server moved it 5.9 s into the ride, gave the body back; one correction | One and two real clients |
+| Case: two takes in one frame, death, 90 s, stair, void, lost in a ride | 0 failures; always exactly one case | One real client |
+| Broadcast after its player died; gate countdown cancelled three ways | 0 failures | One real client |
+| Resets during boarding, both ride halves, carrying, broadcast | 0 failures | One real client |
+| Squeezing out of both cars | 22 attempts, none out | One real client, simulated input |
+| Real prompts and keys: case, both levers, transmitter, G, H; malformed remote calls | Work; bad calls ignored | One real client |
+| Two players: same ticket, missing name, hand-over, carrier dies mid-ride, spectator, both escape | 0 failures. Teammate or camera on the wrong level: **0 frames** (about 210 per ride on the 60 FPS client, also while walking) | **Two real local clients** |
+| Real disconnect of the carrier during a ride | Case came up with the car; the other escaped alone | **Two real local clients** |
+| Return defects of B2.2: same pad, second return, hanging load; a return due during a ride | Still fixed; the return waits and appears on the new level | **Two real local clients** |
+| One-way door and terminal used by two at once | Correct | **Two real local clients** |
+
+- **Not tested:** `DropSpot` on the graybox floors has no unit spec (checked on a grid in the place instead); the same user really rejoining (simulated only), four players, phones, frame rate, the Listener together with the new route, the junction box again (unchanged since B2.3).
+- **Rule made stricter:** the broadcast also needs `surfaced`, as in the plan's diagram, so nobody can get ahead of the lift.
+- **For the owner to judge:** wording, timing (5 s boarding, 8 s ride, 10 s broadcast, 5 s gate), looks of the cars and the case.
+- **Placeholders:** station power is one held prompt; 13 stand-in prompts; the lift is silent (synthesised machinery was rejected, a real recording is needed); the corridor lamps of the `lights` circuit are my reading (`Tube1`, `Tube3`, `JunctionCageLamp`).
