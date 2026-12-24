@@ -20,6 +20,7 @@
 | 2026-12-23 | Created. Plan text unchanged; only labels added |
 | 2026-12-23 | M8-B1 (#078B): layout and door table now live in [M8_B1_PLAN_078B](M8_B1_PLAN_078B.md), test results in [m8_b1/RESULTS](m8_b1/RESULTS.md). Section 3: seal and dampers. Section 4: B1 layout note. Section 6.5: ways out. Section 7.4: flue and stair separated, antechamber unavoidable. Section 7.5: navigation row |
 | 2026-12-24 | M8-B1 accepted (#081). Section 3: seal rule accepted in principle, with conditions. Section 7.5: navigation row. Open items and their phases: [ROADMAP](ROADMAP.md) "Open after M8-B1" |
+| 2026-12-24 | M8-B2 approved (#083). Section 5: the seal also needs the station map. Section 8: shorter delay when alone. Section 9.4: strict boarding, interrupted broadcast. Architecture: [M8_B2_PLAN_083](M8_B2_PLAN_083.md) |
 
 ---
 
@@ -98,7 +99,7 @@ Gatehouse -> flashlight, first battery, station map, keeper's key (roster + lock
  '-- HER ANSWER (4 notes) the score shows two; the other two are found in two of three places:
                           sound mirror inscription | back of a photograph in his cabinet (dining room) | her songbook
 DUET -> she recognises it -> she opens his WORKROOM -> RELEASE CARD + MUSIC BOX
-SEAL = station power + keeper's key + the card's lever order          -> CHECKPOINT, descent
+SEAL = station power + keeper's key + the card's lever order + map    -> CHECKPOINT, descent
 Landing -> Power Room wiring (its two known pairs become documents)   -> loud, wakes the Listener
 Terminal: two circuits for three uses (Records door, Gallery door, corridor lights)
  |-- RECORDS ARCHIVE  staff number -> index card -> case file: clearance A + his refused objections. CHECKPOINT
@@ -285,7 +286,7 @@ Altered facility -> surface -> broadcast at the Signals hut -> gate opens -> esc
 
 ### 8.1 The rule
 - **[CONFIRMED]** lethal catch, screamer, spectating and the shared reserve; **[DEFAULT]** for one charge for everyone waiting. A catch is lethal, then the screamer, then spectating. After a delay, **one charge brings back everyone who is waiting** at the last secured checkpoint. When the reserve is empty, death is final, and a wipe then fails the expedition.
-- **[CONFIRMED]** that a wipe is never charged twice; **[DEFAULT]** for the rest. **A full wipe is the same rule with the same delay.** It can never be charged twice.
+- **[CONFIRMED]** that a wipe is never charged twice; **[DEFAULT]** for the rest. **A full wipe is the same rule with the same delay.** It can never be charged twice. **[CONFIRMED, provisional value, #083]** A player alone waits 10 s instead of 40 s: nobody can be gaming the wait.
 - **[CONFIRMED]** the principle; **[DEFAULT]** for the method. **Never beside a monster:** checkpoint rooms are closed to monsters. If one is close outside, the return waits, then uses an older checkpoint.
 - **[DEFAULT]** **Checkpoints:** gatehouse, seal and landing, Records Archive, then the point where the team surfaces.
 - **[CONFIRMED]** that death has consequences and never loses critical items; **[DEFAULT]** for the list. **Consequences:** time, a charge, and your spare batteries stay where you fell. Key items belong to the team; evidence follows 7.2; the artifact drops at the last valid floor.
@@ -309,7 +310,7 @@ Altered facility -> surface -> broadcast at the Signals hut -> gate opens -> esc
 | Parameter | First guess | What would change it | Status |
 |---|---|---|---|
 | Reserve size | 3 for every party size (in a rough simulation, scaling by party size hurt solo players) | Share of groups failing, by party size | [DEFAULT] |
-| Return delay | About 40 s | Whether dead players stop watching or leave | [DEFAULT] |
+| Return delay | 40 s in a group, 10 s alone (#083) | Whether dead players stop watching or leave | [CONFIRMED] as provisional |
 | Triggered returns per player | 2 in a group | Griefing, or weak players left out | [DEFAULT] |
 | Mourner chase | Starts below sprint speed (17 against 20), rises to 23 in about 10 s; a caught sprinter lasts 12 to 18 s by calculation | Whether players reach closets; whether loops appear | [DEFAULT] |
 | Warning before a strike | At least 3 s, as the Listener has now | Deaths that testers call unfair, at each latency | [DEFAULT] |
@@ -355,7 +356,8 @@ Altered facility -> surface -> broadcast at the Signals hut -> gate opens -> esc
 | Evidence case dropped anywhere | Section 7.2 | [DEFAULT] |
 | Terminal power switched while someone is inside | Doors always open from inside | [DEFAULT] |
 | All batteries used | Every required puzzle has its own light | [DEFAULT] |
-| One player refuses to board the lift or gate | Blocks the team today; test, and add a long final countdown if it happens | [DEFAULT] |
+| One player refuses to board the lift or gate, or keeps the evidence | **Strict in B2 (#083):** every living, connected member must be there; the game shows who is missing. No final call: a player left above could not reliably follow. Known risk of endless waiting | [CONFIRMED] for B2; **[OPEN]** anti-griefing policy, due before C3a |
+| Broadcast interrupted while the case is in the machine | Once started it runs to a server deadline, with nobody needed near it; then the case waits beside the machine | [DEFAULT] |
 | Someone cannot hear, or chat is off | Section 6.8 | [DEFAULT] |
 
 ### 9.5 Risks

@@ -42,11 +42,12 @@ Rules:
 | Server 1 | `CharacterService` | `ServerScriptService.Server.Services.CharacterService` | Stance and Flashlight attributes, WalkSpeed, respawn defaults, `GetAlive` |
 | Server 2 | `NoiseService` | `…Services.NoiseService` | Server-derived footstep noise, `Emit`/`OnNoise` events |
 | Server 3 | `InteractionService` | `…Services.InteractionService` | ProximityPrompt → session → validated panel actions; exports `CanReach` |
-| Server 4 | `VaultService` | `…Services.VaultService` | Vault lifecycle, loot roll, reveal, carry and drop (M4) |
-| Server 5 | `TaskService` | `…Services.TaskService` | Electrical task (M3): puzzle state, operator lock, breaker, calls `VaultService.Authorize()` |
-| Server 6 | `ListenerService` | `…Services.ListenerService` | The Listener (M5): senses, navigation, strikes, animation and audio relay; owns the body and the `ListenerCue` relay |
-| Server 7 | `RoundService` | `…Services.RoundService` | Round lifecycle (M6): phase, epoch, seed, roster, the only spawn path, death, outcomes, freight-lift extraction (P2), coordinated reset |
-| Server 8 | `SpectatorService` | `…Services.SpectatorService` | Checks living agents' view angles and relays them to spectators (M6 #049); presentation only |
+| Server 4 | `ChapterService` | `…Services.ChapterService` | Chapter 1 facts, circuits, escape state, checkpoint (M8-B2) |
+| Server 5 | `VaultService` | `…Services.VaultService` | Vault lifecycle, loot roll, reveal, carry and drop (M4) |
+| Server 6 | `TaskService` | `…Services.TaskService` | Electrical task (M3): puzzle state, operator lock, breaker, calls `VaultService.Authorize()` |
+| Server 7 | `ListenerService` | `…Services.ListenerService` | The Listener (M5): senses, navigation, strikes, animation and audio relay; owns the body and the `ListenerCue` relay |
+| Server 8 | `RoundService` | `…Services.RoundService` | Round lifecycle (M6): phase, epoch, seed, roster, the only spawn path, death, outcomes, freight-lift extraction (P2), coordinated reset |
+| Server 9 | `SpectatorService` | `…Services.SpectatorService` | Checks living agents' view angles and relays them to spectators (M6 #049); presentation only |
 | Client 1 | `CharacterController` | `StarterPlayer.StarterPlayerScripts.Client.Controllers.CharacterController` | Sprint/crouch input, speed and camera easing, Studio noise readout |
 | Client 2 | `FlashlightController` | `…Controllers.FlashlightController` | Draws own and teammates' lights from attributes |
 | Client 3 | `InteractionController` | `…Controllers.InteractionController` | Terminal panel UI |
@@ -160,7 +161,7 @@ Rules:
 - **Carry:** one carrier. Take = prompt trigger with rate, `CanReach` +2, `Open`, no holder, alive. The model is unparented while carried.
 - **Drop and recovery:** death, respawn or leaving drops the same model once (idempotent) at the carrier's last valid sample: a `Shell` floor facing up with a clear box above (sampled every 0.5 s). Otherwise it returns to the pedestal. A drop faces world −Z. A dropped artifact's prompt has `RequiresLineOfSight = false` (#046): the engine's check counts character limbs, so the dead carrier's body hid it; `CanReach` still refuses a Take through geometry. After `Halt` (Results) no drop happens until `Reset`.
 - **API:** `Authorize()`, `GetHolder(): Player?`, `GetState()`, `Secure()` (extraction), `Halt()` (Results), `Reset(seed)`. `Reset` is server-only and cancels the timeline, tweens, collision check and drop callbacks. `RoundService` resets TaskService in the same step ("Round lifecycle (M6)").
-- **Noise:** `High`, source `"vault"`, at 0 s and 4.4 s of the opening, from the door's rest position, no player.
+- **Noise:** `Structural` (heard at any distance), source `"vault"`, at 0 s and 4.4 s of the opening, from the door's rest position, no player.
 - **Effects:** `Config/Artifacts.Effect = {Key, Needs}` is data only. No benefit or curse is implemented.
 - **Template contract** (`ServerStorage.Artifacts.<Model>`): PrimaryPart `Base`; pivot = bottom centre (`Base.PivotOffset`); front = −Z; all parts anchored, no CanCollide/CanTouch; only `Base` CanQuery; disabled Take prompt on `Base.PromptAttachment`.
 - **Studio only:** `ServerStorage` attributes `VaultSeed`, `VaultForceRoll` (1..1000) and BindableFunction `ServerStorage.VaultTest` (`Authorize`, `Trigger`, `Take`, `DropFrom`, `Reset`, `State`).
@@ -252,6 +253,18 @@ Owner-approved in #040–#042 ([DECISIONS](DECISIONS.md), M6 entries). Code: `Ro
 - **Studio only:** the `ServerStorage.RoundTest` BindableFunction (`"Reset"`; `"Lever", {Player}` pulls through every server check except the engine prompt; returns the state, including `Departure`, `Rearm`, `Eligibility` and `Results`) and the attributes `ExpeditionSeed`, `RoundAdmitTime`, `RoundTestLoadDelay` (ServerStorage or a server-set Player attribute) and `RoundTestLoadFail`. All of them are read only when `RunService:IsStudio()` is true, and ServerStorage never replicates.
 
 ## 4. Planned systems and dependencies (target)
+### Chapter 1 state (M8-B2, in progress)
+- **One truth.** `ChapterService` is the only writer of the expedition's facts, terminal circuits, escape state and secured checkpoint. Data: `Config/Chapter`. Pure rules: `src/server/Chapter.luau`. Doors are computed from the state (`Chapter.Door`), never stored, so doors, objective and tests cannot disagree.
+- **Contract for puzzles and scenes:** `ChapterService.Complete(fact, player): string?` (nil: done; otherwise the reason). It checks the phase, the player and the fact's needs with no yield. The caller checks reach. C1, C2 and C3a replace stand-ins by calling the same function.
+- **Facts are permanent** until `Reset()` (RoundService). Key, card, map, hammers and clearances are facts, not objects: nobody can lose or duplicate them.
+- **Escape state:** fixed once, together with `evidence`. Default `Blackout`.
+- **Checkpoints** only move forward. `landing` and `surfacing` are secured in the same step as `descended` and `surfaced`, so a return can never appear on the level the team left.
+- **Circuits** are set on or off, never toggled; at most two; `lights` starts on.
+- **Replicated:** `Workspace.Chapter`, a JSON snapshot `{ facts, circuits, escape, checkpoint }`.
+- **Softlock proof:** `tests/Chapter.spec.luau` searches every reachable state and requires a way out from each.
+- **Listener switch:** `Config/Listener.Enabled = false` during B2: he is not spawned; everything else about him is unchanged.
+- **Studio only:** `ServerStorage` attributes `EscapeState`, `ListenerEnabled`; BindableFunction `ServerStorage.ChapterTest` (`Complete`, `Circuit`, `Secure`).
+
 ### Planned for M8 (not implemented)
 Copied on 2026-12-23 from [M8_DESIGN](M8_DESIGN.md) §9.1 and §9.2, which wins if they differ. Untested defaults: nothing below exists in code. New systems: [M8_DESIGN](M8_DESIGN.md) §9.3.
 

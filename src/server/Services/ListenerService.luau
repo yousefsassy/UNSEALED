@@ -14,7 +14,9 @@
 -- (ReplicatedStorage.Remotes.ListenerCue, server to client only). The positional creature audio is client-side.
 -- Round (M6): it senses, moves and strikes only during Expedition, and only acting agents (RoundState.CanAct) can be
 -- heard, touched, attended to or struck. Reset(seed) (RoundService) respawns it Dormant from the expedition seed.
--- Studio only: ServerStorage attribute ListenerSeed (seed override) and BindableFunction ServerStorage.ListenerTest.
+-- Config Enabled = false: no entity is spawned; with no brain, noise, cues and strikes do nothing.
+-- Studio only: ServerStorage attributes ListenerSeed and ListenerEnabled (overrides) and BindableFunction
+-- ServerStorage.ListenerTest.
 local Players = game:GetService("Players")
 local PathfindingService = game:GetService("PathfindingService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -478,6 +480,11 @@ local function spawnEntity()
 	print(`[Listener] spawned at {spawnName}`)
 end
 
+local function enabled(): boolean
+	local override = if IS_STUDIO then ServerStorage:GetAttribute("ListenerEnabled") else nil
+	return if type(override) == "boolean" then override else Listener.Enabled
+end
+
 -- Server-only, never yields. Cancels paths, attacks, timers and stale callbacks, then respawns Dormant from `given`
 -- (the Studio ListenerSeed override wins). RoundService calls this as part of the coordinated round reset.
 function ListenerService.Reset(given: number)
@@ -492,7 +499,9 @@ function ListenerService.Reset(given: number)
 	model, humanoid, root, anim = nil, nil, nil, nil -- the tracks went with the model's Animator
 	seed = listenerSeed(given)
 	ListenerAudio.Reset(relay, generation, Players:GetPlayers())
-	spawnEntity()
+	if enabled() then
+		spawnEntity()
+	end
 end
 
 local function snapshot(): any

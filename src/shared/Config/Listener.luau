@@ -3,6 +3,10 @@
 -- Brain: src/server/ListenerBrain.luau. Service: src/server/Services/ListenerService.luau. See docs/ARCHITECTURE.md.
 -- Times in seconds, distances in studs, speeds in studs/s.
 return {
+	-- Off for M8-B2: the chapter is walked without monsters (owner, #083). Off means he is never spawned; nothing else about
+	-- him changes. Read at every round reset. Studio only: ServerStorage attribute ListenerEnabled (boolean) overrides it.
+	Enabled = false,
+
 	-- Seeded choice from these Workspace.Facility.Markers.EntitySpawnPoints markers.
 	SpawnPool = { "Listener1_Junction", "Listener2_Tunnel" },
 	-- Entity template (place-owned): ServerStorage.Entities.<Template>.
