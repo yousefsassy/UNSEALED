@@ -87,3 +87,34 @@ Moved from CURRENT_MILESTONE at the end of B2.4 (B2.0 to B2.3), B2.5 (B2.4) and 
 
 - **All texts are provisional** (`Config/Journal`), taken from [M8_DESIGN](../M8_DESIGN.md).
 - **For the owner to judge:** battery life (5 min of light, first battery 2 min), 240 s before a hint, wording, place and size of the objective line.
+
+### B2.6 results (passed)
+| Check | Result | Evidence |
+|---|---|---|
+| Specs | 219 of 219 | Simulated |
+| Road to gate in one pass, real prompts, wiring, breaker and terminal, no skipping | Blackout 296 s, Lockdown 300 s, Venting 302 s; right objective at every step. Blackout again on the very last build: 294 s, no warnings, graphics on Automatic (after it one line changed in the return rule, checked by specs and a live failed return) | One real client, simulated input |
+| Road to gate with two players, separate tasks above ground, Lockdown | Both out, 316 s | **Two real local clients**, one walking by simulated input, the other placed by hooks. The run was interrupted once at the vault by a test fault and continued |
+| Place against the rules | 13 states, 171 pairs of places each, 0 differences; now also the corridor lamps | Simulated |
+| Evidence on every floor | 39 of 39 floors: set down and taken back. New automated check: `SiteCheck.floors()` and `recover(player)` | One real client body, server hooks |
+| Corridor lamps | The three are all working ceiling lamps of the corridor. Still provisional | Simulated, picture |
+| Listener on | Ignores the surface; hears, hunts, kills below; evidence recovered after the kill; three resets; walks to the corridor, power room, antechamber, tunnel, gallery, lobby, workstation, the foot of the stair and the open vault's door. Not into the archive (too low for him, by design) or his safe zone. Not tried: silent room, inside the vault | One real client |
+| Death and return | Every checkpoint, all three ways up: the way on is open | One real client |
+| Interrupted rides | Death while boarding, going down, going up with the evidence; reset in three moments: nothing lost, next ride works | One real client |
+| First body fails to load | Once: back after 6 s, free. Twice: waits, no third try. Hanging: late body thrown away, next expedition normal. Alone: starts over as before | **Two real local clients**, injected failures |
+| Leave and come back | Gear and charge kept | Simulated rejoin in a two-client test |
+| The watched player dies; evidence handed over; the carrier dies and the teammate takes it | Work | **Two real local clients** |
+| Snowbank, back out | 14 attempts, none out | Two-client server, simulated input |
+| Phone, 667 × 375 | Journal, light, carry buttons, terminal, lift countdown, death screen work | **Device simulator only**, simulated taps |
+| Frame rate | 60 FPS in every place, also with the light on ([ARCHITECTURE](../ARCHITECTURE.md) §9) | Direct measurement, focused window |
+| Patch file | Rebuilds `M8Chapter` from the file: 240 instances, 0 differences | Simulated |
+
+**Fixed here:** corridor glass kept glowing with its circuit off; the evidence could not be set down on the generator cabin's floor and the horn hall's catwalk; the Listener was audible through the rock; with the landing passage open he stood still instead of walking the long way west; on phones the objective covered the battery line and a row of the terminal.
+
+**Not tested:** four players; the same user really rejoining; a real phone; real latency; anybody who does not know the chapter.
+
+**Left open on purpose** ([ROADMAP](../ROADMAP.md) "Open after M8-B1"): a player who refuses to board or leave (18), late arrivals (20), monster fairness (1 to 7), the Listener's snags (8), all wording, no lift sound, the terminal (C2).
+
+**For the owner to judge:** the questions at the end of the [guide](../m8_b2/PLAYTEST_GUIDE.md).
+
+### B2 closeout (#087)
+Technically accepted and closed on 2026-12-24 after the owner's own expedition and a final regression: [ACCEPTANCE_087](../m8_b2/ACCEPTANCE_087.md).

@@ -1,13 +1,19 @@
 # M8-C1a creative handoff: the house and the Mourner
 
-Start brief for a fresh session, written 2026-12-24 (#086C). It says what to build towards and where to read it. Details stay in the linked documents.
+Start brief for a fresh session, written 2026-12-24 (#086C), updated at the B2 closeout (#087). It says what to build towards and where to read it. Details stay in the linked documents.
 
 ## 1. Gate
-**C1 is not authorised.** It needs both:
-1. The owner has played and accepted B2 ([guide](m8_b2/PLAYTEST_GUIDE.md)), and corrections from that playtest are done.
-2. The owner's own go-ahead for C1a.
+1. **Done (#087):** the owner played the whole chapter and accepted B2 as a technical foundation. No corrections of B2 were asked for. Start place: `UNSEALED_M8_WORKING.rbxl`, same bytes as read-only `UNSEALED_M8_B2_APPROVED.rbxl` ([record](m8_b2/ACCEPTANCE_087.md)). Make a read-only `UNSEALED_M8_C1A_BEFORE.rbxl` copy first.
+2. **Open: the owner's own go-ahead for C1a.** C1a is not authorised.
 
 Then present a C1a plan and wait for approval. Build nothing before it.
+
+### What the owner's playtest adds
+Accepting B2 was **not** creative acceptance. The owner finished, but was lost without the notices (worst: the map's bearing and the gallery clearance), found the chapter a lifeless loop of collecting, carrying, activating and unlocking, and said that monsters, atmosphere and art on top of that loop would not be enough. The seven requirements that follow from it: [ROADMAP](ROADMAP.md) "Creative quality requirements". They do not widen the scope below. For C1a they mean:
+- **The Mourner must change what players do**, not interrupt errands. That is already points 2 and 4 of the horror test.
+- **The simple collecting tasks of the horror test are scaffolding** to make people move through the house. They are not a design, and step 2 replaces those in the house.
+- **Hide the objective line and notices in part of the playtests** and write down where people get lost.
+- **The bearing and the clearance are not C1a.** They belong to C1b (map), C2a and C2b. Do not pull them forward.
 
 ## 2. Which document decides what
 | Document | Role |

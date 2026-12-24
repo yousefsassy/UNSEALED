@@ -12,6 +12,16 @@ Entry template:
 
 ---
 
+## 2026-12-24: M8-B2 closeout, technically accepted (#087)
+- **Done:** the owner finished the chapter by hand and accepted B2 as a technical foundation, not as an experience. Final regression on the exact candidate, feedback recorded, checkpoint, documents, two local commits, backup. No gameplay code, place or test file changed.
+- **Files:** new [ACCEPTANCE_087](m8_b2/ACCEPTANCE_087.md); ROADMAP (C1a/C1b/C2a/C2b, creative quality requirements, open items 21 to 23), both C1 handoffs, DECISIONS, INDEX, CURRENT_MILESTONE, `archive/M8_PHASE_LOG`, `places/README`, one status line in the #086 proposal. The missing #086 entry below went into its own commit with the #086 documents.
+- **Studio changes:** none. Tests ran in a throwaway copy of the candidate.
+- **Decisions:** B2 closed; creative quality requirements; C1a next, beginning with the ordinary-night Mourner.
+- **Corrected:** the technical C1 handoff called the generator and seal off limits for all of C1. Both change in C1b; C1a leaves them alone.
+- **Tests:** Passed: 219 of 219 specs; 13 door states; road to gate in Blackout (293.9 s), Lockdown (299.5 s) and Venting (301.7 s) with one driven client; deaths, returns, evidence, gates and resets; the last changed return rule with two real local clients. Manual: the owner's own expedition. Untested: four players, real networks, real phones, a real rejoin, fear and fairness.
+- **Known issues:** ROADMAP "Open after M8-B1", items 1 to 8, 11, 13 to 18 and 20 to 23.
+- **Next:** C1a, in a fresh session, after the owner's go-ahead: plan first ([brief](M8_C1_CREATIVE_HANDOFF.md)).
+
 ## 2026-12-24: #086 Chapter 1 creative review (#086A to #086C), documentation only
 - **Done:** audit of Chapter 1 before C1 (is there enough real gameplay behind the five-minute automated run?), then a creative proposal that the owner corrected and approved as a **provisional creative production reference**. Not canon, not an authorisation to build. Written up later, in #087.
 - **Files:** new [M8_CREATIVE_PROPOSAL_086](M8_CREATIVE_PROPOSAL_086.md) (approval register at the top) and [M8_C1_CREATIVE_HANDOFF](M8_C1_CREATIVE_HANDOFF.md); changed CURRENT_MILESTONE, DECISIONS, INDEX.

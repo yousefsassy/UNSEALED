@@ -2,6 +2,8 @@
 
 **Status: approved by the owner on 2026-12-24 (#086C) as the *provisional creative production reference* for Chapter 1.** It is not final canon and not an authorisation to build. [M8_DESIGN](M8_DESIGN.md) stays the authority. Nothing here is built. C1 start brief: [M8_C1_CREATIVE_HANDOFF](M8_C1_CREATIVE_HANDOFF.md). Every duration, cost and performance statement is an unverified estimate.
 
+**Since then (#087):** B2 is technically accepted and closed, so the lines below that wait for the B2 playtest are history. The owner's feedback and the requirements it adds: [ROADMAP](ROADMAP.md) "Creative quality requirements". Nothing in the register changed.
+
 ## Approval register
 
 **Approved direction (#086A to #086C)**

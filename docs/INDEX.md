@@ -21,11 +21,13 @@ Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this in
 | Question | Source (section) |
 |---|---|
 | **M8 working design** (Chapter 1: story, world, puzzles, monsters, vault, finale, death, systems); every entry labelled | [M8_DESIGN](M8_DESIGN.md) |
+| **M8-B2 acceptance (#087):** the owner's feedback, final regression, checkpoint | [m8_b2/ACCEPTANCE_087](m8_b2/ACCEPTANCE_087.md) |
+| **Creative quality requirements** (#087) for every phase from C1a | [ROADMAP](ROADMAP.md) ("Creative quality requirements") |
 | **M8-B2 approved plan and owner decisions** (#083): architecture, sequence, tests | [M8_B2_PLAN_083](M8_B2_PLAN_083.md) |
-| **M8-B2 playtest guide** for the owner | [m8_b2/PLAYTEST_GUIDE](m8_b2/PLAYTEST_GUIDE.md) |
-| **M8-C1 technical handoff** (not authorised yet): what stays, what is replaced, decisions needed | [M8_C1_HANDOFF](M8_C1_HANDOFF.md) |
+| M8-B2 playtest guide (played by the owner, #087) | [m8_b2/PLAYTEST_GUIDE](m8_b2/PLAYTEST_GUIDE.md) |
+| **M8-C1 technical handoff** (C1a and C1b): what stays, what is replaced and in which phase | [M8_C1_HANDOFF](M8_C1_HANDOFF.md) |
 | **Chapter 1 creative proposal** (#086): direction approved, details provisional, story not canon; M8_DESIGN wins | [M8_CREATIVE_PROPOSAL_086](M8_CREATIVE_PROPOSAL_086.md) |
-| **M8-C1a creative handoff** (not authorised yet): scope, order, horror test, decisions to bring | [M8_C1_CREATIVE_HANDOFF](M8_C1_CREATIVE_HANDOFF.md) |
+| **M8-C1a start brief** (next phase, not authorised yet): scope, order, horror test, decisions to bring | [M8_C1_CREATIVE_HANDOFF](M8_C1_CREATIVE_HANDOFF.md) |
 | M8-B2 start brief (background; the plan wins): state, scope, constraints, questions to settle first | [M8_B2_HANDOFF_081](M8_B2_HANDOFF_081.md) |
 | **M8-B1 acceptance (#081):** the owner's words, checkpoint, closeout checks | [m8_b1/ACCEPTANCE_081](m8_b1/ACCEPTANCE_081.md) |
 | Open items after M8-B1 and the phase that settles each | [ROADMAP](ROADMAP.md) ("Open after M8-B1") |
@@ -84,7 +86,7 @@ Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this in
 | Camera convention for all environment art (#075A) | [ARCHITECTURE](ARCHITECTURE.md) §7 |
 | #075A spectator camera repair: test recipe (results in DEVLOG) | [M7_075A_HANDOFF](M7_075A_HANDOFF.md) |
 | #074 closeout checklist (historical) | [M7_P3_HANDOFF_074C](M7_P3_HANDOFF_074C.md) |
-| Finished M8 phase notes (B1) | [archive/M8_PHASE_LOG](archive/M8_PHASE_LOG.md) |
+| Finished M8 phase notes (B1, B2) | [archive/M8_PHASE_LOG](archive/M8_PHASE_LOG.md) |
 | Finished M7 phase notes (#054–#076) | [archive/M7_PHASE_LOG](archive/M7_PHASE_LOG.md) |
 | Build identity recipe (`<count>` / `<bytes>:<adler32>`) | [M7_HANDOFF](M7_HANDOFF.md) §2 |
 | M6/M7 start briefs and M6 playtest sheet (historical) | [M6_HANDOFF](M6_HANDOFF.md), [M7_HANDOFF](M7_HANDOFF.md), [M6_ACCEPTANCE_PLAYTEST](M6_ACCEPTANCE_PLAYTEST.md) |

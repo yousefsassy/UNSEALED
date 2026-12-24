@@ -18,7 +18,7 @@ One milestone at a time, in focused fresh sessions (one per substantial phase; s
 | M5 | The Listener | NoiseService, Listener states (Dormant, Listening, Investigating, Hunting, Lost), warning cues, counterplay | **Done** on 2026-12-09: all 4 criteria satisfied (solo and 2-client; qualifications in the M5 acceptance list below); owner accepted the visual and general gameplay quality and passed the 5-point manual listening check. Canonical checkpoint `UNSEALED_M5_AFTER.rbxl`. Breaker and vault machinery audio deferred to M7. DEVLOG M5 entry. |
 | M6 | Extraction and round loop | Freight-elevator extraction, results screen, spectate-on-death, round reset. **Vertical slice complete.** | **Done** on 2026-12-12: the owner accepted M6 REPAIR2 (61 / `2562:03d15212`, repair `2c2dadb`) after a human playtest the owner reports completing (#065). Natural duration about 1 min (owner report); the 5–8 min target is deferred to future content (DECISIONS). Canonical checkpoint `UNSEALED_M6_AFTER.rbxl` (byte copy of REPAIR2). Tests: 140/140 specs on the frozen M6 code (#049); the movement-audio repair by a solo engine check in M7 (#058) and the flashlight repair by a real 2-client retention test on REPAIR2 (#060), and both by 149/149 specs after their cherry-pick into M7 (#061); specs were not run on REPAIR2 itself (DEVLOG). |
 | M7 | Slice polish and review | Audio/lighting pass, desktop performance, solo and 2-player playtests, full 4-player test (stable test environment; includes the deferred M2–M4 checks), late-join vault sync (M4), the visual backlog below, go/no-go; third-person spectator camera (approved design change, #059) | **Suspended** on 2026-12-22 by the owner; P1 to P2 done, P3 rooms accepted up to #076, vault art, P4 and P5 **not done** (list: "M7 obligations: suspended, not done" below). History: P2 implementation complete (#062, #063); third-person spectator approved (#060); P3 direction provisionally approved, PowerRoom Option D approved (#067); facility lighting approved (F1–F3, #068); Blender PowerRoom pilot (#068) approved as a foundation; refinement pass R2 (19 assets, 92 MeshParts, 23.8k tris) approved for integration (R1–R9, #069); kit uploaded privately and integrated into M7_WORKING; technical integration approved, final art not approved (#069, checkpoint `UNSEALED_M7_P3_KIT_INTEGRATED.rbxl`); material pipeline study done and approved (#070, Q1–Q8); material library v1 built and validated in Blender (#071, [M7_P3_MATERIAL_LIBRARY](M7_P3_MATERIAL_LIBRARY.md)) and approved as the production foundation; PowerRoom material integration (#072) done and saved in M7_WORKING, accepted as the production foundation (#072D); PowerRoom composition (#073, [M7_P3_COMPOSITION_073](M7_P3_COMPOSITION_073.md) §8) approved as built; final PowerRoom artistic acceptance pending #074 lighting ([M7_P3_LIGHTING_074](M7_P3_LIGHTING_074.md) §8, approved and integrated; technical checks passed; **PowerRoom pilot finally accepted by the owner after a human playtest, 2026-12-20**, checkpoint `UNSEALED_M7_P3_POWERROOM_APPROVED.rbxl`; spectator camera repair (#075A) accepted by the owner 2026-12-20, checkpoint `UNSEALED_M7_P3_CAMERA075A_APPROVED.rbxl`; #075B, MainCorridor and ServiceTunnel, **accepted by the owner as built after a human playtest, 2026-12-21**, checkpoint `UNSEALED_M7_P3_CORRIDORS075B_APPROVED.rbxl`; #076, Freight Elevator and Security Antechamber, **accepted by the owner as built, closed 2026-12-23**, checkpoint `UNSEALED_M7_P3_LIFTSA076_APPROVED.rbxl`). Open items: see [CURRENT_MILESTONE](CURRENT_MILESTONE.md) |
-| M8 | Chapter 1 playable foundation | A complete rough Chapter 1 from arrival to escape, graybox and placeholders. Phases, criteria and checks below; design in [M8_DESIGN](M8_DESIGN.md) | **In progress:** M8-A closed on 2026-12-23. **M8-B1 accepted by the owner and closed on 2026-12-24 (#081)**, checkpoint `UNSEALED_M8_B1_GRAYBOX080_APPROVED.rbxl`. **M8-B2 in progress (#083):** approved plan [M8_B2_PLAN_083](M8_B2_PLAN_083.md), checkpoints B2.0 to B2.6 **all passed**; completion candidate `UNSEALED_M8_B2_CANDIDATE.rbxl` waits for the owner's playtest ([guide](m8_b2/PLAYTEST_GUIDE.md)) and acceptance |
+| M8 | Chapter 1 playable foundation | A complete rough Chapter 1 from arrival to escape, graybox and placeholders. Phases, criteria and checks below; design in [M8_DESIGN](M8_DESIGN.md) | **In progress:** M8-A closed on 2026-12-23. **M8-B1 accepted by the owner and closed on 2026-12-24 (#081)**, checkpoint `UNSEALED_M8_B1_GRAYBOX080_APPROVED.rbxl`. **M8-B2 technically accepted by the owner and closed on 2026-12-24 (#087)**, checkpoint `UNSEALED_M8_B2_APPROVED.rbxl`, record [ACCEPTANCE_087](m8_b2/ACCEPTANCE_087.md); it is not creative acceptance of the current gameplay. Next: C1a, not started, needs its own go-ahead |
 | M9 to M12+ | After M8 | Infrastructure, Chapter 1 production, release readiness, growth: see "After M8" | Not started |
 
 **Reviews still pending:** the owner's/reviewer's visual reviews of M2 and M3.
@@ -31,17 +31,37 @@ Approved plan: [M8_STRATEGIC_PLAN_077B](M8_STRATEGIC_PLAN_077B.md) (frozen). Wor
 |---|---|---|
 | **M8-A** | Documentation and #076 closeout | **Closed 2026-12-23** |
 | **M8-B1** | Coarse, disposable blockout of the whole chapter, both exits; navigation checks | **Closed 2026-12-24:** the owner walked #080 and accepted layout, geometry, architectural identity and provisional navigation |
-| **M8-B2** | Chapter facts, items, locks, journal, objective, checkpoints and returns, zones | Chapter completable without monsters; graph, return and evidence specs pass |
-| **M8-C1** | Surface act: full melody sequence, the Mourner, hiding | Friends play it uncoached, solo and together |
-| **M8-C2** | Underground act: Archive, Gallery, terminal (its design review comes first, below), vault, Listener changes | Same |
+| **M8-B2** | Chapter facts, items, locks, journal, objective, checkpoints and returns, zones | **Closed 2026-12-24 (#087):** technically accepted after the owner's own expedition and a final regression ([record](m8_b2/ACCEPTANCE_087.md)) |
+| **M8-C1a, step 1** | An ordinary night: the Mourner, sight, patrol errands, closets, disturbances, pursuit; prototypes for perches and stairs. No scenes | **Horror test** (criterion: [proposal](M8_CREATIVE_PROPOSAL_086.md), section G). If it fails, step 2 does not start |
+| **M8-C1a, step 2** | The duet: piano repair, clues, duet, break-in, recognition | **House playtest:** friends, uncoached, solo and together. If the house does not work, stop and fix it |
+| **M8-C1b** | The compound: gatehouse, **generator**, tapes, **seal**, and the events there | **Surface playtest:** the whole surface act, uncoached, solo and together |
+| **M8-C2a** | The Listener's world: Gallery and horns, "He answers", Listener changes. The B2 terminal still opens the doors | Friends play it uncoached, solo and together |
+| **M8-C2b** | The desk: terminal design review first (below), then terminal, Archive, vault staging | Same |
 | **M8-C3a** | Three escape states, return, broadcast, her response, gate | Same; M8's mandatory content is complete |
 | **M8-C3b** | The Listener on the surface, two threats, the full reunion in placeholders | Only if C1 to C3a pass; not required for M8 |
 | **M8-D** | Whole chapter: solo, real 2 and 4 players, latency, softlocks, unfamiliar groups | M8 exit |
 
+**Order approved in #086C.** The content of each phase is provisional until its own plan is approved; [M8_DESIGN](M8_DESIGN.md) stays the authority and no phase is authorised by this table. **Older entries that say only "C1" or "C2":** open items 1 to 7 and 17 belong to C1a, item 8 to C2a, the terminal review to C2b, generator and seal to C1b.
+
 This replaces "whole graybox, then all systems, then testing". People play from C1 on. After uncoached playtests, decide whether the map needs more places, and expand only for a demonstrated purpose.
 
+### Creative quality requirements (owner, #087)
+From the owner's B2 playtest ([record](m8_b2/ACCEPTANCE_087.md)). They guide building and playtesting in every phase from C1a on. **They add no mechanic and change nothing approved in #086;** a phase that cannot meet one with its approved content reports it to the owner.
+
+1. Players understand objectives from the environment, not only from developer notices.
+2. Real variety: observation, deduction, experimentation, physical mechanisms, investigation and cooperative decisions.
+3. Environmental events interrupt and transform ordinary exploration.
+4. Horror encounters develop tension. They do not merely interrupt fetch quests.
+5. Puzzles and story discoveries reinforce each other.
+6. Temporary prompts are fine for development and are never mistaken for finished gameplay.
+7. The duration targets stay hypotheses until people have played. No artificial padding.
+
+Aim for the quality of original survival and cooperative horror games, without copying their puzzles, places or mechanics. **Monsters, atmosphere and art on top of the B2 interaction loop do not meet this.**
+
+**At every playtest gate, ask:** could testers say what to do and why with the notices hidden? What did they work out, rather than fetch? What interrupted them, and did it change their plan?
+
 ### C2: Security Terminal design review (owner, #084A)
-Before the final terminal is built, C2 answers these and the owner decides. Direction and open ideas: [M8_DESIGN](M8_DESIGN.md) §5.1. The agent challenges the ideas independently and does not simply build every suggestion.
+Before the final terminal is built, C2b answers these and the owner decides. Direction and open ideas: [M8_DESIGN](M8_DESIGN.md) §5.1. The agent challenges the ideas independently and does not simply build every suggestion.
 
 1. What the computer was for in the listening station.
 2. Which functions are mandatory, which optional.
@@ -97,6 +117,9 @@ Accepting the graybox settled none of these. Each item is closed only by the pha
 | 18 | One player refuses to board, stays away from the gate or keeps the evidence: endless waiting (#083) | Open multiplayer risk; B2 is strictly cooperative on purpose | Policy before **C3a**; proven in **D** |
 | 19 | A player whose first character load fails waits for the next expedition (#084) | **Closed in B2.6** (two real local clients, injected failures): one more try after 5 s, free; a second failure is final | Done |
 | 20 | A player who arrives late waits for the next expedition, which is long in a chapter (#084) | Open by design (M6 rule) | Settle before **D** |
+| 21 | Progress is hard to understand without the notices. Worst: the station map's bearing, and the clearance in the Listening Gallery (the owner's "Listening Room") (#087) | Found by the owner in the B2 playtest. The B2 stand-ins stay until replaced | Map in **C1b**; bearing and horns in **C2a**; clearances in **C2b**. Notices hidden at every playtest gate |
+| 22 | The loop "collect, carry, activate, unlock" dominates; the chapter feels lifeless (#087) | Creative risk. Not a B2 defect | Every phase from **C1a**, against the requirements above; whole chapter in **D** |
+| 23 | B2 leftovers that had no number: which corridor lamps fail in Blackout, no lift sound, all texts provisional | Provisional | Lamps **C3a** and lift sound **M10** (both proposed); texts with the narrative work before final texts |
 
 ## After M8 (order confirmed by the owner; numbering and detailed scope are recommendations)
 | # | Milestone | Content |
