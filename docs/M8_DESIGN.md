@@ -1,6 +1,6 @@
 # UNSEALED: M8 working design (Chapter 1)
 
-**The authoritative working design for M8.** Created 2026-12-23 from sections 3 to 9 of the approved [strategic plan](M8_STRATEGIC_PLAN_077B.md), which stays a frozen record. If the two differ, this file wins. Nothing here is implemented yet.
+**The authoritative working design for M8.** Created 2026-12-23 from sections 3 to 9 of the approved [strategic plan](M8_STRATEGIC_PLAN_077B.md), which stays a frozen record. If the two differ, this file wins. No gameplay here is implemented yet; the layout exists as a graybox, accepted by the owner as the spatial baseline (M8-B1, #080, accepted in #081).
 
 - **Section numbers follow the plan,** so 3 to 9 are here and the others are elsewhere: confirmed decisions (plan section 2) in [DECISIONS](DECISIONS.md); phases, acceptance criteria and what follows M8 (plan section 10) in [ROADMAP](ROADMAP.md); the owner's own words in the appendices of the plan and of the [#077A handoff](M8_STRATEGIC_HANDOFF_077A.md).
 - **Every entry carries a label,** in front of it or in the Status column. Two labels on one entry say which part each covers.
@@ -18,6 +18,8 @@
 | Date | Change |
 |---|---|
 | 2026-12-23 | Created. Plan text unchanged; only labels added |
+| 2026-12-23 | M8-B1 (#078B): layout and door table now live in [M8_B1_PLAN_078B](M8_B1_PLAN_078B.md), test results in [m8_b1/RESULTS](m8_b1/RESULTS.md). Section 3: seal and dampers. Section 4: B1 layout note. Section 6.5: ways out. Section 7.4: flue and stair separated, antechamber unavoidable. Section 7.5: navigation row |
+| 2026-12-24 | M8-B1 accepted (#081). Section 3: seal rule accepted in principle, with conditions. Section 7.5: navigation row. Open items and their phases: [ROADMAP](ROADMAP.md) "Open after M8-B1" |
 
 ---
 
@@ -42,6 +44,7 @@
 | What does the melody do? | It is not in the seal at all. She hears him coming home and does what she always did: she unlocks his door. | [PROPOSAL] |
 | Why would the players open it? | The card itself says to leave it shut. But a second facility is running the same experiment now, and only his reel proves it. They break one containment to stop another. | [PROPOSAL] |
 | Why does opening it not free him at once? | There are two barriers. The lift closes the seal behind the players. Only opening the **vault** breaks the inner one, and its exhaust dampers open automatically. A sign says so early on. | [PROPOSAL] |
+| How do the players come back up by lift? | Using the surface release unlocks the seal for good. It closes behind the lift and opens again for the cage, except in Venting, where the lift is dead (plan #078B §1). | **[CONFIRMED in principle, #081]** that it closes behind the lift, on three conditions: it reopens reliably, stays in sync for every player and never traps anyone for good. [PROPOSAL] for the explanation |
 
 **[PROPOSAL]** So his sacrifice held for as long as nobody came. The players undo it knowingly, and the finale is the price. *Some things were never meant to be opened.*
 
@@ -61,7 +64,7 @@ SURFACE (night, snow): the Mourner
                       |          \
       culvert* -------+         YARD (hub, exposed) --- links to every place except the mirrors
         |                        |
-  GENERATOR HOUSE          RESIDENCE (piano, bedroom, parlour, locked workroom; front, back, cellar ways)
+  GENERATOR HOUSE          RESIDENCE (piano, parlour, dining, locked workroom; bedroom and memory room upstairs)
   (plant, workshop)              |
         |                        |
       lane*                SIGNALS HUT (tone sender, logs, loudspeakers)
@@ -77,6 +80,8 @@ UNDERGROUND: the Listener
      '-- exhaust shaft up to the sound mirrors
 * = shortcut the players open.   Reserved: bunkhouse off the gatehouse, pump plant off the tunnel.
 ```
+- **[DEFAULT]** **Built as a blockout in M8-B1,** all shown places and shortcuts, with a terrace link from headworks to mirrors to hut. The arrival is one-way over a snowbank; the outer gate is only the final escape. The exhaust shaft is two things: a flue (air and sound, not walkable) and a maintenance stair beside it. Coordinates: [plan §2 to §9](M8_B1_PLAN_078B.md), as changed in [RESULTS](m8_b1/RESULTS.md).
+- **[OPEN]** **How the Listener comes up** (flue or maintenance stair) stays provisional until C3b; so does the Mourner's body size.
 - **[CONFIRMED]** Each place needs a job in gameplay, story, threat or progress, more than one way in where possible, and hiding places. No long empty walks, no identical puzzle rooms.
 - **[CONFIRMED]** as a substantial place with his workstation, alternative routes and the shaft; **[DEFAULT]** for the rest. **The Listening Gallery** is a substantial place: his workstation, large listening horns with bearings, a silent room that swallows sound (a brief refuge from the Listener), a horn hall that amplifies it, and the exhaust shaft.
 - **[DEFAULT]** (preliminary, 7.5) **Preliminary paper check:** once the shortcuts are open, a monster holding any single surface place does not block the way out or the final return. Before the culvert opens, the generator house can only be reached across the yard, so **the culvert should open early**. See 7.5 for what this check does not prove.
@@ -91,7 +96,7 @@ Gatehouse -> flashlight, first battery, station map, keeper's key (roster + lock
  |                        but the punched tape in the machine still holds it. Set the line to the residence
  |-- PIANO HAMMERS        two keys are dead; a repair ticket in the house says where the hammers went
  '-- HER ANSWER (4 notes) the score shows two; the other two are found in two of three places:
-                          sound mirror inscription | back of a photograph in his bedroom cabinet | her songbook
+                          sound mirror inscription | back of a photograph in his cabinet (dining room) | her songbook
 DUET -> she recognises it -> she opens his WORKROOM -> RELEASE CARD + MUSIC BOX
 SEAL = station power + keeper's key + the card's lever order          -> CHECKPOINT, descent
 Landing -> Power Room wiring (its two known pairs become documents)   -> loud, wakes the Listener
@@ -148,7 +153,8 @@ Altered facility -> surface -> broadcast at the Signals hut -> gate opens -> esc
 ### 6.5 Hiding
 - **[CONFIRMED]** closets are the primary reliable survival tool; **[DEFAULT]** for these rules. One player per closet, tracked by the server. Entering unseen always works, and she never checks closets at random.
 - **[DEFAULT]** Entering while she watches does not hide you, and a caption says so. Your flashlight goes out inside.
-- **[DEFAULT]** The residence has more closets than players, other places have one or two, and every room has two ways out.
+- **[DEFAULT]** The residence has more closets than players, other places have one or two. Rooms on a chase route have two ways out; dead ends are few, optional and listed in [plan §7](M8_B1_PLAN_078B.md). Graybox layout since #080: [REVISION_080](m8_b1/REVISION_080.md).
+- **Open for C1:** players can stand where she cannot reach them (porch roof alone, house roof as two), and the two house stairs form a loop. Neither has an answer in the design yet: [REVISION_080](m8_b1/REVISION_080.md).
 - **[DEFAULT]** Closets do nothing against hearing: a slammed door is a sound the Listener can follow.
 
 ### 6.6 The music box: one object, two meanings
@@ -226,9 +232,9 @@ Altered facility -> surface -> broadcast at the Signals hut -> gate opens -> esc
 ### 7.4 Three escape states [DEFAULT], chosen by seed when the evidence is taken
 | State | What changes | Exit | Routes from the vault (paper) | Status |
 |---|---|---|---|---|
-| **Blackout** | Main lights fail; emergency lights only | Lift | 4 routes, no unavoidable room | [DEFAULT] |
-| **Lockdown** | Antechamber-corridor shutter closes | Lift | 2 routes; the tunnel is unavoidable, so the Listener never patrols it in this state | [DEFAULT] |
-| **Venting** | Lift is dead; exhaust shaft opens | Shaft, up to the sound mirrors | 4 routes, no unavoidable room | [DEFAULT] |
+| **Blackout** | Main lights fail; emergency lights only | Lift | 4 routes; the antechamber is unavoidable (the vault has one door) | [DEFAULT] |
+| **Lockdown** | Antechamber-corridor shutter closes | Lift | 2 routes; the antechamber and the tunnel are unavoidable, so the Listener never patrols it in this state | [DEFAULT] |
+| **Venting** | Lift is dead; the maintenance stair opens | Stair, up to the sound mirrors | 4 routes; the antechamber, the lobby and the stair are unavoidable | [DEFAULT] |
 
 - **[DEFAULT]** On paper no room is cut off, and the evidence case can reach the exit from every room, in every state. **This holds only if, when the final act starts, every powered door fails open and every shortcut (gallery passage, culvert, lane) is forced open,** whether or not the players had opened it.
 - **[DEFAULT]** An earlier draft failed this check: one monster could block the only way out in Lockdown. The passage from the gallery to the landing fixes it.
@@ -240,7 +246,7 @@ Altered facility -> surface -> broadcast at the Signals hut -> gate opens -> esc
 
 | Check | When | Status |
 |---|---|---|
-| Navigation: both monsters and players can walk every route; no gaps, traps or unreachable floors | B1 | [CONFIRMED] check, [DEFAULT] phase |
+| Navigation: both monsters and players can walk every route; no gaps, traps or unreachable floors | B1: passed in simulation, 2026-12-23 ([RESULTS](m8_b1/RESULTS.md)); accepted as provisional by the owner, #081 | [CONFIRMED] check, [DEFAULT] phase |
 | Every state with doors, shutters and shortcuts actually set, driven by an automated run | B2, C3a | [CONFIRMED] check, [DEFAULT] phase |
 | Occupied rooms: a monster patrolling, searching or hunting in each room of each route | C1, C2, C3a | [CONFIRMED] check, [DEFAULT] phase |
 | Split parties: players on both sides of every shutter; one below while others surface | C3a | [CONFIRMED] check, [DEFAULT] phase |

@@ -1068,3 +1068,12 @@ Free commit never went below 8.1 GB (floor 6). **Untested:** switching between t
 **Decisions:** 36 confirmed owner decisions recorded in DECISIONS; the slice death rule, the freight lift as the ending and the desktop-only wording are superseded for M8. M7 is suspended, not completed.
 **Tests:** Passed (offline): plan body, revision 1 and every owner text equal their sources; M8_DESIGN keeps every line of plan sections 3 to 9; relative links in new and changed documents resolve; place hashes. Untested: specs and playtests (no code changed).
 **Next:** M8-B1, the coarse blockout of the whole chapter, only with the owner's go-ahead. Nothing pushed, uploaded or published.
+
+## 2026-12-24: M8-B1 closeout, Chapter 1 graybox accepted (#078B to #081)
+**Done:** built, checked and corrected a disposable graybox of the whole chapter; the owner walked the #080 version and accepted it as the spatial baseline. Saved, checkpointed, documented; B2 handoff written. Phase history: [archive/M8_PHASE_LOG](archive/M8_PHASE_LOG.md).
+**Files:** new `places/recovery/M8_Blockout.luau` and `M8_Blockout_079.luau`, `docs/m8_b1/`, `docs/M8_B1_*.md`, `docs/M8_B2_HANDOFF_081.md`, `docs/archive/M8_PHASE_LOG.md`, `docs/screenshots/M8_B1/`; updated CURRENT_MILESTONE, DECISIONS, INDEX, M8_DESIGN, ROADMAP, `places/README.md`. No change in `src/` or `tests/`.
+**Studio changes:** `UNSEALED_M8_WORKING.rbxl` holds #080 (`8a92ce14…`); new read-only `UNSEALED_M8_B1_GRAYBOX080_APPROVED.rbxl` (same bytes) and `UNSEALED_M8_B1_GRAYBOX080_BEFORE.rbxl` (#079, `1198295f…`).
+**Decisions:** #080 accepted as the baseline; the seal shuts behind the lift, in principle and on conditions; B2 stays functional ([DECISIONS](DECISIONS.md)).
+**Tests:** Passed (direct): fingerprint, saved file against script build, rebuild and revert of both layouts, underground unchanged, scripts equal the repo, 47 other place files unchanged. Passed (simulated): routes, clearance, climbing and sightlines (#080), 156 of 156 specs. Manual: the owner's walk. Untested: frame rate, two real clients, fairness, fear, pacing.
+**Known issues:** 17 open items with their phases in [ROADMAP](ROADMAP.md) "Open after M8-B1", first of all the raised places the Mourner cannot reach.
+**Next:** M8-B2, only with the owner's go-ahead. Nothing pushed, uploaded or published.

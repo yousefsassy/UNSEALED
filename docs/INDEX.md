@@ -21,6 +21,16 @@ Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this in
 | Question | Source (section) |
 |---|---|
 | **M8 working design** (Chapter 1: story, world, puzzles, monsters, vault, finale, death, systems); every entry labelled | [M8_DESIGN](M8_DESIGN.md) |
+| **M8-B2 start brief** (functional chapter progression): state, scope, constraints, questions to settle first | [M8_B2_HANDOFF_081](M8_B2_HANDOFF_081.md) |
+| **M8-B1 acceptance (#081):** the owner's words, checkpoint, closeout checks | [m8_b1/ACCEPTANCE_081](m8_b1/ACCEPTANCE_081.md) |
+| Open items after M8-B1 and the phase that settles each | [ROADMAP](ROADMAP.md) ("Open after M8-B1") |
+| M8-B1 walk guide | [m8_b1/WALK_GUIDE](m8_b1/WALK_GUIDE.md) |
+| **M8-B1 house and readability correction (#080):** changes, checks, perches, C1 questions, captures | [m8_b1/REVISION_080](m8_b1/REVISION_080.md); plan and approvals [m8_b1/PLAN_080](m8_b1/PLAN_080.md); `docs/screenshots/M8_B1/revision_080/` |
+| M8-B1 spatial review for the owner (#079), labelled captures | [m8_b1/REVIEW_079](m8_b1/REVIEW_079.md); `docs/screenshots/M8_B1/review_079/` |
+| M8-B1 validation results of the #079 layout, walking times, geometry changes | [m8_b1/RESULTS](m8_b1/RESULTS.md); checks in `docs/m8_b1/route_check.luau`; captures in `docs/screenshots/M8_B1/` |
+| M8-B1 blockout: state before validation (history) | [M8_B1_HANDOFF_2](M8_B1_HANDOFF_2.md) |
+| M8-B1 blockout: start brief, gates, technical findings | [M8_B1_HANDOFF](M8_B1_HANDOFF.md) |
+| M8-B1 layout, door table, diagrams, validation (#078B) | [M8_B1_PLAN_078B](M8_B1_PLAN_078B.md); `docs/m8_b1/` |
 | M8 strategic plan as approved (frozen record, with the owner's #077B answers and revision 1) | [M8_STRATEGIC_PLAN_077B](M8_STRATEGIC_PLAN_077B.md) |
 | M8 audit, reuse map and the owner's #077 direction, brief and answers (frozen record) | [M8_STRATEGIC_HANDOFF_077A](M8_STRATEGIC_HANDOFF_077A.md) |
 | M8 phases, acceptance criteria, graybox checks; M9 to M12+ | [ROADMAP](ROADMAP.md) ("M8", "After M8", "Acceptance criteria › M8") |
@@ -69,6 +79,7 @@ Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this in
 | Camera convention for all environment art (#075A) | [ARCHITECTURE](ARCHITECTURE.md) §7 |
 | #075A spectator camera repair: test recipe (results in DEVLOG) | [M7_075A_HANDOFF](M7_075A_HANDOFF.md) |
 | #074 closeout checklist (historical) | [M7_P3_HANDOFF_074C](M7_P3_HANDOFF_074C.md) |
+| Finished M8 phase notes (B1) | [archive/M8_PHASE_LOG](archive/M8_PHASE_LOG.md) |
 | Finished M7 phase notes (#054–#076) | [archive/M7_PHASE_LOG](archive/M7_PHASE_LOG.md) |
 | Build identity recipe (`<count>` / `<bytes>:<adler32>`) | [M7_HANDOFF](M7_HANDOFF.md) §2 |
 | M6/M7 start briefs and M6 playtest sheet (historical) | [M6_HANDOFF](M6_HANDOFF.md), [M7_HANDOFF](M7_HANDOFF.md), [M6_ACCEPTANCE_PLAYTEST](M6_ACCEPTANCE_PLAYTEST.md) |

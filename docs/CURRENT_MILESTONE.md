@@ -1,22 +1,24 @@
 # Current milestone
 
-Active phase and open items only, so work survives context compaction (CLAUDE.md, Session workflow). Finished phase detail: [archive/M7_PHASE_LOG](archive/M7_PHASE_LOG.md) (M7), [archive/M6_PHASE_LOG](archive/M6_PHASE_LOG.md), [DEVLOG](DEVLOG.md).
+Active phase and open items only, so work survives context compaction (CLAUDE.md, Session workflow). Finished phase detail: [archive/M8_PHASE_LOG](archive/M8_PHASE_LOG.md), [archive/M7_PHASE_LOG](archive/M7_PHASE_LOG.md), [archive/M6_PHASE_LOG](archive/M6_PHASE_LOG.md), [DEVLOG](DEVLOG.md).
 
 ## Active: M8, Chapter 1 playable foundation
-**M8-A (documentation and #076 closeout) closed on 2026-12-23. Next unfinished task: M8-B1, which waits for the owner's go-ahead.**
+**M8-B1 is accepted and closed (#081, 2026-12-24). M8-B2 has not started. Next unfinished task: the owner starts B2 in a fresh session with [M8_B2_HANDOFF_081](M8_B2_HANDOFF_081.md), which begins with five questions for the owner.**
 
-- **Read first:** [M8_DESIGN](M8_DESIGN.md) (working design; it wins over the plan), then [ROADMAP](ROADMAP.md) "M8" (phases, criteria, graybox checks) and the M8 row in [SKILLS](SKILLS.md).
-- **Frozen records:** [M8_STRATEGIC_PLAN_077B](M8_STRATEGIC_PLAN_077B.md) (approved plan, owner answers, revision 1) and [M8_STRATEGIC_HANDOFF_077A](M8_STRATEGIC_HANDOFF_077A.md) (audit, reuse map, owner's direction and brief).
-- **M8-B1 brief:** coarse, disposable blockout of the whole chapter in `UNSEALED_M8_WORKING.rbxl`: six surface places, the Records Archive, the Listening Gallery, the shortcuts and both exits. Navigation checks for players and monsters. No new art, gameplay code or uploads. **Gate:** the owner walks it end to end.
-- **Not authorised:** M8-B1 and later, push, publish, upload, cloud save, narrative canon.
-- **Do not repeat** the #077 audit.
+- **Accepted baseline:** the #080 graybox. Record and checks: [m8_b1/ACCEPTANCE_081](m8_b1/ACCEPTANCE_081.md).
+- **Open, none settled by the acceptance:** 17 items with their phases in [ROADMAP](ROADMAP.md) "Open after M8-B1". For B2: lift rail defect, TEST ladder and catch blocks, door rules, seal conditions, entrance, light count.
+- **Read first:** the handoff, then [M8_DESIGN](M8_DESIGN.md) (working design; it wins over the plan).
+- **Frozen records:** [M8_STRATEGIC_PLAN_077B](M8_STRATEGIC_PLAN_077B.md), [M8_STRATEGIC_HANDOFF_077A](M8_STRATEGIC_HANDOFF_077A.md), [m8_b1/PLAN_080](m8_b1/PLAN_080.md), [m8_b1/ACCEPTANCE_081](m8_b1/ACCEPTANCE_081.md).
+- **Not authorised:** starting B2, further saves and commits (ask separately), push, publish, upload, cloud save, narrative canon.
 
 ## State
-- **Places:** `UNSEALED_M8_WORKING.rbxl`, read-only `UNSEALED_M8_BEFORE.rbxl`, `UNSEALED_M7_WORKING.rbxl` and the canonical read-only `UNSEALED_M7_P3_LIFTSA076_APPROVED.rbxl` share the same bytes: 455,387 B, `b9db07a2e6f58532567b83a91ddcf07ac37ef830f7738525cf8b08099dccf2f4`, 65 scripts `2730:11768ad2` (= repo). History: [places/README](../places/README.md).
-- **Git:** `main`; the #075B, #076 and M8-A commits are local. Not pushed.
-- **Backups (D:):** `D:/UNSEALED_Backups/2026-12-23_076_CLOSEOUT` (verified) and `2026-12-23_077_M8A_CLOSEOUT` (made right after the M8-A commit; check it with its `SHA256SUMS.txt`). Older ones are in the same folder.
-- **Tests in M8-A:** specs and playtests Untested, because no code changed.
-- **M7:** suspended, not completed. Obligations: [ROADMAP](ROADMAP.md) "M7 obligations: suspended, not done"; last state: [archive/M7_PHASE_LOG](archive/M7_PHASE_LOG.md), final section.
+- **M8 working place:** `UNSEALED_M8_WORKING.rbxl`, 477,694 B, `8a92ce14e4ce6a3f3a7acac496f1b9e24f9dbc737f4bf809a8bdea1543d71ef5`. Same bytes as the read-only `UNSEALED_M8_B1_GRAYBOX080_APPROVED.rbxl`. 65 scripts `2730:11768ad2` (= repo) plus the graybox's `TestNamesKey`.
+- **Stale window warning:** a Studio window opened before the #081 save still holds #079 under the same file name. Close it **without saving**; saving it would overwrite #080 (recover from the APPROVED copy).
+- **#079 layout:** read-only `UNSEALED_M8_B1_GRAYBOX080_BEFORE.rbxl`. Start of M8: read-only `UNSEALED_M8_BEFORE.rbxl`. Finished-art reference: read-only `UNSEALED_M7_P3_LIFTSA076_APPROVED.rbxl`. History: [places/README](../places/README.md).
+- **Git:** `main`, local commits only since #075B. Not pushed.
+- **Backups (D:):** the newest is `D:/UNSEALED_Backups/2026-12-23_077_M8A_CLOSEOUT`. **M8-B1 is not backed up on a second drive yet.**
+- **Tests:** 156 of 156 specs passed on a copy of the saved place (#081, simulated). No code changed in M8 so far.
+- **M7:** suspended, not completed. Obligations: [ROADMAP](ROADMAP.md) "M7 obligations: suspended, not done".
 
 ## Standing notes
 - **Uploads done, never repeat:** IDs in [assets/README](../assets/README.md) and `assets/blender/kit/upload_inventory_*.json`.

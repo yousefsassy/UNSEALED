@@ -18,7 +18,7 @@ One milestone at a time, in focused fresh sessions (one per substantial phase; s
 | M5 | The Listener | NoiseService, Listener states (Dormant, Listening, Investigating, Hunting, Lost), warning cues, counterplay | **Done** on 2026-12-09: all 4 criteria satisfied (solo and 2-client; qualifications in the M5 acceptance list below); owner accepted the visual and general gameplay quality and passed the 5-point manual listening check. Canonical checkpoint `UNSEALED_M5_AFTER.rbxl`. Breaker and vault machinery audio deferred to M7. DEVLOG M5 entry. |
 | M6 | Extraction and round loop | Freight-elevator extraction, results screen, spectate-on-death, round reset. **Vertical slice complete.** | **Done** on 2026-12-12: the owner accepted M6 REPAIR2 (61 / `2562:03d15212`, repair `2c2dadb`) after a human playtest the owner reports completing (#065). Natural duration about 1 min (owner report); the 5–8 min target is deferred to future content (DECISIONS). Canonical checkpoint `UNSEALED_M6_AFTER.rbxl` (byte copy of REPAIR2). Tests: 140/140 specs on the frozen M6 code (#049); the movement-audio repair by a solo engine check in M7 (#058) and the flashlight repair by a real 2-client retention test on REPAIR2 (#060), and both by 149/149 specs after their cherry-pick into M7 (#061); specs were not run on REPAIR2 itself (DEVLOG). |
 | M7 | Slice polish and review | Audio/lighting pass, desktop performance, solo and 2-player playtests, full 4-player test (stable test environment; includes the deferred M2–M4 checks), late-join vault sync (M4), the visual backlog below, go/no-go; third-person spectator camera (approved design change, #059) | **Suspended** on 2026-12-22 by the owner; P1 to P2 done, P3 rooms accepted up to #076, vault art, P4 and P5 **not done** (list: "M7 obligations: suspended, not done" below). History: P2 implementation complete (#062, #063); third-person spectator approved (#060); P3 direction provisionally approved, PowerRoom Option D approved (#067); facility lighting approved (F1–F3, #068); Blender PowerRoom pilot (#068) approved as a foundation; refinement pass R2 (19 assets, 92 MeshParts, 23.8k tris) approved for integration (R1–R9, #069); kit uploaded privately and integrated into M7_WORKING; technical integration approved, final art not approved (#069, checkpoint `UNSEALED_M7_P3_KIT_INTEGRATED.rbxl`); material pipeline study done and approved (#070, Q1–Q8); material library v1 built and validated in Blender (#071, [M7_P3_MATERIAL_LIBRARY](M7_P3_MATERIAL_LIBRARY.md)) and approved as the production foundation; PowerRoom material integration (#072) done and saved in M7_WORKING, accepted as the production foundation (#072D); PowerRoom composition (#073, [M7_P3_COMPOSITION_073](M7_P3_COMPOSITION_073.md) §8) approved as built; final PowerRoom artistic acceptance pending #074 lighting ([M7_P3_LIGHTING_074](M7_P3_LIGHTING_074.md) §8, approved and integrated; technical checks passed; **PowerRoom pilot finally accepted by the owner after a human playtest, 2026-12-20**, checkpoint `UNSEALED_M7_P3_POWERROOM_APPROVED.rbxl`; spectator camera repair (#075A) accepted by the owner 2026-12-20, checkpoint `UNSEALED_M7_P3_CAMERA075A_APPROVED.rbxl`; #075B, MainCorridor and ServiceTunnel, **accepted by the owner as built after a human playtest, 2026-12-21**, checkpoint `UNSEALED_M7_P3_CORRIDORS075B_APPROVED.rbxl`; #076, Freight Elevator and Security Antechamber, **accepted by the owner as built, closed 2026-12-23**, checkpoint `UNSEALED_M7_P3_LIFTSA076_APPROVED.rbxl`). Open items: see [CURRENT_MILESTONE](CURRENT_MILESTONE.md) |
-| M8 | Chapter 1 playable foundation | A complete rough Chapter 1 from arrival to escape, graybox and placeholders. Phases, criteria and checks below; design in [M8_DESIGN](M8_DESIGN.md) | **In progress:** M8-A closed on 2026-12-23. M8-B1 waits for the owner's go-ahead |
+| M8 | Chapter 1 playable foundation | A complete rough Chapter 1 from arrival to escape, graybox and placeholders. Phases, criteria and checks below; design in [M8_DESIGN](M8_DESIGN.md) | **In progress:** M8-A closed on 2026-12-23. **M8-B1 accepted by the owner and closed on 2026-12-24 (#081)**, checkpoint `UNSEALED_M8_B1_GRAYBOX080_APPROVED.rbxl`. M8-B2 has a start brief ([M8_B2_HANDOFF_081](M8_B2_HANDOFF_081.md)) and waits for the owner's go-ahead |
 | M9 to M12+ | After M8 | Infrastructure, Chapter 1 production, release readiness, growth: see "After M8" | Not started |
 
 **Reviews still pending:** the owner's/reviewer's visual reviews of M2 and M3.
@@ -30,7 +30,7 @@ Approved plan: [M8_STRATEGIC_PLAN_077B](M8_STRATEGIC_PLAN_077B.md) (frozen). Wor
 | Phase | Content | Gate |
 |---|---|---|
 | **M8-A** | Documentation and #076 closeout | **Closed 2026-12-23** |
-| **M8-B1** | Coarse, disposable blockout of the whole chapter, both exits; navigation checks | The owner walks it end to end |
+| **M8-B1** | Coarse, disposable blockout of the whole chapter, both exits; navigation checks | **Closed 2026-12-24:** the owner walked #080 and accepted layout, geometry, architectural identity and provisional navigation |
 | **M8-B2** | Chapter facts, items, locks, journal, objective, checkpoints and returns, zones | Chapter completable without monsters; graph, return and evidence specs pass |
 | **M8-C1** | Surface act: full melody sequence, the Mourner, hiding | Friends play it uncoached, solo and together |
 | **M8-C2** | Underground act: Archive, Gallery, terminal, vault, Listener changes | Same |
@@ -45,15 +45,42 @@ All route results so far are paper checks and stay preliminary until these pass 
 
 | Check | When |
 |---|---|
-| Navigation: both monsters and players can walk every route; no gaps, traps or unreachable floors | B1 |
+| Navigation: both monsters and players can walk every route; no gaps, traps or unreachable floors | B1: passed, simulated; accepted as provisional (#081) |
 | Every state with doors, shutters and shortcuts actually set, driven by an automated run | B2, C3a |
 | Occupied rooms: a monster patrolling, searching or hunting in each room of each route | C1, C2, C3a |
 | Split parties: players on both sides of every shutter; one below while others surface | C3a |
 | Deaths, wipes, returns, disconnects and rejoins at every step, including the evidence carrier | B2, C3a, D |
 | Lethal encounters under realistic latency: normal, +150 ms, +300 ms, with jitter. Every catch must still give its full warning on the victim's screen | C1, C2, D |
 | Real people, uncoached, solo to four | C1 onward |
+| Perches she cannot reach (porch roof alone, roofs as two): indefinite avoidance, separate from map escape ([list](m8_b1/REVISION_080.md)) | C1 |
+| Endless pursuit over the two house stairs, also when players break line of sight | C1 |
+| Parlour windows: intact, authored break-in, and any player traversal afterwards | C1 |
+| Parlour exits: real warning time, reactions and crowding. Neither is safe by distance alone | C1 |
 
 A route that fails is changed in the layout or the escape data, not excused.
+
+### Open after M8-B1 (owner, #081: keep all of these; do not downgrade or drop them)
+Accepting the graybox settled none of these. Each item is closed only by the phase named, with evidence.
+
+| # | Item | Status now | Phase that must settle it |
+|---|---|---|---|
+| 1 | Mourner: rooftops and other raised places she cannot reach ([list](m8_b1/REVISION_080.md)) | Open exploit | **C1** |
+| 2 | Rooftop silhouettes are solid; the #080 plan said not solid. They add perches (tower, stacks) | Accepted deviation, open | **C1**, with item 1; final shapes M10 |
+| 3 | Pursuit loop over the two house stairs, possible endless kiting | Open | **C1** |
+| 4 | Parlour escape fairness, solo and multiplayer. Neither exit is proven safe | Open | **C1**; four players in **D** |
+| 5 | Piano encounter: visibility, warning cues, and the lantern post she stands in front of | Open | **C1**; final look M10 |
+| 6 | Piano encounter when the players are separated | Open, no rule written | **C1**; four players in **D** |
+| 7 | Parlour windows: intact, broken, and whether players may climb through | Open; both are plain openings now | **C1** |
+| 8 | Listener snags on some door and furniture corners | Unresolved, cause unknown | **C2**, real Listener at a normal frame rate |
+| 9 | Lift car rails: a player can squeeze through | Unresolved defect from M7 | **B2**, when the catch blocks that hide it are removed |
+| 10 | TEST ladder and `TestCatch` blocks | Temporary | **B2** replaces them with the real lift |
+| 11 | One-way entrance: snowbank, raised walls, invisible `WallTopStop` | Provisional | **B2** keeps it and re-tests it with two clients; real people from **C1**; final look M10 |
+| 12 | Door permissions and progression rules | Not implemented | **B2** |
+| 13 | Seal shut behind the lift: accepted in principle if it reopens reliably, stays in sync for all players and never traps anyone for good | Conditions not tested | **B2** builds and tests it; split parties in **C3a** |
+| 14 | Frame rate and light count (67 lights in the place) | Untested | **B2** first measurement and zones; **D** full |
+| 15 | Real multiplayer | Untested | Two clients in every phase from **B2**; four real players in **D** |
+| 16 | Chapter pacing: road, terrace, maintenance stair, horn hall | Untested | **C1** to **C3a**; whole chapter in **D** |
+| 17 | Mourner's body size; how the Listener comes up | Provisional | **C1**; **C3b** |
 
 ## After M8 (order confirmed by the owner; numbering and detailed scope are recommendations)
 | # | Milestone | Content |
@@ -186,6 +213,8 @@ Evidence: [DEVLOG](DEVLOG.md), M6 entry, and [archive/M6_PHASE_LOG](archive/M6_P
 ## M7 backlog from M6 (not implemented; owner deferred 2026-12-10, #050)
 - Teammate flashlight vertical orientation: another player's beam is drawn from the head along the body's heading and ignores where that player looks up or down, so teammates see it level. **Spectator part done in #059** (the watched agent's beam follows the agent's replayed view on the spectator's client); living teammates still see it level.
 - **FlashlightController teammate-character retention (confirmed in frozen M6, #059; repaired #060 as `2c2dadb`, in M7 as `257317d`, #061; stream-out/re-entry Passed, #063):** `watchCharacter` connects to every teammate character and never disconnects, so each client keeps every removed teammate character (8 of 8 over 8 resets, real 2-client test; engine replica of the pattern 8/8 retained, 0/8 when disconnected). Bounded: one character per teammate per expedition per client.
+
+- **Lift car rails (found in M8-B1, 2026-12-23; simulated, 5 of 5):** a player jumping against the side or back rails of the freight lift car can squeeze through into the 2-stud slot outside it. Confirm with a human at a normal frame rate, then close it (an invisible collider on the car sides). Hidden for now by the blockout's TEST blocks.
 
 ## M7-P1 findings carried to P2 (#054 / #055; all unconfirmed, none is a verified defect)
 Priority order. No new production-adjacent test hooks are authorised: P2 first evaluates existing service interfaces, isolated specs, controlled harnesses and multiplayer scenarios; a hook needs a separate design proposal and owner approval. If the vault door proves defective in M6, it follows the separately approved M6 repair process.

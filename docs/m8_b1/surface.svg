@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 770" role="img"><title>Revised surface layout</title><desc>Top-down plan to scale, north up. The mirrors terrace is in the north-west with a curved wall around the flue. The yard holds a shed, tanks, low walls and a truck, with an exposed crossing on the east and a covered one on the west.</desc><style>text{font-family:Segoe UI,Arial,sans-serif;fill:#2c2c2c}.t,.th{font-size:14px}.th{font-weight:600}.ts{font-size:12px}.c-gray>rect{fill:#efefef;stroke:#5e5e5e}.c-teal>rect{fill:#e1f5ee;stroke:#0f6e56}.c-coral>rect{fill:#faece7;stroke:#993c1d}</style><defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs><rect width="100%" height="100%" fill="#ffffff"/>
+<g class="c-gray"><rect x="60" y="30" width="201" height="160" rx="4" stroke-width="0.5"/><text class="ts" x="70" y="172">Mirrors terrace, +8</text></g>
+<g fill="none" stroke="#5E5E5E" stroke-width="5"><path d="M146 76A72 72 0 0 1 256 76"/><path d="M78 80L112 48"/></g>
+<circle cx="227" cy="155" r="12" fill="none" stroke="#5E5E5E" stroke-width="3"/>
+<g class="c-teal"><rect x="113" y="98" width="57" height="46" rx="4" stroke-width="0.5"/><text class="ts" x="141" y="113" text-anchor="middle" dominant-baseline="central">Stair</text><text class="ts" x="141" y="129" text-anchor="middle" dominant-baseline="central">house</text></g>
+<g class="c-coral"><rect x="191" y="112" width="19" height="19" stroke-width="0.5"/></g>
+<text class="ts" x="188" y="102">Flue</text>
+<g class="c-gray"><rect x="201" y="190" width="23" height="38" stroke-width="0.5"/><rect x="261" y="167" width="34" height="23" stroke-width="0.5"/></g>
+<g class="c-gray"><rect x="311" y="190" width="68" height="84" rx="4" stroke-width="0.5"/><text class="ts" x="345" y="224" text-anchor="middle" dominant-baseline="central">Headworks</text><text class="ts" x="345" y="242" text-anchor="middle" dominant-baseline="central">seal, lift</text></g>
+<g class="c-gray"><rect x="193" y="250" width="61" height="49" rx="4" stroke-width="0.5"/><text class="ts" x="223" y="266" text-anchor="middle" dominant-baseline="central">Hut</text><text class="ts" x="223" y="284" text-anchor="middle" dominant-baseline="central">broadcast</text></g>
+<g class="c-gray"><rect x="125" y="311" width="15" height="38" stroke-width="0.5"/><rect x="117" y="349" width="122" height="106" rx="4" stroke-width="0.5"/><text class="th" x="178" y="394" text-anchor="middle" dominant-baseline="central">Residence</text></g>
+<text class="ts" x="60" y="334">Cellar way</text>
+<rect x="261" y="292" width="167" height="171" rx="4" fill="none" stroke="#878787" stroke-width="0.5" stroke-dasharray="3 3"/>
+<g class="c-gray"><rect x="326" y="357" width="42" height="46" rx="2" stroke-width="0.5"/><text class="ts" x="347" y="380" text-anchor="middle" dominant-baseline="central">Shed</text><rect x="277" y="319" width="23" height="23" stroke-width="0.5"/><rect x="277" y="353" width="23" height="23" stroke-width="0.5"/><rect x="391" y="323" width="15" height="30" stroke-width="0.5"/></g>
+<g fill="none" stroke="#5E5E5E" stroke-width="3"><path d="M304 387V425"/><path d="M269 418H292"/><path d="M390 410H418"/></g>
+<g class="c-gray"><rect x="444" y="323" width="99" height="84" rx="4" stroke-width="0.5"/><text class="ts" x="478" y="358" text-anchor="middle" dominant-baseline="central">Plant hall</text><rect x="510" y="325" width="31" height="38" stroke-width="0.5"/><rect x="446" y="378" width="27" height="27" stroke-width="0.5"/></g>
+<text class="ts" x="552" y="340">Cabin, +9</text><text class="ts" x="552" y="398">Generator house</text>
+<g class="c-teal"><rect x="303" y="463" width="84" height="53" rx="4" stroke-width="0.5"/><text class="ts" x="345" y="482" text-anchor="middle" dominant-baseline="central">Gatehouse</text><text class="ts" x="345" y="499" text-anchor="middle" dominant-baseline="central">safe</text></g>
+<g class="c-gray"><rect x="250" y="516" width="190" height="49" rx="4" stroke-width="0.5"/><text class="ts" x="345" y="540" text-anchor="middle" dominant-baseline="central">Forecourt</text></g>
+<g class="c-gray"><rect x="250" y="565" width="190" height="103" rx="4" stroke-width="0.5"/><text class="ts" x="330" y="630" text-anchor="middle" dominant-baseline="central">Road: start, escape</text><rect x="410" y="558" width="30" height="65" stroke-width="0.5"/></g>
+<path d="M326 565H364" stroke="#A32D2D" stroke-width="5" fill="none"/><text class="ts" x="345" y="586" text-anchor="middle">Gate</text><text class="ts" x="450" y="594">One-way drop in</text>
+<g fill="none" stroke="#D85A30" stroke-width="2"><path d="M360 463L379 440V310L358 276"/></g>
+<g fill="none" stroke="#1D9E75" stroke-width="2"><path d="M318 463L315 430V345L306 312L256 280"/></g>
+<g fill="none" stroke="#7F77DD" stroke-width="2" stroke-dasharray="6 4"><path d="M474 323V233H379"/><path d="M387 490H459V407"/></g>
+<text class="ts" x="484" y="280">Lane</text><text class="ts" x="468" y="480">Culvert</text>
+<g fill="#EF9F27"><circle cx="376" cy="470" r="5"/><circle cx="514" cy="357" r="5"/><circle cx="250" cy="182" r="5"/><circle cx="212" cy="253" r="5"/></g>
+<path d="M60 704H90" stroke="#D85A30" stroke-width="2" fill="none"/><text class="ts" x="98" y="708">Exposed crossing</text>
+<path d="M230 704H260" stroke="#1D9E75" stroke-width="2" fill="none"/><text class="ts" x="268" y="708">Covered crossing</text>
+<path d="M400 704H430" stroke="#7F77DD" stroke-width="2" stroke-dasharray="6 4" fill="none"/><text class="ts" x="438" y="708">Shortcut to unbolt</text>
+<circle cx="75" cy="728" r="5" fill="#EF9F27"/><text class="ts" x="98" y="732">Watch point</text>
+<path d="M230 728H325" stroke="#878787" stroke-width="1.5" fill="none"/><text class="ts" x="334" y="732">50 studs, 4 s walk</text></svg>
