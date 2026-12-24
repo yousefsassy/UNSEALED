@@ -13,8 +13,8 @@ Detail of closed M8 phases, moved out of [CURRENT_MILESTONE](../CURRENT_MILESTON
 
 Open items were not closed by the acceptance: [ROADMAP](../ROADMAP.md) "Open after M8-B1".
 
-## M8-B2: finished steps (2026-12-24, #083 and #084)
-Moved from CURRENT_MILESTONE at the end of B2.4 (B2.0 to B2.3) and of B2.5 (B2.4).
+## M8-B2: finished steps (2026-12-24, #083 to #085)
+Moved from CURRENT_MILESTONE at the end of B2.4 (B2.0 to B2.3), B2.5 (B2.4) and B2.6 (B2.5).
 
 ### B2.0 results (passed)
 - **Baseline:** 156 of 156 specs, `selene` clean, checkpoint hashes as documented.
@@ -69,3 +69,21 @@ Moved from CURRENT_MILESTONE at the end of B2.4 (B2.0 to B2.3) and of B2.5 (B2.4
 - **Rule made stricter:** the broadcast also needs `surfaced`, as in the plan's diagram, so nobody can get ahead of the lift.
 - **For the owner to judge:** wording, timing (5 s boarding, 8 s ride, 10 s broadcast, 5 s gate), looks of the cars and the case.
 - **Placeholders:** station power is one held prompt; 13 stand-in prompts; the lift is silent (synthesised machinery was rejected, a real recording is needed); the corridor lamps of the `lights` circuit are my reading (`Tube1`, `Tube3`, `JunctionCageLamp`).
+
+### B2.5 results (passed)
+**Built:** own flashlight, battery and spares; objective line, stall hints and shared journal; the Listener ignores surface noise; spectators stream around their teammates; frame cost per place. Detail: [ARCHITECTURE](../ARCHITECTURE.md) "Equipment, objective and journal, spectators' streaming". Tool: [ClientRun](../../tests/ClientRun.luau) plays the chapter on the client.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Specs | 218 of 218 (14 new); every reachable state has an objective and no lead the chapter would refuse | Simulated |
+| Road to gate in one pass, Venting, through real prompts, wiring and terminal requests | 296 s, right objective at every step | One real client, simulated input |
+| Light and battery: F, drain, low, dead, spare loaded, none left; five malformed requests | Work; bad requests ignored | One real client, real key |
+| Supplies: twice, out of reach, two players at one spot | One thing each, refused otherwise | One and two real clients |
+| Death: spares in a pile, light kept, pile taken by its owner or by a teammate | Works | One and two real clients |
+| Hint after 240 s; journal by key, scrolls, closes for the terminal, for a spectator | Works | One and two real clients |
+| Separated in Venting | "Wait above" for one, "climb the stair" for the other | **Two real local clients** |
+| Spectator 9,000 studs away from the watched teammate | World around the teammate stays loaded; without the new focus it is gone in 4 s | **Two real local clients** |
+| Frame rate per place, Level 21 | 60 FPS in all 26 places, worst GPU frame 10.3 ms: no zone lighting needed | Direct measurement, focused window |
+
+- **All texts are provisional** (`Config/Journal`), taken from [M8_DESIGN](../M8_DESIGN.md).
+- **For the owner to judge:** battery life (5 min of light, first battery 2 min), 240 s before a hint, wording, place and size of the objective line.

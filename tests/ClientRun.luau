@@ -232,6 +232,11 @@ local function front(part)
 	return floor.Position
 end
 
+-- Seconds between seeing a prompt and pressing: a press in the first frame it shows can be lost. Set 2 with two clients:
+-- the server window in the background runs at 5 FPS and sees the body arrive about 1.5 s late, and the engine then drops
+-- the press (measured).
+C.Pause = 0.25
+
 -- Looks at a prompt until it is on screen, then holds it until it triggers.
 function C.Hold(part, name)
 	local prompt = part:FindFirstChildWhichIsA("ProximityPrompt", true)
@@ -243,6 +248,7 @@ function C.Hold(part, name)
 		end, 6),
 		`{name}: the prompt does not show (enabled {prompt.Enabled})`
 	)
+	task.wait(C.Pause)
 	local fired = false
 	local connection = prompt.Triggered:Connect(function()
 		fired = true

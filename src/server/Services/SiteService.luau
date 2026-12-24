@@ -32,7 +32,8 @@ local inner: { [string]: BasePart } = {}
 local waiting: { [BasePart]: Vector3 } = {} -- shut as soon as nobody stands in them (or this close)
 local panels: Instance
 local leaving: { [Player]: string } = {} -- the one-way door each player may walk out of
-local lamps: { { light: Light, lens: BasePart, material: Enum.Material } } = {}
+local lamps: { Light } = {}
+local glass: { BasePart } = {} -- what glows at those lamps while they are lit
 local carAtTop = false
 
 local params = OverlapParams.new()
@@ -79,9 +80,11 @@ local function apply()
 	end
 	shutWaiting()
 	local lit = ChapterService.Lit()
-	for _, lamp in lamps do
-		lamp.light.Enabled = lit
-		lamp.lens.Material = if lit then lamp.material else Enum.Material.SmoothPlastic
+	for _, light in lamps do
+		light.Enabled = lit
+	end
+	for _, part in glass do
+		part.Material = if lit then Enum.Material.Neon else Enum.Material.SmoothPlastic
 	end
 end
 
@@ -141,10 +144,19 @@ function SiteService.Init()
 			inner[name] = site.Inside:WaitForChild(name) :: BasePart
 		end
 	end
+	local corridor = workspace:WaitForChild("Facility").Rooms.MainCorridor
 	for _, name in Chapter.CircuitLamps do
-		local lens = workspace:WaitForChild("Facility").Rooms.MainCorridor.Lights[name].Lens :: BasePart
-		local light = lens:FindFirstChildWhichIsA("Light") :: Light
-		table.insert(lamps, { light = light, lens = lens, material = lens.Material })
+		local lens = corridor.Lights[name].Lens :: BasePart
+		table.insert(lamps, lens:FindFirstChildWhichIsA("Light") :: Light)
+		for _, part in corridor:GetDescendants() do -- the finished art has its own glass around the old, hidden lens
+			if
+				part:IsA("BasePart")
+				and part.Material == Enum.Material.Neon
+				and (part.Position - lens.Position).Magnitude < 2
+			then
+				table.insert(glass, part)
+			end
+		end
 	end
 	for _, part in site.Steps:GetChildren() do
 		Step(part)

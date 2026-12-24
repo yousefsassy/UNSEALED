@@ -10,8 +10,8 @@ return {
 	-- repeated spawn failures retry slowly instead of in a tight loop.
 	FailedStartBackoff = 5,
 	FailedStartBackoffMax = 30,
-	-- Each admitted player gets one LoadCharacterAsync; a spawn not ready by this deadline fails (the load is not
-	-- cancelled: a late completion is discarded).
+	-- A body not ready by this deadline fails (the load is not cancelled: a late completion is discarded). The first body
+	-- of an expedition gets one more try, RejoinDelay later (Expedition.NoBody).
 	SpawnDeadline = 10,
 	ResultsTime = 12,
 	-- Everyone living on the road with the evidence, for this long, ends the chapter (M8-B2.4). Stepping back cancels.

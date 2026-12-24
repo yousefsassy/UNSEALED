@@ -22,6 +22,8 @@ Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this in
 |---|---|
 | **M8 working design** (Chapter 1: story, world, puzzles, monsters, vault, finale, death, systems); every entry labelled | [M8_DESIGN](M8_DESIGN.md) |
 | **M8-B2 approved plan and owner decisions** (#083): architecture, sequence, tests | [M8_B2_PLAN_083](M8_B2_PLAN_083.md) |
+| **M8-B2 playtest guide** for the owner | [m8_b2/PLAYTEST_GUIDE](m8_b2/PLAYTEST_GUIDE.md) |
+| **M8-C1 technical handoff** (not authorised yet): what stays, what is replaced, decisions needed | [M8_C1_HANDOFF](M8_C1_HANDOFF.md) |
 | M8-B2 start brief (background; the plan wins): state, scope, constraints, questions to settle first | [M8_B2_HANDOFF_081](M8_B2_HANDOFF_081.md) |
 | **M8-B1 acceptance (#081):** the owner's words, checkpoint, closeout checks | [m8_b1/ACCEPTANCE_081](m8_b1/ACCEPTANCE_081.md) |
 | Open items after M8-B1 and the phase that settles each | [ROADMAP](ROADMAP.md) ("Open after M8-B1") |

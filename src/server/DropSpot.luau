@@ -15,6 +15,8 @@ local FLOORS: { [string]: boolean } = {
 	HeadworksRamp = true,
 	HutRamp = true,
 	RoadSpawn = true,
+	Catwalk = true,
+	Switchgear = true, -- the generator cabin stands on it
 }
 
 local ray = RaycastParams.new()

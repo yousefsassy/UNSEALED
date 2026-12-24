@@ -103,9 +103,38 @@ return function(t: any)
 		expect.truthy(Expedition.Mark(r, 1, "Dead"))
 		expect.falsy(Expedition.Mark(r, 1, "Alive")) -- no revival within an expedition
 		expect.falsy(Expedition.Mark(r, 99, "Alive")) -- unknown user
-		local f = roster({ "Pending" })
-		expect.truthy(Expedition.Mark(f, 1, "Failed"))
+		local f = roster({ "Failed" })
 		expect.falsy(Expedition.Mark(f, 1, "Alive")) -- a late spawn cannot deploy a failed agent
+	end)
+
+	t.test("a first body that fails gets exactly one more try; a return that fails is owed", function()
+		local r = roster({ "Pending", "Alive" })
+		expect.equal(Expedition.NoBody(r, 1), "Returning")
+		expect.equal(decide(r, "Preparing", "Spawn", 5), "Start") -- the others do not wait for it
+		expect.equal(Expedition.Outcome(r), nil)
+		expect.equal(Expedition.NoBody(r, 1), "Failed")
+		expect.equal(Expedition.NoBody(r, 1), nil) -- no third try
+		expect.falsy(Expedition.Return(r, 1))
+		expect.equal(Expedition.NoBody(r, 2), nil) -- a living agent has a body
+		-- the second try works: from then on it is an agent like any other
+		local again = roster({ "Pending", "Alive" })
+		Expedition.NoBody(again, 1)
+		again.entries[1].retry = nil -- RoundService accept()
+		expect.truthy(Expedition.Mark(again, 1, "Alive"))
+		Expedition.Mark(again, 1, "Dead")
+		Expedition.Return(again, 1)
+		expect.equal(Expedition.NoBody(again, 1), "Dead")
+		-- whoever leaves during the second try comes back dead; a return that fails is owed to them too
+		local left = roster({ "Pending", "Alive" })
+		Expedition.NoBody(left, 1)
+		Expedition.Leave(left, 1)
+		expect.truthy(Expedition.Rejoin(left, 1))
+		expect.truthy(Expedition.Return(left, 1))
+		expect.equal(Expedition.NoBody(left, 1), "Dead")
+		-- nobody has a body: the expedition starts over at once, as before
+		local alone = roster({ "Pending" })
+		Expedition.NoBody(alone, 1)
+		expect.equal(decide(alone, "Preparing", "Spawn", 5), "Reset")
 	end)
 
 	t.test("leaving: pending and alive become Left, the dead stay Dead", function()

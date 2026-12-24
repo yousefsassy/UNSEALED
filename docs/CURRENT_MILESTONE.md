@@ -13,49 +13,57 @@ Active phase and open items only, so work survives context compaction (CLAUDE.md
 | B2.3 Doors, circuits, stand-ins | **Passed** (simulated, one and two real clients); saved and committed |
 | B2.4 Evidence, lift, broadcast, gate | **Passed** (simulated, one and two real clients); saved and committed; reviewed by the owner (#085) |
 | B2.5 Flashlight, journal, zones | **Passed** (simulated, one and two real clients); saved and committed |
-| B2.6 Regression, two clients | **Next** (authorised, #085); final acceptance is the owner's |
+| B2.6 Integrated validation | **Passed** (simulated, one and two real clients, phone simulator); saved and committed |
+| **B2 acceptance** | **Waits for the owner's playtest:** [PLAYTEST_GUIDE](m8_b2/PLAYTEST_GUIDE.md) |
 
-- **Authorised (#083, #085 for B2.5 and B2.6):** code, disposable prototypes, up to two Studio clients, one verified save and one local commit per passed checkpoint. **Not:** push, publish, upload, cloud save, three or more clients, C1 to C3 content.
-- **Security Terminal (#084A):** the circuit panel is a prototype until the C2 design review ([ROADMAP](ROADMAP.md)). No more work on its interface in B2; B2.6 only checks that it works.
+- **Stop here (#085).** B2 is a completion candidate, not accepted. C1 is not authorised; its start brief is [M8_C1_HANDOFF](M8_C1_HANDOFF.md). Not authorised either: push, publish, upload, cloud save, three or more clients.
+- **Security Terminal (#084A):** the circuit panel is a prototype until the C2 design review ([ROADMAP](ROADMAP.md)). B2.6 only checked that it works.
 - **Old formatting debt, not B2:** six files fail `stylua --check` only because their local copies have Windows line endings; the committed versions pass and Git shows no difference (`FlashlightController`, `ListenerAudioController`, `MovementAudioController`, `CriticalCues`, `Config/ListenerAudio`, `CriticalCues.spec`). Left alone.
 - **Open items from B1:** all kept in [ROADMAP](ROADMAP.md) "Open after M8-B1".
 
-Detail of B2.0 to B2.4: [archive/M8_PHASE_LOG](archive/M8_PHASE_LOG.md).
+Detail of B2.0 to B2.5: [archive/M8_PHASE_LOG](archive/M8_PHASE_LOG.md).
 
-### B2.5 results (passed)
-**Built:** own flashlight, battery and spares; objective line, stall hints and shared journal; the Listener ignores surface noise; spectators stream around their teammates; frame cost per place. Detail: [ARCHITECTURE](ARCHITECTURE.md) "Equipment, objective and journal, spectators' streaming". Tool: [ClientRun](../tests/ClientRun.luau) plays the chapter on the client.
-
+### B2.6 results (passed)
 | Check | Result | Evidence |
 |---|---|---|
-| Specs | 218 of 218 (14 new); every reachable state has an objective and no lead the chapter would refuse | Simulated |
-| Road to gate in one pass, Venting, through real prompts, wiring and terminal requests | 296 s, right objective at every step | One real client, simulated input |
-| Light and battery: F, drain, low, dead, spare loaded, none left; five malformed requests | Work; bad requests ignored | One real client, real key |
-| Supplies: twice, out of reach, two players at one spot | One thing each, refused otherwise | One and two real clients |
-| Death: spares in a pile, light kept, pile taken by its owner or by a teammate | Works | One and two real clients |
-| Hint after 240 s; journal by key, scrolls, closes for the terminal, for a spectator | Works | One and two real clients |
-| Separated in Venting | "Wait above" for one, "climb the stair" for the other | **Two real local clients** |
-| Spectator 9,000 studs away from the watched teammate | World around the teammate stays loaded; without the new focus it is gone in 4 s | **Two real local clients** |
-| Frame rate per place, Level 21 | 60 FPS in all 26 places, worst GPU frame 10.3 ms: no zone lighting needed | Direct measurement, focused window |
+| Specs | 219 of 219 | Simulated |
+| Road to gate in one pass, real prompts, wiring, breaker and terminal, no skipping | Blackout 296 s, Lockdown 300 s, Venting 302 s; right objective at every step. Blackout again on the very last build: 294 s, no warnings, graphics on Automatic (after it one line changed in the return rule, checked by specs and a live failed return) | One real client, simulated input |
+| Road to gate with two players, separate tasks above ground, Lockdown | Both out, 316 s | **Two real local clients**, one walking by simulated input, the other placed by hooks. The run was interrupted once at the vault by a test fault and continued |
+| Place against the rules | 13 states, 171 pairs of places each, 0 differences; now also the corridor lamps | Simulated |
+| Evidence on every floor | 39 of 39 floors: set down and taken back. New automated check: `SiteCheck.floors()` and `recover(player)` | One real client body, server hooks |
+| Corridor lamps | The three are all working ceiling lamps of the corridor. Still provisional | Simulated, picture |
+| Listener on | Ignores the surface; hears, hunts, kills below; evidence recovered after the kill; three resets; walks to the corridor, power room, antechamber, tunnel, gallery, lobby, workstation, the foot of the stair and the open vault's door. Not into the archive (too low for him, by design) or his safe zone. Not tried: silent room, inside the vault | One real client |
+| Death and return | Every checkpoint, all three ways up: the way on is open | One real client |
+| Interrupted rides | Death while boarding, going down, going up with the evidence; reset in three moments: nothing lost, next ride works | One real client |
+| First body fails to load | Once: back after 6 s, free. Twice: waits, no third try. Hanging: late body thrown away, next expedition normal. Alone: starts over as before | **Two real local clients**, injected failures |
+| Leave and come back | Gear and charge kept | Simulated rejoin in a two-client test |
+| The watched player dies; evidence handed over; the carrier dies and the teammate takes it | Work | **Two real local clients** |
+| Snowbank, back out | 14 attempts, none out | Two-client server, simulated input |
+| Phone, 667 × 375 | Journal, light, carry buttons, terminal, lift countdown, death screen work | **Device simulator only**, simulated taps |
+| Frame rate | 60 FPS in every place, also with the light on ([ARCHITECTURE](ARCHITECTURE.md) §9) | Direct measurement, focused window |
+| Patch file | Rebuilds `M8Chapter` from the file: 240 instances, 0 differences | Simulated |
 
-- **All texts are provisional** (`Config/Journal`), taken from [M8_DESIGN](M8_DESIGN.md).
-- **For the owner to judge:** battery life (5 min of light, first battery 2 min), 240 s before a hint, wording, place and size of the objective line.
+**Fixed here:** corridor glass kept glowing with its circuit off; the evidence could not be set down on the generator cabin's floor and the horn hall's catwalk; the Listener was audible through the rock; with the landing passage open he stood still instead of walking the long way west; on phones the objective covered the battery line and a row of the terminal.
 
-### Handoff for B2.6
-1. Whole matrix of [M8_B2_PLAN_083](M8_B2_PLAN_083.md) §6 plus the points of #085: three full runs on real interactions, evidence on every floor, corridor lights, Listener on, bounded load retry (ROADMAP item 19), two clients, phone simulator.
-2. **Kept open on purpose:** a player who refuses to board or to leave blocks the team (item 18); four real players (D); monster fairness (C1, C2).
-3. **Studio practice:** run place patches before connecting Rojo. Config changes from a Studio command do not reach the server: use the `RoundAdmitTime`, `RoundReturnDelay`, `EscapeState` and `ListenerEnabled` attributes. After `RoundTest` `Kill`, wait until `Agent` is no longer `Alive`. For a disconnect at an exact moment use `Player:Kick()`.
+**Not tested:** four players; the same user really rejoining; a real phone; real latency; anybody who does not know the chapter.
+
+**Left open on purpose** ([ROADMAP](ROADMAP.md) "Open after M8-B1"): a player who refuses to board or leave (18), late arrivals (20), monster fairness (1 to 7), the Listener's snags (8), all wording, no lift sound, the terminal (C2).
+
+**For the owner to judge:** the questions at the end of the [guide](m8_b2/PLAYTEST_GUIDE.md).
 
 ## State
 - **Start of B2:** read-only `UNSEALED_M8_B2_BEFORE.rbxl`, `8a92ce14…`.
-- **M8 working place:** `UNSEALED_M8_WORKING.rbxl`, 530,189 B, `5effa60f04bdbf9a3532ae0f91ae6cbc065894ac84389a447b2c11b7e37b6dc6` (B2.5). 101 scripts `4128:9e625143` (= repo) plus the graybox's `TestNamesKey`.
-- **Stale window recovery (updated #084):** any Studio window opened before the last save of `UNSEALED_M8_WORKING.rbxl` holds an older state under the same name: no `Workspace.M8Chapter.Gear` means older than B2.5. Close it **without saving**. If one was saved, restore the working file from the newest B2 backup on D: (below) and check its hash. **Never recover it from `GRAYBOX080_APPROVED`:** #080 is the spatial baseline only and holds none of B2's code or objects.
+- **M8 working place:** `UNSEALED_M8_WORKING.rbxl`, 533,088 B, `b060412acec4682d56f07beb3eb2ad5af5d54b177476924109693ed711599d96` (B2.6). 101 scripts `4130:a2e450cd` (= repo) plus the graybox's `TestNamesKey`.
+- **B2 completion candidate:** read-only `UNSEALED_M8_B2_CANDIDATE.rbxl`, same bytes. Not accepted yet.
+- **Stale window recovery (updated #084):** any Studio window opened before the last save of `UNSEALED_M8_WORKING.rbxl` holds an older state under the same name: no `Workspace.M8Chapter.ListenerAvoid` means older than B2.6. Close it **without saving**. If one was saved, restore the working file from the newest B2 backup on D: (below) and check its hash. **Never recover it from `GRAYBOX080_APPROVED`:** #080 is the spatial baseline only and holds none of B2's code or objects.
 - **#079 layout:** read-only `UNSEALED_M8_B1_GRAYBOX080_BEFORE.rbxl`. Start of M8: read-only `UNSEALED_M8_BEFORE.rbxl`. Finished-art reference: read-only `UNSEALED_M7_P3_LIFTSA076_APPROVED.rbxl`. History: [places/README](../places/README.md).
 - **Git:** `main`, local commits only since #075B. Not pushed.
-- **Backups (D:):** the newest is `D:/UNSEALED_Backups/2026-12-24_085_M8B2.5_INCREMENTAL` (Git from `a5b6b45`, the B2.5 working place, key documents). It builds on `2026-12-24_084_M8B2.4_INCREMENTAL`, `2026-12-24_084_M8B2.2_INCREMENTAL` and the full `2026-12-24_081_M8B1_CLOSEOUT` in the same folder.
-- **Tests:** 218 of 218 specs passed (B2.5, simulated).
+- **Backups (D:):** the newest is `D:/UNSEALED_Backups/2026-12-24_085_M8B2.6_INCREMENTAL` (Git from `6a47a9e`, the B2.6 working place, key documents). It builds on `2026-12-24_085_M8B2.5_INCREMENTAL`, `2026-12-24_084_M8B2.4_INCREMENTAL`, `2026-12-24_084_M8B2.2_INCREMENTAL` and the full `2026-12-24_081_M8B1_CLOSEOUT` in the same folder.
+- **Tests:** 219 of 219 specs passed (B2.6, simulated).
 - **M7:** suspended, not completed. Obligations: [ROADMAP](ROADMAP.md) "M7 obligations: suspended, not done".
 
 ## Standing notes
+- **Studio practice:** run place patches before connecting Rojo. Config changes from a Studio command do not reach the server: use the `ServerStorage` attributes ([ARCHITECTURE](ARCHITECTURE.md) §3). After `RoundTest` `Kill`, wait until `Agent` is no longer `Alive`. With two clients a background window runs at 5 FPS and the server sees a body about 1.5 s late (`ClientRun` `C.Pause = 2`). Graphics quality goes back to Automatic with `StudioDeviceSimulatorService:SetSimulatorControlAsync("Performance", "graphics-play-quality", "Automatic")`.
 - **Uploads done, never repeat:** IDs in [assets/README](../assets/README.md) and `assets/blender/kit/upload_inventory_*.json`.
 - **Test practice:** Studio throttles an unfocused window to 5 FPS (discard timings unless the frame mean is about 16.7 ms); playtest clients lock the mouse; two clients cost about 7.4 GB of memory and this PC has no pagefile.
 - **Stale lock files:** `UNSEALED_M6_REPAIR_WORKING.rbxl.lock` and `UNSEALED_M7_WORKING.rbxl.lock` (dead PIDs).

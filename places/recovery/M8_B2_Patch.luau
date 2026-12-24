@@ -146,6 +146,21 @@ end
 volume("Exit", -52, 52, -37, -16, 195, 246)
 volume("Stairwell", -122, -92, -101, -14, -56, -32)
 
+-- The Listener may not enter the landing (his safe zone) and refuses every path through it. Once the landing passage is
+-- open, his shortest way west leads there, so his paths must prefer the long way. Label and cost as on ColumnNavVolume.
+local safe = workspace.Facility.Rooms.FreightElevator.PrimaryPart
+local around = hidden(
+	"Part",
+	"ListenerAvoid",
+	Vector3.new(safe.Size.X, 0.2, safe.Size.Z),
+	safe.CFrame * CFrame.new(0, -safe.Size.Y / 2, 0),
+	chapter
+)
+around.CanQuery = true -- the navigation mesh ignores a modifier on a part that cannot be queried (measured)
+local modifier = Instance.new("PathfindingModifier")
+modifier.Label = "ListenerAvoid"
+modifier.Parent = around
+
 -- The evidence case (EvidenceService): one part, a stand in the vault cell beside the accepted pedestal, the transmitter
 -- on the hut's desk, and the places the case rests at.
 local evidence = folder("Evidence")

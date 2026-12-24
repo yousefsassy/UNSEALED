@@ -14,6 +14,7 @@ local MOST = 3
 local gui = Instance.new("ScreenGui")
 gui.Name = "NoticeUI"
 gui.ResetOnSpawn = false
+gui.DisplayOrder = 5 -- over a long objective on a phone
 local stack = Instance.new("Frame")
 stack.Name = "Notices"
 stack.AnchorPoint = Vector2.new(0.5, 1)

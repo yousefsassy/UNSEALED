@@ -12,6 +12,16 @@ Entry template:
 
 ---
 
+## 2026-12-24: M8-B2.6, integrated validation; B2 completion candidate (#085)
+- **Done:** the whole B2 matrix run again on the final build; five defects found and fixed; a failed first body gets one more try. Detail and numbers: [CURRENT_MILESTONE](CURRENT_MILESTONE.md).
+- **Defects fixed (gameplay code and place):** the corridor lamps' own glass kept glowing with the circuit off; the evidence could not be set down on the generator cabin's floor and on the horn hall's catwalk; the Listener was audible through the rock between the levels; once the landing passage was open he refused his shortest path west (through his safe zone) and stood still; on phones the objective covered the battery line and a row of the terminal.
+- **Files:** `Expedition`, `RoundService`, `DropSpot`, `SiteService`, `ChapterService` (test hook), `AudioBus`, `ListenerSpatial`, `JournalController`, `EquipmentController`, `Notice`, `Config/Round` (comment), `M8_B2_Patch.luau`, `tests/ClientRun`, `tests/SiteCheck`, two specs; new [PLAYTEST_GUIDE](m8_b2/PLAYTEST_GUIDE.md) and [M8_C1_HANDOFF](M8_C1_HANDOFF.md).
+- **Studio changes:** `M8Chapter.ListenerAvoid`, one invisible part with a path modifier.
+- **Decisions:** none new. Whoever joins late still waits for the next expedition (item 20); the terminal and the Listener's behaviour stay for C2.
+- **Tests:** Passed: 219 of 219 specs; full runs in all three escape states through real prompts and panels (simulated input); place check in 13 states; evidence on 39 floors; Listener on; returns, interrupted rides, resets; two real local clients (load retry, a Lockdown run, hand-over, carrier's death, watched player's death, simulated rejoin); phone simulator at 667 × 375; 60 FPS in every place; patch file against the place, 0 differences. Untested: four players, the same user really rejoining, real phones, real latency. Manual: none yet.
+- **Known issues:** ROADMAP "Open after M8-B1", items 1 to 8, 15 to 18, 20; all texts provisional; no lift sound; the choice of the three corridor lamps is provisional.
+- **Next:** the owner's playtest and B2 acceptance. Then C1, in a new session, with its own go-ahead.
+
 ## 2026-12-24: M8-B2.5, flashlight, journal, objective, zones, spectators' streaming (#085)
 - **Done:** personal flashlight with battery and spares, objective line with stall hints, shared journal, Listener deaf to the surface, spectators stream around teammates, frame cost measured per place. Detail: [CURRENT_MILESTONE](CURRENT_MILESTONE.md), [ARCHITECTURE](ARCHITECTURE.md) "Equipment, objective and journal, spectators' streaming".
 - **Files:** new `EquipmentService`, `Gear`, `EquipmentController`, `JournalController`, `Notice`, `Shared/Objective`, `Shared/Zones`, `Config/Journal`, two specs, `tests/ClientRun.luau`; changed `RoundService`, `CharacterService` (its flashlight remote moved), `ListenerService`, `StandInService`, `TransportService`, `ChapterService`, `ChapterController`, `FlashlightController`, `SpectatorView`, `Config/Flashlight`.

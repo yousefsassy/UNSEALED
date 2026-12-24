@@ -53,7 +53,7 @@ return function(t: any)
 			local floor = part(graybox, Vector3.new(20, 1, 20), above - Vector3.new(0, 0.5, 0))
 			local from = above + Vector3.new(0, 3, 0)
 			expect.equal(DropSpot(rooms, from, { graybox }), nil) -- "Part": a roof, a bench, a crate
-			for _, name in { "Floor", "Ground", "Landing", "Porch" } do
+			for _, name in { "Floor", "Ground", "Landing", "Porch", "Catwalk", "Switchgear" } do
 				floor.Name = name
 				local spot = DropSpot(rooms, from, { graybox }) :: CFrame
 				expect.truthy(spot and (spot.Position - above).Magnitude < 0.01)

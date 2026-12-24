@@ -3,10 +3,10 @@
 --   Phases and the only allowed transitions; the roster of one expedition (who was admitted and what became of
 --   them); the tick's decision; the admission window; who may leave (lift and gate); the immutable results snapshot;
 --   per-subsystem seeds.
--- Roster statuses: Pending (admitted, not spawned) -> Alive (spawned) | Failed (spawn failed) | Left;
+-- Roster statuses: Pending (admitted, not spawned) -> Alive (spawned) | Left | Returning (first body failed, one retry);
 -- Alive -> Dead | Left | Extracted. Failed and Extracted are final. Mark never revives anyone: a way back starts only
 -- with Return (Dead -> Returning; paid for by src/server/Returns) or Rejoin (Left -> Returning; Dead stays Dead), and a
--- Returning agent becomes Alive when the body is ready, or Dead again when it is not.
+-- Returning agent becomes Alive when the body is ready; when it is not, NoBody decides (Dead again, or Failed).
 -- `connected` turns false when the player leaves, whatever the status. A user is admitted at most once per roster:
 -- only a departure while admission is still open (Withdraw) frees the slot.
 local Expedition = {}
@@ -22,6 +22,7 @@ export type Entry = {
 	name: string,
 	status: Status,
 	connected: boolean,
+	retry: boolean?, -- no body yet in this expedition and the first load failed: the next failure is final
 	player: any?,
 	character: any?,
 	load: any?, -- the token of the body being loaded; nil: none
@@ -70,7 +71,7 @@ local TRANSITIONS: { [Phase]: { [Phase]: boolean } } = {
 }
 
 local NEXT: { [Status]: { [Status]: boolean } } = {
-	Pending = { Alive = true, Failed = true, Left = true },
+	Pending = { Alive = true, Left = true },
 	Alive = { Dead = true, Left = true, Extracted = true },
 	Returning = { Alive = true, Dead = true },
 }
@@ -117,13 +118,28 @@ function Expedition.Mark(roster: Roster, userId: number, status: Status): boolea
 	return true
 end
 
+-- A load gave no usable body. Returns the new status, or nil if none was expected. The first body of an expedition gets
+-- exactly one more try; a body that comes back is Dead again.
+function Expedition.NoBody(roster: Roster, userId: number): Status?
+	local entry = roster.entries[userId]
+	if not entry or (entry.status ~= "Pending" and entry.status ~= "Returning") then
+		return nil
+	end
+	if entry.status == "Pending" then
+		entry.status, entry.retry = "Returning", true
+	else
+		entry.status = if entry.retry then "Failed" else "Dead"
+	end
+	return entry.status
+end
+
 -- A dead, connected agent gets a new body.
 function Expedition.Return(roster: Roster, userId: number): boolean
 	local entry = roster.entries[userId]
 	if not entry or entry.status ~= "Dead" or not entry.connected then
 		return false
 	end
-	entry.status = "Returning"
+	entry.status, entry.retry = "Returning", nil
 	return true
 end
 

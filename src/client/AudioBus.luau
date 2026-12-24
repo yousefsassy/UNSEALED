@@ -4,7 +4,8 @@
 --   UnsealedCreature  positional Listener audio (ducked while a critical cue plays)
 --   UnsealedGameplay  everything else a player makes or hears (movement, later machinery)
 -- Every Sound the project plays on the client sets its SoundGroup from here, so one slider per group can exist later.
--- Two volume states combine per group: Duck (creature, under a critical cue) and Isolate (all, under the debrief).
+-- Volume states combine per group: Duck (creature, under a critical cue), Elsewhere (creature, on the other side of the
+-- rock) and Isolate (all, under the debrief).
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
@@ -32,6 +33,7 @@ local AudioBus = {
 
 local ducked = false
 local isolated = false
+local elsewhere = false
 
 -- One goal per group from both states, so the duck and the debrief isolation never undo each other.
 local function retune(name: string, time: number)
@@ -41,6 +43,9 @@ local function retune(name: string, time: number)
 	end
 	if isolated then
 		goal *= Config.Isolate.Volume
+	end
+	if name == "Creature" and elsewhere then
+		goal = 0
 	end
 	TweenService:Create((AudioBus :: any)[name], TweenInfo.new(time), { Volume = goal }):Play()
 end
@@ -52,6 +57,15 @@ function AudioBus.Duck(on: boolean)
 	end
 	ducked = on
 	retune("Creature", if on then Config.Duck.Attack else Config.Duck.Release)
+end
+
+-- He is below ground and this camera above it, or the other way round (M8-B2): 64 studs of rock, less than his sounds reach.
+function AudioBus.Elsewhere(on: boolean)
+	if on == elsewhere then
+		return
+	end
+	elsewhere = on
+	retune("Creature", Config.Crossfade)
 end
 
 -- The debrief (M6 P4): every group fades out while it shows and back in afterwards.

@@ -175,6 +175,7 @@ function ChapterService.Init()
 				Column = Chapter.Column(state),
 				Doors = doors,
 				Pad = Chapter.ReturnPad(state),
+				Lit = Chapter.Lit(state),
 			}
 		end
 		hook.Parent = ServerStorage

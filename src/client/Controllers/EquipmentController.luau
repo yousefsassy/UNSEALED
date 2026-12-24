@@ -35,14 +35,19 @@ local function read(): Gear
 	}
 end
 
+-- Above the evidence row. On touch the objective stands there (JournalController), so it goes to the top right.
+local function place()
+	local touch = UserInputService.PreferredInput == Enum.PreferredInput.Touch
+	label.AnchorPoint = if touch then Vector2.new(1, 0) else Vector2.new(0, 1)
+	label.Position = if touch then UDim2.new(1, -16, 0, 8) else UDim2.new(0, 16, 1, -122)
+end
+
 local function build()
 	local gui = Instance.new("ScreenGui")
 	gui.Name = "EquipmentUI"
 	gui.ResetOnSpawn = false
 	label = Instance.new("TextLabel")
 	label.Name = "Gear"
-	label.AnchorPoint = Vector2.new(0, 1)
-	label.Position = UDim2.new(0, 16, 1, -122) -- above the evidence row (touch height included)
 	label.Size = UDim2.fromOffset(0, 26)
 	label.AutomaticSize = Enum.AutomaticSize.X
 	label.BackgroundColor3 = SHADOW
@@ -116,6 +121,8 @@ end
 function EquipmentController.Start()
 	supplies = workspace:WaitForChild("M8Chapter"):WaitForChild("Gear")
 	build()
+	place()
+	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(place)
 	last = read()
 	-- The server changes several attributes at once; one refresh sees them all.
 	local waiting = false

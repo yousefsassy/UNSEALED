@@ -141,6 +141,18 @@ local function key(): string
 		else "J: JOURNAL"
 end
 
+local function onTouch(): boolean
+	return UserInputService.PreferredInput == Enum.PreferredInput.Touch
+end
+
+-- Left edge, half way up: clear of the chat, the banner, the carry lines. A phone is too low for that (measured at 667 x
+-- 375): there it stands on the evidence row and grows upwards.
+local function place()
+	local touch = onTouch()
+	line.AnchorPoint = Vector2.new(0, if touch then 1 else 0.5)
+	line.Position = if touch then UDim2.new(0, 16, 1, -122) else UDim2.new(0, 16, 0.5, 0)
+end
+
 local function setOpen(on: boolean)
 	sheet.Visible = on
 	drawn = nil
@@ -149,7 +161,8 @@ end
 local function refresh()
 	local playing = workspace:GetAttribute("Phase") == "Expedition"
 	local agent = player:GetAttribute("Agent")
-	line.Visible = playing and agent ~= "Returning" -- a blackout then
+	-- Returning: a blackout. A phone has no room beside a panel, and the line would catch its taps.
+	line.Visible = playing and agent ~= "Returning" and not (onTouch() and player:GetAttribute("OpenPanel"))
 	if sheet.Visible and (not playing or player:GetAttribute("OpenPanel")) then
 		setOpen(false)
 	end
@@ -184,11 +197,8 @@ local function build()
 	gui.ResetOnSpawn = false
 	gui.DisplayOrder = 4 -- under the wiring panel and the round's blackouts
 
-	-- Left edge, half way up: clear of the chat, the banner, the carry lines and the thumbstick.
 	line = Instance.new("TextButton")
 	line.Name = "Objective"
-	line.AnchorPoint = Vector2.new(0, 0.5)
-	line.Position = UDim2.new(0, 16, 0.5, 0)
 	line.Size = UDim2.new(0.4, 0, 0, 44) -- 44 px: a comfortable touch target
 	line.AutomaticSize = Enum.AutomaticSize.Y
 	line.AutoButtonColor = false
@@ -263,6 +273,8 @@ function JournalController.Start()
 	case = chapter:WaitForChild("Evidence"):WaitForChild("Case")
 	road = chapter:WaitForChild("Exit") :: BasePart
 	build()
+	place()
+	UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(place)
 	ContextActionService:BindAction("UnsealedJournal", function(_, state: Enum.UserInputState)
 		if state == Enum.UserInputState.Begin then
 			toggle()

@@ -14,6 +14,7 @@ local AudioBus = require(script.Parent.AudioBus)
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Config = require(Shared:WaitForChild("Config"):WaitForChild("ListenerAudio"))
 local ListenerConfig = require(Shared:WaitForChild("Config"):WaitForChild("Listener"))
+local Zones = require(Shared:WaitForChild("Zones"))
 
 local ListenerSpatial = {}
 
@@ -210,6 +211,8 @@ local function wantedLoop(b: Binding): string?
 end
 
 local function update(b: Binding, dt: number)
+	local camera = workspace.CurrentCamera
+	AudioBus.Elsewhere(Zones.Underground(camera.CFrame.Position) ~= Zones.Underground(b.root.Position))
 	-- Loops: the wanted one fades up, every other fades down. Never two audible at full level.
 	local wanted = wantedLoop(b)
 	local rate = dt / Config.Crossfade

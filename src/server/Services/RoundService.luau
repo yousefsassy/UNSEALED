@@ -23,9 +23,9 @@
 -- GateMissing (names).
 -- Results (P4): Workspace Results = the frozen snapshot as JSON, for the debrief; the vault timeline halts and every
 -- living character is anchored (server-set) until the reset removes them.
--- Studio only: ServerStorage attributes ExpeditionSeed, RoundAdmitTime, RoundReturnDelay, RoundTestLoadDelay (also per
--- Player, set by the server), RoundTestLoadFail and the BindableFunction ServerStorage.RoundTest. Outside Studio (IsStudio false)
--- the hook is never created and no override applies; ServerStorage never replicates.
+-- Studio only: ServerStorage attributes ExpeditionSeed, RoundAdmitTime, RoundReturnDelay, RoundTestLoadDelay and
+-- RoundTestLoadFail (both also per Player, set by the server) and the BindableFunction ServerStorage.RoundTest. Outside
+-- Studio (IsStudio false) the hook is never created and no override applies; ServerStorage never replicates.
 local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -212,12 +212,23 @@ local function onDied(player: Player, character: Model)
 	end
 end
 
--- The load gave no usable body. At the start that is final; a return is still owed, so the next one is free.
+-- The body may be loaded from `at` on; it is given up SpawnDeadline later.
+local function sendBack(entry: Entry, at: number)
+	entry.loadAt, entry.loadBy = at, at + Round.SpawnDeadline
+	setAgent(entry.player :: Player, "Returning")
+end
+
+-- The load gave no usable body. The first one is tried once more, on its own and for free; failing again is final for
+-- this expedition. A return stays owed, so the next one is free.
 local function noBody(player: Player, entry: Entry)
 	entry.load = nil
-	if Expedition.Mark(roster, entry.userId, "Failed") then
+	local status = Expedition.NoBody(roster, entry.userId)
+	if status == "Returning" then
+		sendBack(entry, os.clock() + Round.RejoinDelay)
+		print(`[Round] {entry.name} gets a second try in {Round.RejoinDelay} s`)
+	elseif status == "Failed" then
 		setAgent(player, "Waiting")
-	elseif Expedition.Mark(roster, entry.userId, "Dead") then
+	elseif status == "Dead" then
 		returns.owed[entry.userId] = true
 		entry.diedAt = entry.diedAt or os.clock()
 		setAgent(player, "Dead")
@@ -252,7 +263,7 @@ local function accept(player: Player, entry: Entry, character: Model, pad: Spawn
 	local humanoid = character:FindFirstChildOfClass("Humanoid")
 	if not character.Parent or not humanoid or humanoid.Health <= 0 or not humanoid.RootPart then
 		noBody(player, entry)
-		warn(`[Round] spawn of {player.Name} was not ready; not deployed`)
+		warn(`[Round] spawn of {player.Name} was not ready`)
 		discard(player, character)
 		return
 	end
@@ -262,7 +273,7 @@ local function accept(player: Player, entry: Entry, character: Model, pad: Spawn
 	Expedition.Mark(roster, player.UserId, "Alive")
 	place(character, humanoid, pad, table.find(roster.order, player.UserId) :: number)
 	entry.character = character
-	entry.load, entry.diedAt, entry.hunted = nil, nil, nil
+	entry.load, entry.diedAt, entry.hunted, entry.retry = nil, nil, nil, nil
 	accepted[character] = true
 	RoundState.SetAgent(player, character)
 	setAgent(player, "Alive")
@@ -287,8 +298,9 @@ local function load(player: Player, entry: Entry, pad: SpawnLocation)
 		if type(delay) == "number" then
 			task.wait(delay)
 		end
+		local fail = player:GetAttribute("RoundTestLoadFail") or ServerStorage:GetAttribute("RoundTestLoadFail")
 		local ok, err
-		if IS_STUDIO and ServerStorage:GetAttribute("RoundTestLoadFail") == true then
+		if IS_STUDIO and fail == true then
 			ok, err = false, "RoundTestLoadFail"
 		else
 			ok, err = pcall(player.LoadCharacterAsync, player)
@@ -357,11 +369,6 @@ local function returnConfig(): Returns.Config
 	return Round
 end
 
-local function sendBack(entry: Entry, at: number)
-	entry.loadAt, entry.loadBy = at, at + Round.SpawnDeadline
-	setAgent(entry.player :: Player, "Returning")
-end
-
 -- Everything that brings somebody back. Runs in the tick, Expedition only, with no yield, so a charge is spent once.
 -- Returns whether anyone who is dead can still come back.
 local function bringBack(now: number): boolean
@@ -385,7 +392,7 @@ local function bringBack(now: number): boolean
 			entry.loadBy = math.max(entry.loadBy :: number, now + Round.SpawnDeadline) -- it has not started yet
 		end
 		if entry.status == "Returning" and now >= entry.loadBy :: number then -- even if an old load still hangs
-			warn(`[Round] return of {entry.name} missed the deadline; still owed`)
+			warn(`[Round] body of {entry.name} missed the deadline`)
 			noBody(entry.player :: Player, entry)
 		end
 		if entry.connected and (entry.status == "Alive" or entry.status == "Returning" or entry.status == "Dead") then
@@ -538,7 +545,7 @@ local function timeout()
 			local player = entry.player :: Player
 			noBody(player, entry)
 			local why = if loading[player] then "load still in flight" else "load not started"
-			warn(`[Round] spawn of {entry.name} missed the deadline ({why}); not deployed`)
+			warn(`[Round] spawn of {entry.name} missed the deadline ({why})`)
 		end
 	end
 end
