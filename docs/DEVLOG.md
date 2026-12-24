@@ -12,6 +12,14 @@ Entry template:
 
 ---
 
+## 2026-12-24: #086 Chapter 1 creative review (#086A to #086C), documentation only
+- **Done:** audit of Chapter 1 before C1 (is there enough real gameplay behind the five-minute automated run?), then a creative proposal that the owner corrected and approved as a **provisional creative production reference**. Not canon, not an authorisation to build. Written up later, in #087.
+- **Files:** new [M8_CREATIVE_PROPOSAL_086](M8_CREATIVE_PROPOSAL_086.md) (approval register at the top) and [M8_C1_CREATIVE_HANDOFF](M8_C1_CREATIVE_HANDOFF.md); changed CURRENT_MILESTONE, DECISIONS, INDEX.
+- **Studio changes:** none.
+- **Decisions:** direction, two contrasting monsters, musical and acoustic investigations, five signature sequences, investigative terminal as a direction (final design in C2b), fixed melody, no additional rooms at present, duration targets as hypotheses without padding, and the order C1a, house playtest, C1b, surface playtest, C2a, C2b, C3, D. Exact mechanics, numbers, geometry and story stay provisional. [M8_DESIGN](M8_DESIGN.md) stays the authority; every difference and the phase that decides it is listed in the proposal.
+- **Tests:** none run; every duration, cost and performance statement in the proposal is an unverified estimate.
+- **Next:** the owner's B2 playtest.
+
 ## 2026-12-24: M8-B2.6, integrated validation; B2 completion candidate (#085)
 - **Done:** the whole B2 matrix run again on the final build; five defects found and fixed; a failed first body gets one more try. Detail and numbers: [CURRENT_MILESTONE](CURRENT_MILESTONE.md).
 - **Defects fixed (gameplay code and place):** the corridor lamps' own glass kept glowing with the circuit off; the evidence could not be set down on the generator cabin's floor and on the horn hall's catwalk; the Listener was audible through the rock between the levels; once the landing passage was open he refused his shortest path west (through his safe zone) and stood still; on phones the objective covered the battery line and a row of the terminal.

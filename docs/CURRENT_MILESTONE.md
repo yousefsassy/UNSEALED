@@ -16,7 +16,8 @@ Active phase and open items only, so work survives context compaction (CLAUDE.md
 | B2.6 Integrated validation | **Passed** (simulated, one and two real clients, phone simulator); saved and committed |
 | **B2 acceptance** | **Waits for the owner's playtest:** [PLAYTEST_GUIDE](m8_b2/PLAYTEST_GUIDE.md) |
 
-- **Stop here (#085).** B2 is a completion candidate, not accepted. C1 is not authorised; its start brief is [M8_C1_HANDOFF](M8_C1_HANDOFF.md). Not authorised either: push, publish, upload, cloud save, three or more clients.
+- **Stop here (#085).** B2 is a completion candidate, not accepted. C1 is not authorised; its start briefs are [M8_C1_CREATIVE_HANDOFF](M8_C1_CREATIVE_HANDOFF.md) (scope, order) and [M8_C1_HANDOFF](M8_C1_HANDOFF.md) (technical). Not authorised either: push, publish, upload, cloud save, three or more clients.
+- **Creative review closed (#086C), documentation only.** [M8_CREATIVE_PROPOSAL_086](M8_CREATIVE_PROPOSAL_086.md) is the provisional production reference; [M8_DESIGN](M8_DESIGN.md) stays the authority, and the differences are listed there per phase. It does not accept B2. **Next: the owner's B2 playtest.**
 - **Security Terminal (#084A):** the circuit panel is a prototype until the C2 design review ([ROADMAP](ROADMAP.md)). B2.6 only checked that it works.
 - **Old formatting debt, not B2:** six files fail `stylua --check` only because their local copies have Windows line endings; the committed versions pass and Git shows no difference (`FlashlightController`, `ListenerAudioController`, `MovementAudioController`, `CriticalCues`, `Config/ListenerAudio`, `CriticalCues.spec`). Left alone.
 - **Open items from B1:** all kept in [ROADMAP](ROADMAP.md) "Open after M8-B1".
