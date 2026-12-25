@@ -12,6 +12,15 @@ Entry template:
 
 ---
 
+## 2026-12-25: M8-C1a.7, the last two checks on the saved file (#090)
+**Done:** the two checks the entry below left open, on `UNSEALED_M8_WORKING.rbxl` itself (same bytes as the checkpoint, its 128 scripts equal to the repo). Both passed, nothing had to be repaired.
+**Files:** documents only (`RESULTS`, `CURRENT_MILESTONE`, this entry).
+**Studio changes:** none. Place not saved, hash unchanged (`dc0252d6…`). No new checkpoint or backup, because neither code nor place changed.
+**Decisions:** none.
+**Tests:** Passed, simulated (one real client, solo Play, window in front, graphics level 21, network simulator at zero): 305 of 305 specs, 25 spec files; the whole chapter with the Mourner off (`ClientRun`, Blackout) in 279 s, success, every step in order, evidence taken in hand twice, no return used, no error, 60 FPS in every place (one single frame of 35.6 ms on the road, all others 20.3 ms at most). Not repeated: everything else in the entry below, the endings Lockdown and Venting (last walked in #087), two clients. Manual: nothing.
+**Known issues:** as below. The only console warning is the known `rbxassetid://203785492` at start, from the engine. The network simulator is back on "Bad Connection (3G)", the graphics on Automatic: set LAN before the next playtest.
+**Next:** the owner's decisions ([CURRENT_MILESTONE](CURRENT_MILESTONE.md)). Nothing pushed, uploaded or published.
+
 ## 2026-12-25: M8-C1a.6 and C1a.7, the horror test prepared, audit of step 1 (#090)
 **Done:** C1a.5 promoted to the working file and backed up; chases, perches, windows, body size and exploits measured in the real graybox and repaired where they were defects; robustness and regression; "Another way out" with hidden notices, run order, log, log reader, guide and candidate; a playable comparison of five perch answers; an independent second reading of all C1a code against the plan. Found and repaired: **a player going in and out of a closet before her eyes made a hunted teammate safe for good**; what somebody carried (photograph, evidence case, spare batteries) could end up behind a shut closet door; the horror-test build still offered the chapter's story prompts; its log could name somebody who had left. And one run per chase is not enough to conclude from, so the chases were repeated (63 human-like runs). Numbers: [RESULTS](m8_c1a/RESULTS.md).
 **Files:** `MournerBrain`, `MournerService`, `HouseService`, `HidingService`, `RoundService`, `Carry`, `EvidenceService`, `EquipmentService`, `Main.server`, `Config/Mourner`, `MournerController`, `JournalController`, `Notice`; new `NightTest`, `NightTestService`, `Config/NightTest`; drivers `PursuitRun`, `PairRun`, `PerchTrial`, `MournerRun`; [PLAYTEST_PERCHES](m8_c1a/PLAYTEST_PERCHES.md), [HORROR_TEST](m8_c1a/HORROR_TEST.md), `safe_spots.luau`, `night_log.py`.

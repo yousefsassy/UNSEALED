@@ -3,18 +3,17 @@
 Active phase and open items only, so work survives context compaction (CLAUDE.md, Session workflow). Finished phase detail: [archive/M8_PHASE_LOG](archive/M8_PHASE_LOG.md), [archive/M7_PHASE_LOG](archive/M7_PHASE_LOG.md), [archive/M6_PHASE_LOG](archive/M6_PHASE_LOG.md), [DEVLOG](DEVLOG.md).
 
 ## Active: M8-C1a step 1, an ordinary night (#088B, #089, #090)
-**Built, checked and saved; the session was closed at the owner's word before the last two checks on the finished file.** After those it waits for the owner. Authority: #088B, then [acceptance notes](m8_c1a/ACCEPTANCE_NOTES_088B.md), then Part 1 of the [plan](M8_C1A_PLAN_088.md), then its Part 2. Results: [m8_c1a/RESULTS](m8_c1a/RESULTS.md). Code: [ARCHITECTURE](ARCHITECTURE.md) "The ordinary night".
+**Built, checked and saved; the last two checks on the finished file passed on 2026-12-25. It waits for the owner.** Authority: #088B, then [acceptance notes](m8_c1a/ACCEPTANCE_NOTES_088B.md), then Part 1 of the [plan](M8_C1A_PLAN_088.md), then its Part 2. Results: [m8_c1a/RESULTS](m8_c1a/RESULTS.md). Code: [ARCHITECTURE](ARCHITECTURE.md) "The ordinary night".
 
 ### Next session starts here
-1. Open `places/UNSEALED_M8_WORKING.rbxl` (graphics 21, network LAN), Play, on the server `require(game.ServerStorage.Tests.Run)()`: 305 passed expected. They passed with this code in the build session, not yet in the saved file itself.
-2. In the same file, she is off: the whole chapter once with `tests/ClientRun.luau` (its header says how; about 5 minutes, window in front). Reason: `Carry`, `EvidenceService`, `EquipmentService` changed after the last walk. Do not save the place afterwards.
-3. Then wait for the owner's decisions below. Do not start Step 2.
+1. Nothing is left to check before the owner decides. Wait for the decisions below. Do not start Step 2.
+2. After the perch or geometry decision: the chases, the 30 minutes unattended and the two-client scenes again ([RESULTS](m8_c1a/RESULTS.md)), then a new checkpoint and backup.
 
 | Checkpoint | State |
 |---|---|
 | C1a.0 to C1a.5 | Built and checked. C1a.4b (Between the Coats, refined once): **the owner's second playtest is postponed (#090)**, not finally accepted. [Playtest](m8_c1a/PLAYTEST_COATS.md) |
 | C1a.6 chases, perches, windows, body | Measured, defects repaired. **Perches: the owner chooses** after playing five answers. [Playtest](m8_c1a/PLAYTEST_PERCHES.md) |
-| C1a.7 robustness and regression | Done except the two checks above. A last reading found a co-op exploit (in and out of a closet kept a hunted teammate safe for good), repaired and confirmed with two real clients. Chases, soak and two-client scenes run again after the perch or geometry decision |
+| C1a.7 robustness and regression | Done, the saved file included: specs 305 of 305, the whole chapter without her in 279 s. A last reading found a co-op exploit (in and out of a closet kept a hunted teammate safe for good), repaired and confirmed with two real clients. Chases, soak and two-client scenes run again after the perch or geometry decision |
 | C1a.8 the horror test | **Prepared, not held.** [Guide](m8_c1a/HORROR_TEST.md), candidate file, log reader |
 
 ### The owner decides
@@ -38,7 +37,7 @@ Active phase and open items only, so work survives context compaction (CLAUDE.md
 - **Stale window recovery:** a Studio window opened before the last save of `UNSEALED_M8_WORKING.rbxl` holds an older state under the same name. Close it **without saving**. If one was saved, copy `UNSEALED_M8_C1A7_CHECKPOINT.rbxl` over the working file and check the hash.
 - **Git:** `main`, local commits only since #075B. Not pushed.
 - **Backups (D:):** `2026-12-25_090_M8C1A7_INCREMENTAL`, verified. Before it: `2026-12-25_089_M8C1A5_INCREMENTAL`; `2026-12-24_087_M8B2_CLOSEOUT` holds every older place file.
-- **Tests:** 305 of 305 specs (2026-12-25, simulated, in the build session); B2's full final regression in [ACCEPTANCE_087](m8_b2/ACCEPTANCE_087.md).
+- **Tests:** 305 of 305 specs and the whole chapter walked once without her (2026-12-25, simulated, in the saved file itself); B2's full final regression in [ACCEPTANCE_087](m8_b2/ACCEPTANCE_087.md).
 - **M7:** suspended, not completed. Obligations: [ROADMAP](ROADMAP.md) "M7 obligations: suspended, not done".
 
 ## Standing notes
