@@ -51,6 +51,7 @@ local TransportService = require(script.Parent.TransportService)
 local ListenerService = require(script.Parent.ListenerService)
 local HouseService = require(script.Parent.HouseService)
 local HidingService = require(script.Parent.HidingService)
+local PhotographService = require(script.Parent.PhotographService)
 local MournerService = require(script.Parent.MournerService)
 
 type Phase = Expedition.Phase
@@ -510,6 +511,7 @@ local function reset()
 	ListenerService.Reset(Expedition.Derive(seed, "listener"))
 	HidingService.Reset()
 	HouseService.Reset()
+	PhotographService.Reset()
 	MournerService.Reset(Expedition.Derive(seed, "mourner"))
 	table.clear(accepted)
 	for _, player in Players:GetPlayers() do

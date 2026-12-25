@@ -4,6 +4,7 @@
 -- ServerStorage attribute MournerEnabled overrides it, read once at start). Off: Night() is nil and nothing is touched.
 -- The door has one state. Fully shut: solid, opaque, closed to strikes. In every other state the opening is free for all
 -- three, so what is seen, walked and struck through always agree. The leaves are only a picture. It is never locked.
+-- C1a.5: whether a player left it open, the dining chair and the dining lamp. Only the Mourner's hand changes those two.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -16,7 +17,7 @@ local Tell = require(script.Parent.Parent.Tell)
 local CharacterService = require(script.Parent.CharacterService)
 local InteractionService = require(script.Parent.InteractionService)
 
-export type Lamp = { light: Light, night: number }
+export type Lamp = { light: Light, night: number, dining: boolean }
 
 local HouseService = {}
 
@@ -26,6 +27,9 @@ local door: Model
 local blocker: BasePart
 local prompt: ProximityPrompt
 local state = "Shut" -- Shut | Opening | Open | Shutting
+local leftAt: number? = nil -- when a player opened it; nil once anybody works it again
+local chair: Model
+local chairOut: CFrame
 local turn = 0 -- the current movement of the leaves; an older one never finishes a newer one
 local limit = RateLimit.new(Mourner.Door.Rate.Burst, Mourner.Door.Rate.PerSecond)
 
@@ -92,6 +96,7 @@ function HouseService.Work(open: boolean, body: Vector3?): string?
 		return "inway"
 	end
 	turn += 1
+	leftAt = nil
 	local mine = turn
 	setState(if open then "Opening" else "Shutting")
 	swing(open, Mourner.Door.Time)
@@ -114,6 +119,29 @@ HouseService.Body = nil :: (() -> Vector3?)?
 
 function HouseService.DoorState(): string
 	return state
+end
+
+-- A player opened it a while ago and nobody has shut it since.
+function HouseService.LeftOpen(): boolean
+	return state == "Open" and leftAt ~= nil and os.clock() - leftAt >= Mourner.Notices.LeftFor
+end
+
+function HouseService.TidyChair()
+	local goal = chair:GetAttribute("Tidy") :: CFrame
+	local seat = chair.PrimaryPart :: BasePart
+	local info = TweenInfo.new(0.6, Enum.EasingStyle.Quad)
+	for _, piece in chair:GetChildren() do
+		local at = goal * seat.CFrame:ToObjectSpace((piece :: BasePart).CFrame)
+		TweenService:Create(piece, info, { CFrame = at }):Play()
+	end
+end
+
+function HouseService.PutOutDining()
+	for _, lamp in lamps do
+		if lamp.dining then
+			lamp.light.Brightness = 0
+		end
+	end
 end
 
 -- Which side of the door a point is on (-1 inside the house, 1 outside), how far off its line, and whether it is level
@@ -139,8 +167,27 @@ end
 function HouseService.Reset()
 	if night then
 		turn += 1
+		leftAt = nil
 		setState("Shut")
 		swing(false, 0)
+		chair:PivotTo(chairOut)
+		for _, lamp in lamps do
+			lamp.light.Brightness = lamp.night
+		end
+	end
+end
+
+-- A player at the door: opens it, or shuts it.
+function HouseService.Use(player: Player)
+	if not limit:Allow(player) or not InteractionService.CanReach(player, door, Mourner.Door.Slack) then
+		return
+	end
+	local opens = state ~= "Open"
+	local refusal = HouseService.Work(opens, HouseService.Body and HouseService.Body() or nil)
+	if refusal == "inway" then
+		Tell(player, refusal)
+	elseif not refusal and opens then
+		leftAt = os.clock()
 	end
 end
 
@@ -164,20 +211,14 @@ function HouseService.Init()
 		local light = (value :: ObjectValue).Value
 		assert(light and light:IsA("Light"), "HouseService: lamps are gone, rerun places/recovery/M8_C1A_Patch.luau")
 		light.Brightness = value:GetAttribute("Night") :: number
-		table.insert(lamps, { light = light, night = light.Brightness })
+		table.insert(lamps, { light = light, night = light.Brightness, dining = value:GetAttribute("Dining") == true })
 	end
+	chair = (copy:FindFirstChild("Things") :: any).Chair
+	chairOut = chair:GetPivot()
 	night = copy
 	setState("Shut")
 	copy.Parent = workspace
-	prompt.Triggered:Connect(function(player: Player)
-		if not limit:Allow(player) or not InteractionService.CanReach(player, door, Mourner.Door.Slack) then
-			return
-		end
-		local refusal = HouseService.Work(state ~= "Open", HouseService.Body and HouseService.Body() or nil)
-		if refusal == "inway" then
-			Tell(player, refusal)
-		end
-	end)
+	prompt.Triggered:Connect(HouseService.Use)
 	Players.PlayerRemoving:Connect(function(player: Player)
 		limit:Forget(player)
 	end)

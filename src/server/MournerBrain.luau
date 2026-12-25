@@ -5,6 +5,8 @@
 --
 -- She is waiting for her husband, not searching for players: Routine walks her errands. One activity at a time:
 --   Routine -> Alerted (stops, silent, turns to a player or a light) -> Approach -> Search -> Return -> Routine
+--   Routine | Return -> Tend (the door left open, the photograph missing) -> Search the first time, else Return
+--   Search -> Tend (a room without anybody: chair, lamp; once each) -> Search
 --   Alerted | Approach | Search -> Hunt (certain of a body) -> Search | Closet (she saw them hide) | Watch (safe place)
 -- A stronger activity drops the weaker one; nothing is queued.
 --
@@ -17,9 +19,11 @@
 --   * Humming means only that she is hunting nobody now.
 local Warnings = require(script.Parent.Warnings)
 
-export type State = "Routine" | "Alerted" | "Approach" | "Search" | "Hunt" | "Closet" | "Watch" | "Return"
+export type State = "Routine" | "Alerted" | "Approach" | "Search" | "Hunt" | "Closet" | "Watch" | "Return" | "Tend"
 export type Stop = { position: Vector3, facing: Vector3 }
 export type Errand = { name: string, stops: { Stop } }
+-- Something she sets right by hand. room: the search place it belongs to; otherwise places: the ones she searches after it.
+export type Chore = { kind: string, position: Vector3, look: Vector3, room: Vector3?, places: { Vector3 }? }
 export type Person = { certainty: number, rate: number, position: Vector3, seenAt: number, distance: number }
 export type Attack = { id: number, target: any, facing: Vector3, cue: Warnings.Entry }
 export type Cue = { kind: string, player: any, entry: Warnings.Entry? }
@@ -30,7 +34,14 @@ local function flat(v: Vector3): Vector3
 	return Vector3.new(v.X, 0, v.Z)
 end
 
-function Brain.new(config: any, rng: Random, errands: { Errand }, places: { Vector3 }, position: Vector3)
+function Brain.new(
+	config: any,
+	rng: Random,
+	errands: { Errand },
+	places: { Vector3 },
+	position: Vector3,
+	tidies: { Chore }?
+)
 	return {
 		config = config,
 		rng = rng,
@@ -74,6 +85,13 @@ function Brain.new(config: any, rng: Random, errands: { Errand }, places: { Vect
 		search = {} :: { Vector3 },
 		searchUntil = 0,
 		lookUntil = nil :: number?,
+		tidies = tidies or {},
+		happened = {} :: { [string]: boolean }, -- events of this run, by kind of chore
+		chore = nil :: Chore?,
+		event = false, -- the chore is one
+		work = nil :: string?, -- what her hand should do now; the service clears it once done
+		worked = false,
+		paused = nil :: number?, -- the stay at the cabinet in which she already fell silent
 	}
 end
 
@@ -113,6 +131,7 @@ local function enter(b: Brain, state: State, now: number)
 	if state ~= "Closet" then
 		b.closet = nil
 	end
+	b.chore, b.work, b.worked, b.event = nil, nil, false, false
 	if state ~= "Hunt" and state ~= "Closet" then
 		endAttack(b)
 		b.target, b.seenFor = nil, 0
@@ -128,14 +147,14 @@ local function calm(b: Brain, now: number)
 	enter(b, "Return", now)
 end
 
-local function startSearch(b: Brain, centre: Vector3, count: number, now: number)
+local function startSearch(b: Brain, centre: Vector3, count: number, now: number, among: { Vector3 }?)
 	closeWarning(b)
 	b.attention = nil
 	enter(b, "Search", now)
 	b.interest = centre
 	b.searchUntil = now + b.config.SearchTime
 	local near: { { position: Vector3, order: number } } = {}
-	for _, place in b.places do
+	for _, place in among or b.places do
 		local away = flat(place - centre).Magnitude
 		if away <= b.config.SearchReach and math.abs(place.Y - centre.Y) < 8 then
 			table.insert(near, { position = place, order = away * b.rng:NextNumber(0.6, 1.4) })
@@ -205,6 +224,27 @@ function Brain.Light(b: Brain, position: Vector3, now: number)
 	b.attention, b.interest, b.lightClose = nil, position, again
 	enter(b, "Alerted", now)
 	b.look = position
+end
+
+local function tend(b: Brain, chore: Chore, event: boolean, now: number)
+	enter(b, "Tend", now)
+	b.chore, b.event = chore, event
+	b.hums = not event and chore.room == nil
+	b.arrive = 2.4 -- a path counts as walked 2 studs short of its end (Walker)
+end
+
+-- She sees that something is not as she left it: the door left open, or no photograph on the cabinet.
+function Brain.Notice(b: Brain, chore: Chore, now: number)
+	if b.state ~= "Routine" and b.state ~= "Return" or now < b.restUntil then
+		return
+	elseif not b.happened[chore.kind] then
+		b.happened[chore.kind] = true
+		tend(b, chore, true, now)
+	elseif chore.kind == "door" then
+		tend(b, chore, false, now)
+	elseif b.stayUntil and b.errand and b.errand.name == "cabinet" and b.paused ~= b.stayUntil then
+		b.paused, b.quietUntil = b.stayUntil, now + b.config.Notices.Pause
+	end
 end
 
 -- She watched this player go into a closet, from the opening of the door until it shut.
@@ -464,6 +504,47 @@ local function notice(b: Brain, now: number): boolean
 	return b.state == "Alerted"
 end
 
+-- The next thing to set right in the room she has just searched.
+local function untidy(b: Brain, room: Vector3): Chore?
+	for _, chore in b.tidies do
+		if chore.room == room and not b.happened[chore.kind] then
+			return chore
+		end
+	end
+	return nil
+end
+
+local function tending(b: Brain, now: number)
+	local chore, notices = b.chore :: Chore, b.config.Notices
+	if not b.lookUntil then
+		b.goal, b.speed = chore.position, if b.event then b.config.Speed.Approach else b.config.Speed.Walk
+		if not arrived(b) then
+			return
+		end
+		b.lookUntil = now + notices.Turn + (if b.event then notices.Silent else notices.Hand)
+		b.since = now
+	end
+	b.goal, b.speed, b.look = nil, 0, chore.look
+	if not b.worked and now - b.since >= notices.Turn then
+		b.work, b.worked = chore.kind, true
+	end
+	if now < b.lookUntil :: number then
+		return
+	elseif chore.room then
+		b.happened[chore.kind] = true
+		local more = untidy(b, chore.room)
+		if more then
+			tend(b, more, false, now)
+		else
+			enter(b, "Search", now)
+		end
+	elseif b.event then
+		startSearch(b, chore.position, b.config.SearchPlaces, now, chore.places)
+	else
+		calm(b, now)
+	end
+end
+
 local function search(b: Brain, now: number)
 	local place = b.search[1]
 	if not place or now >= b.searchUntil then
@@ -485,6 +566,10 @@ local function search(b: Brain, now: number)
 	if now >= b.lookUntil :: number then
 		table.remove(b.search, 1)
 		b.lookUntil = nil
+		local chore = untidy(b, place) -- nobody here, or she would have turned to them
+		if chore then
+			tend(b, chore, false, now)
+		end
 	end
 end
 
@@ -551,6 +636,8 @@ function Brain.Tick(b: Brain, now: number): Attack?
 			end
 		elseif state == "Search" then
 			search(b, now)
+		elseif state == "Tend" then
+			tending(b, now)
 		else
 			routine(b, now)
 		end

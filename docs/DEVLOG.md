@@ -12,6 +12,15 @@ Entry template:
 
 ---
 
+## 2026-12-25: M8-C1a.4b refined once, C1a.5 she notices (#089)
+**Done:** the owner's playtest recorded; one refinement of Between the Coats (controls that do not depend on the view, a body with weight, a gap in the coats to watch her through, a caption without the side, a head that turns first, an eye that follows what it glimpses, a lit strip); C1a.5: the door left open, the photograph as one team object, chair and dining lamp, all by sight and by hand.
+**Files:** `Rail`, `Coats`, `MournerBrain`, `MournerService`, `HouseService`, new `PhotographService`, `RoundService`, `Main.server`, `HidingController`, `MournerController`, `ChapterController`, `Config/Mourner`; `places/recovery/M8_C1A_Patch.luau`; specs and `MournerRun`; docs under `m8_c1a/`.
+**Studio changes:** new read-only `UNSEALED_M8_C1A5_CHECKPOINT.rbxl`; play copies `COATS_FIRST` and `COATS_REFINED`. `UNSEALED_M8_WORKING.rbxl` not touched: it was open in the owner's window.
+**Decisions:** coats kept as a direction, not finally accepted ([DECISIONS](DECISIONS.md)).
+**Tests:** Passed (simulated, one client): 289 of 289 specs, live runs in [RESULTS](m8_c1a/RESULTS.md); her off equals B2 by spot checks. Manual: the owner's playtest of the first version. Untested: refined version by a person, two clients, touch and gamepad, performance in the baseline places, Listener regression.
+**Known issues:** the best blind rhythm still lives about 60 % in the coats; two real clients have never run with her; the night is still bright outside.
+**Next:** C1a.6 experiments. Nothing pushed, uploaded or published.
+
 ## 2026-12-25: M8-C1a.0 to C1a.4b, the Mourner's ordinary evening and Between the Coats (#088B)
 - **Done:** the Listener's walking and strike code shared without a change in his behaviour; the Mourner walks her errands, works the front door by hand, notices by sight, warns one player at a time, hunts, strikes, looks into closets she saw somebody enter; closets with one shared truth; Between the Coats playable, with a trial switch for the owner.
 - **Files:** new `HouseService`, `HidingService`, `MournerService`, `MournerBrain`, `Warnings`, `Sight`, `Coats`, `Walker`, `Strike`, `Shared/Rail`, `Config/Mourner`, `MournerController`, `HidingController`, specs, `tests/MournerRun.luau`, `places/recovery/M8_C1A_Patch.luau`, `docs/m8_c1a/`; small changes in both bootstraps, `RoundService`, `EquipmentService`, `ListenerService`, `ListenerCueTwin`, `CharacterController`, `ChapterController`.

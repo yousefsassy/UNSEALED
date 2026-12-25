@@ -1,38 +1,35 @@
-# Playtest: Between the Coats
+# Playtest: Between the Coats, first version against refined version (#089)
 
-For the owner. About 10 minutes, alone. Everything is a graybox, without sound.
+For the owner. About 10 minutes, alone. Everything is a graybox, without sound. Both files are play copies with the trial already switched on: open, press Play. You stand in front of the closet by the stairs. In this trial she ignores you in the open; **whenever you step into a closet, she has seen you do it and comes to look.**
 
 ## Start
-1. Open `places/UNSEALED_M8_WORKING.rbxl`.
-2. Press **Ctrl+9** (or **Window → Script → Command Bar**). Paste this line into the bar and press Enter (with the multi-line bar: Ctrl+Enter or **Run**):
-   ```lua
-   local s=game.ServerStorage s:SetAttribute("MournerEnabled",true) s:SetAttribute("CoatsTest","Stairs") s:SetAttribute("RoundAdmitTime",1) s:SetAttribute("RoundReturnDelay",1)
-   ```
-3. Studio's network simulator was on "Bad Connection (3G)" when I found it, and I left it like that: everything answers about 0.4 s late. To play without it, run this line too (it stays off until you switch it on again):
+1. Optional, once: Studio's network simulator on this PC stands on "Bad Connection (3G)" and makes everything answer about 0.4 s late. To play without it, press **Ctrl+9** (Command Bar), paste this and press Enter:
    ```lua
    local n=settings().Network for _,k in {"InboundNetworkMinDelayMs","OutboundNetworkMinDelayMs","InboundNetworkJitterMs","OutboundNetworkJitterMs","InboundNetworkLossPercent","OutboundNetworkLossPercent"} do n[k]=0 end
    ```
-4. Press **Play**. You stand in front of the closet by the stairs.
-
-In this trial she ignores you in the open. **Whenever you step into a closet, she has seen you do it and comes to look.**
+2. Open `places/UNSEALED_M8_COATS_FIRST.rbxl`, press **Play**, hide two or three times. That is the version you know.
+3. Close it, open `places/UNSEALED_M8_COATS_REFINED.rbxl`, press **Play**, hide four or five times.
+4. Close both **without saving**.
 
 ## Play
-- **E** into the closet, **E** out again.
-- **A / D** slowly along the rail. **+ Shift** fast, but the coats swing and draw her eye.
-- **W** your face to the slats: you see more, and so does she.
-- She stands at one side and looks in. From the left she sees the right half, from the right the left half, from the middle the middle. **Go where she cannot see.**
-- Found once: one last chance to get out of her view.
+- **E** in and out. **A / D** slowly, **+ Shift** fast (the coats swing). **W** your face to the slats.
+- **New: look at her.** The coats give a finger's width where you look. The words no longer say from which side she looks in; only she shows it.
 
-To play the wide wardrobe: leave through the front door, turn left along the house to the single small building north of it. Or start there: write `TestWide` instead of `Stairs` in the line above.
+## What to try in the refined version
+| Try | What should happen |
+|---|---|
+| Turn your head to follow her, then press A or D | You go left or right as you see it. You never lean or slide by accident |
+| Watch her head between two looks | It turns first, to the place she will look at next. Then she walks, bends down and opens |
+| Stand just beside the lit strip | She sees a piece of you, turns her head to it, and the strip slowly follows. A slow step gets away |
+| Push the coats at one end with Shift, then go slowly to the other | She goes to look where the coats moved |
+| Peek while she walks away from you, then while she stands in front of you | Safe the first time, seen the second |
 
 ## What I need from you
-1. **Keep it, refine it once, or drop it?** Dropped, a closet she saw you enter is simply no hiding place.
-2. **The house's wardrobe or the wide one?**
+1. **Does watching her help you now?** Do you decide by her, or still by left and right?
+2. **Do left and right feel natural?**
+3. Anything you liked before and miss now?
 
-Worth noticing: is it clear where she looks? Did you know why you were caught? Is it tense, or work? Would you still like it the fifth time?
+It is not final acceptance: her appearance, the wardrobe's look and all sound come later.
 
-## The whole ordinary night (optional, 15 minutes)
-Same line without `s:SetAttribute("CoatsTest","Stairs")`. You start at the road, she goes about her evening at the house and in the yard, and closets hide you for real. The photograph, objectives and her humming sound are not there yet.
-
-## Afterwards
-Close the place **without saving**. The settings above are then gone.
+## Optional: what she notices in the house (C1a.5)
+Open `COATS_REFINED`, and before Play run this in the Command Bar: `game.ServerStorage:SetAttribute("CoatsTest",nil)`. You start on the road, she goes about her evening. Leave the front door open while she is about, or take the photograph from his cabinet in the dining room, hide, and watch.

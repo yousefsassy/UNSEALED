@@ -330,4 +330,100 @@ return function(t: any)
 		expect.falsy(far)
 		expect.truthy(b.state == "Return" or b.state == "Routine")
 	end)
+
+	-- C1a.5: what she notices about her house. The hand is the service's; here it is always free.
+	local ROOM = PLACES[2]
+	local DOOR: any = { kind = "door", position = V(10, 0, 0), look = V(14, 0, 0), places = { PLACES[1], PLACES[2] } }
+	local PHOTOGRAPH: any = { kind = "photograph", position = V(-60, 0, 0), look = V(-60, 0, -4) }
+	local function tidies(): { any }
+		return {
+			{ kind = "chair", room = ROOM, position = V(-10, 0, 12), look = V(-13, 0, 12) },
+			{ kind = "lamp", room = ROOM, position = V(-6, 0, 14), look = V(-6, 0, 17) },
+		}
+	end
+	local function hands(b: any, from: number, seconds: number, each: ((number, any) -> ())?): (number, any, { any })
+		local worked = {}
+		local now, got = run(b, from, seconds, function(at, brain)
+			if each then
+				each(at, brain)
+			end
+			if brain.work then
+				local away = (brain.position - brain.chore.position).Magnitude
+				table.insert(worked, { kind = brain.work, at = at, away = away })
+				brain.work = nil
+			end
+			return nil
+		end)
+		return now, got, worked
+	end
+
+	t.test(
+		"the open door: the first time silence, the door shut by hand, then a search; later only in passing",
+		function()
+			local b = fresh()
+			Brain.Notice(b, DOOR, 0.1)
+			expect.equal(b.state, "Tend")
+			expect.falsy(b.hums)
+			local now, got, worked = hands(b, 0.1, 9, function(_, brain)
+				for _, place in if brain.state == "Search" then brain.search else {} do
+					expect.truthy(place ~= PLACES[3]) -- near enough, but outside
+				end
+			end)
+			expect.equal(#worked, 1)
+			expect.truthy(worked[1].kind == "door" and worked[1].away <= 2.5)
+			expect.truthy(table.find(got.states, "Search"))
+			now = hands(b, now, Config.SearchTime + 2)
+			expect.truthy(b.state == "Return" or b.state == "Routine")
+			Brain.Notice(b, DOOR, now)
+			expect.truthy(b.hums)
+			local _, again, more = hands(b, now, 12)
+			expect.equal(#more, 1)
+			expect.falsy(table.find(again.states, "Search"))
+		end
+	)
+
+	t.test("the missing photograph: one event, then only a silent pause in each stay at the cabinet", function()
+		local b = fresh()
+		Brain.Notice(b, PHOTOGRAPH, 0.1)
+		local now, got = run(b, 0.1, 60)
+		expect.truthy(table.find(got.states, "Tend") and table.find(got.states, "Search"))
+		b.state, b.errand, b.stop, b.stayUntil, b.quietUntil = "Routine", ERRANDS[2], 1, now + 10, 0
+		b.position = V(-60, 0, 0)
+		local silent = 0
+		run(b, now, 9, function(at, brain)
+			Brain.Notice(brain, PHOTOGRAPH, at)
+			expect.equal(brain.state, "Routine")
+			silent += if brain.hums then 0 else TICK
+			return nil
+		end)
+		expect.truthy(math.abs(silent - Config.Notices.Pause) < 0.3)
+	end)
+
+	t.test("an empty searched room: chair and lamp by hand, once a run each; not in another room", function()
+		local b = Brain.new(Config, Random.new(1), ERRANDS, PLACES, V(0, 0, 0), tidies())
+		b.last = 0
+		b.state, b.search, b.searchUntil = "Search", { PLACES[1] }, 100
+		local now, _, worked = hands(b, 0, 8)
+		expect.equal(#worked, 0)
+		b.state, b.search, b.searchUntil = "Search", { ROOM, PLACES[3] }, now + 100
+		local after, got, done = hands(b, now, 20)
+		expect.equal(#done, 2)
+		expect.truthy(done[1].kind == "chair" and done[2].kind == "lamp" and done[1].away <= 2.5)
+		expect.equal(got.states[#got.states - 1], "Search") -- she goes on with the rest of it
+		b.state, b.search, b.searchUntil = "Search", { ROOM }, after + 100
+		local _, _, more = hands(b, after, 15)
+		expect.equal(#more, 0)
+	end)
+
+	t.test("a body is stronger than any chore, and the chore is dropped, not queued", function()
+		local b = fresh()
+		Brain.Notice(b, DOOR, 0.1)
+		run(b, 0.1, 2, standing(alice, V(20, 0, 0), 0.1, 2))
+		expect.equal(b.state, "Hunt")
+		expect.equal(b.chore, nil)
+		expect.equal(b.work, nil)
+		Brain.Notice(b, PHOTOGRAPH, 3)
+		expect.equal(b.state, "Hunt")
+		expect.falsy(b.happened.photograph) -- seen while hunting: not used up
+	end)
 end

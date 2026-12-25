@@ -120,6 +120,28 @@ return {
 	} :: { [string]: { Weight: number, Stay: { number }, Silent: boolean? } },
 	SilentTime = { 4, 6 },
 
+	-- What she notices about her house (C1a.5), by sight alone, and sets right by hand. The first time a run it is an
+	-- event: silence, then a search. After that she shuts the door in passing and only pauses at the cabinet.
+	Notices = {
+		DoorRange = 40,
+		PhotographRange = 16,
+		LeftFor = 4, -- seconds since a player opened the door: left open, not in use
+		DoorStand = 3.6, -- from its line, on the inside; farther than Door.Clear
+		ChairStand = 2.7,
+		SwitchStand = 2.9,
+		Turn = 0.8, -- seconds she turns to a thing before her hand moves
+		Silent = 4, -- seconds she stands there, the first time
+		Hand = 0.8, -- and otherwise
+		Pause = 3, -- of humming, at the cabinet, when the photograph is still missing
+		Reach = 6.5, -- of her hands: farther than this nothing in the house ever changes
+	},
+	Photograph = {
+		Slack = 2,
+		Rate = { Burst = 3, PerSecond = 1.5 },
+		Sample = 0.5, -- how often the carrier's last good ground is taken
+		LostBelow = -150,
+	},
+
 	-- Where players may be seen but never hunted or struck: zones of Workspace.M8Night.Safe.
 
 	-- Hiding (Services/HidingService).

@@ -35,6 +35,7 @@ local CharacterService = require(script.Parent.CharacterService)
 local HidingService = require(script.Parent.HidingService)
 local HouseService = require(script.Parent.HouseService)
 local NoiseService = require(script.Parent.NoiseService)
+local PhotographService = require(script.Parent.PhotographService)
 
 local IS_STUDIO = RunService:IsStudio()
 local LOG_SIZE = 200
@@ -327,6 +328,25 @@ local function look(b: Brain.Brain, now: number, living: { [Player]: BasePart })
 	end
 end
 
+-- C1a.5: what she sees of her house from where she stands.
+local tidies: { Brain.Chore } = {}
+local doorChore: Brain.Chore
+local photographChore: Brain.Chore
+
+local function notices(b: Brain.Brain, now: number)
+	if trial then
+		return
+	end
+	local function sees(at: Vector3, range: number): boolean
+		return (at - eye()).Magnitude <= range and inCone(at) and clear(eye(), at)
+	end
+	if HouseService.LeftOpen() and sees(HouseService.DoorAt(), Mourner.Notices.DoorRange) then
+		Brain.Notice(b, doorChore, now)
+	elseif PhotographService.Missing() and sees(photographChore.look, Mourner.Notices.PhotographRange) then
+		Brain.Notice(b, photographChore, now)
+	end
+end
+
 -- Legs ------------------------------------------------------------------------------------------------------------------
 
 local function stop()
@@ -600,6 +620,30 @@ local function resolve(attack: Brain.Attack): string
 		return "blocked"
 	end
 	return "hit"
+end
+
+-- What her hand does at a chore. Out of reach nothing happens: the house never changes by itself.
+local function tendHand(b: Brain.Brain)
+	local kind, chore = b.work, b.chore
+	if not kind or not chore then
+		return
+	end
+	local offset = flat(chore.look - root.Position)
+	local reaches = offset.Magnitude <= Mourner.Notices.Reach and flat(root.CFrame.LookVector):Dot(offset.Unit) > 0.7
+	local refusal = nil
+	if reaches then
+		if kind == "door" then
+			refusal = HouseService.Work(false, root.Position) -- somebody in the way: she tries as long as she stands there
+		elseif kind == "chair" then
+			HouseService.TidyChair()
+		elseif kind == "lamp" then
+			HouseService.PutOutDining()
+		end
+	end
+	if refusal == nil then
+		b.work = nil
+		note({ what = "hand", kind = kind, reaches = reaches, distance = offset.Magnitude })
+	end
 end
 
 -- At the closet ---------------------------------------------------------------------------------------------------------
@@ -951,8 +995,10 @@ local function step(now: number)
 	b.position, b.facing = root.Position, flat(root.CFrame.LookVector).Unit
 	forget(b, living, now)
 	look(b, now, living)
+	notices(b, now)
 	local before = b.state
 	local strike = Brain.Tick(b, now)
+	tendHand(b)
 	attend(b, now, dt)
 	for _, cue in Brain.TakeCues(b) do
 		send(cue.player, cue.kind, cue.entry)
@@ -1014,7 +1060,7 @@ function MournerService.Reset(given: number)
 		end
 	end
 	rng = Random.new(given)
-	local new = Brain.new(Mourner, Random.new(given + 1), errands, places, errands[1].stops[1].position)
+	local new = Brain.new(Mourner, Random.new(given + 1), errands, places, errands[1].stops[1].position, tidies)
 	new.warnings.seq = cueSeq
 	brain = new
 	stranded = 0
@@ -1054,6 +1100,8 @@ local function snapshot(): any
 		Sides = sidesOf,
 		Around = around[Players:GetPlayers()[1]],
 		Door = HouseService.DoorState(),
+		Chore = b.chore and b.chore.kind,
+		Happened = b.happened,
 		Cost = cost,
 		Log = log,
 		Now = os.clock(),
@@ -1090,6 +1138,8 @@ local function test(command: string?, arg: any): any
 		end
 	elseif command == "Enter" then -- { player, closet name }: every rule but reach
 		return HidingService.Enter(arg[1], HidingService.All()[arg[2]])
+	elseif command == "Door" then -- as if this player used its prompt
+		HouseService.Use(arg)
 	elseif command == "Leave" then
 		return HidingService.Leave(arg)
 	elseif command == "Want" then -- { player, direction, fast, leaning }: as ClosetMove would set it
@@ -1164,9 +1214,42 @@ function MournerService.Init()
 	table.sort(names, function(x, y)
 		return x.Name < y.Name
 	end)
+	local dining = Vector3.zero
 	for _, place in names do
 		table.insert(places, (place :: BasePart).Position + Vector3.new(0, 2.5, 0))
+		if place.Name == "Dining" then
+			dining = places[#places]
+		end
 		bottom = math.min(bottom, (place :: BasePart).Position.Y - 10)
+	end
+
+	-- Chores: where she stands, at a root's height, and what she turns to.
+	local things: any = night:FindFirstChild("Things")
+	assert(things, "MournerService: rerun places/recovery/M8_C1A_Patch.luau")
+	local level = dining.Y
+	local function beside(at: Vector3, x: number, z: number): Vector3
+		return Vector3.new(at.X + x, level, at.Z + z)
+	end
+	local far = Mourner.Notices
+	local seat, switch = things.Chair.Seat.Position, things.DiningSwitch.Position
+	tidies = {
+		{ kind = "chair", room = dining, position = beside(seat, far.ChairStand, 0), look = seat },
+		{ kind = "lamp", room = dining, position = beside(switch, 0, -far.SwitchStand), look = switch },
+	}
+	local within: { Vector3 } = {} -- the rooms of the ground floor: after an event she does not go out again
+	for _, place in places do
+		local roof = workspace:Raycast(place, Vector3.new(0, 16, 0))
+		if HouseService.DoorSide(place) < 0 and roof and math.abs(place.Y - level) < 1 then
+			table.insert(within, place)
+		end
+	end
+	local door = HouseService.DoorAt()
+	doorChore = { kind = "door", position = beside(door, -far.DoorStand, 0), look = door, places = within }
+	for _, errand in errands do
+		if errand.name == "cabinet" then
+			local at = errand.stops[1].position
+			photographChore = { kind = "photograph", position = at, look = PhotographService.Place(), places = within }
+		end
 	end
 
 	local m = template:Clone()

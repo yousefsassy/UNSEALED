@@ -478,6 +478,87 @@ function MournerRun.Door(outside: string, within: string): string
 	return `{table.concat(out, "; ")} | states {table.concat(order, " ")} | {frames} frames, {wrong} with contradicting answers`
 end
 
+-- C1a.5. Something is out of order; she must find out by looking, set it right within reach and, the first time, search.
+-- what: "door" (left open by a player), "photograph" (taken), "chair" (the dining room searched, nobody there; the lamp
+-- follows). expected: false for the prevention: door shut again, photograph put back.
+function MournerRun.Disturbed(what: string, expected: boolean): string
+	local player = MournerRun.Ready()
+	if not player then
+		return "not ready"
+	end
+	MournerRun.Out(player)
+	local photograph = ServerStorage:FindFirstChild("PhotographTest") :: BindableFunction
+	local things = (workspace:FindFirstChild("M8Night") :: any).Things
+	local chairAt = things.Chair.Seat.Position
+	if what == "photograph" then
+		hook("MovePlayer", { player, CFrame.lookAlong(Vector3.new(-72.6, -33, 81), -Vector3.zAxis) })
+		task.wait(1.2) -- the rate limit, and the body on its feet
+		local answer = photograph:Invoke("Take", player)
+		if answer.State ~= "Held" then
+			return `not taken: {answer.Answer}`
+		elseif not expected then
+			task.wait(1)
+			answer = photograph:Invoke("Back", player)
+			if answer.State ~= "Cabinet" then
+				return `not put back: {answer.Answer}`
+			end
+		end
+	elseif what == "door" then
+		hook("MovePlayer", { player, CFrame.lookAlong(Vector3.new(-62, -33, 103), Vector3.xAxis) })
+		task.wait(1.2)
+		hook("Door", player)
+		task.wait(1.5)
+		if not expected then
+			hook("Door", player)
+			task.wait(1)
+		end
+	end
+	hook("MovePlayer", { player, CFrame.new(-104, -33, 60) }) -- nobody in the house
+	if what == "door" then
+		hook("Place", { Vector3.new(-68, -36, 108), -Vector3.zAxis })
+		hook("Errand", "window")
+	elseif what == "photograph" then
+		hook("Place", { Vector3.new(-66, -36, 91.5), -Vector3.zAxis })
+		hook("Errand", "cabinet")
+	else
+		hook("Place", { Vector3.new(-68, -36, 100), -Vector3.zAxis })
+		hook("Walk", (workspace:FindFirstChild("M8Night") :: any).Places.Dining.Position + Vector3.new(0, 2.5, 0))
+	end
+	hook("Clear")
+	local began, states, silent, first = os.clock(), {}, 0, nil
+	until_(40, function()
+		local s = hook()
+		if states[#states] ~= s.State then
+			table.insert(states, s.State)
+		end
+		if s.State == "Tend" then
+			first = first or os.clock() - began
+			silent += if s.Hums then 0 else 0.1
+		end
+		return #states > 2 and (s.State == "Return" or s.State == "Routine") and first ~= nil
+	end)
+	local did = {}
+	for _, entry in hook().Log do
+		if entry.what == "hand" then
+			table.insert(
+				did,
+				`{entry.kind} at {string.format("%.1f", entry.distance)}{if entry.reaches then "" else " OUT OF REACH"}`
+			)
+		end
+	end
+	local lamp = "?"
+	for _, value in (workspace:FindFirstChild("M8Night") :: any).Lamps:GetChildren() do
+		if value:GetAttribute("Dining") then
+			lamp = tostring(value.Value.Brightness)
+		end
+	end
+	local moved = (things.Chair.Seat.Position - chairAt).Magnitude
+	local ok = (first ~= nil) == expected and (not expected or #did > 0)
+	return `{if ok then "ok" else "UNEXPECTED"} {what} (expected {expected}): noticed after {seconds(first)} s, `
+		.. `states {table.concat(states, " ")}, silent {math.round(silent)} s, hands: {table.concat(did, ", ")}; `
+		.. `door {hook().Door}, chair moved {string.format("%.1f", moved)}, dining lamp {lamp}`
+end
+
 -- Somebody stands still in full view in every safe place while she stands outside it: she must never start a hunt.
 function MournerRun.SafeRooms(): string
 	local out = {}

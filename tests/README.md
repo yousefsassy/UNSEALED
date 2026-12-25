@@ -62,6 +62,7 @@ R.Faults({ 0, -1, 0.6, 1.5 })   -- late (seconds) or missing (-1) answers, in th
 R.Unseen({ "Stairs" }, Vector3.new(-88, -36, 97), Vector3.new(-88, -36, 84)) -- hunted, hidden unseen, still
 R.InFront("still")              -- she stands before every occupied closet; "peeking" must be found
 R.Habit("Stairs", "careful", 4) -- confrontations with a fixed habit
+R.Disturbed("door", true)       -- she notices: "door", "photograph" or "chair"; false: undone again, nothing happens
 R.SightMap(9)                   -- what she notices from her errands (2 minutes)
 R.Evening(1800)                 -- unattended; put it in task.spawn and read the result later
 ```

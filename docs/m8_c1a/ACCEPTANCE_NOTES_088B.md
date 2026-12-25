@@ -46,6 +46,12 @@ What counts as done for the ordinary night, with every inconsistency of the appr
 - Real wardrobe size first. The 6-wide one stands in a test corner outside the house. **No house closet is changed.**
 - Behind its own switch. Survival rates and length are diagnosis. **The owner's verdict after playing decides:** keep, refine once, or drop.
 
+**Changed by the owner's playtest (#089, 2026-12-25).** Verdict: keep as a creative direction, refine once; not final acceptance.
+- **The words no longer say from which side she looks in.** They say that she does; the side is read from her. The cue, its lead and the fairness rules are unchanged.
+- **A face at the slats** is seen where she looks and right in front of her own face, no longer from everywhere. While she looks in, leaning never hides anybody.
+- **Her attention shows before it matters:** her head turns first; while she looks in, her eye moves only for a reason (moving coats, a piece of somebody), slower than a slow step.
+- **Wardrobe sizes stay.** Survival rates stay diagnosis, never a quota; stillness and the forgiven first discovery are not to be punished.
+
 ## 4. Doors and physical reactions
 - One state decides everything: fully shut means solid, opaque, and closed to strikes. In every other state the opening is free for all three. The leaves lie flat against the wall when open, so nobody can stand hidden behind one that she sees through.
 - She opens and shuts within reach, facing it, in about 0.6 s.

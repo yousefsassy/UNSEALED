@@ -29,7 +29,7 @@ Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this in
 | **Chapter 1 creative proposal** (#086): direction approved, details provisional, story not canon; M8_DESIGN wins | [M8_CREATIVE_PROPOSAL_086](M8_CREATIVE_PROPOSAL_086.md) |
 | **M8-C1a step 1, the ordinary night (active, #088B):** what counts as done; results so far | [m8_c1a/ACCEPTANCE_NOTES_088B](m8_c1a/ACCEPTANCE_NOTES_088B.md); [m8_c1a/RESULTS](m8_c1a/RESULTS.md) |
 | M8-C1a approved plan (Part 1 wins over Part 2; frozen) | [M8_C1A_PLAN_088](M8_C1A_PLAN_088.md) |
-| M8-C1a: the owner's playtest of Between the Coats | [m8_c1a/PLAYTEST_COATS](m8_c1a/PLAYTEST_COATS.md) |
+| M8-C1a: the owner's playtest of Between the Coats, first against refined version | [m8_c1a/PLAYTEST_COATS](m8_c1a/PLAYTEST_COATS.md) |
 | The Mourner, closets, warnings in code | [ARCHITECTURE](ARCHITECTURE.md) ("The ordinary night"); reference runs of the Listener: [m8_c1a/LISTENER_BASELINE_088](m8_c1a/LISTENER_BASELINE_088.md) |
 | M8-C1a start brief (background; the plan wins) | [M8_C1_CREATIVE_HANDOFF](M8_C1_CREATIVE_HANDOFF.md) |
 | M8-B2 start brief (background; the plan wins): state, scope, constraints, questions to settle first | [M8_B2_HANDOFF_081](M8_B2_HANDOFF_081.md) |

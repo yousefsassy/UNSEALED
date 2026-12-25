@@ -53,6 +53,7 @@ Rules:
 | Server 12 | `ListenerService` | `…Services.ListenerService` | The Listener (M5): senses, navigation, strikes, animation and audio relay; owns the body and the `ListenerCue` relay |
 | Server 13 | `HouseService` | `…Services.HouseService` | The ordinary night as a place: her on/off switch, dimmed lamps, the front door (M8-C1a) |
 | Server 14 | `HidingService` | `…Services.HidingService` | Closets: one occupant each, their one position on the rail, the door's opening (M8-C1a) |
+| Server 14b | `PhotographService` | `…Services.PhotographService` | The photograph on his cabinet: one object, one place (M8-C1a.5) |
 | Server 15 | `MournerService` | `…Services.MournerService` | The Mourner: body, eyes, walking, warnings and strikes, looking into closets (M8-C1a) |
 | Server 16 | `RoundService` | `…Services.RoundService` | Round lifecycle (M6): phase, epoch, seed, roster, the only spawn path, death, returns, outcomes, leaving through the gate, coordinated reset |
 | Server 17 | `SpectatorService` | `…Services.SpectatorService` | Checks living agents' view angles and relays them to spectators (M6 #049); presentation only |
@@ -355,10 +356,12 @@ Contract: [acceptance notes](m8_c1a/ACCEPTANCE_NOTES_088B.md). Results: [m8_c1a/
 - **She knows only what her eyes reach.** `MournerService` sends rays from her head to a body and feeds `MournerBrain` nothing else. A light makes her curious, a body makes her certain. People in the gatehouse, the culvert and below ground do not exist for her.
 - **Warnings are personal.** `MournerCue` goes to one player, their client answers `CueShown` after a drawn frame, `Warnings` works out the earliest strike. An answer proves what a client says, not what a person saw. Every strike is logged as confirmed or not.
 - **A closet has one truth.** The server moves the occupant's real root along the rail; the client sends only wishes (`ClosetMove`) and predicts with the same `Rail` code; the avatar is replaced by a figure exactly as wide as the body she judges. What she sees is worked out from her eye, the gap and that body.
+- **What she is about to do shows on her** (#089). `Coats` holds her eye along the door and the place her head is turned to; `MournerService` poses body and head from them and replicates `Eye`; the client lights the same strip with the same `Rail.Zone`. The controls inside a closet are read by `Rail.Wish`, so they do not depend on where the player looks.
+- **The house changes only by her hand** (C1a.5). She must see a disturbance; `MournerBrain` then holds one `Chore` (state `Tend`), and `MournerService` lets the hand act only within reach and facing it. First time a run: an event, silence and a search. `PhotographService` keeps the photograph in one place at a time (cabinet, one carrier, the ground), with `Carry` and `DropSpot`.
 - **The front door has one state** for sight, bodies and strikes; the leaves are only a picture.
 - **Movement with a sense of failure:** a path that fails is given up after three attempts; stranded and out of sight she is placed at the front step; below her lowest floor she is put back at once, since the engine deletes what falls out of the world.
-- **Replicated:** Workspace `Mourner` (`Humming`, `Silent`, nil); her model's `Gaze`, `Tilt`; closet `Side`, `Phase`, `Wide`; Player `Closet`, `Watched`.
-- **Studio only:** `ServerStorage.MournerTest` (hook), `ReplicatedStorage.MournerInspect` and `HidingInspect` (what this client drew), Player `TestAnswer` (late or missing answers), `ServerStorage` attribute `CoatsTest` (the owner's trial of the coats). Live driver: `tests/MournerRun.luau`.
+- **Replicated:** Workspace `Mourner` (`Humming`, `Silent`, nil); her model's `Gaze`, `Tilt`; closet `Phase`, `Wide`, `Eye`, `Side`; the photograph's `State`, `Holder`; Player `Closet`, `Watched`.
+- **Studio only:** `ServerStorage.MournerTest` and `PhotographTest` (hooks), `ReplicatedStorage.MournerInspect` and `HidingInspect` (what this client drew), Player `TestAnswer` (late or missing answers), `ServerStorage` attribute `CoatsTest` (the owner's trial of the coats). Live driver: `tests/MournerRun.luau`.
 
 ### Planned for M8 (not implemented)
 Copied on 2026-12-23 from [M8_DESIGN](M8_DESIGN.md) §9.1 and §9.2, which wins if they differ. Untested defaults: nothing below exists in code. New systems: [M8_DESIGN](M8_DESIGN.md) §9.3.

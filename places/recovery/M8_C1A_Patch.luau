@@ -139,6 +139,23 @@ part("West", Vector3.new(WALL, TALL, DEEP), CFrame.new(x0 + WALL / 2, G + 4, z0 
 part("East", Vector3.new(WALL, TALL, DEEP), CFrame.new(x0 + 6 - WALL / 2, G + 4, z0 + 1.5), shell)
 part("Top", Vector3.new(6, WALL, DEEP), CFrame.new(x0 + 3, G + TALL - WALL / 2, z0 + 1.5), shell)
 
+-- What she notices (C1a.5). The photograph is its own object, beside the B2 clue's prompt on the same cabinet. Chair and
+-- switch are pictures: nobody collides with them.
+local things = folder("Things")
+local photograph = part("Photograph", Vector3.new(0.9, 1.1, 0.1), CFrame.new(-72.6, G + 6.55, 78.1), things, SHOW)
+photograph.Color, photograph.Material = Color3.fromRGB(196, 184, 160), Enum.Material.SmoothPlastic
+prompt(photograph, Vector3.new(0, 0, 0.3), "TAKE", "PHOTOGRAPH", 7)
+local home = part("PhotographPlace", photograph.Size, photograph.CFrame, things, GHOST)
+prompt(home, Vector3.new(0, 0, 0.3), "PUT BACK", "PHOTOGRAPH", 7)
+local chair = Instance.new("Model")
+chair.Name = "Chair"
+chair.Parent = things
+chair.PrimaryPart = part("Seat", Vector3.new(1.8, 0.3, 1.8), CFrame.new(-62.9, G + 2, 86), chair, SHOW)
+part("Back", Vector3.new(0.3, 2.6, 1.8), CFrame.new(-62.15, G + 3.4, 86), chair, SHOW)
+part("Legs", Vector3.new(1.4, 1.85, 1.4), CFrame.new(-62.9, G + 0.93, 86), chair, SHOW)
+chair:SetAttribute("Tidy", CFrame.new(-65.4, G + 2, 86)) -- under the edge of the set table
+part("DiningSwitch", Vector3.new(0.5, 0.7, 0.15), CFrame.new(-66, G + 5, 93.9), things, SHOW)
+
 -- Errands: where she stands and which way she looks, in order (Config/Mourner Errands).
 local errands = folder("Errands")
 local function errand(name, stops)
@@ -198,7 +215,7 @@ zone("Culvert", { 22, 64 }, { D - 3, G - 0.5 }, { 106, 154 }) -- everything belo
 local lamps = folder("Lamps")
 local NIGHT = {
 	{ Vector3.new(-58.5, -30, 108.8), 0.7 }, -- hall table
-	{ Vector3.new(-68, -25.4, 86), 0.6 }, -- dining room: the lamp she puts out (C1a.5)
+	{ Vector3.new(-68, -25.4, 86), 0.6 }, -- dining room: the lamp she puts out
 	{ Vector3.new(-70, -13, 89), 0 }, -- bedroom: dark until Step 2
 	{ Vector3.new(-50, -25.6, 103), 0.5 }, -- porch
 	{ Vector3.new(-9, -24.4, 150), 0.8 }, -- gatehouse
@@ -212,6 +229,7 @@ for _, light in blockout:GetDescendants() do
 		local at = light.Parent.Position
 		local value = Instance.new("ObjectValue")
 		value.Name, value.Value = light.Parent.Name, light
+		value:SetAttribute("Dining", (at - Vector3.new(-68, -25.4, 86)).Magnitude < 1 or nil)
 		local dim = 0.15
 		for _, own in NIGHT do
 			if (own[1] - at).Magnitude < 1 then
