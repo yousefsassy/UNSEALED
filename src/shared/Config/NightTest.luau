@@ -123,14 +123,6 @@ return {
 	Board = { From = Vector3.new(-12, -31, 146), Way = Vector3.new(-1, 0, 0), Apart = 4.5 },
 	SheetAt = { From = Vector3.new(-12, -30.5, 157), Way = Vector3.new(-1, 0, 0) },
 
-	-- How dark it is outdoors, for the test only. The place is lit for building; which of these, if any, is the owner's
-	-- choice: ServerStorage attribute NightDark, 1 or 2. Studio only; without it nothing changes. Her sight does not depend
-	-- on it: she goes by lamps and flashlights.
-	Dark = {
-		{ Ambient = Color3.fromRGB(38, 42, 50), Exposure = 0.2 },
-		{ Ambient = Color3.fromRGB(18, 20, 25), Exposure = 0.1 },
-	},
-
 	-- The log (output lines "[Night] {json}", read by docs/m8_c1a/night_log.py).
 	Log = { Poll = 0.2, Track = 1, Lines = 10 },
 }

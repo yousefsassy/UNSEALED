@@ -7,6 +7,7 @@ local Boot = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Boot
 
 Boot("Client", {
 	script.Parent:WaitForChild("Controllers"):WaitForChild("CharacterController"),
+	script.Parent:WaitForChild("Controllers"):WaitForChild("NightController"),
 	script.Parent:WaitForChild("Controllers"):WaitForChild("FlashlightController"),
 	script.Parent:WaitForChild("Controllers"):WaitForChild("EquipmentController"),
 	script.Parent:WaitForChild("Controllers"):WaitForChild("ChapterController"),

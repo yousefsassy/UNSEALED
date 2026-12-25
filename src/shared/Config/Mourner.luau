@@ -144,7 +144,7 @@ return {
 		LeftFor = 4, -- seconds since a player opened the door: left open, not in use
 		DoorStand = 3.6, -- from its line, on the inside; farther than Door.Clear
 		DoorThrough = 5.8, -- the same when she comes in from the yard: she stops up to 2.4 short, clear of it herself
-		ChairStand = 2.7,
+		ChairStand = -2.7, -- on the west side of the table (M8_C1A2_Patch)
 		SwitchStand = 2.9,
 		Turn = 0.8, -- seconds she turns to a thing before her hand moves
 		Silent = 4, -- seconds she stands there, the first time

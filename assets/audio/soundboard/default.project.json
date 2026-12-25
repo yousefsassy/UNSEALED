@@ -1,0 +1,20 @@
+{
+  "name": "UNSEALED_SOUNDS",
+  "tree": {
+    "$className": "DataModel",
+    "Players": { "$className": "Players", "$properties": { "CharacterAutoLoads": false } },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "DuetAudio": { "$path": "../../../src/shared/Config/DuetAudio.luau" },
+      "Melody": { "$path": "../../../src/shared/Config/Melody.luau" },
+      "Takes": { "$path": "../../../src/client/Takes.luau" }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "SoundBoard": { "$path": "SoundBoard.client.luau" }
+      }
+    }
+  }
+}

@@ -8,7 +8,6 @@
 -- The log says what happened, never whether it was frightening: lines "[Night] {json}" in the output. Players are P1, P2
 -- in the order they came, never by name.
 local HttpService = game:GetService("HttpService")
-local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -294,11 +293,6 @@ function NightTestService.Init()
 		return
 	end
 	on = true
-	local dark = if RunService:IsStudio() then Config.Dark[ServerStorage:GetAttribute("NightDark")] else nil
-	if dark then
-		Lighting.Ambient, Lighting.OutdoorAmbient, Lighting.ExposureCompensation =
-			dark.Ambient, dark.Ambient, dark.Exposure
-	end
 	local folder = Instance.new("Folder")
 	folder.Name = "M8NightTest"
 	build(folder)
