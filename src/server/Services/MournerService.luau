@@ -10,7 +10,7 @@
 -- She exists only while somebody living is above ground, and no longer once the evidence is taken (the B2 finale).
 -- Navigation: her own short version; Walker computes and follows. Shut front door: she stops and opens it by hand.
 -- Replicated: Workspace Mourner = Humming | Silent (nil: not there); her model's Gaze and Tilt (degrees her head is
--- turned and raised); closet attributes Side, Phase and Wide; Player attribute Watched (she saw them hide).
+-- turned and raised); closet attributes Phase, Wide and Eye (hers, in studs along the door), Side (Studio tests); Player attribute Watched (she saw them hide).
 -- Remotes: MournerCue (to the one player it concerns), CueShown (their client's answer).
 -- Studio only: BindableFunction ServerStorage.MournerTest; attribute ServerStorage CoatsTest (tryCoats).
 local Players = game:GetService("Players")
@@ -41,12 +41,13 @@ local LOG_SIZE = 200
 local STAND = 4.5 -- her root above the floor
 local GRACE = 8 -- seconds she stays after the last living player above ground is gone
 local BEND, SINK = math.rad(14), 1.8 -- how she stoops to look into a closet
+local HALF = 0.6 -- of that, between two looks: her face stays at the slats' height while she walks along the door
+local GLIDE, FOLLOW = 5, 12 -- per second, of an anchored body to its pose; along the door she is where the rules say
 -- Studio only, for a hands-on trial of the coats: the ServerStorage attribute CoatsTest names a closet.
 local trial: string? = nil
 local bottom = math.huge -- ten studs below her lowest place
 local ASIDE = 3 -- studs
 local ARRIVED = 2.4 -- of her place before a closet; a path counts as walked 2 studs short of its end (Walker)
-local SIDE = { Left = -1, Middle = 0, Right = 1 }
 
 type Nav = {
 	goal: Vector3?,
@@ -496,7 +497,8 @@ local function move(dt: number)
 	local target: Vector3? = working or b.look
 	if root.Anchored then
 		if pose then
-			root.CFrame = root.CFrame:Lerp(pose, math.min(1, dt * 5))
+			local c = call
+			root.CFrame = root.CFrame:Lerp(pose, math.min(1, dt * (if c and c.visit then FOLLOW else GLIDE)))
 		end
 	elseif b.attack then
 		-- Winding up: she comes on, but hardly turns, so stepping aside helps. In front of them she stops.
@@ -602,12 +604,24 @@ end
 
 -- At the closet ---------------------------------------------------------------------------------------------------------
 
-local function stoop(closet: HidingService.Hide, where: Coats.Side, bent: boolean): CFrame
-	local out = Mourner.Coats.EyeBack + (if bent then math.sin(BEND) * (Mourner.Eye - STAND) else 0.6)
-	local at = HidingService.Point(closet, SIDE[where] * Mourner.Coats.EyeSide * closet.width, out)
+-- along: studs from the middle of the door. bent: 0 upright, 1 her eye at the gap.
+local function stoop(closet: HidingService.Hide, along: number, bent: number): CFrame
+	local out = Mourner.Coats.EyeBack + math.sin(BEND) * (Mourner.Eye - STAND) * bent + 0.6 * (1 - bent)
+	local at = HidingService.Point(closet, along, out)
 	local back = -closet.inside.CFrame.LookVector
 	local stand = CFrame.lookAlong(at + Vector3.new(0, STAND, 0), back)
-	return if bent then stand * CFrame.new(0, -SINK, 0) * CFrame.Angles(-BEND, 0, 0) else stand
+	return stand * CFrame.new(0, -SINK * bent, 0) * CFrame.Angles(-BEND * bent, 0, 0)
+end
+
+-- Her body, head and view as the rules have them now. She bends right down only to look in: that is the tell.
+local function show(b: Brain.Brain, closet: HidingService.Hide, visit: Coats.Visit)
+	local shell = closet.inside.Parent :: Instance
+	pose = stoop(closet, visit.eye, if visit.phase == "Step" then HALF else 1)
+	b.look = HidingService.Point(closet, visit.attention, -Mourner.Coats.Rail) + Vector3.new(0, 4.5, 0)
+	shell:SetAttribute("Side", visit.side)
+	shell:SetAttribute("Phase", visit.phase)
+	shell:SetAttribute("Eye", math.round(visit.eye * 50) / 50)
+	shell:SetAttribute("Wide", if Coats.Wide(visit) then true else nil)
 end
 
 local function setCue(b: Brain.Brain, c: Call, kind: string, now: number)
@@ -627,13 +641,14 @@ local function endCall(b: Brain.Brain)
 	local shell = c.closet.inside.Parent :: Instance
 	shell:SetAttribute("Phase", nil)
 	shell:SetAttribute("Side", nil)
+	shell:SetAttribute("Eye", nil)
 	shell:SetAttribute("Wide", nil)
 	local occupant = c.closet.occupant
 	if not occupant or occupant.phase == "In" then
 		HidingService.Open(c.closet, "Shut")
 	end
 	if root.Anchored then
-		root.CFrame = stoop(c.closet, "Middle", false)
+		root.CFrame = stoop(c.closet, 0, 0)
 		root.Anchored = false
 		root:SetNetworkOwner(nil)
 	end
@@ -686,7 +701,7 @@ local function attend(b: Brain.Brain, now: number, dt: number)
 		root.Anchored = true
 		if not occupant then
 			c.stage, c.endsAt = "Empty", now + Mourner.Closet.Empty
-			pose = stoop(closet, "Middle", false)
+			pose = stoop(closet, 0, 0)
 			HidingService.Open(closet, "Wide")
 			note({ what = "empty", closet = closet.name })
 		elseif Mourner.Coats.Enabled then
@@ -694,13 +709,11 @@ local function attend(b: Brain.Brain, now: number, dt: number)
 			local more = math.clamp((b.watched[c.player] or 1) - 1, 0, 2) -- never a siege
 			local visit = Coats.Visit(Mourner.Coats, rng, sidesOf[closet.name], closet.width, nil, more, now)
 			c.visit = visit
-			pose = stoop(closet, visit.side, true)
-			shell:SetAttribute("Side", visit.side)
-			shell:SetAttribute("Phase", visit.phase)
+			show(b, closet, visit)
 			note({ what = "visit", closet = closet.name, player = c.player.Name })
 		else
 			c.stage = "Open"
-			pose = stoop(closet, "Middle", false)
+			pose = stoop(closet, 0, 0)
 		end
 		return
 	end
@@ -743,16 +756,13 @@ local function attend(b: Brain.Brain, now: number, dt: number)
 	local body = (occupant :: HidingService.Occupant).body
 	local ready = cue ~= nil and now >= cue.due and (visit.phase ~= "Final" or warned)
 	local event = Coats.Tick(visit, body, now, dt, ready)
+	show(b, closet, visit)
 	if not event then
 		return
 	end
-	note({ what = event, side = visit.side, found = visit.found, u = body.u })
-	shell:SetAttribute("Side", visit.side)
-	shell:SetAttribute("Phase", visit.phase)
-	shell:SetAttribute("Wide", if Coats.Wide(visit) then true else nil)
+	note({ what = event, side = visit.side, found = visit.found, u = body.u, eye = visit.eye })
 	if event == "step" then
 		HidingService.Open(closet, "Shut")
-		pose = stoop(closet, visit.side, true)
 	elseif event == "announce" then
 		setCue(b, c, "Look", now)
 	elseif event == "look" then
@@ -1176,7 +1186,7 @@ function MournerService.Init()
 	for name, closet in HidingService.All() do
 		local sides: { Coats.Side } = {}
 		for _, where in { "Left", "Middle", "Right" } :: { Coats.Side } do
-			local at = stoop(closet, where, false) * CFrame.new(0, 0.6, 0)
+			local at = stoop(closet, Coats.Eye(where, closet.width, Mourner.Coats), 0) * CFrame.new(0, 0.6, 0)
 			if #workspace:GetPartBoundsInBox(at, Vector3.new(2, 7.4, 1.4), room) == 0 then
 				table.insert(sides, where)
 			end

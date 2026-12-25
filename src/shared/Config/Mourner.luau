@@ -128,6 +128,7 @@ return {
 		WitnessTime = 0.25, -- of unbroken sight during that: she knows who went in
 		Slow = 1.5,
 		Fast = 4.5,
+		Ease = 10, -- how quickly a body gets going and stops; per second
 		LeanTime = 0.35,
 		ExitTime = 0.35,
 		ExitRoom = 3, -- studs in front of the door, and to either side, where a body can step out
@@ -149,8 +150,13 @@ return {
 		EyeSide = 0.235,
 		Gap = 0.0735, -- half the width of the gap she opens
 		Clear = 0.4, -- share of the body she must see
+		Glimpse = 0.25, -- less than that, but enough to make her move her eye to see more
+		FaceNear = 0.75, -- a face at the slats this close to her own is seen, door shut or not
+		EyeWalk = 2.5, -- studs per second along the door, between two looks
+		EyeSlide = 0.8, -- while she looks in. Her view then moves 1.27 studs per second: slower than Closet.Slow
 		Discover = 0.7, -- seconds of that until she is sure
 		Swing = 1, -- seconds the coats swing after a fast move
+		SwingSpeed = 2.5, -- of the body, from which they do
 		-- Seconds she takes to another side, and seconds she looks in. Wide on purpose: at a fixed 1.1 s a blind left-right
 		-- rhythm lived 96 % of the time.
 		Step = { 0.6, 2.6 },
@@ -158,5 +164,9 @@ return {
 		Least = 2, -- looks
 		Most = 4,
 		SeenAt = 14, -- distance at which she can notice coats or a face at the slats
+		-- Reading the controls (Shared/Rail Wish); degrees the view is turned from the door.
+		DeadZone = 0.35,
+		AlongAngle = 60, -- beyond it forward moves along the rail
+		BackAngle = 120, -- beyond it the player faces the back wall
 	},
 }

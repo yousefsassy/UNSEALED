@@ -32,9 +32,7 @@ local CAPTION: { [string]: string } = {
 	Windup = "SHE REACHES FOR YOU",
 	Final = "SHE HAS FOUND YOU. GET OUT OF HER SIGHT",
 	Wide = "SHE PULLS IT WIDE OPEN. GET OUT",
-	Left = "SHE LOOKS IN FROM YOUR LEFT",
-	Middle = "SHE LOOKS IN FROM THE MIDDLE",
-	Right = "SHE LOOKS IN FROM YOUR RIGHT",
+	Look = "SHE BENDS DOWN TO LOOK IN", -- from where, only she shows: the player has to watch her (#089)
 }
 
 local player = Players.LocalPlayer
@@ -61,9 +59,7 @@ local function render()
 	local kind = shown
 	local words = kind and CAPTION[kind]
 	local closet = closetModel()
-	if kind == "Look" and closet then
-		words = CAPTION[closet:GetAttribute("Side") :: string] or words
-	elseif kind == "Final" and closet and closet:GetAttribute("Wide") then
+	if kind == "Final" and closet and closet:GetAttribute("Wide") then
 		words = CAPTION.Wide
 	end
 	caption.Visible = captions and words ~= nil

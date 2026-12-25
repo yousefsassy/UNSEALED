@@ -1,6 +1,7 @@
 --!strict
 -- Contract: src/server/Coats.luau header, docs/m8_c1a/ACCEPTANCE_NOTES_088B.md section 3. The strategy runs are
 -- diagnosis: they print survival and length, and fail only when a blind habit works or a careful player cannot live.
+-- #089: the caption no longer says from which side, so "watching" bots read her eye and head, as a player has to.
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local ServerScriptService = game:GetService("ServerScriptService")
 
@@ -18,6 +19,7 @@ return function(t: any)
 	local function visitAt(side: string, evidence: number?): any
 		local visit = Coats.Visit(Config.Coats, Random.new(1), { side } :: any, NARROW, evidence, 0, 0)
 		visit.phase, visit.lookUntil = "Look", 10
+		visit.eye = Coats.Eye(side :: any, NARROW, Config.Coats)
 		return visit
 	end
 
@@ -47,7 +49,8 @@ return function(t: any)
 			for i = -10, 10 do
 				local seen, hidden = false, false
 				for _, side in ALL do
-					local visible = Coats.Visible(visitAt(side), bodyAt(travel * i / 10, width))
+					local eye = Coats.Eye(side, width, Config.Coats)
+					local visible = Rail.Share(eye, travel * i / 10, 0, width, Config.Coats)
 					if visible >= Config.Coats.Clear then
 						seen = true
 					else
@@ -59,13 +62,98 @@ return function(t: any)
 		end
 	end)
 
-	t.test("a face at the slats is seen from everywhere", function()
-		local body = bodyAt(-1)
-		body.lean = 1
-		for _, side in ALL do
-			expect.equal(Coats.Visible(visitAt(side), body), 1)
+	t.test("a face at the slats is seen where she looks and right in front of her own, not behind her back", function()
+		local travel = Rail.Travel(NARROW, Config.Coats)
+		local function leaning(u: number): any
+			local body = bodyAt(u)
+			body.lean = 1
+			return body
+		end
+		for i = -10, 10 do -- while she looks in, leaning never hides anybody
+			for _, side in ALL do
+				local u = travel * i / 10
+				local plain = Coats.Visible(visitAt(side), bodyAt(u))
+				expect.truthy(Coats.Visible(visitAt(side), leaning(u)) >= plain)
+			end
+		end
+		expect.equal(Coats.Visible(visitAt("Left"), leaning(-1)), 1) -- she stands right there
+		local between = visitAt("Right") -- on her way, the door shut
+		between.phase = "Step"
+		expect.equal(Coats.Visible(between, leaning(-1)), 0)
+		expect.equal(Coats.Visible(between, leaning(1)), 1)
+	end)
+
+	t.test("her head shows where she looks next before her eye gets there", function()
+		for seed = 1, 20 do
+			local visit = Coats.Visit(Config.Coats, Random.new(seed), ALL, NARROW, nil, 0, 0)
+			local goal = Coats.Eye(visit.side, NARROW, Config.Coats)
+			expect.equal(visit.eye, 0)
+			expect.equal(math.sign(visit.attention), -math.sign(goal))
+			local now, body = 0, bodyAt(-1)
+			while visit.phase == "Step" do
+				now += TICK
+				Coats.Tick(visit, body, now, TICK, false)
+			end
+			Coats.Tick(visit, body, now + 1, 1, false)
+			expect.equal(visit.eye, goal) -- in place before she looks in
 		end
 	end)
+
+	t.test("while she looks in, her eye moves only for a reason, and slower than a slow step", function()
+		local visit, hidden = visitAt("Left"), bodyAt(-1)
+		visit.sides = ALL
+		local from = visit.eye
+		Coats.Tick(visit, hidden, 1, TICK, false)
+		expect.equal(visit.eye, from)
+		local piece = bodyAt(0.4) -- a piece of a body: enough to look closer, not to be sure
+		local share = Coats.Visible(visit, piece)
+		expect.truthy(share >= Config.Coats.Glimpse and share < Config.Coats.Clear)
+		Coats.Tick(visit, piece, 1.1, TICK, false)
+		expect.truthy(visit.eye > from)
+		expect.equal(visit.attention, piece.u)
+		expect.truthy(Config.Coats.EyeSlide * Config.Coats.Rail / Config.Coats.EyeBack < Config.Closet.Slow)
+	end)
+
+	t.test(
+		"moving coats turn her head at once: door shut, she goes to see that place; the place, not the body",
+		function()
+			local visit = Coats.Visit(Config.Coats, Random.new(3), ALL, NARROW, 1, 0, 0) -- on her way to look at the right end
+			local body = bodyAt(1)
+			body.swingAt, body.swingUntil = -1, 2
+			Coats.Tick(visit, body, 0.1, TICK, false)
+			expect.equal(visit.side, "Right")
+			expect.equal(visit.attention, -1)
+			expect.truthy(visit.stepUntil <= 0.1 + Config.Coats.Step[1])
+			Coats.Tick(visit, body, 0.5, TICK, false)
+			expect.truthy(visit.stepUntil <= 0.1 + Config.Coats.Step[1]) -- swinging on does not hold her off
+		end
+	)
+
+	t.test(
+		"keys mean the same however far the player turns to watch her; only the back wall swaps the sides",
+		function()
+			local c = Config.Coats
+			local function wish(degrees: number, strafe: number, forward: number): string
+				local direction, leaning = Rail.Wish(math.rad(degrees), strafe, forward, c)
+				return `{direction} {leaning}`
+			end
+			for _, yaw in { -100, -50, 0, 50, 100, 360 } do
+				expect.equal(wish(yaw, 1, 0), "1 false")
+				expect.equal(wish(yaw, -1, 0), "-1 false")
+			end
+			expect.equal(wish(180, 1, 0), "-1 false")
+			for _, yaw in { -50, 0, 50 } do
+				expect.equal(wish(yaw, 0, 1), "0 true")
+				expect.equal(wish(yaw, 0, -1), "0 false")
+				expect.equal(wish(yaw, 0.7, 0.7), "1 false") -- moving and leaning at once: moving
+			end
+			expect.equal(wish(90, 0, 1), "-1 false") -- looking along the rail to the left: forward goes there
+			expect.equal(wish(-90, 0, 1), "1 false")
+			expect.equal(wish(90, 0, -1), "1 false")
+			expect.equal(wish(180, 0, 1), "0 false")
+			expect.equal(wish(0, 0.2, 0.2), "0 false")
+		end
+	)
 
 	t.test("slow movement does not swing the coats, fast movement does, standing at the end does not", function()
 		local body = bodyAt(0)
@@ -132,7 +220,7 @@ return function(t: any)
 			local rng = Random.new(seed)
 			local visit = Coats.Visit(Config.Coats, Random.new(seed + 9000), ALL, width, nil, 0, 0)
 			local body = Rail.Body(width)
-			local history: { any } = { { at = 0, side = visit.side, phase = "Step" } }
+			local history: { any } = { { at = 0, eye = visit.eye, toward = visit.attention, phase = visit.phase } }
 			local cueAt, now = 0, 0
 			while true do
 				now += TICK
@@ -143,9 +231,7 @@ return function(t: any)
 				if event == "announce" or event == "final" then
 					cueAt = now
 				end
-				if event then
-					table.insert(history, { at = now, side = visit.side, phase = visit.phase })
-				end
+				table.insert(history, { at = now, eye = visit.eye, toward = visit.attention, phase = visit.phase })
 				if event == "leave" then
 					alive += 1
 				end
@@ -162,9 +248,10 @@ return function(t: any)
 	-- What the player knew `delay` seconds ago.
 	local function known(view: any, delay: number): any
 		local last = view.history[1]
-		for _, entry in view.history do
-			if entry.at <= view.t - delay then
-				last = entry
+		for i = #view.history, 1, -1 do
+			last = view.history[i]
+			if last.at <= view.t - delay then
+				break
 			end
 		end
 		return last
@@ -192,6 +279,14 @@ return function(t: any)
 				body.fast = true
 				toward(body, if view.t % 3 < 1.5 then travel else -travel)
 			end,
+			everyCue = function(body, view) -- obeys the caption alone: changes ends whenever it comes up
+				local phase = known(view, 0.6).phase
+				if phase == "Announced" and body.last ~= phase then
+					body.goal = if (body.goal or 1) > 0 then -travel else travel
+				end
+				body.last = phase
+				toward(body, body.goal or travel)
+			end,
 			random = function(body, view, rng)
 				if math.round(view.t * 10) % 15 == 1 then
 					body.direction = rng:NextInteger(-1, 1)
@@ -205,8 +300,8 @@ return function(t: any)
 				expect.truthy(rate <= 0.5)
 			end)
 		end
-		-- Known limit (#088B, C1a.4b): the best rhythm, about 4 s at each end by turns and begun as she arrives, lives about
-		-- 70 % without looking, because the first discovery is forgiven. Most fail. Diagnosis for the owner, not a quota.
+		-- Known limit (#088B, #089): a slow rhythm of 3.5 to 4 s at each end lives about 60 % without looking, because it
+		-- keeps time with her looks and the first discovery is forgiven on purpose. Most fail. Diagnosis, not a quota.
 		t.test(`blind rhythms mostly fail, {width} wide`, function()
 			local sum, worst, name = 0, 0, ""
 			local periods = { 1, 2, 3, 4, 5, 6, 7, 8 }
@@ -235,19 +330,43 @@ return function(t: any)
 			expect.truthy(mean <= 0.4)
 			expect.truthy(worst <= 0.85)
 		end)
-		t.test(`a player who watches her lives, with 300 ms of delay and 300 ms to react, {width} wide`, function()
-			local rate, length = survival(width, 400, function(body, view)
-				local seen = known(view, 0.6)
-				if seen.side == "Left" then
-					toward(body, -travel)
-				elseif seen.side == "Right" then
-					toward(body, travel)
+		-- 300 ms of delay and 300 ms to react, both times.
+		local watching: { [string]: (any, any, Random) -> () } = {
+			head = function(body, view) -- goes to the end her head is turned away from, always slowly
+				local seen = known(view, 0.6).toward
+				toward(
+					body,
+					if math.abs(seen) < 0.3
+						then (if body.u >= 0 then travel else -travel)
+						else -math.sign(seen) * travel
+				)
+			end,
+			strip = function(body, view) -- goes no farther than out of the strip she sees, or would see from there
+				local from, to = Rail.Zone(known(view, 0.6).eye, Config.Coats.Rail, width, Config.Coats)
+				local left, right = from - Config.Coats.Body - 0.1, to + Config.Coats.Body + 0.1
+				if body.u <= left or body.u >= right then
+					body.direction = 0
+				elseif left >= -travel and (right > travel or body.u - left < right - body.u) then
+					toward(body, left)
 				else
-					toward(body, if body.u >= 0 then travel else -travel)
+					toward(body, math.min(right, travel))
 				end
+			end,
+		}
+		for name, decide in watching do
+			t.test(`a player who watches her lives, slowly: {name}, {width} wide`, function()
+				local rate, length = survival(width, 400, decide)
+				print(
+					string.format(
+						"[Coats] %.1f wide, watching her %s: %.0f%% live, %.1f s",
+						width,
+						name,
+						rate * 100,
+						length
+					)
+				)
+				expect.truthy(rate >= 0.8)
 			end)
-			print(string.format("[Coats] %.1f wide, watching: %.0f%% live, %.1f s", width, rate * 100, length))
-			expect.truthy(rate >= 0.8)
-		end)
+		end
 	end
 end
