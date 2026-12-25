@@ -1,6 +1,7 @@
 # UNSEALED — Skills, plugins and tools
 
-**Rule:** load only the skills listed for the current milestone or task. CLAUDE.md overrides any skill's defaults (style, UI kit, layout, scope).
+**Rule:** load only the skills listed for the current milestone or task, plus what "Installed tools" below calls for. CLAUDE.md overrides any skill's defaults (style, UI kit, layout, scope).
+Added 2026-12-25: superpowers 7.0.2, pstack 0.15.51, context7 and ElevenLabs MCP, Rokit tools (see "Installed tools").
 Inventory taken 2026-12-07:
 - user skills in `~/.claude/skills`
 - plugins: **fwjelaa 0.1.0**, **ponytail 5.3.3**, **frontend-design**
@@ -31,6 +32,17 @@ Inventory taken 2026-12-07:
 | Reviews | `scope-auditor`, `red-team` agents, `/fwjelaa:council`, `ponytail:ponytail-review`, `code-review` | Slice go/no-go, MVP scope, milestone reviews |
 | Project skill | `rbx-create-skill` / `skill-creator` | A possible `unsealed-room-template` skill once room conventions settle (after M2) |
 
+## Installed tools (owner-approved 2026-12-25, all milestones)
+| Tool | When to use it, without being asked | Limits |
+|---|---|---|
+| **Lune 0.11.2** (pinned) | After every verified place save: `lune run places/placecheck.luau places/<file>.rbxl`, from the repo root. Exit 1 = a repo script differs or is missing | Read-only. A script that is only in the place shows only in the total. Older checkpoints differ by design |
+| **StyLua, Selene**, hook `~/.claude/hooks/luau-check.js` | The hook runs by itself after Edit or Write on a `.luau` file | Rewrites the file. Misses terminal and Studio MCP writes, and is silent on a timeout: keep running `stylua --check` and `selene` |
+| **context7** | Docs of third-party tools (Lune, Rojo and the like) | Queries leave the PC: no project code. Engine APIs stay with `rbx-docs-search` |
+| `superpowers:systematic-debugging` | A bug or unexpected behaviour | Overlaps `fwjelaa-debugging` |
+| `superpowers:verification-before-completion` | Before saying something is done or passes | |
+| **claude-eyes** | When the owner sends a video | Frames only, no sound |
+| **tidy-docs** | Later: when M8-C1a closes | Reports first; moves nothing without the owner's yes |
+
 ## Excluded (and why)
 | Skill | Reason |
 |---|---|
@@ -40,6 +52,14 @@ Inventory taken 2026-12-07:
 | `rbx-ugc-validation` | Avatar items only |
 | `make-map` styles (simulator, farmhouse, forest) | Wrong aesthetic. Only the method and checks are reused. |
 | `caveman`, `megacave`, `ultracave` | Output-style modes, not development skills |
+| superpowers, the other 13 skills | Their plan and spec folders, TDD deletion rule, worktrees and per-task commits clash with the project's workflow. Only if the owner names one |
+| pstack | Only if the owner types its command |
+| `universal-r6-blender-animation-director` | The rigs are R15 |
+| Wally | No third-party packages; an approved module is copied in (policy below) |
+| DarkLua | No build step: the place must hold the repo's source as written |
+| Asphalt | Uploads through Open Cloud (against #034); plain `asphalt sync` uploads |
+| ElevenLabs | Free plan is non-commercial (terms of 2026-10-09) and the output is synthetic. No credits without asking the owner; check the current terms before proposing any use |
+| Jest Lua | `tests/Run.luau` covers the need; Jest adds 48 packages, a Rojo mapping, a Studio flag and rewritten specs. If ever adopted: `roblox/jest`, not the older `jsdotlua/jest` in `~/.claude/templates/roblox-jest` |
 
 ## Per-milestone map (load only these)
 | Milestone | Skills |
@@ -68,7 +88,9 @@ If adopted, the module is copied into the repo, pinned, and credited in a NOTICE
 1. **fwjelaa PostToolUse hook** runs a Luau checker on every Write/Edit. Its findings are advisory and overlap with Selene. Fix the real issues it finds.
 2. **make-map and make-anim are installed twice**, once as user skills and once in fwjelaa. Instructions match, but the user copies hold local additions (`make-anim/config.json`, extra lines in `anims/_r15.py`, `make-map/assets.json`; #HC02). Use the `fwjelaa:` names.
 3. **Caveman hooks** inject a task contract. They classified the M0 planning prompt as a "bugfix", which was wrong. The milestone defines the scope, and terse modes must never drop docs, tests or test-status reporting.
-4. **ponytail** (minimal-change) matches "no overengineering". Explicit project requirements still win.
+4. **ponytail** (minimal-change) matches "no overengineering". Explicit project requirements still win: never at the cost of art quality, security or required tests.
 5. **Paid generators** (Studio `generate_*`, Blender `generate_3d`/`generate_image`/`generate_video`) need the owner's approval each time.
 6. **Blender:** follow `assets/README.md` (units, axes, export). If the MCP reports a protocol mismatch, run `uvx mcp-for-blender install-addon` and re-enable the add-on (M4).
 7. **Skill layouts** that clash with the Rojo tree or the visual direction get adapted to the project, not followed.
+8. **superpowers** asks to invoke any skill with a 1% chance of applying, to write and commit specs and plans in `docs/superpowers/`, to get approval before any creative work, to delete code written before its test and to work in worktrees. The project wins: this file picks the skills; plans stay in `docs/` and `CURRENT_MILESTONE.md`; the owner's gates and go-aheads decide; working code is kept (client controllers have no specs); work in place (place files are not in Git).
+9. **pstack** says to act without asking, also outside the repo, and its `no-comments` skill strips comments. The project wins: CLAUDE.md rules 5 and 6 and the owner's approvals; spec headers and "why" comments stay.
