@@ -27,6 +27,15 @@ local function start(take: any, speed: number?, loop: boolean?)
 	table.insert(sounds, Takes.Play(SoundService, take, speed, 1, nil, nil, loop))
 end
 
+-- One voice, as in the game: a note ends before the next one.
+local function sing(take: any, speed: number)
+	local last = sounds[#sounds]
+	if last and last.Parent then
+		Takes.Stop(last)
+	end
+	start(take, speed)
+end
+
 local function pitch(take: any, key: number, octave: number): number
 	return Melody.Hz * octave * 2 ^ (Melody.Semitones[key] / 12) / take.Hz
 end
@@ -65,7 +74,7 @@ local GROUPS: { { title: string, list: string, ways: { { label: string, run: (an
 				label = "TWO NOTES",
 				run = function(take)
 					tune({ 2, false, 7 }, function(key)
-						start(take, pitch(take, key, Melody.VoiceOctave))
+						sing(take, pitch(take, key, Melody.VoiceOctave))
 					end)
 				end,
 			},
@@ -73,7 +82,7 @@ local GROUPS: { { title: string, list: string, ways: { { label: string, run: (an
 				label = "ALL FOUR",
 				run = function(take)
 					tune(Melody.Answer, function(key)
-						start(take, pitch(take, key, Melody.VoiceOctave))
+						sing(take, pitch(take, key, Melody.VoiceOctave))
 					end)
 				end,
 			},

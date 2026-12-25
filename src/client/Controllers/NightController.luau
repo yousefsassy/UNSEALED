@@ -9,10 +9,14 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
 local Chapter = require(ReplicatedStorage.Shared.Config.Chapter)
+local Ride = require(ReplicatedStorage.Shared.Ride)
 
 local NIGHT = { Ambient = Color3.fromRGB(18, 20, 25), Exposure = 0.1 }
--- The change lies inside the lift shaft and the maintenance stair, around the line between the levels.
+-- On the maintenance stair the change lies around the line between the levels.
 local TOP, BOTTOM = Chapter.SurfaceY + 8, Chapter.SurfaceY - 8
+-- In the lift there is no way between them: a ride moves the body from level to level in one frame (RideController). There
+-- the change takes these seconds, in the shut car, and is over before it arrives. Whoever watches a passenger sees the same.
+local IN_CAR = 2.5
 
 local NightController = {}
 
@@ -20,8 +24,12 @@ function NightController.Start()
 	local ambient, outdoor = Lighting.Ambient, Lighting.OutdoorAmbient
 	local exposure = Lighting.ExposureCompensation
 	local shown = -1
-	RunService.PreRender:Connect(function()
-		local dark = math.clamp((workspace.CurrentCamera.CFrame.Position.Y - BOTTOM) / (TOP - BOTTOM), 0, 1)
+	RunService.PreRender:Connect(function(dt: number)
+		local at = workspace.CurrentCamera.CFrame.Position
+		local dark = math.clamp((at.Y - BOTTOM) / (TOP - BOTTOM), 0, 1)
+		if shown >= 0 and (Ride.Within("Top", at) or Ride.Within("Bottom", at)) then
+			dark = shown + math.clamp(dark - shown, -dt / IN_CAR, dt / IN_CAR)
+		end
 		if dark == shown then
 			return
 		end

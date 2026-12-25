@@ -299,6 +299,76 @@ What #091 had not repeated, on a throwaway copy of `UNSEALED_M8_C1A7B_CHECKPOINT
 
 **Not run: A1, two real clients** (`PairRun.All`, `Carrier`, two players in a one-way door, one lift ride together, the Listener's `retarget` and `leaves`). 7.6 GB of commit memory were free at the start and 3.7 at the end with one test Studio open (about 7.4 without it); two clients need about 13. It stays open by name in [ROADMAP](../ROADMAP.md) (items 1 and 15). **S2.3 does not begin before it has passed.** Since #091 every player passes through every other: whether two real players still get through a door and up in the lift together is **unproven**.
 
+## C1a step 2: the duet, S2.0 and S2.1 (#094 and #095, 2026-12-25)
+*Simulated*, one real client on this PC, window in front at 60 FPS, network at zero, unless a line says otherwise. The body is put in place (`MournerTest`); prompts and keys go through `PianoTest`, which runs every server check, or come from real key input where it says so. **Nothing here says anything about tension or feeling.**
+
+### The failing spec (`MournerBrain`, recognition and its four seconds)
+The spec was right and is unchanged. **A defect in the order of transitions:** `Recognise` only marks recognition as due; the scene begins with the next tick, and the service lets her look round before that tick. In that one tick she still noticed people and could warn somebody of a hunt that never came. Now she is blind from the moment nothing holds recognition back.
+
+**A second defect, found on the same way, which no spec could see:** in a closet a missed "She has found you" left her committed until her next look was announced, 0.6 to 2.6 s later. Until then recognition waited, and **she could begin a second blow**. Now the blow counts as over once it has been judged.
+
+| A blow already committed when the right answer sounds | Result |
+|---|---|
+| In the open, she reaches for them, they stay | Hit, once, when it was due; recognition 0.1 s after it |
+| The same, they step away | Miss (out of range); recognition 0.1 s after it, no second blow |
+| In a closet, "She has found you", they stay | Hit; recognition 0.1 s after it |
+| The same, they slip to the other end | Miss; recognition 0.1 s after it, no second blow |
+| Hunting or looking in, no last cue yet | Dropped at once, the warning goes from the screen |
+
+### The duet live (`tests/DuetRun.luau`)
+| Case | Result |
+|---|---|
+| Recognition with her far away, at the window, in a hunt, at a closet | Begins within 0.1 s, she hums two, three, four notes; the workroom opens **by her hand** after 37.5, 25.3, 22.2 and 24.5 s; over after 51.5, 39.3, 36.1 and 38.6 s. The time limit (60 s) never opened it |
+| From her other states: errand, search, alerted, coming closer, setting something right, watching a safe room | Each reached live at least once; begins within 0.12 s |
+| Somebody stands in the doorway she needs | She gets past; door by her hand after 21.7 s |
+| The only player dies, or a new expedition begins, in the middle | Scene over, nothing held, no call waiting, keys free |
+| The only player's connection is cut (`Kick`) while sitting at the keys during recognition | Within 0.8 s the expedition is given up; nothing held, keys free. **With somebody left behind it is untested** (two clients) |
+| A new expedition while she waits at the window with the repeat switch on | Nothing left of either |
+| Wrong answer | The call ends, the workroom stays shut; she stands 1.9 studs from the stool after 8.5 s |
+| Called again by hand after waiting in vain | She goes to the hut, switches the repeat off by hand, looks round, leaves |
+| Repeat switch on, nobody answers, five minutes | She waits at the window **once** (33 s of 300) and visits all six errands afterwards; the call goes on waiting |
+| The sender hammered for 10 s | 17 sends accepted, 584 refused, one scene. After the right answer sender and switch refuse on the server as well (new; before, only the hidden prompt stood in the way) |
+| Keys: from afar, half an answer and walking away, an old session number | Refused; dropped; refused |
+| Without the hammers | 4 and 7 dead, the right answer refused, the call goes on waiting |
+| What the team has read (`Clues`) | Nothing at first, then exactly the places read, gone with the next expedition |
+| A flashlight at the window while she waits | She turns round and hunts, as intended |
+
+**Real key input** (keyboard events, not a hook): E opens the keys by the real prompt; W and E take them off the screen with the picture drawn right after the key press, in the same frame, and the server has dropped the half answer; the E that leaves does not sit down again; 2, 4, 7, 5 lead to recognition.
+
+**Hum and tune.** At first they **overlapped at the end of every recognition** (475 frames in four runs), an older tune could run into the next expedition, and one voice sang up to four notes at once. All three repaired: 0 frames of 8,969 with both, on screen or in sound.
+
+**Seen in the pictures and repaired in the place:** the prompt's block covered the last place of the score; the workroom door still carried the blockout's note "she unlocks it at recognition". Pictures: [the wait from the keys](../screenshots/M8_C1A2/S21_window_wait_from_the_keys.jpg), [keys and score](../screenshots/M8_C1A2/S21_keys_and_score.jpg), [the fourth note](../screenshots/M8_C1A2/S21_recognition_fourth_note.jpg), [she passes](../screenshots/M8_C1A2/S21_recognition_passes.jpg).
+
+### The night on the way down and up (safeguard 5)
+| | |
+|---|---|
+| Lift, both ways, a real ride | **A defect:** the ride moves a body 64 studs in one frame, so the light jumped from 76 to 18 in the middle of it, uncovered. Now it changes over 2.5 s in the shut car, 0.43 of 255 per frame at most, and is done 1.5 s before the door opens |
+| Maintenance stair, up, down and up again, walked | Follows the height exactly; 2.3 of 255 per frame at most |
+| Below | 76,82,94 at 0.350, the accepted values, unchanged and never written |
+| Above | 18,20,25 at 0.100 |
+| Spectator camera, **simulated**: one screen, its camera put on bodies at three heights | Takes the light of the watched height at once: 76/0.350 below, 18/0.100 above, 47/0.225 on the stair. A real dead player watching a real rider: untested |
+
+S2.0 before that: patch run twice, reverted, run again; light at eleven heights; `PursuitRun` round the table dead after 2.4, 2.3 and 5.6 s, windows 2.1, 2.1, 2.2 s, window and door 2.2 s each: no loop left; `MournerRun`: chair and lamp by hand in the new corner, seven places reached, none stuck.
+
+### Regression
+| Check, final code | Result |
+|---|---|
+| Specs | **330 of 330** |
+| `stylua --check`, `selene` over `src` and `tests` | Clean |
+| Startup, server (20 modules) and client (17) | No error, no waiting for anything; only the engine's known asset warning |
+| **The whole chapter without her, Venting**, from the synced `ChapterRun` | **Passed**, 372 s at a walk, 60 FPS: the dead lift refuses, the stair counts as the way up, evidence out, no return used |
+| **The whole chapter with her, Blackout** | **Passed**, 373 s at a walk, 60 FPS: his call, the keys, recognition, the workroom by her hand 33 s after the answer, both lift rides, evidence out, no return used. **She was made blind for it** (hook: sees and hears nobody), because the scripted walker neither hides nor flees. So it proves that the chapter goes through with her in it, not that it can be survived with her hunting |
+| **The saved Pause 1 file,** closed and opened again from disk, without Rojo and without test switches | 141 of 141 scripts as in the repo; starts without an error, she is on her errands; the wait at the window with recognition (door by her hand after 25.1 s) and recognition out of a hunt (22.3 s) pass |
+| Phone in the simulator (iPhone 16, 852 by 393) | All eight keys on the screen, thumb-sized ([picture](../screenshots/M8_C1A2/S21_phone_keys.jpg)). 2, 4, 7, 5 by taps lead to recognition; the thumbstick closes the keys and walks away, the half answer is dropped. The keys lie over the RUN button while they are open. No real phone |
+
+**Not repeated,** because nothing of it was touched: Lockdown (passed in #094), the Listener's eleven scenarios, 30 minutes with her unattended, the closets, the horror-test build.
+
+### Not done
+- **Two real clients (A1): not run.** 2.9 to 3.6 GB of commit memory were free all session with two Studio windows open, one of them the owner's; about 13 are needed, and this PC has no pagefile. **S2.3 does not begin before it has passed.** With it stay unproven: the teammate who is told that the piano is taken, a teammate's right answer while somebody sits in the closet, a connection lost while others play on, the shared clues on a second screen, a real spectator through a lift ride.
+- A real phone, a real gamepad (the keys have none beyond leaving with B), other delays than zero.
+- **The sounds: nobody has accepted them.** Without that Pause 1 proves nothing about hum and tune.
+- Any judgement by a person.
+
 ## C1a.8: the horror test is prepared, not held
 **First solo try by the owner (manual, #091):** two runs. Not a pass; the verdict on the test is still open.
 

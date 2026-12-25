@@ -233,6 +233,8 @@ local pulls: { [string]: (Player) -> string? } = { Piano = pullPiano, hisCall = 
 local function pull(name: string, player: Player): string?
 	if not limit:Allow(player) then
 		return "rate"
+	elseif name ~= "Piano" and ChapterService.Has("duet") then
+		return "done" -- he is answered: nobody calls her back to the window
 	end
 	return pulls[name](player)
 end

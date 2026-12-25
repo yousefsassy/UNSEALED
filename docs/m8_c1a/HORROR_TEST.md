@@ -86,7 +86,7 @@ Signs to look for, not quotas: two thirds name an ordinary moment by themselves;
 | Line | Effect |
 |---|---|
 | `game.ServerStorage:SetAttribute("NightRun", 3)` | begin with that row of the table above; `nil` for the first |
-| `game.ServerStorage:SetAttribute("NightDark", 1)` | a darker night outdoors; `2` darker still; `nil` as built. **Your choice, before the first tester:** the first three of the [four pictures](../screenshots/M8_C1A/night_brightness.jpg) |
+| ~~`NightDark`~~ | **Gone from the code since C1a step 2 (S2.0):** the approved dark night (step 2) is now how the game is. The read-only file `UNSEALED_M8_C1A_NIGHT_DARK.rbxl` keeps its own older scripts and its switch, and is not affected |
 | `game.ServerStorage:SetAttribute("NightTest", nil)` | no test objective: the ordinary chapter with her in it |
 | `game.ServerStorage:SetAttribute("MournerEnabled", nil)` | without her: the accepted B2 game |
 

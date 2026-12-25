@@ -10,7 +10,8 @@
 -- What she is heard to do (C1a step 2; temporary sounds, Config/DuetAudio), only above ground:
 --   the hum: no tune, says the same as the sign; steps, by the way she has gone and what lies under her.
 --   the motif (the model's Motif): her notes of the tune at the piano's own pitches, a missing one left empty in time. Its
---     caption draws the four places. It never sounds together with the hum, and never means the same.
+--     caption draws the four places. It never sounds together with the hum, and never means the same: until its caption
+--     has gone, hum and sign are still. No Motif, or she is out of this world: it breaks off.
 -- Studio only: BindableFunction ReplicatedStorage.MournerInspect, with the drawn time of every cue and of the death;
 -- Player attribute TestAnswer makes this client answer late or never.
 local Players = game:GetService("Players")
@@ -61,6 +62,8 @@ local warned = false -- the warning still holds beneath a shorter cue
 local yaw, pitch = 0, 0
 local tune: TextLabel
 local singing = 0 -- a newer tune ends the older one
+local sings = false -- until its caption has gone
+local voice: Sound? = nil
 local hum: Sound? = nil
 local nextHum, breaths = 0, 0
 local lastAt: Vector3? = nil
@@ -119,14 +122,33 @@ local function onCue(kind: string, id: number, sentAt: number, answer: RemoteEve
 	answer:FireServer(id)
 end
 
+-- One voice: a note ends before the next one, and with the tune when that breaks off.
+local function release()
+	if voice then
+		Takes.Stop(voice)
+		voice = nil
+	end
+end
+
+local function hush()
+	singing += 1
+	sings, tune.Visible = false, false
+	release()
+end
+
 -- What she hums of the tune, note by note, and the four places as they fill.
 local function sing(her: Model, value: any)
+	if value == nil then
+		hush()
+		return
+	end
 	local fields = if type(value) == "string" then string.split(value, ";") else {}
 	local root = her.PrimaryPart
 	if not root or not fields[2] or workspace:GetServerTimeNow() - (tonumber(fields[1]) or 0) > 2 then
 		return -- an old one, seen when her body comes into the world again
 	end
 	singing += 1
+	sings = true
 	local mine = singing
 	local notes, places = string.split(fields[2], ","), {}
 	for i = 1, #Melody.Answer do
@@ -141,7 +163,8 @@ local function sing(her: Model, value: any)
 		if above and key > 0 then
 			local take = Audio.Voice[1]
 			local speed = Melody.Hz * Melody.VoiceOctave * 2 ^ (Melody.Semitones[key] / 12) / take.Hz
-			Takes.Play(root, take, speed, 1, TUNE, AudioBus.Gameplay)
+			release()
+			voice = Takes.Play(root, take, speed, 1, TUNE, AudioBus.Gameplay)
 		end
 		task.wait(Melody.NoteTime)
 		if singing ~= mine then
@@ -150,7 +173,7 @@ local function sing(her: Model, value: any)
 	end
 	task.wait(MOTIF_STAYS)
 	if singing == mine then
-		tune.Visible = false
+		sings, tune.Visible = false, false
 	end
 end
 
@@ -208,7 +231,12 @@ local function step(dt: number)
 	sign.Visible = above and state ~= nil
 	local her = workspace:FindFirstChild("Mourner")
 	local root = her and her:FindFirstChild("HumanoidRootPart")
-	if above and state == "Humming" then
+	local heard = if above and root and root:IsA("BasePart") then root else nil
+	if sings and not heard then
+		hush()
+	end
+	local hums = state == "Humming" and not sings
+	if above and hums then
 		local near = root
 			and root:IsA("BasePart")
 			and (root.Position - camera.CFrame.Position).Magnitude <= Mourner.Near
@@ -216,12 +244,8 @@ local function step(dt: number)
 	else
 		sign.Text = "NO HUMMING"
 	end
-	local heard = if above and root and root:IsA("BasePart") then root else nil
-	breathe(heard, state == "Humming")
+	breathe(heard, hums)
 	walk(heard, dt)
-	if not above then
-		tune.Visible = false
-	end
 
 	local neck = root and root:FindFirstChild("Neck")
 	if her and neck and neck:IsA("Motor6D") then

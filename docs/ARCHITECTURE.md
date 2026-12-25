@@ -55,6 +55,7 @@ Rules:
 | Server 14 | `HidingService` | `…Services.HidingService` | Closets: one occupant each, their one position on the rail, the door's opening (M8-C1a) |
 | Server 14b | `PhotographService` | `…Services.PhotographService` | The photograph on his cabinet: one object, one place (M8-C1a.5) |
 | Server 15 | `MournerService` | `…Services.MournerService` | The Mourner: body, eyes, walking, warnings and strikes, looking into closets (M8-C1a) |
+| Server 15a | `PianoService` | `…Services.PianoService` | His call, the repeat switch, the one player at the keys, judging the answer, what the team has read of it (M8-C1a step 2) |
 | Server 15b | `NightTestService` | `…Services.NightTestService` | Horror test only, off by default, disposable: "Another way out", the order of the runs, the log (M8-C1a.8) |
 | Server 16 | `RoundService` | `…Services.RoundService` | Round lifecycle (M6): phase, epoch, seed, roster, the only spawn path, death, returns, outcomes, leaving through the gate, coordinated reset |
 | Server 17 | `SpectatorService` | `…Services.SpectatorService` | Checks living agents' view angles and relays them to spectators (M6 #049); presentation only |
@@ -71,6 +72,8 @@ Rules:
 | Client 11 | `MovementAudioController` | `…Controllers.MovementAudioController` | Stance footsteps and landing from the `Stance` attribute; removes the default character sounds (M5) |
 | Client 12 | `ListenerAudioController` | `…Controllers.ListenerAudioController` | Critical cue playback (`ListenerCue`) and the Listener creature audio (M5) |
 | Client 13 | `MournerController` | `…Controllers.MournerController` | Her humming sign, warning captions and dark edges, the answer to a cue, her head turning (M8-C1a) |
+| Client 13a | `PianoController` | `…Controllers.PianoController` | The eight keys on this screen, the hiss, his four notes, the relay (M8-C1a step 2) |
+| Client 13b | `NightController` | `…Controllers.NightController` | How dark it is for this player, from the height of the camera alone (M8-C1a step 2) |
 | Client 14 | `HidingController` | `…Controllers.HidingController` | The view from inside a closet and its key help; runs the rail ahead of the server (M8-C1a) |
 | Client 15 | `RoundController` | `…Controllers.RoundController` | Round presentation (M6 P1–P4): preparation and waiting cards, deployment line, lift countdown/cancel/refusal line, freight-lift amber lighting, signal-lost cut, spectating (camera, Q/E/L1/R1/touch switching, observing HUD), Results fade and debrief dossier, audio isolation; disables the reset button |
 | helper | `Expedition`, `RoundState` | `ServerScriptService.Server.Expedition`, `.RoundState` | Pure round rules (transitions, roster, `Decide`, outcome, frozen snapshot, seed derivation; spec-tested); authoritative phase/epoch and the `CanAct` gate (requires nothing, written only by RoundService) |
@@ -79,6 +82,8 @@ Rules:
 | helper | `Gear` | `ServerScriptService.Server.Gear` | Pure rules of the flashlight, battery and spares; spec-tested (M8-B2.5) |
 | helper | `Objective`, `Zones` | `ReplicatedStorage.Shared.*` | Pure: what the team can do next; which level a position is on (M8-B2.5) |
 | helper | `MournerBrain`, `Warnings`, `Sight`, `Coats`, `Walker`, `Strike` | `ServerScriptService.Server.*` | M8-C1a. Pure and spec-tested: her decisions; when a warned player may be struck; how fast somebody is noticed; Between the Coats. Shared with the Listener, moved out of `ListenerService` unchanged: path following (`Walker`), reach and cover of a blow (`Strike`) |
+| helper | `Duet`, `Scenes` | `ServerScriptService.Server.*` | M8-C1a step 2. Pure and spec-tested: the twelve clue layouts, her performances and the right answer; her scenes as lists of beats |
+| helper | `Takes` | `StarterPlayer.StarterPlayerScripts.Client.Takes` | Plays one part of a licensed sound with faded ends (M8-C1a step 2) |
 | helper | `Rail` | `ReplicatedStorage.Shared.Rail` | Pure: the body's movement on a closet's rail, the same steps on server and client (M8-C1a) |
 | helper | `ArtifactRoll` | `ServerScriptService.Server.ArtifactRoll` | Pure weighted roll, spec-tested |
 | helper | `RateLimit`, `Remote` | `ServerScriptService.Server.RateLimit`, `.Remote` | Token bucket; validated RemoteEvent factory |
@@ -90,7 +95,7 @@ Rules:
 | helper | `CameraOccluders` | `StarterPlayer.StarterPlayerScripts.Client.CameraOccluders` | Keeps the spectator camera out of visual-only art through a client-only mirror (M7 #075A; spec-tested) |
 | helper | `Debrief` | `ReplicatedStorage.Shared.Debrief` | Pure debrief text from the replicated results record (labels, clock, personnel; spec-tested) |
 | helper | `TouchButton` | `StarterPlayer.StarterPlayerScripts.Client.TouchButton` | Places CAS touch buttons beside the jump button |
-| config | `Movement`, `Noise`, `Flashlight`, `Interaction`, `ElectricalTask`, `Vault`, `Artifacts`, `Listener`, `ListenerAudio`, `PlayerAudio`, `Round`, `SpectatorView`, `Chapter`, `Evidence`, `Lift`, `Journal`, `Mourner` | `ReplicatedStorage.Shared.Config.*` | Tunable data |
+| config | `Movement`, `Noise`, `Flashlight`, `Interaction`, `ElectricalTask`, `Vault`, `Artifacts`, `Listener`, `ListenerAudio`, `PlayerAudio`, `Round`, `SpectatorView`, `Chapter`, `Evidence`, `Lift`, `Journal`, `Mourner`, `Melody`, `Clues`, `Piano`, `DuetAudio` | `ReplicatedStorage.Shared.Config.*` | Tunable data |
 
 ### Character state (M1)
 - Attributes on the character model, written by the server only: `Stance` (`Walk`/`Crouch`/`Sprint`), `Flashlight` (bool).
@@ -366,7 +371,18 @@ Contract: [acceptance notes](m8_c1a/ACCEPTANCE_NOTES_088B.md). Results: [m8_c1a/
 - **Movement with a sense of failure:** a path that fails is given up after three attempts; stranded and out of sight she is placed at the front step; below her lowest floor she is put back at once, since the engine deletes what falls out of the world.
 - **Replicated:** Workspace `Mourner` (`Humming`, `Silent`, nil); her model's `Gaze`, `Tilt`; closet `Phase`, `Wide`, `Eye`, `Side`; the photograph's `State`, `Holder`; Player `Closet`, `Watched`.
 - **Studio only:** `ServerStorage.MournerTest` and `PhotographTest` (hooks), `ReplicatedStorage.MournerInspect` and `HidingInspect` (what this client drew), Player `TestAnswer` (late or missing answers), `ServerStorage` attribute `CoatsTest` (the owner's trial of the coats). Live drivers: `tests/MournerRun.luau`, `PursuitRun.luau`, `PairRun.luau` (two clients).
-- **Disposable, for the horror test only (C1a.8):** `NightTestService` with `NightTest` and `Config/NightTest`: the stand-in objective "Another way out", hidden notices, the order of the runs and the log. Off by default (`ServerStorage` attribute `NightTest`; `NightRun` and `NightDark` vary it), needs her switched on. Lines marked "horror test" in other files go with it. [Guide](m8_c1a/HORROR_TEST.md).
+- **Disposable, for the horror test only (C1a.8):** `NightTestService` with `NightTest` and `Config/NightTest`: the stand-in objective "Another way out", hidden notices, the order of the runs and the log. Off by default (`ServerStorage` attribute `NightTest`; `NightRun` varies it, `NightDark` is gone since step 2), needs her switched on. Lines marked "horror test" in other files go with it. [Guide](m8_c1a/HORROR_TEST.md).
+
+### The duet (M8-C1a, step 2, in progress)
+Contract: [brief](m8_c1a/STEP2_BRIEF_094.md) section 4. Results: [m8_c1a/RESULTS](m8_c1a/RESULTS.md) "C1a step 2".
+- **Who decides what.** `PianoService` owns the call, the keys and the judgement; `MournerService` what she makes of them (`Call`, `Disturb`, `Recognise`); `SiteService.Hold` keeps the workroom shut for her hand. The fact `duet` is recorded before anything she does, so no scene can lose a right answer.
+- **A scene is a list of beats** (`Scenes`: walk, wait, hand), each with its own end, played by the one state `Scene` of `MournerBrain`. No framework, no queue. The window wait and the hut may be broken by anybody she is certain of; recognition is guarded and only a new expedition, her leaving the world or its own limits end it.
+- **Recognition waits for one thing: a committed blow.** Committed means its last cue is out: `Windup` in the open (`b.attack`), `Final` in a closet (`b.committed`, set and cleared by `MournerService` because only `Coats` knows when that blow is judged). It is cleared at the **next event of the visit after `Final`**, hit or miss; until #095 it stayed set after a miss and a second `Final` could begin. From the moment nothing is committed any more she senses nobody, also in the one tick before the scene begins (`recognising`), so nobody is warned of a hunt that never comes.
+- **Hum and motif never together.** The server says `Mourner` = `Humming` and `Motif` = `time;notes`; the client that plays both keeps hum and sign still until the tune's caption has gone. `Motif` = nil, or her body out of this client's world, breaks the tune off. One voice: a note ends before the next.
+- **The light is this client's own** (`NightController`): night above ground, the place's own values below, by the height of the camera, so a spectator sees what the watched player sees. On the stair it changes with the height; in the lift, which moves a body 64 studs in one frame, over 2.5 s in the shut car. Nothing is written into the place.
+- **Replicated:** `Workspace.M8Chapter.Duet`: `Waiting`, `Repeat`, `Sent`, `Dropped`, `Key`; Workspace `Clues` (JSON, only what somebody has read); her model's `Motif`; Player `OpenPanel` = `Piano`.
+- **Studio only:** `ServerStorage.PianoTest`, `ReplicatedStorage.PianoInspect`. Live driver: `tests/DuetRun.luau`.
+- **Without her** (`Mourner.Enabled` = false) the keys, the call and the clues work and nothing is held. "Mourner off" is no longer the B2 place.
 
 ### Planned for M8 (not implemented)
 Copied on 2026-12-23 from [M8_DESIGN](M8_DESIGN.md) §9.1 and §9.2, which wins if they differ. Untested defaults: nothing below exists in code. New systems: [M8_DESIGN](M8_DESIGN.md) §9.3.
@@ -424,6 +440,9 @@ Client: CameraController, CharacterController (stance, flashlight), TaskUIContro
 | `MournerCue` (M8-C1a) | S→C | `kind: "Warning" \| "Windup" \| "Look" \| "Final" \| "Struck" \| "Clear", id: int (0: nothing to answer), serverTime: number` | sent to the one player it concerns; server-built values only | — |
 | `CueShown` (M8-C1a) | C→S | `id: int` | exact count; whole, positive, below 2^31; must be this player's open cue, once. Anything else is refused and changes nothing | 8, 6 |
 | `ClosetMove` (M8-C1a) | C→S | `direction: -1 \| 0 \| 1, fast: boolean, leaning: boolean` | exact count, enum, booleans; the caller is inside a closet with its door shut. A wish, never a position | 20, 20 |
+| `Piano` (M8-C1a step 2) | C→S | `session: int, key: int 0 to 8` (0 leaves) | exact count; whole numbers in range; the caller is the one operator, the number is this session's, reach and line of sight of the piano. An old number, a stranger or somebody too far away changes nothing. The server alone judges the fourth note | 8, 6 |
+| `Piano` (M8-C1a step 2) | S→C | `"Open", session` · `"Close"` | sent to the operator only | — |
+| (Piano, sender and repeat switch prompts `Triggered`, M8-C1a step 2) | engine → S | player | rate, `CanReach` (+2, line of sight; `CanAct`); piano: free, no other panel open; sender: the fact's needs; sender and switch: refused once he is answered. No remote | 3, 1.5 per player |
 | (Closet and front door prompts `Triggered`, M8-C1a) | engine → S | player | rate, `CanReach` (+ slack, line of sight; `CanAct`); closet: empty and shut; door: nobody in the opening when shutting. No remote | 3, 1.5 per player (closet); `Config/Mourner.Door.Rate` |
 | (Photograph prompts `Triggered`, M8-C1a.5) | engine → S | player | rate, `CanReach` (+ slack, line of sight; `CanAct`); take: nobody holds it; put back: the caller holds it. No remote | `Config/Mourner.Photograph.Rate` |
 | `SpectatorView` (unreliable, M6 #049) | C→S | `epoch: number, sentAt: number, yaw: number, pitch: number` | exact count; all finite; yaw within ±π, pitch within ±π/2; current epoch; `CanAct` (Expedition, Alive participant, own spawned character); `sentAt` newer than the last one and within 2 s of the server clock. Rejections are counted in Studio but never warned (late packets are normal) | 10, 30 |

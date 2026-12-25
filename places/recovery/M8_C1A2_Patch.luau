@@ -69,6 +69,7 @@ for _, marker in blockout.Markers:GetChildren() do
 		marker:FindFirstChildWhichIsA("BillboardGui").Enabled = REVERT
 	end
 end
+blockout.Doors.WorkroomMain:FindFirstChildWhichIsA("BillboardGui").Enabled = REVERT -- "she unlocks it at recognition"
 
 if REVERT then
 	dining(V(8, 3, 6), V(-70, G + 1.5, 86), V(-62.9, G + 2, 86), 1, V(-65.4, G + 2, 86))
@@ -105,12 +106,13 @@ step(duet, "hisCall", V(-61, -32.5, 28), V(-61, 0, 31.5), STEP, "Send", "HIS CAL
 step(duet, "Repeat", V(-58.6, -32.5, 28), V(-58.6, 0, 31.5), STEP, "Switch on", "REPEAT THE CALL", 0)
 -- The parlour.
 step(duet, "Piano", V(-72, -32.2, 127.4), V(-72, 0, 123.5), STEP, "Play", "PIANO", 0)
-local score = prop(duet, "Score", V(3.4, 1.7, 0.1), CFrame.lookAt(V(-70, G + 4.3, 129.4), V(-70, G + 5, 124)), "c9c2ac")
+-- High enough that the prompt's plate covers none of its places for whoever stands at the keys.
+local score = prop(duet, "Score", V(3.4, 1.7, 0.1), CFrame.lookAt(V(-70, G + 5.1, 129.4), V(-70, G + 5.4, 124)), "c9c2ac")
 score.Material = Enum.Material.SmoothPlastic
 local gui = Instance.new("SurfaceGui")
 gui.Face, gui.SizingMode, gui.PixelsPerStud = Enum.NormalId.Front, Enum.SurfaceGuiSizingMode.PixelsPerStud, 80
 local text = Instance.new("TextLabel")
-text.Size, text.BackgroundTransparency = UDim2.fromScale(1, 1), 1
+text.Size, text.Position, text.BackgroundTransparency = UDim2.fromScale(0.9, 1), UDim2.fromScale(0.05, 0), 1
 text.Font, text.TextScaled, text.TextColor3 = Enum.Font.RobotoMono, true, Color3.fromRGB(30, 28, 24)
 text.Text = ""
 text.Parent = gui

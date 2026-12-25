@@ -327,9 +327,14 @@ local function over(b: Brain, now: number)
 	calm(b, now)
 end
 
--- She sees and collects nothing during recognition and for a moment after it.
+-- Recognition is due and no blow is out: it begins with the next Tick.
+local function recognising(b: Brain): boolean
+	return b.pending ~= nil and not b.attack and not b.committed
+end
+
+-- She sees and collects nothing during recognition, in the tick before it and for a moment after it.
 local function blind(b: Brain, now: number): boolean
-	return (b.scene ~= nil and b.scene.guarded == true) or now < b.blindUntil
+	return recognising(b) or (b.scene ~= nil and b.scene.guarded == true) or now < b.blindUntil
 end
 
 -- Senses, called by the service before Tick ------------------------------------------------------------------------------
@@ -407,7 +412,7 @@ end
 
 -- She sees that something is not as she left it: the door left open, or no photograph on the cabinet.
 function Brain.Notice(b: Brain, chore: Chore, now: number)
-	if b.state ~= "Routine" and b.state ~= "Return" or now < b.restUntil then
+	if b.state ~= "Routine" and b.state ~= "Return" or now < b.restUntil or recognising(b) then
 		return
 	elseif not b.happened[chore.kind] then
 		b.happened[chore.kind] = true
@@ -879,8 +884,8 @@ end
 function Brain.Tick(b: Brain, now: number): Attack?
 	local dt = now - (b.last or now)
 	b.last = now
-	if b.pending and not b.attack and not b.committed then
-		local scene = b.pending
+	if recognising(b) then
+		local scene = b.pending :: Scene
 		b.pending = nil
 		play(b, scene, now)
 	end

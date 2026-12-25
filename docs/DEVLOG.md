@@ -12,6 +12,16 @@ Entry template:
 
 ---
 
+## 2026-12-25: M8-C1a step 2, S2.0 and S2.1 technically done, Pause 1 (#094 and #095)
+**Done:** S2.0 (dark night per player, panes, dining table, sound candidates) and S2.1 (his call, the keys, her wait at the window, recognition, the workroom by her hand). #095 found the cause of the failing spec, ran everything live for the first time and repaired what that showed.
+**Repaired in #095:** she still noticed people in the one tick before recognition (the spec was right and is unchanged); after a missed "She has found you" in a closet recognition waited up to 2.6 s and a second blow could begin; hum and tune sounded together at the end of every recognition, and her one voice sang several notes at once; the light jumped in the middle of a lift ride; the sender and the repeat switch relied on a hidden prompt after the right answer; the prompt's block covered the score's last place; the workroom door told the scene in a blockout note.
+**Files:** `MournerBrain`, `MournerService`, `PianoService`, `MournerController`, `NightController`; `tests/DuetRun` (cases dodged, missed, states, clues, dead, spam, disconnect; frame rate in every line), `MournerBrain.spec` (two cases more); `places/recovery/M8_C1A2_Patch.luau`; `assets/audio/soundboard`; new [PLAYTEST_PAUSE1](m8_c1a/PLAYTEST_PAUSE1.md); `RESULTS`, `ARCHITECTURE`, `ROADMAP`, `INDEX`, `HORROR_TEST`, `SOUNDS_S20`, `CURRENT_MILESTONE`, both READMEs. `S21_HANDOFF` deleted, its numbers are in RESULTS.
+**Studio changes:** `M8_C1A2_Patch` in full, saved in `UNSEALED_M8_WORKING.rbxl`; new read-only `UNSEALED_M8_C1A2_PAUSE1.rbxl`; `UNSEALED_M8_SOUNDS.rbxl` rebuilt.
+**Decisions:** none new. S2.2 stays not authorised.
+**Tests:** Passed, simulated (one client, this PC): 330 of 330 specs; every case of `DuetRun`; lift and stair light in both directions; the whole chapter without her (Venting, 372 s) and with her (Blackout, 373 s, she was made blind for it). Real key input through the real prompt: opening, playing and leaving the keys. **Untested: two real clients** (2.9 to 3.6 GB of memory free, about 13 needed), and with them everything a teammate sees of the duet; phones beyond one check in the simulator; gamepad. Manual: nothing. Numbers: [RESULTS](m8_c1a/RESULTS.md) "C1a step 2".
+**Known issues:** **no sound is accepted;** the hammers and clues are stand-ins (S2.2); the engine's old warning about `rbxassetid://203785492` at start.
+**Next:** the owner chooses sounds and plays Pause 1. Nothing pushed, uploaded, published or saved to the cloud.
+
 ## 2026-12-25: M8-C1a step 1 closed technically, step 2 "The Duet" approved (#092 to #094)
 **Done:** step 2 planned (#092), revised after the owner's review (#093) and approved (#094); step 1 closed: the regressions #091 had left out, the owner's lighting vision and permanent references recorded, the B2 commit tagged, a brief for the fresh session.
 **Files:** documents, and one test driver (`tests/ChapterRun.luau`: an expedition that ends while the body still walks is an arrival). New [STEP2_BRIEF_094](m8_c1a/STEP2_BRIEF_094.md) and [M8_C1A2_PLAN_093](M8_C1A2_PLAN_093.md); `GDD` §1, `VISUAL_DIRECTION` §1, `DECISIONS`, `ROADMAP`, `M8_DESIGN`, `INDEX`, `SKILLS`, `CLAUDE.md`, `CURRENT_MILESTONE`, `RESULTS`, `archive/M8_PHASE_LOG`.

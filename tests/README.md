@@ -80,6 +80,11 @@ What the victim's screen showed: `ReplicatedStorage.MournerInspect:Invoke().reco
   somebody standing on each perch. `Batch({ { loop, mode, seconds, settings? } })` runs on by itself and repeats a run
   that lost its frame rate; read it with `Lines()`. `Close("circle", 6, 40)` and `Close("hop", 0, 20)`: at arm's length,
   round her and onto her. `Hide("Parlour", 20)`: hunted, then into a closet. Start: head of the file.
+- **`DuetRun.luau`** (C1a step 2): the call, the keys and recognition, one player. On the Server:
+  `D = require(game.ServerStorage.Tests.DuetRun)`, `D.Go({ "far", "window", "hunt", "closet" })`, then `D.Lines()` until it
+  says `DONE`. Give it cases for about a minute at a time; `alone` takes five. All cases: head of the file. Every line
+  shows its frame rate: below about 50 the window was in the background and its times count for nothing. `states` says
+  `NOT REACHED` when she killed the body or did something else first; repeat that one. `disconnect` last.
 - **`PairRun.luau`** (C1a.7): what needs two people. One server and two clients, never more; about two minutes.
   `Carrier()` last, it disconnects a player. For delay set `settings().Network` in each client while it runs.
 - **`PerchTrial.luau`** (C1a.6): not a test. The owner's playable comparison of what a perch should do; runs only in the

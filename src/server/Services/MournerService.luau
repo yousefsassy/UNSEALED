@@ -197,6 +197,9 @@ local function watchScene(b: Brain.Brain, now: number)
 		elseif playing.guarded then
 			SiteService.Hold(false)
 		end
+		if not playing.guarded then
+			(model :: Model):SetAttribute("Motif", nil) -- whatever ended it, her voice does not run on
+		end
 	end
 	if b.scene then
 		note({ what = "scene", name = b.scene.name })
@@ -1007,6 +1010,7 @@ local function attend(b: Brain.Brain, now: number, dt: number)
 	if not event then
 		return
 	end
+	b.committed = false -- a Final that was out has been judged; only a new one, below, commits her again
 	note({ what = event, side = visit.side, found = visit.found, u = body.u, eye = visit.eye })
 	if event == "step" then
 		HidingService.Open(closet, "Shut")
@@ -1389,6 +1393,7 @@ local function test(command: string?, arg: any): any
 		table.clear(b.spared)
 		b.position, b.state, b.errand, b.stayUntil = root.Position, "Routine", nil, nil
 		b.goal, b.look, b.restUntil = nil, root.Position + arg[2] * 10, os.clock() + 3
+		b.scene = nil
 	elseif command == "Errand" then -- its name: she sets out now
 		for _, errand in errands do
 			if errand.name == arg then

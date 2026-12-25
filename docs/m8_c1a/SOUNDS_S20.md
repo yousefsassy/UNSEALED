@@ -17,6 +17,8 @@ All of it comes from the licensed partner libraries of the Creator Store (Pro So
 
 **My recommendation for the hum and the tune: a real voice, recorded by you** (one tired person, close to the microphone, mouth closed, four single notes and about 20 seconds of humming without a tune). No library has a hum that breaks off after a chosen note. That would need a private audio upload, which is a separate approval; nothing has been uploaded.
 
+**Changed on 2026-12-25 (#095):** her voice in the tune now lets go of one note before the next; before, up to four rang at once, in the game and in this file. If you listened to rows "Her voice in the tune" earlier, please listen again.
+
 **Gate at Pause 1:** hum, tune, piano tone and line hiss accepted, or named as to be replaced. To choose another candidate, say its letter: it moves to the top of its list in `src/shared/Config/DuetAudio.luau`.
 
 Checked (simulated, silent): all 19 takes load and play from their start point in under a second; the 26 buttons appear without a script error.

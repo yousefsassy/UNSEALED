@@ -33,7 +33,7 @@ Approved plan: [M8_STRATEGIC_PLAN_077B](M8_STRATEGIC_PLAN_077B.md) (frozen). Wor
 | **M8-B1** | Coarse, disposable blockout of the whole chapter, both exits; navigation checks | **Closed 2026-12-24:** the owner walked #080 and accepted layout, geometry, architectural identity and provisional navigation |
 | **M8-B2** | Chapter facts, items, locks, journal, objective, checkpoints and returns, zones | **Closed 2026-12-24 (#087):** technically accepted after the owner's own expedition and a final regression ([record](m8_b2/ACCEPTANCE_087.md)) |
 | **M8-C1a, step 1** (**closed technically 2026-12-25, #094; human horror validation not passed**) | An ordinary night: the Mourner, sight, patrol errands, closets, disturbances, pursuit; prototypes for perches and stairs. No scenes | **Horror test** (criterion: [proposal](M8_CREATIVE_PROPOSAL_086.md), section G): **not passed.** The owner lets step 2 begin all the same (#092, #094); its open questions move to the house playtest |
-| **M8-C1a, step 2** (**next: S2.0 and S2.1 authorised, then Pause 1**, [brief](m8_c1a/STEP2_BRIEF_094.md)) | The duet: piano repair, clues, duet, break-in, recognition | **House playtest:** friends, uncoached, solo and together. If the house does not work, stop and fix it |
+| **M8-C1a, step 2** (**S2.0 and S2.1 technically done 2026-12-25, #095; waits at Pause 1 for the owner's ear and playtest**, [guide](m8_c1a/PLAYTEST_PAUSE1.md). S2.2 not authorised) | The duet: piano repair, clues, duet, break-in, recognition | **House playtest:** friends, uncoached, solo and together. If the house does not work, stop and fix it |
 | **M8-C1b** | The compound: gatehouse, **generator**, tapes, **seal**, and the events there | **Surface playtest:** the whole surface act, uncoached, solo and together |
 | **M8-C2a** | The Listener's world: Gallery and horns, "He answers", Listener changes. The B2 terminal still opens the doors | Friends play it uncoached, solo and together |
 | **M8-C2b** | The desk: terminal design review first (below), then terminal, Archive, vault staging | Same |
@@ -65,7 +65,7 @@ Kept apart on purpose: nothing in the left column says anything about fear, fair
 
 | Technical (specs, simulated, two local clients) | Human |
 |---|---|
-| Specs 305 of 305; the chapter without her in all three endings; 30 minutes with her; the Listener's eleven one-player scenarios. **Open: two real clients on the code after answer 5** (items 1 and 15 below); step S2.3 waits for it | **Not passed.** So far only the owner's own solo sessions: Between the Coats, first version (#089); the perches and one try of the horror test (#091): "Hide and nothing else"; the darker night (#092): its darkness approved |
+| Specs 305 of 305; the chapter without her in all three endings; 30 minutes with her; the Listener's eleven one-player scenarios. Since then the duet (#095, [RESULTS](m8_c1a/RESULTS.md) "C1a step 2"). **Open: two real clients on the code after answer 5, and with the duet** (items 1 and 15 below); step S2.3 waits for it | **Not passed.** So far only the owner's own solo sessions: Between the Coats, first version (#089); the perches and one try of the horror test (#091): "Hide and nothing else"; the darker night (#092): its darkness approved |
 | Provisional: Solution 5 (perches), Between the Coats | Moved to the house playtest: does she matter beyond hiding; is a death understood; does the darkness make the flashlight useful; the coats, refined version |
 
 ### C2: Security Terminal design review (owner, #084A)
