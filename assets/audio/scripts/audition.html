@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>UNSEALED: recordings to choose from</title>
+<style>
+	body { background: #07090b; color: #b8c0c6; font: 16px/1.5 system-ui, sans-serif; max-width: 60rem; margin: auto; padding: 1rem 1rem 6rem; }
+	h1 { font-size: 1.4rem; } h2 { color: #e8a64a; font-size: 1.1rem; margin: 2rem 0 0; }
+	p { margin: .2rem 0 .6rem; } small { color: #8c969d; display: block; }
+	.row { display: grid; grid-template-columns: 2rem 1fr auto; gap: .8rem; align-items: center; border-top: 1px solid #1d2429; padding: .6rem 0; }
+	.row b { font-size: 1.2rem; } .ways { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: end; max-width: 26rem; }
+	button { background: #2b3238; color: inherit; border: 0; padding: .6rem .9rem; font: inherit; cursor: pointer; }
+	button:hover { background: #3a444c; } button:focus-visible { outline: 2px solid #e8a64a; } button.on { background: #e8a64a; color: #07090b; }
+	#stop { position: fixed; bottom: 1rem; right: 1rem; background: #7a2d22; color: #fff; padding: 1rem 1.6rem; }
+</style>
+<h1>Recordings from outside Roblox</h1>
+<p>Prepared copies, played the way the game would use them. Nothing here is uploaded, nothing is in the game. The sounds that Roblox
+	already offers are in the Studio file <code>UNSEALED_M8_SOUNDS.rbxl</code>, letters A, B, C; here the letters begin with P. Within a group all are equally loud. Use headphones.
+	Say per row one letter, or "none".</p>
+<main></main>
+<button id="stop">SILENCE</button>
+<script>
+const DATA = /*DATA*/null;
+const HZ = 188, SEMI = [0, 2, 4, 5, 7, 9, 11, 12], ANSWER = [2, 4, 7, 5], CALL = [5, 3, 6, 2], NOTE = 0.85; // Config/Melody
+const ctx = new AudioContext(), buffers = {};
+let live = [], timers = [], lit = null;
+function silence() {
+	timers.forEach(clearTimeout); timers = [];
+	live.forEach(n => { n.g.gain.setTargetAtTime(0, ctx.currentTime, 0.03); n.s.stop(ctx.currentTime + 0.2); }); live = [];
+	if (lit) { lit.classList.remove("on"); lit = null; }
+}
+async function buffer(s) {
+	return buffers[s.id] ??= await ctx.decodeAudioData(Uint8Array.from(atob(s.ogg), c => c.charCodeAt(0)).buffer);
+}
+function play(buf, take, gain, rate = 1, at = 0, loop = false) {
+	const s = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime + 0.05 + at, long = (take.To - take.From) / rate;
+	s.buffer = buf; s.playbackRate.value = rate; s.loop = loop; g.gain.value = gain; s.connect(g).connect(ctx.destination);
+	if (loop) s.start(t); else s.start(t, take.From, take.To - take.From);
+	live.push({ s, g }); return { long, stopAt(x) { g.gain.setTargetAtTime(0, ctx.currentTime + 0.05 + x, 0.05); } };
+}
+const near = (takes, hz) => takes.reduce((a, b) => Math.abs(Math.log(b.Hz / hz)) < Math.abs(Math.log(a.Hz / hz)) ? b : a);
+function notes(buf, s, gain, keys, octave, sung) {
+	keys.forEach((k, i) => {
+		if (!k) return;
+		const hz = HZ * octave * 2 ** (SEMI[k - 1] / 12), take = near(s.takes, hz), n = play(buf, take, gain, hz / take.Hz, i * NOTE);
+		if (sung) n.stopAt((i + 1) * NOTE - 0.05);
+	});
+	return keys.length * NOTE + 3;
+}
+const each = (buf, s, gain) => { let t = 0; for (const take of s.takes) t += play(buf, take, gain, 1, t).long + 0.8; return t; };
+const WAYS = {
+	hum: { "HUM": each },
+	voice: {
+		"SHE GIVES TWO": (b, s, g) => notes(b, s, g, [2, 0, 7], 1, true), "ALL FOUR": (b, s, g) => notes(b, s, g, ANSWER, 1, true),
+		"ALL FOUR, OCTAVE UP (now)": (b, s, g) => notes(b, s, g, ANSWER, 2, true), "AS RECORDED": each,
+	},
+	piano: {
+		"EIGHT KEYS": (b, s, g) => notes(b, s, g, [1, 2, 3, 4, 5, 6, 7, 8], 1), "HIS CALL": (b, s, g) => notes(b, s, g, CALL, 1),
+		"HER ANSWER": (b, s, g) => notes(b, s, g, ANSWER, 1),
+	},
+	one: { "PLAY": (b, s, g) => { s.next = ((s.next ?? -1) + 1) % s.takes.length; return play(b, s.takes[s.next], g).long; }, "ALL TAKES": each },
+	walk: { "WALK": (b, s, g) => { let k = 0; for (let i = 0; i < 12; i++) { play(b, s.takes[k], g, 0.94 + 0.12 * Math.random(), i * 0.72); k = (k + 1) % s.takes.length; } return 9.5; } },
+	loop: { "LOOP": (b, s, g) => { play(b, s.takes[0], g, 1, 0, true); return Infinity; } },
+};
+const main = document.querySelector("main"), el = (tag, text, parent) => { const e = document.createElement(tag); e.textContent = text ?? ""; parent.append(e); return e; };
+for (const [key, group] of Object.entries(DATA.groups)) {
+	el("h2", group.title, main); el("p", group.use.replace(/ In the (game now|listening place):.*/, ""), main);
+	const rows = DATA.sounds.filter(s => s.group === key), quietest = Math.min(...rows.map(s => s.lufs));
+	for (const s of rows) {
+		const gain = group.gain * 10 ** ((quietest - s.lufs) / 20); // equally loud within a group: a louder one always seems better
+		const row = el("div", "", main); row.className = "row"; el("b", s.letter, row);
+		const words = el("div", s.name, row);
+		if (s.watch) el("small", "Listen for: " + s.watch, words);
+		el("small", s.credit + (s.preview ? ". Listening copy (MP3); the original replaces it if you choose it" : ""), words);
+		const ways = el("div", "", row); ways.className = "ways";
+		for (const [label, run] of Object.entries(WAYS[group.mode])) {
+			if (label === "ALL TAKES" && s.takes.length < 2) continue;
+			const b = el("button", label, ways);
+			b.setAttribute("aria-label", `${group.title}, ${s.letter}: ${label}`);
+			b.onclick = async () => {
+				silence(); await ctx.resume(); lit = b; b.classList.add("on");
+				try {
+					const long = run(await buffer(s), s, gain);
+					if (long !== Infinity) timers.push(setTimeout(() => lit === b && b.classList.remove("on"), long * 1000));
+				} catch (e) { b.textContent = "FAILED: " + e.message; }
+			};
+		}
+	}
+}
+document.getElementById("stop").onclick = silence;
+</script>
+</html>

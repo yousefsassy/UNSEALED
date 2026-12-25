@@ -20,7 +20,7 @@ Active phase and open items only, so work survives context compaction (CLAUDE.md
 3. **Provisional:** perch answer 5, Between the Coats (its second playtest is postponed; both comparison builds stay).
 
 ### The owner decides
-1. **Sounds for Pause 1** (hum, her voice, piano, line hiss; later glass and steps): open `places/UNSEALED_M8_SOUNDS.rbxl`, list in [m8_c1a/SOUNDS_S20](m8_c1a/SOUNDS_S20.md). **No answer yet, and nothing counts as accepted.** A private upload, such as a recorded voice, is asked for separately.
+1. **Sounds for Pause 1** (hum, her voice, piano, line hiss, steps): the listening page `assets/audio/external/prepared/AUDITION.html` (real recordings, letters from P) and `places/UNSEALED_M8_SOUNDS.rbxl` (Creator Store, letters from A); list in [m8_c1a/SOUNDS_S20](m8_c1a/SOUNDS_S20.md). **#096 is done up to this choice. No answer yet, nothing counts as accepted, nothing is uploaded.** Letters from P need the owner's yes to a private upload. After the answer: fetch the originals of chosen Freesound previews, prepare again, upload, ids into `Config/DuetAudio`; piano and voice then pick the recorded note nearest to the key (small change in `PianoController` and `MournerController`), and `Melody.VoiceOctave` is 1 if the owner prefers her at the piano's height. Rules: [AUDIO_SOURCING](AUDIO_SOURCING.md).
 2. **What a dead player sees** while the teammate they watch hides ([ROADMAP](ROADMAP.md) open item 24). Not urgent.
 3. **Endless loops outdoors** (store shed, fuel tank, machines): the windows and the dining table are closed in S2.0, the turn-back experiment is S2.5.
 

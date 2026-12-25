@@ -48,3 +48,8 @@ docs/screenshots/M7_P3_liftsa_076D/raw/
 
 # L10 atlas render intermediates (#075B): rebuilt by mat_field.py
 assets/textures/library/L10_FieldAtlas/_render/
+
+# External recordings (#096): licences forbid passing them on and they are large; sources, licences and checksums are tracked
+# in assets/audio/external/ (INVENTORY.md, sounds.json, report.json)
+assets/audio/external/originals/
+assets/audio/external/prepared/

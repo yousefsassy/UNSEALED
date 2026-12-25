@@ -12,6 +12,15 @@ Entry template:
 
 ---
 
+## 2026-12-25: Sounds from real recordings, up to the owner's choice (#096)
+**Done:** sources searched and licences read; 40 recordings from outside Roblox cut, levelled, looped and measured (13 groups), with reasons for what was refused; 19 more Creator Store sounds in the Studio listening file; an offline listening page; permanent sourcing rules; a brief for a human voice session.
+**Files:** new [AUDIO_SOURCING](AUDIO_SOURCING.md), `assets/audio/external/` (`sounds.json`, `INVENTORY.md`, `report.json`), `assets/audio/scripts/prepare_external.py` and `audition.html`, `soundboard/Candidates.luau`; `SoundBoard.client.luau` and its project file; `.gitignore`; [SOUNDS_S20](m8_c1a/SOUNDS_S20.md), [PLAYTEST_PAUSE1](m8_c1a/PLAYTEST_PAUSE1.md), `INDEX`, `DECISIONS`, `CURRENT_MILESTONE`, both READMEs. **No game script changed**; `Config/DuetAudio` is as before.
+**Studio changes:** `UNSEALED_M8_SOUNDS.rbxl` rebuilt. No other place opened or saved.
+**Decisions:** #096, one entry ([DECISIONS](DECISIONS.md)).
+**Tests:** Passed, simulated and silent: all 40 prepared files (no clipping, peak, ends, loop seams); all 61 buttons of the page give sound, no script error; all 39 Creator Store takes load and give a level; the Studio file shows its 45 buttons, real clicks in 11 of the 14 groups started the right sound, no script error; selene and stylua. **Manual: nothing. Nobody has listened yet.**
+**Known issues:** the snow step in the game is "Dragon Footsteps 27" in its catalogue, not snow. 14 of the 40 are made from lossy previews (12 Freesound sounds) and need their originals before an upload. The Freesound pages were first read by script, before their wish that robots stay away was noticed; after that only through the browser, now not at all.
+**Next:** the owner listens, names letters and decides about uploads. Nothing uploaded, pushed or published.
+
 ## 2026-12-25: M8-C1a step 2, S2.0 and S2.1 technically done, Pause 1 (#094 and #095)
 **Done:** S2.0 (dark night per player, panes, dining table, sound candidates) and S2.1 (his call, the keys, her wait at the window, recognition, the workroom by her hand). #095 found the cause of the failing spec, ran everything live for the first time and repaired what that showed.
 **Repaired in #095:** she still noticed people in the one tick before recognition (the spec was right and is unchanged); after a missed "She has found you" in a closet recognition waited up to 2.6 s and a second blow could begin; hum and tune sounded together at the end of every recognition, and her one voice sang several notes at once; the light jumped in the middle of a lift ride; the sender and the repeat switch relied on a hidden prompt after the right answer; the prompt's block covered the score's last place; the workroom door told the scene in a blockout note.

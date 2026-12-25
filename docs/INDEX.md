@@ -70,6 +70,7 @@ Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this in
 | Art direction, palette, lighting values | [VISUAL_DIRECTION](VISUAL_DIRECTION.md) |
 | Blender → Roblox model, rig and clip pipeline | [assets/README](../assets/README.md) ("Conventions", "FBX export settings", "The Listener" › "Rig assembly procedure") |
 | Uploaded asset IDs, ownership, permissions | [assets/README](../assets/README.md) ("Roblox import and asset registry", "Listener audio registry"); [ROADMAP](ROADMAP.md) "Deployment prerequisite" |
+| **Where sounds come from** (order of sources, licences, credits, workflow, voice session) | [AUDIO_SOURCING](AUDIO_SOURCING.md); every external recording: [INVENTORY](../assets/audio/external/INVENTORY.md) |
 | Listener audio design; rejected machinery sounds | [assets/audio/README](../assets/audio/README.md) |
 | Checkpoints, canonical place file, hashes, recovery scripts | [places/README](../places/README.md) ("Checkpoints", "Recovery scripts") |
 | Which skills to load | [SKILLS](SKILLS.md) ("Per-milestone map") |

@@ -6,6 +6,7 @@
     "ReplicatedStorage": {
       "$className": "ReplicatedStorage",
       "DuetAudio": { "$path": "../../../src/shared/Config/DuetAudio.luau" },
+      "Candidates": { "$path": "Candidates.luau" },
       "Melody": { "$path": "../../../src/shared/Config/Melody.luau" },
       "Takes": { "$path": "../../../src/client/Takes.luau" }
     },

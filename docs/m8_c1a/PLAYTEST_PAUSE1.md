@@ -3,7 +3,7 @@
 For the owner. About 15 minutes, alone. **File: `places/UNSEALED_M8_C1A2_PAUSE1.rbxl`** (read-only). She is switched on. Everything is a graybox; the sounds are temporary and **you have not accepted them yet**.
 
 ## Before you press Play
-1. **First the sounds, 5 minutes:** open `places/UNSEALED_M8_SOUNDS.rbxl`, press Play, click. Say per row which letter, or "none" ([list](SOUNDS_S20.md)). Without your yes to **hum, her voice, piano and hiss** this playtest cannot answer question 4 below.
+1. **First the sounds, 10 minutes:** open the page `assets/audio/external/prepared/AUDITION.html` (real recordings, letters from P), then `places/UNSEALED_M8_SOUNDS.rbxl` (Creator Store, letters from A), press Play, click. Say per row which letter, or "none" ([list](SOUNDS_S20.md)). The Pause 1 file itself still plays the old sounds: chosen ones are put in first, then you play. Without your yes to **hum, her voice, piano and hiss** this playtest cannot answer question 4 below.
 2. Open the Pause 1 file. Two menus above the picture belong to this PC, not to the file:
    - **Network: `LAN`.** It may stand on "Bad Connection (3G)", and then everything answers 0.4 s late.
    - **Graphics: `21`,** not Auto. Below about 15 the yard looks like a grey day.

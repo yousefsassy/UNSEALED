@@ -1,12 +1,14 @@
 --!strict
--- Listening file for the owner (#094, S2.0): every sound candidate of the duet, used the way the game uses it. Not part of
--- the game. Built with:  rojo build assets/audio/soundboard -o places/UNSEALED_M8_SOUNDS.rbxl
+-- Listening file for the owner (#094, #096): every sound of the Creator Store that is a candidate, used the way the game
+-- uses it. Recordings from elsewhere need an upload first and are in assets/audio/external/prepared/AUDITION.html. Not part
+-- of the game. Built with:  rojo build assets/audio/soundboard -o places/UNSEALED_M8_SOUNDS.rbxl
 -- Open it in Studio, press Play, click. Nothing here is saved or sent anywhere.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
 
 local Audio = require(ReplicatedStorage:WaitForChild("DuetAudio")) :: any
+local Candidates = require(ReplicatedStorage:WaitForChild("Candidates")) :: any
 local Melody = require(ReplicatedStorage:WaitForChild("Melody")) :: any
 local Takes = require(ReplicatedStorage:WaitForChild("Takes")) :: any
 
@@ -121,16 +123,21 @@ local GROUPS: { { title: string, list: string, ways: { { label: string, run: (an
 		} },
 	},
 }
-for title, list in
+for _, group in
 	{
-		["THE RELAY DROPS (wrong answer)"] = "Relay",
-		["A KEY WITHOUT ITS HAMMER"] = "DeadKey",
-		["HER STEP INDOORS"] = "StepFloor",
-		["HER STEP ON SNOW"] = "StepSnow",
-		["THE WINDOW BREAKS (later, S2.3)"] = "Glass",
+		{ "THE RELAY DROPS (wrong answer)", "Relay" },
+		{ "A KEY WITHOUT ITS HAMMER", "DeadKey" },
+		{ "HER STEP INDOORS", "StepFloor" },
+		{ "HER STEP ON SNOW", "StepSnow" },
+		{ "FLOORBOARDS (not used yet)", "Creak" },
+		{ "DOORS (not used yet)", "Door" },
+		{ "KEY AND LOCK (not used yet)", "Lock" },
+		{ "A WINDOW RATTLES (not used yet)", "Rattle" },
+		{ "THE WINDOW BREAKS (later, S2.3)", "Glass" },
+		{ "SHE BREATHES (not used yet)", "Breath" },
 	}
 do
-	table.insert(GROUPS, { title = title, list = list, ways = { { label = "PLAY", run = start } } })
+	table.insert(GROUPS, { title = group[1], list = group[2], ways = { { label = "PLAY", run = start } } })
 end
 
 local gui = Instance.new("ScreenGui")
@@ -169,9 +176,17 @@ local function text(parent: Instance, class: string, words: string, size: UDim2)
 end
 
 text(frame, "TextButton", "SILENCE", UDim2.fromOffset(180, 40)).Activated:Connect(silence)
+text(
+	frame,
+	"TextLabel",
+	"Creator Store sounds: usable without an upload. Recordings from elsewhere: page AUDITION.html, letters from P.",
+	UDim2.new(1, -40, 0, 30)
+)
 for _, group in GROUPS do
 	text(frame, "TextLabel", group.title, UDim2.new(1, -40, 0, 34)).TextColor3 = Color3.fromHex("E8A64A")
-	for i, take in Audio[group.list] do
+	local now = Audio[group.list] or {} -- the game plays the first of these
+	local all = table.move(Candidates[group.list] or {}, 1, #(Candidates[group.list] or {}), #now + 1, table.clone(now))
+	for i, take in all do
 		local row = Instance.new("Frame")
 		order += 1
 		row.LayoutOrder = order
@@ -189,7 +204,14 @@ for _, group in GROUPS do
 				task.spawn(way.run, take)
 			end)
 		end
-		text(row, "TextLabel", `{string.char(64 + i)}   {take.Name}`, UDim2.fromOffset(620, 40))
+		text(
+			row,
+			"TextLabel",
+			`{string.char(64 + i)}   {take.Name}{if take == now[1] and group.list ~= "Glass"
+				then "   (in the game now)"
+				else ""}`,
+			UDim2.fromOffset(620, 40)
+		)
 	end
 end
 gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")

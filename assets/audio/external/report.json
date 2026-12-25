@@ -1,0 +1,1172 @@
+{
+ "Hum_Woman_Breaths": {
+  "seconds": 16.9,
+  "channels": 1,
+  "lufs_m": -18.0,
+  "peak_dbtp": -12.7,
+  "clipped": 0,
+  "onset_ms": 78.3,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 3.35
+   },
+   {
+    "From": 3.5,
+    "To": 7.1
+   },
+   {
+    "From": 7.25,
+    "To": 11.7
+   },
+   {
+    "From": 11.85,
+    "To": 16.9
+   }
+  ],
+  "ok": true,
+  "sha256": "106be369f568354dc965795e86c0bb0cc176e97b09017009b423bc3e4a852f20",
+  "originals": {
+   "freesound_previews/439504_6616150-hq.mp3": "1b84d1c2f98bf4e04542f28e0097400a9bbbd2ef4d5d1ad999f899e795b25db6"
+  }
+ },
+ "Hum_Phrase_Room": {
+  "seconds": 9.15,
+  "channels": 1,
+  "lufs_m": -18.0,
+  "peak_dbtp": -12.1,
+  "clipped": 0,
+  "onset_ms": 27.7,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 5.8
+   },
+   {
+    "From": 5.95,
+    "To": 9.15
+   }
+  ],
+  "ok": true,
+  "sha256": "f27e72afb4a975953aa4c870eb34d9ff1772ad64a62691c8bf8b649dcb0ce6dc",
+  "originals": {
+   "freesound_previews/816688_11764891-hq.mp3": "ebd7a1f60b1c598778655abb3f25a715b71b9f7f707af5b5fe78a70a8813b9b7"
+  }
+ },
+ "Hum_Phrase_Alto": {
+  "seconds": 5.5,
+  "channels": 1,
+  "lufs_m": -18.0,
+  "peak_dbtp": -13.3,
+  "clipped": 0,
+  "onset_ms": 105.8,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 5.5
+   }
+  ],
+  "ok": true,
+  "sha256": "327c15183adc515260f8669a9da1fcc3e4c41fa2f49cce327311ac717202d165",
+  "originals": {
+   "freesound_previews/183565_3363267-hq.mp3": "91cbe734978378ef1283ad4c0266600b663f2ebc5ba6cdd7eb4f5cc7f9058873"
+  }
+ },
+ "Voice_Woman_Notes": {
+  "seconds": 8.1,
+  "channels": 1,
+  "lufs_m": -18.0,
+  "peak_dbtp": -12.7,
+  "clipped": 0,
+  "onset_ms": 40.5,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 2.6,
+    "Hz": 223.5
+   },
+   {
+    "From": 2.75,
+    "To": 5.35,
+    "Hz": 262.1
+   },
+   {
+    "From": 5.5,
+    "To": 8.1,
+    "Hz": 295.0
+   }
+  ],
+  "ok": true,
+  "sha256": "b38131a4100cedaa88e577d9d1882741a7981069959b63e598106f56e8a90e36",
+  "originals": {
+   "freesound_previews/439504_6616150-hq.mp3": "1b84d1c2f98bf4e04542f28e0097400a9bbbd2ef4d5d1ad999f899e795b25db6"
+  }
+ },
+ "Piano_Player_1900s": {
+  "seconds": 34.65,
+  "channels": 1,
+  "lufs_m": -18.0,
+  "peak_dbtp": -3.5,
+  "clipped": 0,
+  "onset_ms": 1.8,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 4.2,
+    "Hz": 186.8
+   },
+   {
+    "From": 4.35,
+    "To": 8.55,
+    "Hz": 210.5
+   },
+   {
+    "From": 8.7,
+    "To": 12.9,
+    "Hz": 235.4
+   },
+   {
+    "From": 13.05,
+    "To": 17.25,
+    "Hz": 250.8
+   },
+   {
+    "From": 17.4,
+    "To": 21.6,
+    "Hz": 280.8
+   },
+   {
+    "From": 21.75,
+    "To": 25.95,
+    "Hz": 312.6
+   },
+   {
+    "From": 26.1,
+    "To": 30.3,
+    "Hz": 352.1
+   },
+   {
+    "From": 30.45,
+    "To": 34.65,
+    "Hz": 394.4
+   }
+  ],
+  "ok": true,
+  "sha256": "24f1a60d9e2f45c28961100b26bc297db4f5700c212a6a34a723fbe25af8dc02",
+  "originals": {
+   "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/A#3.flac": "317a0a135f91f3999cddb028c7002f81b08616f80036bb60cf87f69deaa155cc",
+   "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/B3.flac": "318cb86e448a924e739f301a4772b555fbe7e6b362b2d2d237ff555958b174b1",
+   "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/C#4.flac": "13d214635140acde87e4943b86114d8706602db1f6188c7220c8875c019729c9",
+   "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/D#4.flac": "3c22651f0a9b7b0b6632a7c3d9e69a3fad7729b7be87a9f5c13494f995379623",
+   "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/F#3.flac": "449f4a0e251d0f20e84467da53f0c5e45044ec6cf07444b27f892f8b51b663ec",
+   "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/F4.flac": "15e9156a332c7411b225977c70d59652430b9d33d19f23532850132ceec30e8d",
+   "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/G#3.flac": "5d7bf05e7edbe8f29d44bf379b119ad04f4b6235ee6a5ab9321682a93a443d6c",
+   "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/G4.flac": "c96fd7a3dab9bf8cd130f7b626ad16f2787357a3ea5a0a51352dbd7ad2bb6fb8"
+  }
+ },
+ "Piano_Livingroom": {
+  "seconds": 20.6,
+  "channels": 1,
+  "lufs_m": -18.0,
+  "peak_dbtp": -6.7,
+  "clipped": 0,
+  "onset_ms": 6.4,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 4.0,
+    "Hz": 184.4
+   },
+   {
+    "From": 4.15,
+    "To": 8.15,
+    "Hz": 219.8
+   },
+   {
+    "From": 8.3,
+    "To": 12.3,
+    "Hz": 261.3
+   },
+   {
+    "From": 12.45,
+    "To": 16.45,
+    "Hz": 310.4
+   },
+   {
+    "From": 16.6,
+    "To": 20.6,
+    "Hz": 369.8
+   }
+  ],
+  "ok": true,
+  "sha256": "7a9558d3ff8b60e1f834fcfba3b0a5a552f0f930a424d105e7d98041c4464a8f",
+  "originals": {
+   "freepats/UprightPianoKW/UprightPianoKW-SFZ+FLAC-20220221/samples/A3vL.flac": "498682c53eb222dd88692a21ffdf48641873df63287d93dd43cd814544874372",
+   "freepats/UprightPianoKW/UprightPianoKW-SFZ+FLAC-20220221/samples/C4vL.flac": "4382a54ffbb731cc8c7d8d88e322b1d669d6d44ccdca71eb17860d3c81967b4f",
+   "freepats/UprightPianoKW/UprightPianoKW-SFZ+FLAC-20220221/samples/D#4vL.flac": "105074540a60b82228cc6d9defb84b37aaab2a18d7526ccbf197500529040ff7",
+   "freepats/UprightPianoKW/UprightPianoKW-SFZ+FLAC-20220221/samples/F#3vL.flac": "5a39e7f31344425491c439847a009d0859aaeaf51737dbe952d47bd86d0d4998",
+   "freepats/UprightPianoKW/UprightPianoKW-SFZ+FLAC-20220221/samples/F#4vL.flac": "157fa02c06d4cc768f059ae1954c11f8dabf0dae65da1f94f120570d7d6a50e5"
+  }
+ },
+ "Piano_Quiet_Upright": {
+  "seconds": 21.6,
+  "channels": 1,
+  "lufs_m": -18.0,
+  "peak_dbtp": -3.3,
+  "clipped": 0,
+  "onset_ms": 3.7,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 4.2,
+    "Hz": 174.6
+   },
+   {
+    "From": 4.35,
+    "To": 8.55,
+    "Hz": 220.6
+   },
+   {
+    "From": 8.7,
+    "To": 12.9,
+    "Hz": 277.5
+   },
+   {
+    "From": 13.05,
+    "To": 17.25,
+    "Hz": 349.6
+   },
+   {
+    "From": 17.4,
+    "To": 21.6,
+    "Hz": 440.5
+   }
+  ],
+  "ok": true,
+  "sha256": "ee6f9d1924afee1e753c70e33ac6339b1e4343a800905ddd063ec01b21bece75",
+  "originals": {
+   "vsco2ce/Player_dyn1_rr1_016.wav": "f1a3a542cf70a13aa865ce130d50d72cd735449e605d1c5a45dc06b5a60b27fd",
+   "vsco2ce/Player_dyn1_rr1_018.wav": "01387cb5318c5abf11410ae8e2f4ef6aa83ec03254b4bccfe865aba262a2e412",
+   "vsco2ce/Player_dyn1_rr1_020.wav": "08242e8d1c865c8cdc794cc7921d3d9663bedb5a12bfefe0de13aaa86fd23133",
+   "vsco2ce/Player_dyn1_rr1_022.wav": "660e57ad8fd868ed9c56fe36e4862a6aff1cb65b7838a568d4c4f2f0865ad1ab",
+   "vsco2ce/Player_dyn1_rr1_024.wav": "916c3ec2d61fb421e74fb4866ef75d3ef17e9d88e9dc858da24159846489d33f"
+  }
+ },
+ "Piano_Remeau_E3": {
+  "seconds": 4.2,
+  "channels": 1,
+  "lufs_m": -18.0,
+  "peak_dbtp": -5.0,
+  "clipped": 0,
+  "onset_ms": 6.1,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 4.2,
+    "Hz": 164.3
+   }
+  ],
+  "ok": true,
+  "sha256": "1bbe1b0818fbb548e574360e69fbf404a86d028417b33bb91b0fd674c8345514",
+  "originals": {
+   "freesound_previews/794430_5287430-hq.mp3": "49c1b266a4859602acdffefca54d98a03eca8412c3cde8e5b7d89c23c23ca1c1"
+  }
+ },
+ "DeadKey_Action": {
+  "seconds": 3.45,
+  "channels": 1,
+  "lufs_m": -18.7,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 38.5,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.45
+   },
+   {
+    "From": 0.6,
+    "To": 1.05
+   },
+   {
+    "From": 1.2,
+    "To": 1.65
+   },
+   {
+    "From": 1.8,
+    "To": 2.25
+   },
+   {
+    "From": 2.4,
+    "To": 2.85
+   },
+   {
+    "From": 3.0,
+    "To": 3.45
+   }
+  ],
+  "ok": true,
+  "sha256": "65eadb3b755a8dc1ddcbabe4e25e51be1a2ec1f08e5c1f922285dc674e5c558e",
+  "originals": {
+   "salamander/rel34.flac": "c96370dc17983c314ab56f89207f59a376b762a123ecdaa2267b256b94802635",
+   "salamander/rel36.flac": "a3e85f0f62db2d7cb5c621b7b9076e2b88d0d2faaa0e1678d37e336a62b1a259",
+   "salamander/rel38.flac": "2136b99daa064e44c31e1ee6ff7ab2ee4e4cf357b1a59000de8fd58d7ef10775",
+   "salamander/rel40.flac": "d0a86cfa6578475e97a66d6a717ded7a2f24877e7c9fdc67e71181c9272332bd",
+   "salamander/rel42.flac": "21f3a94e47b92aad67e6e601ae6e466510399afbac9c2d568e17f38eafd9039f",
+   "salamander/rel44.flac": "8a955107ae3dd89d090eda8c5abf8c03471f6a15f45a7fe35358bbed979686dd"
+  }
+ },
+ "Hiss_Shortwave": {
+  "seconds": 20.0,
+  "channels": 1,
+  "lufs_m": -20.0,
+  "peak_dbtp": -8.8,
+  "clipped": 0,
+  "onset_ms": 0.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 20.0
+   }
+  ],
+  "seam": 0.1,
+  "ok": true,
+  "sha256": "6064acdb1d1af90093d067edc8dcb3bc4cf1311824346e41c4711c2be632e63f",
+  "originals": {
+   "sonniss/2018__Radio Static 9.wav": "4acaa8542f20c12e7f469b5affb6a37d1704a2244eb1f800e8cd9227d6f59e9a"
+  }
+ },
+ "Hiss_Shortwave_Hum": {
+  "seconds": 12.0,
+  "channels": 1,
+  "lufs_m": -20.0,
+  "peak_dbtp": -8.2,
+  "clipped": 0,
+  "onset_ms": 0.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 12.0
+   }
+  ],
+  "seam": 0.63,
+  "ok": true,
+  "sha256": "31c31e4101d8cc8d99a2a3ed6b0d2e6c26a10d9fb51456773b2f7ce4ac137dd1",
+  "originals": {
+   "sonniss/2018__Low Hum.wav": "dc79a222508f8d27b677148b1555b215d9ae0403faba8f79dd332cf9ad9c2af8"
+  }
+ },
+ "Hiss_CB": {
+  "seconds": 12.0,
+  "channels": 1,
+  "lufs_m": -20.0,
+  "peak_dbtp": -8.9,
+  "clipped": 0,
+  "onset_ms": 0.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 12.0
+   }
+  ],
+  "seam": 0.53,
+  "ok": true,
+  "sha256": "6cdf0cf4746b8e3e0eab861e58bbf73730e51bd907c0db3acdeb221010a849d6",
+  "originals": {
+   "sonniss/2015__CB Radio_Freq 06_Static_Fienup_001.wav": "a986fad70508c29b0505b0ece006ea768ae160fe5668e88365d7172b043199c4"
+  }
+ },
+ "Hiss_Relay_Buzz": {
+  "seconds": 2.6,
+  "channels": 1,
+  "lufs_m": -20.0,
+  "peak_dbtp": -7.5,
+  "clipped": 0,
+  "onset_ms": 0.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 2.6
+   }
+  ],
+  "seam": 0.47,
+  "ok": true,
+  "sha256": "b574d65ecaabbc258d1c71638ca25df87f6653a77b8aed8725aa78a041062202",
+  "originals": {
+   "freesound_previews/759257_3655844-hq.mp3": "19a124c1c34d11d8beedd350843f7a98cf14f1bfe1ba6bda90a8ada20dd5cde8"
+  }
+ },
+ "Hiss_Websdr": {
+  "seconds": 5.5,
+  "channels": 1,
+  "lufs_m": -20.0,
+  "peak_dbtp": -10.3,
+  "clipped": 0,
+  "onset_ms": 0.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 5.5
+   }
+  ],
+  "seam": 0.13,
+  "ok": true,
+  "sha256": "07b275e2b4aeb6d23ea37787ffe0261e15856a1e5c3a79cbabd0e044ebb1e7bc",
+  "originals": {
+   "freesound_previews/259196_97763-hq.mp3": "d457d8593eeb323898ab17a828d51bc83691ecf48c8314eff4789ba223a057f8"
+  }
+ },
+ "Relay_Pinball_1970s": {
+  "seconds": 0.16,
+  "channels": 1,
+  "lufs_m": -21.6,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 21.4,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.155
+   }
+  ],
+  "ok": true,
+  "sha256": "831fb0391ba21fe2162d4d328d5f57be46c2bfde45c2b2e7b5ed6a3a45eda11d",
+  "originals": {
+   "freesound_previews/384698_1067129-hq.mp3": "b9149d8ca70d77b4a1ee23fb04adb685563491a83a34127ee0b5e5be91f2b931"
+  }
+ },
+ "Relay_Farmhouse": {
+  "seconds": 1.61,
+  "channels": 1,
+  "lufs_m": -32.0,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 34.9,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.57
+   },
+   {
+    "From": 0.72,
+    "To": 1.07
+   },
+   {
+    "From": 1.22,
+    "To": 1.61
+   }
+  ],
+  "ok": true,
+  "sha256": "59e6eaa498cf14c335013adfcba0515dc3ab936f0cf6bafd98e200cc92be636c",
+  "originals": {
+   "freesound_previews/759257_3655844-hq.mp3": "19a124c1c34d11d8beedd350843f7a98cf14f1bfe1ba6bda90a8ada20dd5cde8"
+  }
+ },
+ "Relay_Heavy": {
+  "seconds": 1.01,
+  "channels": 1,
+  "lufs_m": -29.1,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 29.9,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.39
+   },
+   {
+    "From": 0.54,
+    "To": 1.01
+   }
+  ],
+  "ok": true,
+  "sha256": "9d484be304b859f04b1872492fea74ffd069232f16f3c1ecb30f085b62e93ca9",
+  "originals": {
+   "sonniss/2018__Electric power surge protector turned on with beep and loud relay clicks_ pause_ relay click with buzz2.wav": "a5ddedf7e9e996420c8fdee429a932bbff5b0cbcc91ce877e50f3fbe402d697f"
+  }
+ },
+ "Relay_Handset_1956": {
+  "seconds": 0.8,
+  "channels": 1,
+  "lufs_m": -25.9,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 38.6,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.8
+   }
+  ],
+  "ok": true,
+  "sha256": "4063032e6bd3a7b8ddfc78873340aec9580725a04a98372147a509f6efdf3ebd",
+  "originals": {
+   "sonniss/2019__Siemens FG STAT 23A (1956) - Handset picked up and set down roughly in cradle 01.wav": "766fbda1eb0945f58376bea0d97a9e8b058edf3364c84c08def9732552911cc1"
+  }
+ },
+ "StepSnow_Light": {
+  "seconds": 6.37,
+  "channels": 1,
+  "lufs_m": -19.3,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 30.2,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.56
+   },
+   {
+    "From": 0.71,
+    "To": 1.38
+   },
+   {
+    "From": 1.53,
+    "To": 2.16
+   },
+   {
+    "From": 2.31,
+    "To": 2.91
+   },
+   {
+    "From": 3.06,
+    "To": 3.73
+   },
+   {
+    "From": 3.88,
+    "To": 4.44
+   },
+   {
+    "From": 4.59,
+    "To": 5.55
+   },
+   {
+    "From": 5.7,
+    "To": 6.37
+   }
+  ],
+  "ok": true,
+  "sha256": "462e7ab5060f4970eacdec9b9eac022354ee8c77d422f969c8184b3ae340b2b5",
+  "originals": {
+   "sonniss/2018__Snow Footstep Light Slow.wav": "ecdb5a958b1d46c722e30cad222690b13d0f5d1cc592fda75e5e559426821710"
+  }
+ },
+ "StepSnow_Singles": {
+  "seconds": 4.57,
+  "channels": 1,
+  "lufs_m": -25.3,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 36.2,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.44
+   },
+   {
+    "From": 0.59,
+    "To": 1.03
+   },
+   {
+    "From": 1.18,
+    "To": 1.62
+   },
+   {
+    "From": 1.77,
+    "To": 2.21
+   },
+   {
+    "From": 2.36,
+    "To": 2.8
+   },
+   {
+    "From": 2.95,
+    "To": 3.39
+   },
+   {
+    "From": 3.54,
+    "To": 3.98
+   },
+   {
+    "From": 4.13,
+    "To": 4.57
+   }
+  ],
+  "ok": true,
+  "sha256": "e234498d94af596e32ebdddc33507ed2ba3729092256b1f6ce8c045e54a7ce57",
+  "originals": {
+   "sonniss/2019__S23_SFX_Footsteps_Snow_Singles_Sequence.wav": "101560f7781eb7ef928ca6433e7929dc088da4843015abeed233d76e8d1eac1a"
+  }
+ },
+ "StepSnow_Clean": {
+  "seconds": 5.17,
+  "channels": 1,
+  "lufs_m": -21.2,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 17.4,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.49
+   },
+   {
+    "From": 0.64,
+    "To": 1.19
+   },
+   {
+    "From": 1.34,
+    "To": 1.93
+   },
+   {
+    "From": 2.08,
+    "To": 2.62
+   },
+   {
+    "From": 2.77,
+    "To": 3.28
+   },
+   {
+    "From": 3.43,
+    "To": 3.86
+   },
+   {
+    "From": 4.01,
+    "To": 4.55
+   },
+   {
+    "From": 4.7,
+    "To": 5.17
+   }
+  ],
+  "ok": true,
+  "sha256": "1f484c5b92d5197e5b281024e271fa33169a4d233771e54b9e98dc25c3a0b7ba",
+  "originals": {
+   "freesound_previews/611277_13504080-hq.mp3": "9b36865a7e69f5d2cab94102a36ac2f66a6b16dee8727dfe58c75f9d49154dd5"
+  }
+ },
+ "StepSnow_Crust": {
+  "seconds": 6.08,
+  "channels": 1,
+  "lufs_m": -19.1,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 12.9,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.59
+   },
+   {
+    "From": 0.74,
+    "To": 1.37
+   },
+   {
+    "From": 1.52,
+    "To": 2.09
+   },
+   {
+    "From": 2.24,
+    "To": 2.94
+   },
+   {
+    "From": 3.09,
+    "To": 3.89
+   },
+   {
+    "From": 4.04,
+    "To": 4.66
+   },
+   {
+    "From": 4.81,
+    "To": 5.41
+   },
+   {
+    "From": 5.56,
+    "To": 6.08
+   }
+  ],
+  "ok": true,
+  "sha256": "2d58e11726b9c3c4b0160712e2aa9aeddb6472631a02459a191676da6c69aba7",
+  "originals": {
+   "sonniss/2020__0002_Footsteps_Walking_Crusty_Snow_Male_Shoes_Normal_Pace.wav": "923ae383a22183a63d115a794a2d485854ab7a8d3a52befec8915af8faf50d83"
+  }
+ },
+ "StepFloor_Boots": {
+  "seconds": 4.17,
+  "channels": 1,
+  "lufs_m": -21.4,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 18.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.37
+   },
+   {
+    "From": 0.52,
+    "To": 0.98
+   },
+   {
+    "From": 1.13,
+    "To": 1.49
+   },
+   {
+    "From": 1.64,
+    "To": 1.97
+   },
+   {
+    "From": 2.12,
+    "To": 2.5
+   },
+   {
+    "From": 2.65,
+    "To": 3.06
+   },
+   {
+    "From": 3.21,
+    "To": 3.64
+   },
+   {
+    "From": 3.79,
+    "To": 4.17
+   }
+  ],
+  "ok": true,
+  "sha256": "a209437adaa48ff484fe2660d1a3ad75792934c63dcffdca7ce8027d5520d4c5",
+  "originals": {
+   "freesound_previews/734600_13973196-hq.mp3": "d987d1fc3181b28608081a0d7fb33e2e1377d4b8cb13828d56f9e5e226a1aaab"
+  }
+ },
+ "StepFloor_Shoes": {
+  "seconds": 3.7,
+  "channels": 1,
+  "lufs_m": -27.1,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 33.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.32
+   },
+   {
+    "From": 0.47,
+    "To": 0.8
+   },
+   {
+    "From": 0.95,
+    "To": 1.28
+   },
+   {
+    "From": 1.43,
+    "To": 1.76
+   },
+   {
+    "From": 1.91,
+    "To": 2.25
+   },
+   {
+    "From": 2.4,
+    "To": 2.73
+   },
+   {
+    "From": 2.88,
+    "To": 3.22
+   },
+   {
+    "From": 3.37,
+    "To": 3.7
+   }
+  ],
+  "ok": true,
+  "sha256": "01bbca480e8309d363b703d5204315a556dd4630eae2d3776a9f2e0b4235cc75",
+  "originals": {
+   "freesound_previews/536770_2594261-hq.mp3": "48078a09cc17190b91629b171331f330fcec07fbbfe886517b737fbee20c077f"
+  }
+ },
+ "StepFloor_Creeping": {
+  "seconds": 1.07,
+  "channels": 1,
+  "lufs_m": -18.9,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 4.7,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.42
+   },
+   {
+    "From": 0.57,
+    "To": 1.07
+   }
+  ],
+  "ok": true,
+  "sha256": "f3e09c86a3f8c6df71013f9393932959f37aad447e625ac2caec1fa49210f619",
+  "originals": {
+   "sonniss/2016__FS Wood Civilian Crouch N03.wav": "281b56f55ae557250597a9d127e3bf046c6827083c7ad757cd2aeb826e23e56a",
+   "sonniss/2016__FS Wood Civilian Crouch N05.wav": "c672601e39b717bdb389c23da0ca2dffe0fcd740066bf9e004a1a233a6bdec11"
+  }
+ },
+ "StepFloor_Squeaky": {
+  "seconds": 5.55,
+  "channels": 1,
+  "lufs_m": -28.7,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 6.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.75
+   },
+   {
+    "From": 0.9,
+    "To": 1.85
+   },
+   {
+    "From": 2.0,
+    "To": 2.6
+   },
+   {
+    "From": 2.75,
+    "To": 3.5
+   },
+   {
+    "From": 3.65,
+    "To": 4.47
+   },
+   {
+    "From": 4.62,
+    "To": 5.55
+   }
+  ],
+  "ok": true,
+  "sha256": "16d15529172bc024cbd5413cae49fc9f7ae8694c87b2d8bb567eaac345e90b32",
+  "originals": {
+   "freesound_previews/266527_4205952-hq.mp3": "b52c2ca9506e4daff338e33bcfcd6e439b9d87e945c8b349e22c214d7ca342d6"
+  }
+ },
+ "Creak_Old_Floor": {
+  "seconds": 2.91,
+  "channels": 1,
+  "lufs_m": -23.1,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 57.8,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.66
+   },
+   {
+    "From": 0.81,
+    "To": 1.08
+   },
+   {
+    "From": 1.23,
+    "To": 2.91
+   }
+  ],
+  "ok": true,
+  "sha256": "e2a63985d03c0c4e2a0dcfad08ae1b2e476a2b81f16bc6abcc3e84b177841cb7",
+  "originals": {
+   "sonniss/2019__Old wood floor_creak_creaking_slow_back and forth_04.wav": "85adf50230ca99d53062aee4e8c4c13324f76c9ef0e26ac27016367dfb79f22a"
+  }
+ },
+ "Creak_Board": {
+  "seconds": 3.87,
+  "channels": 1,
+  "lufs_m": -23.2,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 39.4,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.87
+   },
+   {
+    "From": 1.02,
+    "To": 2.22
+   },
+   {
+    "From": 2.37,
+    "To": 3.87
+   }
+  ],
+  "ok": true,
+  "sha256": "192f109579d2b2221da73115e0c26db706e16eb6d821d81dbee7036629100969",
+  "originals": {
+   "sonniss/2019__EFX CTM Floor Board Creak 03 A.wav": "9d9978d956c06042d5b18743886d1c4fb5f9016c59c4e05ee4651a8c7464101c"
+  }
+ },
+ "Door_Bedroom": {
+  "seconds": 5.1,
+  "channels": 1,
+  "lufs_m": -23.9,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 107.1,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 2.45
+   },
+   {
+    "From": 2.6,
+    "To": 3.85
+   },
+   {
+    "From": 4.0,
+    "To": 5.1
+   }
+  ],
+  "ok": true,
+  "sha256": "29fff846f64b811e5cd1b3ee3359ca5206a4e537d8251fe087a88accd894ca83",
+  "originals": {
+   "sonniss/2015__EFX INT HOUSE DOOR Bedroom Wood O_C Close Medium 01.wav": "9f7181a51b271fc5ab641eb9b2768e4d10e13e9e853e097ba4cce3bc3143790e"
+  }
+ },
+ "Door_Long_Creak": {
+  "seconds": 5.4,
+  "channels": 1,
+  "lufs_m": -18.4,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 45.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 5.4
+   }
+  ],
+  "ok": true,
+  "sha256": "66fe4a54b710af22079d3853374558090db4f80a1e0b32c822323817b590bafd",
+  "originals": {
+   "sonniss/2019__PM_HD_Source_39 Door_ Close_ Long Creak_ Creaking.wav": "d08d90236a5d33bf8ffbda6703d91db537afd6bde0d4eb4ebb293c97a51a2a87"
+  }
+ },
+ "Door_House": {
+  "seconds": 4.19,
+  "channels": 1,
+  "lufs_m": -21.2,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 38.7,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 2.7
+   },
+   {
+    "From": 2.85,
+    "To": 4.19
+   }
+  ],
+  "ok": true,
+  "sha256": "8c403354442bc494c501e8257f748bbada0d84fc9177373b4b522dd21ba24505",
+  "originals": {
+   "sonniss/2017__door-household creaks squeaks 06.wav": "ee0d1b331000fbfe42ec8c30d5ef62a5952182d3f98a80006f0c0e4141cb8b18"
+  }
+ },
+ "Lock_Old_Key": {
+  "seconds": 7.97,
+  "channels": 1,
+  "lufs_m": -26.3,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 34.8,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 2.4
+   },
+   {
+    "From": 2.55,
+    "To": 5.42
+   },
+   {
+    "From": 5.57,
+    "To": 7.97
+   }
+  ],
+  "ok": true,
+  "sha256": "377fa91d29665fb3a610ffd6b84d7652ec1472b149bedcdd447c567f6d942a73",
+  "originals": {
+   "sonniss/2017__Lock03_outdoor_opening_solid03.wav": "f13372dda67a7e17531bbaeae7fcc27f2ce1f106e007b2a20fc984d8f45b5ad2"
+  }
+ },
+ "Lock_Old_Key_2": {
+  "seconds": 3.84,
+  "channels": 1,
+  "lufs_m": -25.2,
+  "peak_dbtp": -1.1,
+  "clipped": 0,
+  "onset_ms": 57.1,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 1.45
+   },
+   {
+    "From": 1.6,
+    "To": 2.95
+   },
+   {
+    "From": 3.1,
+    "To": 3.84
+   }
+  ],
+  "ok": true,
+  "sha256": "b0a818f75af611e3fb79cc126012af9dada2a3621182263562ea39c51c2449db",
+  "originals": {
+   "sonniss/2017__Lock04_outdoor_opening_lite04.wav": "94e7ac367d6e6c63b2f56cdecf523409238b8f141ef48ecb44df5a05f6293f64"
+  }
+ },
+ "Glass_Small_Window": {
+  "seconds": 2.25,
+  "channels": 1,
+  "lufs_m": -18.0,
+  "peak_dbtp": -5.4,
+  "clipped": 0,
+  "onset_ms": 2.4,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 0.75
+   },
+   {
+    "From": 0.9,
+    "To": 2.25
+   }
+  ],
+  "ok": true,
+  "sha256": "53bab90d151ce14cac272f839d1fabb014671da8282bd25914bdca4cb3e44c6c",
+  "originals": {
+   "sonniss/2017__Window_Small_Break_Medium Impact_Large Amount of Clinking Pieces.wav": "c2552ae7d0988bc1e8ac8cc9ce5d2081ec43a371cb1242f2788aadde95700909",
+   "sonniss/2017__Window_Small_Crack_Medium Impact_Bright.wav": "f09b3af79b9321d8325e674a5fd09a7c098978c53f1abf5e3bf0f5a089708d47"
+  }
+ },
+ "Glass_Pane": {
+  "seconds": 2.2,
+  "channels": 1,
+  "lufs_m": -18.0,
+  "peak_dbtp": -7.8,
+  "clipped": 0,
+  "onset_ms": 0.9,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 2.2
+   }
+  ],
+  "ok": true,
+  "sha256": "a0fcccd53f039a831804fba598fe9b66168907cfdb893aaee747920db2771cb3",
+  "originals": {
+   "sonniss/2015__Glass_Break_Pane_702T_Fienup_005.wav": "9cd10d1ab5e4624224cee1d4664862a25db41243206758b2aa29f57f7325a87f"
+  }
+ },
+ "Amb_Window_Whistle": {
+  "seconds": 24.0,
+  "channels": 2,
+  "lufs_m": -24.0,
+  "peak_dbtp": -9.6,
+  "clipped": 0,
+  "onset_ms": 0.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 24.0
+   }
+  ],
+  "seam": 0.66,
+  "ok": true,
+  "sha256": "f16229ded04f07b96c175e23871572bd4867f9745e07dea607aa65b84bb095dd",
+  "originals": {
+   "sonniss/2015__Wind_INT_Window Whistle_Fienup_003.wav": "9cde9dfd2f60adb5cd879ce744390e5bce151c465c9cb8bde0333a10b49ff453"
+  }
+ },
+ "Amb_Door_Gap": {
+  "seconds": 24.0,
+  "channels": 2,
+  "lufs_m": -24.0,
+  "peak_dbtp": -10.8,
+  "clipped": 0,
+  "onset_ms": 0.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 24.0
+   }
+  ],
+  "seam": 0.4,
+  "ok": true,
+  "sha256": "2010223f06c3ad0e34e82d5ba5f843020de358b72fbb1ca13d659cc550d3fa79",
+  "originals": {
+   "sonniss/2020__WEATHER WIND Apartment_ Moderate_ Strange Whistling Door Gap_ Moan_ Argentina LOOP.wav": "b1bfec5e75825caea2285dfce3b323621b90a0910b7e7eb497a3a9d5663ef38d"
+  }
+ },
+ "Amb_Winter_Window": {
+  "seconds": 24.0,
+  "channels": 2,
+  "lufs_m": -24.0,
+  "peak_dbtp": -10.0,
+  "clipped": 0,
+  "onset_ms": 3.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 24.0
+   }
+  ],
+  "seam": 0.02,
+  "ok": true,
+  "sha256": "11733119277acf89e5f1d9e6f99557e69586c2f714a33d55d29058baec96836d",
+  "originals": {
+   "freesound_previews/69512_995351-hq.mp3": "7332444720d4a72877431fbe63c5c25aefc5c46b7833cb2ddd414ff33add4883"
+  }
+ },
+ "Amb_Quiet_Hall": {
+  "seconds": 22.0,
+  "channels": 2,
+  "lufs_m": -24.0,
+  "peak_dbtp": -13.6,
+  "clipped": 0,
+  "onset_ms": 0.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 22.0
+   }
+  ],
+  "seam": 0.48,
+  "ok": true,
+  "sha256": "33722cb2d6beea4209ea5f76975ad5742e3157c6278e4de28986c332a4218884",
+  "originals": {
+   "sonniss/2015__SFXW001_indoor_roomtone_entrance hall.wav": "11973f134a8b1899fbf28703538adc20db882c0fd71bfacbde40122b5afb4459"
+  }
+ },
+ "Amb_Heater": {
+  "seconds": 22.0,
+  "channels": 2,
+  "lufs_m": -24.0,
+  "peak_dbtp": -7.1,
+  "clipped": 0,
+  "onset_ms": 0.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 22.0
+   }
+  ],
+  "seam": 0.21,
+  "ok": true,
+  "sha256": "7cd180295c3b67d82869124c3ba6fd5f8b60a96dc37dded03966282f15426d86",
+  "originals": {
+   "sonniss/2019__Room Tone Wall Heater Furnace_ Pinging_ Hiss _Stereo.wav": "fcb7e61b1063d01e659c9b99dd6ea36d449476b4e29efd38033269f3b1dc0083"
+  }
+ }
+}

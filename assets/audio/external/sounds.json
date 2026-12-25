@@ -1,0 +1,1526 @@
+{
+ "groups": {
+  "Hum": {
+   "title": "Her ordinary hum",
+   "use": "No tune; means only that she hunts nobody. In the game now: `Hum` in `Config/DuetAudio`.",
+   "mode": "hum",
+   "gain": 0.7
+  },
+  "Voice": {
+   "title": "Her voice in the tune",
+   "use": "Single notes, retuned to the answer. In the game now: `Voice`.",
+   "mode": "voice",
+   "gain": 0.8
+  },
+  "Piano": {
+   "title": "The piano",
+   "use": "The eight keys. In the game now: `Piano`, one note retuned for all eight.",
+   "mode": "piano",
+   "gain": 0.9
+  },
+  "DeadKey": {
+   "title": "A key without its hammer",
+   "use": "Keys 4 and 7 until the hammers are found. In the game now: `DeadKey`.",
+   "mode": "one",
+   "gain": 1
+  },
+  "Hiss": {
+   "title": "The line, while a call waits",
+   "use": "Loop at the receiver. In the game now: `Hiss`.",
+   "mode": "loop",
+   "gain": 0.5
+  },
+  "Relay": {
+   "title": "The relay drops",
+   "use": "Wrong answer, the line goes dead. In the game now: `Relay`.",
+   "mode": "one",
+   "gain": 1
+  },
+  "StepSnow": {
+   "title": "Her step on snow",
+   "use": "Her walk outdoors. In the game now: `StepSnow`.",
+   "mode": "walk",
+   "gain": 1
+  },
+  "StepFloor": {
+   "title": "Her step indoors",
+   "use": "Her walk in the residence. In the game now: `StepFloor`.",
+   "mode": "walk",
+   "gain": 1
+  },
+  "Creak": {
+   "title": "Floorboards",
+   "use": "Collected for the residence; not used yet.",
+   "mode": "one",
+   "gain": 1
+  },
+  "Door": {
+   "title": "Doors of the residence",
+   "use": "Collected; not used yet.",
+   "mode": "one",
+   "gain": 1
+  },
+  "Lock": {
+   "title": "Key and lock",
+   "use": "Collected; not used yet.",
+   "mode": "one",
+   "gain": 1
+  },
+  "Glass": {
+   "title": "The window breaks",
+   "use": "S2.3 at the earliest. In the listening place: `Glass`.",
+   "mode": "one",
+   "gain": 1
+  },
+  "Ambience": {
+   "title": "Winter and residence, quiet beds",
+   "use": "Collected; not used yet.",
+   "mode": "loop",
+   "gain": 0.7
+  }
+ },
+ "sources": {
+  "fokshtein": {
+   "site": "Sonniss GDC 2018",
+   "author": "Alexander Fokshtein",
+   "title": "Snow Steps",
+   "url": "https://sonniss.com/sound-effects/snow-steps/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "studio23": {
+   "site": "Sonniss GDC 2019",
+   "author": "Studio 23",
+   "title": "Ultimate Footstep Collection",
+   "url": "https://sonniss.com/sound-effects/ultimate-footstep-collection-2/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "wavjunction": {
+   "site": "Sonniss GDC 2020",
+   "author": "Wav Junction Sound Effects",
+   "title": "Footsteps",
+   "url": "https://sonniss.com/sound-effects/footsteps/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "nadashvili": {
+   "site": "Sonniss GDC 2016",
+   "author": "Levan Nadashvili",
+   "title": "Civilian Footsteps",
+   "url": "https://sonniss.com/sound-effects/civilian-footsteps/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "mattscript": {
+   "site": "Sonniss GDC 2019",
+   "author": "Matt Script",
+   "title": "Squeaks & Creaks",
+   "url": "https://sonniss.com/sound-effects/squeaks-creaks/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "collhouse": {
+   "site": "Sonniss GDC 2019",
+   "author": "Coll Anderson",
+   "title": "House Library Add On",
+   "url": "https://sonniss.com/sound-effects/house-sfx-library/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "coll15": {
+   "site": "Sonniss GDC 2015",
+   "author": "Coll Anderson",
+   "title": "House",
+   "url": "https://sonniss.com/sound-effects/house-sfx-library/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "pmsfx": {
+   "site": "Sonniss GDC 2019",
+   "author": "PMSFX",
+   "title": "Haunted Doors",
+   "url": "https://sonniss.com/sound-effects/haunted-doors-designedsource/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "soundkeeper": {
+   "site": "Sonniss GDC 2017",
+   "author": "The Sound Keeper",
+   "title": "Normal Doors",
+   "url": "https://sonniss.com/sound-effects/normal-doors/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "ahura": {
+   "site": "Sonniss GDC 2017",
+   "author": "Alexander Ahura",
+   "title": "Locks & Keys",
+   "url": "https://sonniss.com/sound-effects/lockskeys/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "cfry": {
+   "site": "Sonniss GDC 2018",
+   "author": "CFry",
+   "title": "Shortwave",
+   "url": "https://sonniss.com/sound-effects/shortwave/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "cbradio": {
+   "site": "Sonniss GDC 2015",
+   "author": "Soundopolis",
+   "title": "CB Radio",
+   "url": "https://sonniss.com/gameaudiogdc/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "alvarado": {
+   "site": "Sonniss GDC 2018",
+   "author": "Omar Alvarado",
+   "title": "Household, kitchen and hotel sounds",
+   "url": "https://sonniss.com/sound-effects/household-kitchen-hotel-sound-effects/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "telephones": {
+   "site": "Sonniss GDC 2019",
+   "author": "Sound Ex Machina",
+   "title": "Vintage Telephones",
+   "url": "https://sonniss.com/sound-effects/vintage-telephones/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "skyes": {
+   "site": "Sonniss GDC 2017",
+   "author": "Chris Skyes",
+   "title": "Shards Broken Glass",
+   "url": "https://sonniss.com/sound-effects/shards-broken-glass/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "glasssmash": {
+   "site": "Sonniss GDC 2015",
+   "author": "Soundopolis",
+   "title": "Glass Smash Full",
+   "url": "https://sonniss.com/gameaudiogdc/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "naturesfury": {
+   "site": "Sonniss GDC 2015",
+   "author": "Soundopolis",
+   "title": "Nature's Fury, Wind 01",
+   "url": "https://sonniss.com/gameaudiogdc/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "rarewinds": {
+   "site": "Sonniss GDC 2020",
+   "author": "Articulated Sounds",
+   "title": "Rare Winds",
+   "url": "https://sonniss.com/sound-effects/rare-winds/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "silentscapes": {
+   "site": "Sonniss GDC 2015",
+   "author": "Giorgio Riolo",
+   "title": "Silentscapes",
+   "url": "https://sonniss.com/gameaudiogdc/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "roomtones": {
+   "site": "Sonniss GDC 2019",
+   "author": "2496SoundEffects",
+   "title": "Surround a Room, stereo room tones",
+   "url": "https://sonniss.com/sound-effects/surround-room-5-1-stereo-room-tones/",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "drotzruhn": {
+   "site": "Freesound",
+   "author": "drotzruhn",
+   "title": "Humming C D A for alexggqs",
+   "url": "https://freesound.org/people/drotzruhn/sounds/439504/",
+   "licence": "CC0 1.0",
+   "credit": "no credit needed",
+   "format": "WAV 44.1 kHz 24 bit mono",
+   "preview": true
+  },
+  "pennywind": {
+   "site": "Freesound",
+   "author": "Pennywind",
+   "title": "woman humming",
+   "url": "https://freesound.org/people/Pennywind/sounds/816688/",
+   "licence": "CC0 1.0",
+   "credit": "no credit needed",
+   "format": "WAV 44.1 kHz 16 bit stereo",
+   "preview": true
+  },
+  "pssound": {
+   "site": "Freesound",
+   "author": "PSsoundproject",
+   "title": "woman humming",
+   "url": "https://freesound.org/people/PSsoundproject/sounds/183565/",
+   "licence": "CC0 1.0",
+   "credit": "no credit needed",
+   "format": "WAV 44.1 kHz 16 bit mono",
+   "preview": true
+  },
+  "sadiquecat": {
+   "site": "Freesound",
+   "author": "Sadiquecat",
+   "title": "Upright Piano Remeau 9 E3",
+   "url": "https://freesound.org/people/Sadiquecat/sounds/794430/",
+   "licence": "CC0 1.0",
+   "credit": "no credit needed",
+   "format": "WAV 192 kHz 24 bit stereo",
+   "preview": true
+  },
+  "xkeril": {
+   "site": "Freesound",
+   "author": "xkeril",
+   "title": "Footsteps on snow (clean)",
+   "url": "https://freesound.org/people/xkeril/sounds/611277/",
+   "licence": "CC0 1.0",
+   "credit": "no credit needed",
+   "format": "WAV 48 kHz 24 bit mono",
+   "preview": true
+  },
+  "vrymaa": {
+   "site": "Freesound",
+   "author": "Vrymaa",
+   "title": "Footsteps Boots - Hardwood, walk",
+   "url": "https://freesound.org/people/Vrymaa/sounds/734600/",
+   "licence": "CC0 1.0",
+   "credit": "no credit needed",
+   "format": "WAV 44.1 kHz 16 bit mono",
+   "preview": true
+  },
+  "doctorphil": {
+   "site": "Freesound",
+   "author": "doctorphil",
+   "title": "Footsteps on a wooden floor.wav",
+   "url": "https://freesound.org/people/doctorphil/sounds/536770/",
+   "licence": "CC0 1.0",
+   "credit": "no credit needed",
+   "format": "WAV 44.1 kHz 16 bit mono",
+   "preview": true
+  },
+  "phillchabbb": {
+   "site": "Freesound",
+   "author": "PhilllChabbb",
+   "title": "Footsteps On Squeaky Wood Floor",
+   "url": "https://freesound.org/people/PhilllChabbb/sounds/266527/",
+   "licence": "CC0 1.0",
+   "credit": "no credit needed",
+   "format": "WAV 44.1 kHz 24 bit stereo",
+   "preview": true
+  },
+  "bassmosphere": {
+   "site": "Freesound",
+   "author": "bassmosphere",
+   "title": "A relay switch being activated.",
+   "url": "https://freesound.org/people/bassmosphere/sounds/384698/",
+   "licence": "CC0 1.0",
+   "credit": "no credit needed",
+   "format": "WAV 44.1 kHz 32 bit stereo",
+   "preview": true
+  },
+  "mccurdy": {
+   "site": "Freesound",
+   "author": "iainmccurdy",
+   "title": "Buzzing Relay",
+   "url": "https://freesound.org/people/iainmccurdy/sounds/759257/",
+   "licence": "CC BY 4.0",
+   "credit": "**credit required:** \"Buzzing Relay\" by iainmccurdy (Freesound), CC BY 4.0, edited",
+   "format": "WAV 192 kHz 24 bit stereo",
+   "preview": true
+  },
+  "alienxxx": {
+   "site": "Freesound",
+   "author": "AlienXXX",
+   "title": "Stactic_003_Ethereal.wav",
+   "url": "https://freesound.org/people/AlienXXX/sounds/259196/",
+   "licence": "CC BY 4.0",
+   "credit": "**credit required:** \"Stactic_003_Ethereal.wav\" by AlienXXX (Freesound), CC BY 4.0, edited",
+   "format": "WAV 7.1 kHz 16 bit mono",
+   "preview": true
+  },
+  "audibleedge": {
+   "site": "Freesound",
+   "author": "audible-edge",
+   "title": "Winter wind whistling through window.mp3",
+   "url": "https://freesound.org/people/audible-edge/sounds/69512/",
+   "licence": "CC0 1.0",
+   "credit": "no credit needed",
+   "format": "MP3 182 kbps (no better original exists)",
+   "preview": true
+  },
+  "pianofb": {
+   "site": "FreePats",
+   "author": "Piotr Barcz",
+   "title": "Old Piano FB (Francis Bacon player piano)",
+   "url": "https://freepats.zenvoid.org/Piano/honky-tonk-piano.html",
+   "licence": "CC0 1.0",
+   "credit": "no credit needed",
+   "format": "FLAC 44.1 kHz stereo"
+  },
+  "pianokw": {
+   "site": "FreePats",
+   "author": "Gonzalo and Roberto (FreePats)",
+   "title": "Upright Piano KW (Kawai upright, living room)",
+   "url": "https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html",
+   "licence": "CC0 1.0",
+   "credit": "no credit needed",
+   "format": "FLAC 44.1 kHz stereo"
+  },
+  "vsco": {
+   "site": "VSCO 2 Community Edition",
+   "author": "Simon Dalzell, Ivy Audio, for Versilian Studios",
+   "title": "Upright No. 1",
+   "url": "https://github.com/sgossner/VSCO-2-CE",
+   "licence": "CC0 1.0",
+   "credit": "no credit needed (they ask for it)",
+   "format": "WAV 44.1 kHz stereo"
+  },
+  "salamander": {
+   "site": "Salamander Grand Piano V3",
+   "author": "Alexander Holm",
+   "title": "key release noises",
+   "url": "https://github.com/sfzinstruments/SalamanderGrandPiano",
+   "licence": "CC BY 3.0",
+   "credit": "**credit required:** \"Salamander Grand Piano\" by Alexander Holm, CC BY 3.0, edited",
+   "format": "FLAC 48 kHz 24 bit stereo"
+  }
+ },
+ "sounds": [
+  {
+   "id": "Hum_Woman_Breaths",
+   "group": "Hum",
+   "letter": "P",
+   "name": "Held breaths of one woman, dry, no tune",
+   "source": "drotzruhn",
+   "file": "freesound_previews/439504_6616150-hq.mp3",
+   "cuts": [
+    {
+     "a": 40.1,
+     "b": 43.45
+    },
+    {
+     "a": 50.7,
+     "b": 54.3
+    },
+    {
+     "a": 1.4,
+     "b": 5.85
+    },
+    {
+     "a": 7.15,
+     "b": 12.2
+    }
+   ],
+   "watch": "The same voice as P in the tune. Tired and human, or too well-behaved?",
+   "hp": 90,
+   "fin": 0.12,
+   "fout": 0.4,
+   "even": 0.8
+  },
+  {
+   "id": "Hum_Phrase_Room",
+   "group": "Hum",
+   "letter": "Q",
+   "name": "A woman alone in her room, a wandering phrase",
+   "source": "pennywind",
+   "file": "freesound_previews/816688_11764891-hq.mp3",
+   "cuts": [
+    {
+     "a": 19.7,
+     "b": 25.5
+    },
+    {
+     "a": 27.2,
+     "b": 30.4
+    }
+   ],
+   "watch": "It moves from note to note: could be taken for the tune",
+   "hp": 90,
+   "fin": 0.12,
+   "fout": 0.4,
+   "even": 0.6
+  },
+  {
+   "id": "Hum_Phrase_Alto",
+   "group": "Hum",
+   "letter": "R",
+   "name": "Low voice, a folk phrase",
+   "source": "pssound",
+   "file": "freesound_previews/183565_3363267-hq.mp3",
+   "cuts": [
+    {
+     "a": 7.9,
+     "b": 13.4
+    }
+   ],
+   "watch": "Has a melody of its own; recorded on a pocket device",
+   "hp": 90,
+   "fin": 0.12,
+   "fout": 0.4
+  },
+  {
+   "id": "Voice_Woman_Notes",
+   "group": "Voice",
+   "letter": "P",
+   "name": "The same woman, three single notes (A, C, D)",
+   "source": "drotzruhn",
+   "file": "freesound_previews/439504_6616150-hq.mp3",
+   "cuts": [
+    {
+     "a": 50.75,
+     "b": 53.35
+    },
+    {
+     "a": 7.2,
+     "b": 9.8
+    },
+    {
+     "a": 24.6,
+     "b": 27.2
+    }
+   ],
+   "watch": "Compare the two heights: the piano's own octave, and one octave up as the game has it now",
+   "hp": 90,
+   "fin": 0.05,
+   "fout": 0.25,
+   "even": 0.9,
+   "tuned": true
+  },
+  {
+   "id": "Piano_Player_1900s",
+   "group": "Piano",
+   "letter": "P",
+   "name": "Historic player piano, each key its own note",
+   "source": "pianofb",
+   "cuts": [
+    {
+     "file": "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/F#3.flac",
+     "a": 0,
+     "b": 4.2
+    },
+    {
+     "file": "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/G#3.flac",
+     "a": 0,
+     "b": 4.2
+    },
+    {
+     "file": "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/A#3.flac",
+     "a": 0,
+     "b": 4.2
+    },
+    {
+     "file": "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/B3.flac",
+     "a": 0,
+     "b": 4.2
+    },
+    {
+     "file": "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/C#4.flac",
+     "a": 0,
+     "b": 4.2
+    },
+    {
+     "file": "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/D#4.flac",
+     "a": 0,
+     "b": 4.2
+    },
+    {
+     "file": "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/F4.flac",
+     "a": 0,
+     "b": 4.2
+    },
+    {
+     "file": "freepats/PianoFB/PianoFB SFZ+FLAC-20200401/samples/G4.flac",
+     "a": 0,
+     "b": 4.2
+    }
+   ],
+   "watch": "The oldest of the four. Too much saloon?",
+   "hp": 45,
+   "fout": 1.0,
+   "even": 0.9,
+   "tuned": true
+  },
+  {
+   "id": "Piano_Livingroom",
+   "group": "Piano",
+   "letter": "Q",
+   "name": "Living-room upright, softly played",
+   "source": "pianokw",
+   "cuts": [
+    {
+     "file": "freepats/UprightPianoKW/UprightPianoKW-SFZ+FLAC-20220221/samples/F#3vL.flac",
+     "a": 0,
+     "b": 4.0
+    },
+    {
+     "file": "freepats/UprightPianoKW/UprightPianoKW-SFZ+FLAC-20220221/samples/A3vL.flac",
+     "a": 0,
+     "b": 4.0
+    },
+    {
+     "file": "freepats/UprightPianoKW/UprightPianoKW-SFZ+FLAC-20220221/samples/C4vL.flac",
+     "a": 0,
+     "b": 4.0
+    },
+    {
+     "file": "freepats/UprightPianoKW/UprightPianoKW-SFZ+FLAC-20220221/samples/D#4vL.flac",
+     "a": 0,
+     "b": 4.0
+    },
+    {
+     "file": "freepats/UprightPianoKW/UprightPianoKW-SFZ+FLAC-20220221/samples/F#4vL.flac",
+     "a": 0,
+     "b": 4.0
+    }
+   ],
+   "watch": "Clean; perhaps too healthy for this house",
+   "hp": 45,
+   "fout": 1.0,
+   "even": 0.9,
+   "tuned": true
+  },
+  {
+   "id": "Piano_Quiet_Upright",
+   "group": "Piano",
+   "letter": "R",
+   "name": "Upright, played very quietly, dark",
+   "source": "vsco",
+   "cuts": [
+    {
+     "file": "vsco2ce/Player_dyn1_rr1_016.wav",
+     "a": 0,
+     "b": 4.2
+    },
+    {
+     "file": "vsco2ce/Player_dyn1_rr1_018.wav",
+     "a": 0,
+     "b": 4.2
+    },
+    {
+     "file": "vsco2ce/Player_dyn1_rr1_020.wav",
+     "a": 0,
+     "b": 4.2
+    },
+    {
+     "file": "vsco2ce/Player_dyn1_rr1_022.wav",
+     "a": 0,
+     "b": 4.2
+    },
+    {
+     "file": "vsco2ce/Player_dyn1_rr1_024.wav",
+     "a": 0,
+     "b": 4.2
+    }
+   ],
+   "watch": "The softest attack: does a wrong note still read?",
+   "hp": 45,
+   "fout": 1.0,
+   "even": 0.9,
+   "tuned": true
+  },
+  {
+   "id": "Piano_Remeau_E3",
+   "group": "Piano",
+   "letter": "S",
+   "name": "Your Freesound find: Remeau upright (one note only)",
+   "source": "sadiquecat",
+   "file": "freesound_previews/794430_5287430-hq.mp3",
+   "cuts": [
+    {
+     "a": 0,
+     "b": 4.2
+    }
+   ],
+   "watch": "Only its tone counts here: one note is stretched over all keys. The pack holds every one of the eight",
+   "hp": 45,
+   "fout": 1.0,
+   "tuned": true
+  },
+  {
+   "id": "DeadKey_Action",
+   "group": "DeadKey",
+   "letter": "P",
+   "name": "The wooden action of a real piano, no string",
+   "source": "salamander",
+   "cuts": [
+    {
+     "file": "salamander/rel34.flac",
+     "a": 0,
+     "b": 0.45
+    },
+    {
+     "file": "salamander/rel36.flac",
+     "a": 0,
+     "b": 0.45
+    },
+    {
+     "file": "salamander/rel38.flac",
+     "a": 0,
+     "b": 0.45
+    },
+    {
+     "file": "salamander/rel40.flac",
+     "a": 0,
+     "b": 0.45
+    },
+    {
+     "file": "salamander/rel42.flac",
+     "a": 0,
+     "b": 0.45
+    },
+    {
+     "file": "salamander/rel44.flac",
+     "a": 0,
+     "b": 0.45
+    }
+   ],
+   "watch": "Is it clearly a key that does nothing?",
+   "hp": 35,
+   "fout": 0.12
+  },
+  {
+   "id": "Hiss_Shortwave",
+   "group": "Hiss",
+   "letter": "P",
+   "name": "Shortwave static, steady",
+   "source": "cfry",
+   "file": "sonniss/2018__Radio Static 9.wav",
+   "cuts": [
+    {
+     "a": 9,
+     "b": 29
+    }
+   ],
+   "loop": 1.5,
+   "hp": 60,
+   "stereo": false,
+   "lufs": -20
+  },
+  {
+   "id": "Hiss_Shortwave_Hum",
+   "group": "Hiss",
+   "letter": "Q",
+   "name": "Shortwave, a low tone in it",
+   "source": "cfry",
+   "file": "sonniss/2018__Low Hum.wav",
+   "cuts": [
+    {
+     "a": 36.5,
+     "b": 48.5
+    }
+   ],
+   "watch": "The tone may rub against the piano",
+   "loop": 1.5,
+   "hp": 60,
+   "stereo": false,
+   "lufs": -20
+  },
+  {
+   "id": "Hiss_CB",
+   "group": "Hiss",
+   "letter": "R",
+   "name": "CB receiver, rough static",
+   "source": "cbradio",
+   "file": "sonniss/2015__CB Radio_Freq 06_Static_Fienup_001.wav",
+   "cuts": [
+    {
+     "a": 5.5,
+     "b": 17.5
+    }
+   ],
+   "watch": "The harshest one",
+   "loop": 1.5,
+   "hp": 60,
+   "stereo": false,
+   "lufs": -20
+  },
+  {
+   "id": "Hiss_Relay_Buzz",
+   "group": "Hiss",
+   "letter": "S",
+   "name": "Your Freesound find: an old relay in a farmhouse cellar, buzzing",
+   "source": "mccurdy",
+   "file": "freesound_previews/759257_3655844-hq.mp3",
+   "cuts": [
+    {
+     "a": 23.4,
+     "b": 26.0
+    }
+   ],
+   "watch": "Short loop (2.6 s): do you hear it repeat?",
+   "loop": 0.6,
+   "hp": 60,
+   "stereo": false,
+   "lufs": -20
+  },
+  {
+   "id": "Hiss_Websdr",
+   "group": "Hiss",
+   "letter": "T",
+   "name": "Your Freesound find: howling shortwave",
+   "source": "alienxxx",
+   "file": "freesound_previews/259196_97763-hq.mp3",
+   "cuts": [
+    {
+     "a": 1,
+     "b": 6.5
+    }
+   ],
+   "watch": "The original itself has only telephone quality",
+   "loop": 1.0,
+   "hp": 60,
+   "stereo": false,
+   "lufs": -20
+  },
+  {
+   "id": "Relay_Pinball_1970s",
+   "group": "Relay",
+   "letter": "P",
+   "name": "Your Freesound find: one relay, very short",
+   "source": "bassmosphere",
+   "file": "freesound_previews/384698_1067129-hq.mp3",
+   "cuts": [
+    {
+     "a": 0.03,
+     "b": 0.185
+    }
+   ],
+   "hp": 40,
+   "fout": 0.03
+  },
+  {
+   "id": "Relay_Farmhouse",
+   "group": "Relay",
+   "letter": "Q",
+   "name": "Your Freesound find: the buzzing relay lets go",
+   "source": "mccurdy",
+   "file": "freesound_previews/759257_3655844-hq.mp3",
+   "cuts": [
+    {
+     "a": 4.53,
+     "b": 5.1
+    },
+    {
+     "a": 9.45,
+     "b": 9.8
+    },
+    {
+     "a": 14.81,
+     "b": 15.2
+    }
+   ],
+   "hp": 40
+  },
+  {
+   "id": "Relay_Heavy",
+   "group": "Relay",
+   "letter": "R",
+   "name": "Loud relay of a power switch",
+   "source": "alvarado",
+   "file": "sonniss/2018__Electric power surge protector turned on with beep and loud relay clicks_ pause_ relay click with buzz2.wav",
+   "cuts": [
+    {
+     "a": 1.26,
+     "b": 1.65
+    },
+    {
+     "a": 9.68,
+     "b": 10.15
+    }
+   ],
+   "watch": "Modern device",
+   "hp": 40
+  },
+  {
+   "id": "Relay_Handset_1956",
+   "group": "Relay",
+   "letter": "S",
+   "name": "Somebody puts down a 1956 handset",
+   "source": "telephones",
+   "file": "sonniss/2019__Siemens FG STAT 23A (1956) - Handset picked up and set down roughly in cradle 01.wav",
+   "cuts": [
+    {
+     "a": 1.8,
+     "b": 2.6
+    }
+   ],
+   "watch": "Another idea: he hangs up",
+   "hp": 40
+  },
+  {
+   "id": "StepSnow_Light",
+   "group": "StepSnow",
+   "letter": "P",
+   "name": "Light slow steps",
+   "source": "fokshtein",
+   "file": "sonniss/2018__Snow Footstep Light Slow.wav",
+   "cuts": [
+    {
+     "a": 0.06,
+     "b": 0.62
+    },
+    {
+     "a": 0.93,
+     "b": 1.6
+    },
+    {
+     "a": 2.09,
+     "b": 2.72
+    },
+    {
+     "a": 3.06,
+     "b": 3.66
+    },
+    {
+     "a": 3.93,
+     "b": 4.6
+    },
+    {
+     "a": 4.94,
+     "b": 5.5
+    },
+    {
+     "a": 5.89,
+     "b": 6.85
+    },
+    {
+     "a": 8.18,
+     "b": 8.85
+    }
+   ],
+   "hp": 70
+  },
+  {
+   "id": "StepSnow_Singles",
+   "group": "StepSnow",
+   "letter": "Q",
+   "name": "Dry single steps",
+   "source": "studio23",
+   "file": "sonniss/2019__S23_SFX_Footsteps_Snow_Singles_Sequence.wav",
+   "cuts": [
+    {
+     "a": 0.1,
+     "b": 0.54
+    },
+    {
+     "a": 1.09,
+     "b": 1.53
+    },
+    {
+     "a": 1.59,
+     "b": 2.0300000000000002
+    },
+    {
+     "a": 2.56,
+     "b": 3.0
+    },
+    {
+     "a": 3.09,
+     "b": 3.53
+    },
+    {
+     "a": 4.05,
+     "b": 4.49
+    },
+    {
+     "a": 5.52,
+     "b": 5.96
+    },
+    {
+     "a": 8.46,
+     "b": 8.9
+    }
+   ],
+   "watch": "Short and crisp",
+   "hp": 70
+  },
+  {
+   "id": "StepSnow_Clean",
+   "group": "StepSnow",
+   "letter": "R",
+   "name": "Your Freesound find: clean snow, basic boots",
+   "source": "xkeril",
+   "file": "freesound_previews/611277_13504080-hq.mp3",
+   "cuts": [
+    {
+     "a": 0.11,
+     "b": 0.6
+    },
+    {
+     "a": 1.52,
+     "b": 2.07
+    },
+    {
+     "a": 2.88,
+     "b": 3.47
+    },
+    {
+     "a": 4.46,
+     "b": 5.0
+    },
+    {
+     "a": 5.15,
+     "b": 5.66
+    },
+    {
+     "a": 7.23,
+     "b": 7.66
+    },
+    {
+     "a": 8.46,
+     "b": 9.0
+    },
+    {
+     "a": 9.95,
+     "b": 10.42
+    }
+   ],
+   "hp": 70
+  },
+  {
+   "id": "StepSnow_Crust",
+   "group": "StepSnow",
+   "letter": "S",
+   "name": "Breaking through a crust",
+   "source": "wavjunction",
+   "file": "sonniss/2020__0002_Footsteps_Walking_Crusty_Snow_Male_Shoes_Normal_Pace.wav",
+   "cuts": [
+    {
+     "a": 0.19,
+     "b": 0.78
+    },
+    {
+     "a": 2.25,
+     "b": 2.88
+    },
+    {
+     "a": 4.79,
+     "b": 5.36
+    },
+    {
+     "a": 6.5,
+     "b": 7.2
+    },
+    {
+     "a": 8.1,
+     "b": 8.9
+    },
+    {
+     "a": 10.8,
+     "b": 11.42
+    },
+    {
+     "a": 15.2,
+     "b": 15.8
+    },
+    {
+     "a": 18.46,
+     "b": 18.98
+    }
+   ],
+   "watch": "A man's weight: too heavy for her?",
+   "hp": 110
+  },
+  {
+   "id": "StepFloor_Boots",
+   "group": "StepFloor",
+   "letter": "P",
+   "name": "Your Freesound find: leather boots on hardwood, no room",
+   "source": "vrymaa",
+   "file": "freesound_previews/734600_13973196-hq.mp3",
+   "cuts": [
+    {
+     "a": 1.08,
+     "b": 1.45
+    },
+    {
+     "a": 2.44,
+     "b": 2.9
+    },
+    {
+     "a": 3.69,
+     "b": 4.05
+    },
+    {
+     "a": 4.27,
+     "b": 4.6
+    },
+    {
+     "a": 6.42,
+     "b": 6.8
+    },
+    {
+     "a": 8.44,
+     "b": 8.85
+    },
+    {
+     "a": 10.27,
+     "b": 10.7
+    },
+    {
+     "a": 12.77,
+     "b": 13.15
+    }
+   ],
+   "watch": "Heavy boots",
+   "hp": 50
+  },
+  {
+   "id": "StepFloor_Shoes",
+   "group": "StepFloor",
+   "letter": "Q",
+   "name": "Your Freesound find: soft shoes on a wooden floor",
+   "source": "doctorphil",
+   "file": "freesound_previews/536770_2594261-hq.mp3",
+   "cuts": [
+    {
+     "a": 0.2,
+     "b": 0.52
+    },
+    {
+     "a": 1.63,
+     "b": 1.96
+    },
+    {
+     "a": 2.93,
+     "b": 3.26
+    },
+    {
+     "a": 4.21,
+     "b": 4.54
+    },
+    {
+     "a": 5.41,
+     "b": 5.75
+    },
+    {
+     "a": 6.03,
+     "b": 6.36
+    },
+    {
+     "a": 7.21,
+     "b": 7.55
+    },
+    {
+     "a": 8.29,
+     "b": 8.62
+    }
+   ],
+   "hp": 50
+  },
+  {
+   "id": "StepFloor_Creeping",
+   "group": "StepFloor",
+   "letter": "R",
+   "name": "Creeping on wood",
+   "source": "nadashvili",
+   "cuts": [
+    {
+     "file": "sonniss/2016__FS Wood Civilian Crouch N03.wav",
+     "a": 0,
+     "b": 0.42
+    },
+    {
+     "file": "sonniss/2016__FS Wood Civilian Crouch N05.wav",
+     "a": 0,
+     "b": 0.5
+    }
+   ],
+   "watch": "Only two takes",
+   "hp": 50
+  },
+  {
+   "id": "StepFloor_Squeaky",
+   "group": "StepFloor",
+   "letter": "S",
+   "name": "Your Freesound find: old squeaky planks, late winter",
+   "source": "phillchabbb",
+   "file": "freesound_previews/266527_4205952-hq.mp3",
+   "cuts": [
+    {
+     "a": 2.45,
+     "b": 3.2
+    },
+    {
+     "a": 3.9,
+     "b": 4.85
+    },
+    {
+     "a": 5.6,
+     "b": 6.2
+    },
+    {
+     "a": 10.55,
+     "b": 11.3
+    },
+    {
+     "a": 12.68,
+     "b": 13.5
+    },
+    {
+     "a": 16.72,
+     "b": 17.65
+    }
+   ],
+   "watch": "The floor speaks louder than the foot: every step a warning",
+   "hp": 90
+  },
+  {
+   "id": "Creak_Old_Floor",
+   "group": "Creak",
+   "letter": "P",
+   "name": "Old wooden floor, weight shifting",
+   "source": "mattscript",
+   "file": "sonniss/2019__Old wood floor_creak_creaking_slow_back and forth_04.wav",
+   "cuts": [
+    {
+     "a": 0.36,
+     "b": 1.02
+    },
+    {
+     "a": 1.58,
+     "b": 1.85
+    },
+    {
+     "a": 2.82,
+     "b": 4.5
+    }
+   ],
+   "hp": 60
+  },
+  {
+   "id": "Creak_Board",
+   "group": "Creak",
+   "letter": "Q",
+   "name": "One floorboard, close",
+   "source": "collhouse",
+   "file": "sonniss/2019__EFX CTM Floor Board Creak 03 A.wav",
+   "cuts": [
+    {
+     "a": 0.48,
+     "b": 1.35
+    },
+    {
+     "a": 3.3,
+     "b": 4.5
+    },
+    {
+     "a": 6.05,
+     "b": 7.55
+    }
+   ],
+   "hp": 60
+  },
+  {
+   "id": "Door_Bedroom",
+   "group": "Door",
+   "letter": "P",
+   "name": "Old bedroom door, opened and closed",
+   "source": "coll15",
+   "file": "sonniss/2015__EFX INT HOUSE DOOR Bedroom Wood O_C Close Medium 01.wav",
+   "cuts": [
+    {
+     "a": 0.6,
+     "b": 3.05
+    },
+    {
+     "a": 7.25,
+     "b": 8.5
+    },
+    {
+     "a": 12.65,
+     "b": 13.75
+    }
+   ],
+   "hp": 45,
+   "even": 0.3
+  },
+  {
+   "id": "Door_Long_Creak",
+   "group": "Door",
+   "letter": "Q",
+   "name": "Door falls shut with a long creak",
+   "source": "pmsfx",
+   "file": "sonniss/2019__PM_HD_Source_39 Door_ Close_ Long Creak_ Creaking.wav",
+   "cuts": [
+    {
+     "a": 0,
+     "b": 5.4
+    }
+   ],
+   "watch": "Named a horror library: too much?",
+   "hp": 45
+  },
+  {
+   "id": "Door_House",
+   "group": "Door",
+   "letter": "R",
+   "name": "Household door, slow",
+   "source": "soundkeeper",
+   "file": "sonniss/2017__door-household creaks squeaks 06.wav",
+   "cuts": [
+    {
+     "a": 4.75,
+     "b": 7.45
+    },
+    {
+     "a": 8.36,
+     "b": 9.7
+    }
+   ],
+   "hp": 60
+  },
+  {
+   "id": "Lock_Old_Key",
+   "group": "Lock",
+   "letter": "P",
+   "name": "Old lock, key turned, solid",
+   "source": "ahura",
+   "file": "sonniss/2017__Lock03_outdoor_opening_solid03.wav",
+   "cuts": [
+    {
+     "a": 0,
+     "b": 2.4
+    },
+    {
+     "a": 3.88,
+     "b": 6.75
+    },
+    {
+     "a": 8.0,
+     "b": 10.4
+    }
+   ],
+   "hp": 50
+  },
+  {
+   "id": "Lock_Old_Key_2",
+   "group": "Lock",
+   "letter": "Q",
+   "name": "Another old lock, lighter",
+   "source": "ahura",
+   "file": "sonniss/2017__Lock04_outdoor_opening_lite04.wav",
+   "cuts": [
+    {
+     "a": 3.5,
+     "b": 4.95
+    },
+    {
+     "a": 6.0,
+     "b": 7.35
+    },
+    {
+     "a": 8.36,
+     "b": 9.1
+    }
+   ],
+   "hp": 50
+  },
+  {
+   "id": "Glass_Small_Window",
+   "group": "Glass",
+   "letter": "P",
+   "name": "A small window: cracks; breaks",
+   "source": "skyes",
+   "cuts": [
+    {
+     "file": "sonniss/2017__Window_Small_Crack_Medium Impact_Bright.wav",
+     "a": 0,
+     "b": 0.75
+    },
+    {
+     "file": "sonniss/2017__Window_Small_Break_Medium Impact_Large Amount of Clinking Pieces.wav",
+     "a": 0,
+     "b": 1.35
+    }
+   ],
+   "hp": 40,
+   "even": 0.2
+  },
+  {
+   "id": "Glass_Pane",
+   "group": "Glass",
+   "letter": "Q",
+   "name": "A whole pane",
+   "source": "glasssmash",
+   "file": "sonniss/2015__Glass_Break_Pane_702T_Fienup_005.wav",
+   "cuts": [
+    {
+     "a": 0,
+     "b": 2.2
+    }
+   ],
+   "hp": 40
+  },
+  {
+   "id": "Amb_Window_Whistle",
+   "group": "Ambience",
+   "letter": "P",
+   "name": "Wind whistles at a window, inside",
+   "source": "naturesfury",
+   "file": "sonniss/2015__Wind_INT_Window Whistle_Fienup_003.wav",
+   "cuts": [
+    {
+     "a": 64.5,
+     "b": 88.5
+    }
+   ],
+   "loop": 2.5,
+   "hp": 50,
+   "stereo": true,
+   "lufs": -24
+  },
+  {
+   "id": "Amb_Door_Gap",
+   "group": "Ambience",
+   "letter": "Q",
+   "name": "Wind through a door gap, a moaning tone",
+   "source": "rarewinds",
+   "file": "sonniss/2020__WEATHER WIND Apartment_ Moderate_ Strange Whistling Door Gap_ Moan_ Argentina LOOP.wav",
+   "cuts": [
+    {
+     "a": 47.5,
+     "b": 71.5
+    }
+   ],
+   "watch": "Almost a voice: could be taken for her",
+   "loop": 2.5,
+   "hp": 50,
+   "stereo": true,
+   "lufs": -24
+  },
+  {
+   "id": "Amb_Winter_Window",
+   "group": "Ambience",
+   "letter": "R",
+   "name": "Your Freesound find: winter wind at the living-room window",
+   "source": "audibleedge",
+   "file": "freesound_previews/69512_995351-hq.mp3",
+   "cuts": [
+    {
+     "a": 177,
+     "b": 201
+    }
+   ],
+   "loop": 2.5,
+   "hp": 80,
+   "stereo": true,
+   "lufs": -24
+  },
+  {
+   "id": "Amb_Quiet_Hall",
+   "group": "Ambience",
+   "letter": "S",
+   "name": "An empty entrance hall",
+   "source": "silentscapes",
+   "file": "sonniss/2015__SFXW001_indoor_roomtone_entrance hall.wav",
+   "cuts": [
+    {
+     "a": 5,
+     "b": 27
+    }
+   ],
+   "watch": "Nearly nothing, on purpose",
+   "loop": 2.5,
+   "hp": 50,
+   "stereo": true,
+   "lufs": -24
+  },
+  {
+   "id": "Amb_Heater",
+   "group": "Ambience",
+   "letter": "T",
+   "name": "A wall heater ticks as it cools",
+   "source": "roomtones",
+   "file": "sonniss/2019__Room Tone Wall Heater Furnace_ Pinging_ Hiss _Stereo.wav",
+   "cuts": [
+    {
+     "a": 95,
+     "b": 117
+    }
+   ],
+   "loop": 2.5,
+   "hp": 50,
+   "stereo": true,
+   "lufs": -24
+  }
+ ],
+ "rejected": [
+  [
+   "Creator Store, current snow step `9114166629`",
+   "Its catalogue name is \"Dragon Footsteps 27\" (Pro Sound Effects): a heavy step, not a snow recording. Stays in the game until you choose another"
+  ],
+  [
+   "Freesound [583076](https://freesound.org/people/Breviceps/sounds/583076/) Breviceps, Walking in Snow (your find, CC0)",
+   "The steps stand only about 18 dB above the noise of the recording; the noise would step along with her"
+  ],
+  [
+   "Freesound [179928](https://freesound.org/people/AlucardsBride/sounds/179928/) \"Mockingbird\"",
+   "A well-known lullaby"
+  ],
+  [
+   "Freesound [193938](https://freesound.org/people/AlucardsBride/sounds/193938/), [218034](https://freesound.org/people/AlucardsBride/sounds/218034/), [646179](https://freesound.org/people/MayaTakeda/sounds/646179/) (CC0)",
+   "Finished lullabies: they carry a tune of their own, and the hum must have none"
+  ],
+  [
+   "Freesound [816687](https://freesound.org/people/Pennywind/sounds/816687/), [816686](https://freesound.org/people/Pennywind/sounds/816686/)",
+   "Cathedral and echo effects baked in; the game places her in the room itself"
+  ],
+  [
+   "Pixabay [175182](https://pixabay.com/sound-effects/people-annu-humming-175182/) \"Annu - Humming\"",
+   "Content ID registered: automatic copyright claims"
+  ],
+  [
+   "Pixabay [555986](https://pixabay.com/sound-effects/people-creepy-girl-haunting-hum-sound-effect-555986/) and similar \"creepy girl\" hums",
+   "A child's voice and a horror effect, both ruled out"
+  ],
+  [
+   "Pixabay [96894](https://pixabay.com/sound-effects/people-partial-drotzruhn-humming-a-only-for-alexggqs-96894/), [75962](https://pixabay.com/sound-effects/people-042022-woman-humming-75962/) and others of \"freesound_community\"",
+   "Copies of Freesound uploads; the original with its licence is the better source"
+  ],
+  [
+   "Sonniss bundles 2015 to 2020, voices",
+   "No humming woman in 5,833 files; only screams, fights, laughter and ghosts"
+  ],
+  [
+   "Sonniss 2023/2024 and 2026 bundles",
+   "Track lists read. Interesting: \"Weeping Widow, Crying\" (344 Audio), \"Crying Vocal Female Low Energy Weep\" (Epic Stock Media), \"Vintage Radio\" (Sonic Bat), \"Quiet School\" old wooden door. Not fetched: the mirrors did not answer or were over quota, and the main download refuses scripts"
+  ],
+  [
+   "Creator Store search, community uploads",
+   "Rights cannot be checked, several taken from other games"
+  ]
+ ]
+}

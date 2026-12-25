@@ -1,24 +1,47 @@
-# S2.0: temporary sounds of the duet, for the owner's ear
+# Sounds for Pause 1: listen and choose
 
-**Listen:** open `places/UNSEALED_M8_SOUNDS.rbxl` in Studio, press Play, click. Each button plays a sound the way the game uses it (cut, slowed, tuned to the keys), not the raw file. SILENCE stops everything. The first of each list (A) is what the game plays now.
+For the owner, about 10 minutes with headphones. Two places, one letter system:
 
-All of it comes from the licensed partner libraries of the Creator Store (Pro Sound Effects, APM Music). Nothing is uploaded, synthesised or final. **I cannot hear.** I chose by name, length and measured pitch and loudness, so what is below under "Watch for" are guesses.
-
-| Sound | Candidates (Creator Store id) | Used for | Watch for |
+| | Open | Letters | If you choose it |
 |---|---|---|---|
-| **Her ordinary hum** | A Stillness Speaks, solo voice (`121685897767331`) · B Angel Wails 4, slowed (`9113123535`) · C Angel Wails 2, slowed (`9113123209`) · D Fragile Dream, solo voice (`80677665664504`) | no tune; means only that she hunts nobody | is it a tired human being, or a choir? |
-| **Her voice in the tune** | A Angel Wails 4 (`9113123535`) · B Angel Wails 2, a child (`9113123209`) · C Stillness Speaks (`121685897767331`) | two of four notes at the window, two, three, four at recognition | sung, not hummed: does it still belong to her? |
-| **Piano** | A Practice 16 (`9117317214`) · B Practice 12 (`9117316673`) · C Practice 9 (`9117316311`) | the eight keys, one recorded note retuned | the highest keys may sound thin |
-| **Line hiss** | A Light Bulb Buzz 2 (`9112823813`) · B steady hum (`9119997818`) · C 1960s electricity (`9038880848`) | loops while a call waits for an answer | A is very quiet in the file |
-| **Relay drops** | A `9120089728` · B `9117028855` | wrong answer | |
-| **A key without its hammer** | `9117028855`, slowed | keys 4 and 7 until the hammers are found | |
-| **Her steps** | floor `9120836291` (two places in the file) · snow `9114166629` | her walk, indoors and out | only one or two takes each: they will repeat |
-| **Window glass** | `9114592102` | not used before S2.3 | |
+| **1. Real recordings from outside Roblox** (#096) | `assets/audio/external/prepared/AUDITION.html`, double click, any browser | **from P** | needs your yes to a **private upload** first |
+| **2. Creator Store** | `places/UNSEALED_M8_SOUNDS.rbxl` in Studio, press Play | **from A** | usable at once |
 
-**My recommendation for the hum and the tune: a real voice, recorded by you** (one tired person, close to the microphone, mouth closed, four single notes and about 20 seconds of humming without a tune). No library has a hum that breaks off after a chosen note. That would need a private audio upload, which is a separate approval; nothing has been uploaded.
+Every button plays the sound the way the game uses it. SILENCE stops everything. **Answer with one letter per row, or "none".** Nothing here is final, uploaded or accepted. **Claude cannot hear:** the choice was made by name, description, pitch and measured level, so "listen for" is a guess.
 
-**Changed on 2026-12-25 (#095):** her voice in the tune now lets go of one note before the next; before, up to four rang at once, in the game and in this file. If you listened to rows "Her voice in the tune" earlier, please listen again.
+## Decide now (Pause 1)
+| Sound | From outside (needs upload) | Creator Store (no upload) | Listen for |
+|---|---|---|---|
+| **Her ordinary hum** | **P** held breaths, no tune · Q a phrase in a room · R low voice, folk phrase | A now in the game · B · C · D | is it one tired woman? Q and R have a melody of their own |
+| **Her voice in the tune** | **P** the same woman as hum P, three real notes | A now · B a child · C | **also the height:** "ALL FOUR" is as high as the piano, "OCTAVE UP" as in the game now |
+| **Piano** | **P** old player piano, eight keys, eight real notes · Q living-room upright · R dark, very quiet upright · S your Remeau (one note only) | A now · B · C: one note stretched over all keys | does a wrong answer still sound wrong and not broken? |
+| **A key without its hammer** | **P** wooden action of a real piano, six takes | A now · B | clearly a key that does nothing? |
+| **The line, while a call waits** | P shortwave · Q shortwave with a tone · R CB radio · S your buzzing relay · T your howling shortwave | A now · B · C · D your radio · E your amplifier | must not cover her hum |
+| **The relay drops** | P your pinball relay · Q your farmhouse relay · R power switch · S a 1956 handset is put down | A now · B · **C** real relay · D real relay · E solenoid | A and B are a film editing machine |
+| **Her step on snow** | **P** light, slow · Q short, crisp · R your clean snow · S crust | A now | **A is catalogued as "Dragon Footsteps 27", not as snow.** The store has no convincing snow step |
+| **Her step indoors** | P your boots · **Q** your soft shoes · R creeping, two takes · S your squeaky planks | A now · B | a tired woman's walk, not a soldier's |
 
-**Gate at Pause 1:** hum, tune, piano tone and line hiss accepted, or named as to be replaced. To choose another candidate, say its letter: it moves to the top of its list in `src/shared/Config/DuetAudio.luau`.
+**Bold** is my suggestion, from the data only.
 
-Checked (simulated, silent): all 19 takes load and play from their start point in under a second; the 26 buttons appear without a script error.
+## Can wait (not used yet)
+| Sound | From outside | Creator Store |
+|---|---|---|
+| Floorboards | P, Q | A your creaks · B · C |
+| Doors | P bedroom door · Q falls shut, long · R slow | A your squeaks (very quiet recording) · B |
+| Key and lock | P, Q old locks | A yours · B · C |
+| A window rattles | none convincing | A yours · B |
+| The window breaks (S2.3) | P small window, crack and break · Q a pane | A · B |
+| Winter and house, quiet beds | P whistle at a window · Q door gap · R your winter window · S empty hall · T cooling heater | none picked |
+| She breathes | with a voice session | A, B: whose voice is unknown |
+
+## What can be used, what must be replaced
+- **At once, no upload:** everything with a letter from A.
+- **After your yes, one private upload per sound:** everything with a letter from P. Source, licence and credit of each: [INVENTORY](../../assets/audio/external/INVENTORY.md).
+- **Before that upload the original is needed:** all Freesound rows are made from the site's MP3 preview. That is hum P, Q, R; voice P; piano S; hiss S, T; relay P, Q; snow R; floor P, Q, S; ambience R. The originals need a free account on freesound.org, and signing in is yours to do. (Ambience R exists only as MP3.)
+- **Needs a credit in the game:** hiss S and relay Q (iainmccurdy), hiss T (AlienXXX), dead key P (Alexander Holm).
+- **Better replaced by an original recording:** hum, voice and breath. Nothing found is one woman in one state of mind across all three; hum P and voice P are the closest. What a session needs: [AUDIO_SOURCING](../AUDIO_SOURCING.md) "A human voice for the Mourner".
+
+## Checked
+Silent and simulated, on 2026-12-25: all 40 outside recordings without clipping or clicks, loops without a seam; all 61 buttons of the page give sound; all 39 Creator Store takes load; in Studio the 45 buttons appear and clicks in 11 of the 14 groups started the right sound, without a script error. Not checked: how any of it sounds.
+
+The game still plays the first entry of each list in `src/shared/Config/DuetAudio.luau`; it changes only on your choice.

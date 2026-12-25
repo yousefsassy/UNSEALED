@@ -1,5 +1,7 @@
 # Audio (original, procedural): The Listener (M5, #035; implemented #036; owner-accepted 2026-12-09)
 
+**This file covers the Listener only.** Recordings from elsewhere: [external/INVENTORY.md](external/INVENTORY.md), rules in [docs/AUDIO_SOURCING.md](../../docs/AUDIO_SOURCING.md). Listening file for the Creator Store sounds: `soundboard/`.
+
 **Status at M5 closure:** 18 Listener WAVs uploaded (private, owner account) and wired; the owner's manual listening check passed all five points (warning audible, windup distinct from the warning, crouch/walk/sprint distinct, ambience does not mask critical cues, overall volume acceptable for the slice). Machinery (breaker, vault) audio: **rejected, deferred to M7** (below). Backlog: `docs/ROADMAP.md`.
 
 Every sound here is synthesised by `scripts/listener_sfx.py` from sine partials, filtered noise and resonators. No samples, downloads or external generators are used, so the owner holds all rights. **Uploaded 2026-12-09 (#036); IDs in `assets/README.md` and `src/shared/Config/ListenerAudio.luau`.** The runtime is implemented (`docs/ARCHITECTURE.md` "Listener audio").
