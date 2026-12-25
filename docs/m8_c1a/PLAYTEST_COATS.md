@@ -4,7 +4,7 @@ For the owner. About 10 minutes, alone. Everything is a graybox, without sound.
 
 ## Start
 1. Open `places/UNSEALED_M8_WORKING.rbxl`.
-2. **View → Command Bar**, paste this line, press Enter:
+2. Press **Ctrl+9** (or **Window → Script → Command Bar**). Paste this line into the bar and press Enter (with the multi-line bar: Ctrl+Enter or **Run**):
    ```lua
    local s=game.ServerStorage s:SetAttribute("MournerEnabled",true) s:SetAttribute("CoatsTest","Stairs") s:SetAttribute("RoundAdmitTime",1) s:SetAttribute("RoundReturnDelay",1)
    ```
