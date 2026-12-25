@@ -67,6 +67,11 @@ local function onCrouch(_: string, state: Enum.UserInputState): Enum.ContextActi
 	return Enum.ContextActionResult.Sink
 end
 
+-- The player wants to go fast now; in a closet too (HidingController).
+function CharacterController.Sprinting(): boolean
+	return sprinting
+end
+
 local function onCharacter(character: Model)
 	crouching, sprinting, sprintToggled = false, false, false
 	sent = "Walk" -- the server resets every new character to Walk

@@ -21,6 +21,7 @@
 | 2026-12-23 | M8-B1 (#078B): layout and door table now live in [M8_B1_PLAN_078B](M8_B1_PLAN_078B.md), test results in [m8_b1/RESULTS](m8_b1/RESULTS.md). Section 3: seal and dampers. Section 4: B1 layout note. Section 6.5: ways out. Section 7.4: flue and stair separated, antechamber unavoidable. Section 7.5: navigation row |
 | 2026-12-24 | M8-B1 accepted (#081). Section 3: seal rule accepted in principle, with conditions. Section 7.5: navigation row. Open items and their phases: [ROADMAP](ROADMAP.md) "Open after M8-B1" |
 | 2026-12-24 | M8-B2 approved (#083). Section 5: the seal also needs the station map. Section 8: shorter delay when alone. Section 9.4: strict boarding, interrupted broadcast. Architecture: [M8_B2_PLAN_083](M8_B2_PLAN_083.md) |
+| 2026-12-25 | M8-C1a step 1 approved (#088B). Section 6.3: the last two rows wait for step 2. Section 6.4: humming, warnings and the door. Section 6.5: what happens in a watched closet. Section 9.4: the photograph falls on the ground. Contract: [m8_c1a/ACCEPTANCE_NOTES_088B](m8_c1a/ACCEPTANCE_NOTES_088B.md) |
 
 ---
 
@@ -155,12 +156,14 @@ Altered facility -> surface -> broadcast at the Signals hut -> gate opens -> esc
 - **[CONFIRMED]** that she hunts by sight and is never omniscient; **[DEFAULT]** for the meter. **Seeing:** an exposure meter fills only with a clear line of sight. Crouching in the dark fills it slowly from close by; walking, sprinting and above all a lit flashlight fill it from further away. The server decides everything. She never knows what she has not seen.
 - **[CONFIRMED]** that her changes are readable; **[DEFAULT]** for the method. **Always a warning:** silence comes before she can strike, with a caption and a visual sign.
 - **[CONFIRMED]** that a sprint reaches safety but never loops forever, and no stamina bar; **[DEFAULT]** for the speeds. **Chase:** she starts slower than a sprint and grows faster while she keeps you in sight, so a run reaches a closet but cannot loop forever. No stamina bar, so that existing decision stands. Breaking sight resets it.
+- **[CONFIRMED]** (#088B) Humming means only that she hunts nobody now; it is never permission to move. She does things by hand, within reach, and hidden players may watch her do it; nothing changes at a distance or in an instant.
 - **[DEFAULT]** **States:** Routine, Alerted (silent), Approach, Search, Hunt, Return, and Recognition as an ordered routine.
 - **[CONFIRMED]** one or two disturbances; **[DEFAULT]** for which two. **Two disturbances in M8:** (1) the front door left open: she sees it, closes it and searches; (2) the photograph missing: she stands at the cabinet, then searches. **Closing the door and putting the photograph back prevents both.** Respect is the counterplay.
 
 ### 6.5 Hiding
 - **[CONFIRMED]** closets are the primary reliable survival tool; **[DEFAULT]** for these rules. One player per closet, tracked by the server. Entering unseen always works, and she never checks closets at random.
 - **[DEFAULT]** Entering while she watches does not hide you, and a caption says so. Your flashlight goes out inside.
+- **[DEFAULT]** **Between the Coats** (prototype, #088B): she comes to a closet she saw somebody enter, stands at one side, opens a gap and looks in. The player moves along the rail to where she cannot see. Physical concealment decides; swinging coats and a face at the slats only draw her eye. Found once: one last chance. **Optional until the owner has played it** (keep, refine once or drop).
 - **[DEFAULT]** The residence has more closets than players, other places have one or two. Rooms on a chase route have two ways out; dead ends are few, optional and listed in [plan §7](M8_B1_PLAN_078B.md). Graybox layout since #080: [REVISION_080](m8_b1/REVISION_080.md).
 - **Open for C1:** players can stand where she cannot reach them (porch roof alone, house roof as two), and the two house stairs form a loop. Neither has an answer in the design yet: [REVISION_080](m8_b1/REVISION_080.md).
 - **[DEFAULT]** Closets do nothing against hearing: a slammed door is a sound the Listener can follow.
@@ -359,7 +362,8 @@ Altered facility -> surface -> broadcast at the Signals hut -> gate opens -> esc
 | Hammers, key or card holder leaves | Team items; never held by one person | [DEFAULT] |
 | She gets stuck on the way to the workroom | After a time, unseen, she is placed at the porch; the door opens in any case | [DEFAULT] |
 | Wipe during recognition or broadcast | The fact is already recorded; it is not repeated or lost | [DEFAULT] |
-| Player leaves inside a closet, or with the photograph | Closet freed; photograph returns to the cabinet | [DEFAULT] |
+| Player leaves or dies inside a closet | Closet freed | [CONFIRMED] (#088B) |
+| Player leaves or dies with the photograph | It falls on valid ground that can be reached; one object, one place at a time. Without such ground it returns to the cabinet | [CONFIRMED] (#088B) |
 | Evidence case dropped anywhere | Section 7.2 | [DEFAULT] |
 | Terminal power switched while someone is inside | Doors always open from inside | [DEFAULT] |
 | All batteries used | Every required puzzle has its own light | [DEFAULT] |

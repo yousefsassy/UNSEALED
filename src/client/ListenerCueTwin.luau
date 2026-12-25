@@ -4,6 +4,7 @@
 -- frame with CriticalCues.Showing. So the twin appears only while the cue sound plays, for the same player, with the same
 -- priority, expiry, cancel, clear and epoch rules, and it can never say more than the sound does.
 -- Captions and glow switch independently (Config.ListenerAudio.Twin keys); the choice is not saved.
+-- The Mourner's warnings (Controllers/MournerController) follow the same two switches and use the same plate and edges.
 local ContextActionService = game:GetService("ContextActionService")
 local GuiService = game:GetService("GuiService")
 local Players = game:GetService("Players")
@@ -101,7 +102,7 @@ function ListenerCueTwin.Show(kind: string?, endsAt: number?)
 	render(os.clock())
 end
 
-local function label(name: string, parent: Instance, size: number): TextLabel
+function ListenerCueTwin.Label(name: string, parent: Instance, size: number): TextLabel
 	local text = Instance.new("TextLabel")
 	text.Name = name
 	text.AnchorPoint = Vector2.new(0.5, 1)
@@ -121,13 +122,9 @@ local function label(name: string, parent: Instance, size: number): TextLabel
 	return text
 end
 
-function ListenerCueTwin.Start()
-	local gui = Instance.new("ScreenGui")
-	gui.Name = "ListenerCueUI"
-	gui.ResetOnSpawn = false
-	gui.IgnoreGuiInset = true
-	gui.DisplayOrder = 5 -- under RoundUI (10): its blackout and debrief cover the twin
-
+-- Four bands at the screen edges, invisible until their BackgroundTransparency changes.
+function ListenerCueTwin.Edges(gui: ScreenGui): { Frame }
+	local bands: { Frame } = {}
 	-- Same depth on all four sides: says "now", never "where". Rotation points the gradient inward.
 	local sides: { { name: string, at: Vector2, size: Vector2, rotation: number } } = {
 		{ name = "Top", at = Vector2.new(0, 0), size = Vector2.new(1, BAND_Y), rotation = 90 },
@@ -148,12 +145,28 @@ function ListenerCueTwin.Start()
 		gradient.Transparency = NumberSequence.new(0, 1) -- opaque at the screen edge, gone inward
 		gradient.Parent = edge
 		edge.Parent = gui
-		table.insert(edges, edge)
+		table.insert(bands, edge)
 	end
+	return bands
+end
+
+-- Captions and visual cues, as this player has them now.
+function ListenerCueTwin.Switches(): (boolean, boolean)
+	return captionsOn, visualOn
+end
+
+function ListenerCueTwin.Start()
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "ListenerCueUI"
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	gui.DisplayOrder = 5 -- under RoundUI (10): its blackout and debrief cover the twin
+
+	edges = ListenerCueTwin.Edges(gui)
 
 	-- Its own slot above the vault (-136) and power (-96) captions, so none covers another. While the junction-box panel
 	-- is open (it fills the middle of a 720p screen) the caption moves above it, under the round banner.
-	caption = label("Caption", gui, 20)
+	caption = ListenerCueTwin.Label("Caption", gui, 20)
 	local player = Players.LocalPlayer
 	local function placeCaption()
 		caption.Position = if player:GetAttribute("OpenPanel") == "Electrical"
@@ -170,7 +183,7 @@ function ListenerCueTwin.Start()
 	accent.BorderSizePixel = 0
 	accent.Parent = caption
 
-	hint = label("Hint", gui, 13)
+	hint = ListenerCueTwin.Label("Hint", gui, 13)
 	hint.Position = UDim2.new(0.5, 0, 1, -228)
 	hint.Size = UDim2.fromOffset(0, 22)
 	hint.TextTransparency = 0.15 -- house secondary text (RoundController KEY_FADE)

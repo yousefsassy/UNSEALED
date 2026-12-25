@@ -18,6 +18,9 @@ Boot("Server", {
 	script.Parent.Services.EquipmentService,
 	script.Parent.Services.TransportService,
 	script.Parent.Services.ListenerService,
+	script.Parent.Services.HouseService,
+	script.Parent.Services.HidingService,
+	script.Parent.Services.MournerService,
 	script.Parent.Services.RoundService,
 	script.Parent.Services.SpectatorService,
 })

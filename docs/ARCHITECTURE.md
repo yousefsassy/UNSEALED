@@ -36,7 +36,7 @@ Rules:
 - **Locations:** services in `src/server/Services/`, controllers in `src/client/Controllers/`, config in `src/shared/Config/`.
   Helper modules that are not services (`src/server/RateLimit`, `src/server/Remote`, `src/client/TouchButton`) are required directly and are not in a Boot list.
 
-### Current module list (M8-B2.6)
+### Current module list (M8-C1a, step 1 in progress)
 | Boot order | Module | Studio path | Role |
 |---|---|---|---|
 | Server 1 | `CharacterService` | `ServerScriptService.Server.Services.CharacterService` | Stance attribute, WalkSpeed, respawn defaults, `GetAlive` |
@@ -51,8 +51,11 @@ Rules:
 | Server 10 | `EquipmentService` | `…Services.EquipmentService` | Personal flashlight, battery and spares; supply spots and dropped piles; the `SetFlashlight` remote (M8-B2.5) |
 | Server 11 | `TransportService` | `…Services.TransportService` | The lift as transport, the way up in Venting, who may leave through the gate (M8-B2.4) |
 | Server 12 | `ListenerService` | `…Services.ListenerService` | The Listener (M5): senses, navigation, strikes, animation and audio relay; owns the body and the `ListenerCue` relay |
-| Server 13 | `RoundService` | `…Services.RoundService` | Round lifecycle (M6): phase, epoch, seed, roster, the only spawn path, death, returns, outcomes, leaving through the gate, coordinated reset |
-| Server 14 | `SpectatorService` | `…Services.SpectatorService` | Checks living agents' view angles and relays them to spectators (M6 #049); presentation only |
+| Server 13 | `HouseService` | `…Services.HouseService` | The ordinary night as a place: her on/off switch, dimmed lamps, the front door (M8-C1a) |
+| Server 14 | `HidingService` | `…Services.HidingService` | Closets: one occupant each, their one position on the rail, the door's opening (M8-C1a) |
+| Server 15 | `MournerService` | `…Services.MournerService` | The Mourner: body, eyes, walking, warnings and strikes, looking into closets (M8-C1a) |
+| Server 16 | `RoundService` | `…Services.RoundService` | Round lifecycle (M6): phase, epoch, seed, roster, the only spawn path, death, returns, outcomes, leaving through the gate, coordinated reset |
+| Server 17 | `SpectatorService` | `…Services.SpectatorService` | Checks living agents' view angles and relays them to spectators (M6 #049); presentation only |
 | Client 1 | `CharacterController` | `StarterPlayer.StarterPlayerScripts.Client.Controllers.CharacterController` | Sprint/crouch input, speed and camera easing, Studio noise readout |
 | Client 2 | `FlashlightController` | `…Controllers.FlashlightController` | Draws own and teammates' lights from attributes |
 | Client 3 | `EquipmentController` | `…Controllers.EquipmentController` | Battery line, gear notices, hides supply spots this player has used (M8-B2.5) |
@@ -65,12 +68,16 @@ Rules:
 | Client 10 | `RideController` | `…Controllers.RideController` | Moves this player's own body at the agreed moment of a lift ride (M8-B2.4) |
 | Client 11 | `MovementAudioController` | `…Controllers.MovementAudioController` | Stance footsteps and landing from the `Stance` attribute; removes the default character sounds (M5) |
 | Client 12 | `ListenerAudioController` | `…Controllers.ListenerAudioController` | Critical cue playback (`ListenerCue`) and the Listener creature audio (M5) |
-| Client 13 | `RoundController` | `…Controllers.RoundController` | Round presentation (M6 P1–P4): preparation and waiting cards, deployment line, lift countdown/cancel/refusal line, freight-lift amber lighting, signal-lost cut, spectating (camera, Q/E/L1/R1/touch switching, observing HUD), Results fade and debrief dossier, audio isolation; disables the reset button |
+| Client 13 | `MournerController` | `…Controllers.MournerController` | Her humming sign, warning captions and dark edges, the answer to a cue, her head turning (M8-C1a) |
+| Client 14 | `HidingController` | `…Controllers.HidingController` | The view from inside a closet and its key help; runs the rail ahead of the server (M8-C1a) |
+| Client 15 | `RoundController` | `…Controllers.RoundController` | Round presentation (M6 P1–P4): preparation and waiting cards, deployment line, lift countdown/cancel/refusal line, freight-lift amber lighting, signal-lost cut, spectating (camera, Q/E/L1/R1/touch switching, observing HUD), Results fade and debrief dossier, audio isolation; disables the reset button |
 | helper | `Expedition`, `RoundState` | `ServerScriptService.Server.Expedition`, `.RoundState` | Pure round rules (transitions, roster, `Decide`, outcome, frozen snapshot, seed derivation; spec-tested); authoritative phase/epoch and the `CanAct` gate (requires nothing, written only by RoundService) |
 | helper | `Step`, `Tell`, `Within` | `ServerScriptService.Server.*` | Prompt that sets one chapter fact; tells one player why they were refused; point in a box (M8-B2.3) |
 | helper | `ChapterState`, `Notice` | `StarterPlayer.StarterPlayerScripts.Client.*` | Decodes `Workspace.Chapter` for the client; the one stack of short notice lines (M8-B2.5) |
 | helper | `Gear` | `ServerScriptService.Server.Gear` | Pure rules of the flashlight, battery and spares; spec-tested (M8-B2.5) |
 | helper | `Objective`, `Zones` | `ReplicatedStorage.Shared.*` | Pure: what the team can do next; which level a position is on (M8-B2.5) |
+| helper | `MournerBrain`, `Warnings`, `Sight`, `Coats`, `Walker`, `Strike` | `ServerScriptService.Server.*` | M8-C1a. Pure and spec-tested: her decisions; when a warned player may be struck; how fast somebody is noticed; Between the Coats. Shared with the Listener, moved out of `ListenerService` unchanged: path following (`Walker`), reach and cover of a blow (`Strike`) |
+| helper | `Rail` | `ReplicatedStorage.Shared.Rail` | Pure: the body's movement on a closet's rail, the same steps on server and client (M8-C1a) |
 | helper | `ArtifactRoll` | `ServerScriptService.Server.ArtifactRoll` | Pure weighted roll, spec-tested |
 | helper | `RateLimit`, `Remote` | `ServerScriptService.Server.RateLimit`, `.Remote` | Token bucket; validated RemoteEvent factory |
 | helper | `ElectricalPuzzle` | `ServerScriptService.Server.ElectricalPuzzle` | Pure puzzle logic (generate, patch, reading, solved); server-only so the solution never replicates |
@@ -81,7 +88,7 @@ Rules:
 | helper | `CameraOccluders` | `StarterPlayer.StarterPlayerScripts.Client.CameraOccluders` | Keeps the spectator camera out of visual-only art through a client-only mirror (M7 #075A; spec-tested) |
 | helper | `Debrief` | `ReplicatedStorage.Shared.Debrief` | Pure debrief text from the replicated results record (labels, clock, personnel; spec-tested) |
 | helper | `TouchButton` | `StarterPlayer.StarterPlayerScripts.Client.TouchButton` | Places CAS touch buttons beside the jump button |
-| config | `Movement`, `Noise`, `Flashlight`, `Interaction`, `ElectricalTask`, `Vault`, `Artifacts`, `Listener`, `ListenerAudio`, `PlayerAudio`, `Round`, `SpectatorView`, `Chapter`, `Evidence`, `Lift`, `Journal` | `ReplicatedStorage.Shared.Config.*` | Tunable data |
+| config | `Movement`, `Noise`, `Flashlight`, `Interaction`, `ElectricalTask`, `Vault`, `Artifacts`, `Listener`, `ListenerAudio`, `PlayerAudio`, `Round`, `SpectatorView`, `Chapter`, `Evidence`, `Lift`, `Journal`, `Mourner` | `ReplicatedStorage.Shared.Config.*` | Tunable data |
 
 ### Character state (M1)
 - Attributes on the character model, written by the server only: `Stance` (`Walk`/`Crouch`/`Sprint`), `Flashlight` (bool).
@@ -342,6 +349,17 @@ Code: `EvidenceService`, `TransportService`, `Carry`, `DropSpot`, `Expedition.El
 - **Zone lighting was not built:** at graphics Level 21 all 26 places ran at 60 FPS with 68 lights (§9, M8-B2.5).
 - **Studio only:** `ServerStorage.EquipmentTest` (`Take` { players }, spot name or pile; `Charge` { players }, seconds). `tests/ClientRun.luau` plays the chapter on the client through real prompts and panel requests and reports the frame cost per place.
 
+### The ordinary night (M8-C1a, step 1, in progress)
+Contract: [acceptance notes](m8_c1a/ACCEPTANCE_NOTES_088B.md). Results: [m8_c1a/RESULTS](m8_c1a/RESULTS.md).
+- **One switch, off by default:** `Config/Mourner.Enabled` (Studio: `ServerStorage` attribute `MournerEnabled`). Off, `HouseService.Night()` is nil, nothing is added to the world and the game is B2, part for part. Everything she needs waits in `ServerStorage.M8Night`, built by `places/recovery/M8_C1A_Patch.luau`; no B2 object is edited.
+- **She knows only what her eyes reach.** `MournerService` sends rays from her head to a body and feeds `MournerBrain` nothing else. A light makes her curious, a body makes her certain. People in the gatehouse, the culvert and below ground do not exist for her.
+- **Warnings are personal.** `MournerCue` goes to one player, their client answers `CueShown` after a drawn frame, `Warnings` works out the earliest strike. An answer proves what a client says, not what a person saw. Every strike is logged as confirmed or not.
+- **A closet has one truth.** The server moves the occupant's real root along the rail; the client sends only wishes (`ClosetMove`) and predicts with the same `Rail` code; the avatar is replaced by a figure exactly as wide as the body she judges. What she sees is worked out from her eye, the gap and that body.
+- **The front door has one state** for sight, bodies and strikes; the leaves are only a picture.
+- **Movement with a sense of failure:** a path that fails is given up after three attempts; stranded and out of sight she is placed at the front step; below her lowest floor she is put back at once, since the engine deletes what falls out of the world.
+- **Replicated:** Workspace `Mourner` (`Humming`, `Silent`, nil); her model's `Gaze`, `Tilt`; closet `Side`, `Phase`, `Wide`; Player `Closet`, `Watched`.
+- **Studio only:** `ServerStorage.MournerTest` (hook), `ReplicatedStorage.MournerInspect` and `HidingInspect` (what this client drew), Player `TestAnswer` (late or missing answers), `ServerStorage` attribute `CoatsTest` (the owner's trial of the coats). Live driver: `tests/MournerRun.luau`.
+
 ### Planned for M8 (not implemented)
 Copied on 2026-12-23 from [M8_DESIGN](M8_DESIGN.md) §9.1 and §9.2, which wins if they differ. Untested defaults: nothing below exists in code. New systems: [M8_DESIGN](M8_DESIGN.md) §9.3.
 
@@ -395,6 +413,10 @@ Client: CameraController, CharacterController (stance, flashlight), TaskUIContro
 | (Case / transmitter prompt `Triggered`, M8-B2.4) | engine → S | player | rate, `CanReach` (+2, line of sight); case: at rest, vault `Open` for the first pickup; transmitter: `surfaced`, the caller carries the case | 3, 1 per player |
 | `ElectricalTask` | S→C | `"Open", session, box` · `"Close", session` · `"Powered"` (all clients) | server-built values only | — |
 | `ListenerCue` | S→C | `kind: "Warning" \| "Retarget" \| "Telegraph" \| "Cancel" \| "Clear", epoch: int, cueId: int, serverTime: number, attackId: int?` | server-built values only; no `OnServerEvent` (clients cannot call it); audio is presentation and cannot alter gameplay | — |
+| `MournerCue` (M8-C1a) | S→C | `kind: "Warning" \| "Windup" \| "Look" \| "Final" \| "Clear", id: int, serverTime: number` | sent to the one player it concerns; server-built values only | — |
+| `CueShown` (M8-C1a) | C→S | `id: int` | exact count; whole, positive, below 2^31; must be this player's open cue, once. Anything else is refused and changes nothing | 8, 6 |
+| `ClosetMove` (M8-C1a) | C→S | `direction: -1 \| 0 \| 1, fast: boolean, leaning: boolean` | exact count, enum, booleans; the caller is inside a closet with its door shut. A wish, never a position | 20, 20 |
+| (Closet and front door prompts `Triggered`, M8-C1a) | engine → S | player | rate, `CanReach` (+ slack, line of sight; `CanAct`); closet: empty and shut; door: nobody in the opening when shutting. No remote | 3, 1.5 per player (closet); `Config/Mourner.Door.Rate` |
 | `SpectatorView` (unreliable, M6 #049) | C→S | `epoch: number, sentAt: number, yaw: number, pitch: number` | exact count; all finite; yaw within ±π, pitch within ±π/2; current epoch; `CanAct` (Expedition, Alive participant, own spawned character); `sentAt` newer than the last one and within 2 s of the server clock. Rejections are counted in Studio but never warned (late packets are normal) | 10, 30 |
 | `SpectatorView` (unreliable) | S→C | `userId, epoch, sentAt, yaw, pitch` | sent only to Dead or Waiting players during Expedition; server-built from validated numbers; presentation only | — |
 | (Panel / breaker prompt `Triggered`) | engine → S | player | panel: rate, no other panel open, `CanReach` (+2), not locked by another operator. Breaker: rate, `CanReach` (+2), `State == "Ready"` | 3, 1 per player |

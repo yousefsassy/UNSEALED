@@ -110,6 +110,9 @@ local function onToggle(player: Player, on: boolean): string?
 		return "inactive"
 	end
 	if on then
+		if player:GetAttribute("Closet") then
+			return "hiding"
+		end
 		local refusal = Gear.Light(gearOf(player), BATTERY)
 		if refusal then
 			return refusal -- the client says why without asking (FlashlightController)
@@ -118,6 +121,14 @@ local function onToggle(player: Player, on: boolean): string?
 	end
 	character:SetAttribute("Flashlight", on)
 	return nil
+end
+
+-- HidingService: nobody holds a burning light in a closet.
+function EquipmentService.PutOut(player: Player)
+	local character = CharacterService.GetAlive(player)
+	if character then
+		character:SetAttribute("Flashlight", false)
+	end
 end
 
 -- RoundService: this body died, or its player left as dead. Never yields.

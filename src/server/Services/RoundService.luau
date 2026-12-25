@@ -49,6 +49,9 @@ local EvidenceService = require(script.Parent.EvidenceService)
 local EquipmentService = require(script.Parent.EquipmentService)
 local TransportService = require(script.Parent.TransportService)
 local ListenerService = require(script.Parent.ListenerService)
+local HouseService = require(script.Parent.HouseService)
+local HidingService = require(script.Parent.HidingService)
+local MournerService = require(script.Parent.MournerService)
 
 type Phase = Expedition.Phase
 type Entry = Expedition.Entry
@@ -81,11 +84,12 @@ local departing: { [Player]: boolean } = setmetatable({}, { __mode = "k" }) :: a
 local departure = 0 -- os.clock() time the team leaves through the gate (0: no countdown)
 local watching: { [Player]: { [BasePart]: boolean } } = {} -- the bodies each spectator also streams around
 
--- Enables the pad a body may appear on now, and that one alone. nil: the Listener is close, wait.
+-- Enables the pad a body may appear on now, and that one alone. nil: the Listener or the Mourner is close, wait.
 local function aim(): SpawnLocation?
 	local near = {}
 	for name, pad in pads do
 		near[name] = ListenerService.Near(pad.Position, Round.ReturnClearance)
+			or MournerService.Near(pad.Position, Round.ReturnClearance)
 	end
 	local chosen = ChapterService.ReturnPad(near)
 	if not chosen then
@@ -352,7 +356,7 @@ local function reconcile()
 		elseif CharacterService.GetAlive(player) ~= entry.character then
 			onDied(player, entry.character)
 		else
-			entry.hunted = ListenerService.Hunting(player)
+			entry.hunted = ListenerService.Hunting(player) or MournerService.Hunting(player)
 		end
 	end
 end
@@ -504,6 +508,9 @@ local function reset()
 	TransportService.Reset()
 	TaskService.Reset(Expedition.Derive(seed, "electrical"))
 	ListenerService.Reset(Expedition.Derive(seed, "listener"))
+	HidingService.Reset()
+	HouseService.Reset()
+	MournerService.Reset(Expedition.Derive(seed, "mourner"))
 	table.clear(accepted)
 	for _, player in Players:GetPlayers() do
 		local character = player.Character

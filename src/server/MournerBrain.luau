@@ -319,7 +319,11 @@ end
 
 local function arrived(b: Brain): boolean
 	local goal = b.goal
-	return goal ~= nil and flat(goal - b.position).Magnitude <= b.arrive and math.abs(goal.Y - b.position.Y) < 8
+	if not goal or flat(goal - b.position).Magnitude > b.arrive then
+		return false
+	end
+	-- A light seen from outside may burn on another floor: she looks up at it.
+	return b.arrive >= b.config.LightDistance or math.abs(goal.Y - b.position.Y) < 8
 end
 
 local function chooseErrand(b: Brain, now: number): Errand
@@ -466,7 +470,7 @@ local function search(b: Brain, now: number)
 		calm(b, now)
 		return
 	end
-	b.goal, b.speed = place, b.config.Speed.Search
+	b.goal, b.speed, b.look = place, b.config.Speed.Search, nil
 	if not b.lookUntil then
 		if not arrived(b) then
 			return

@@ -1,23 +1,19 @@
 --!strict
 -- Between the Coats: a player on a wardrobe's rail, and her looking in (pure; time is explicit). Spec: tests/Coats.spec.
--- Values: Config/Mourner Coats and Closet. Contract: docs/m8_c1a/ACCEPTANCE_NOTES_088B.md section 3.
+-- Values: Config/Mourner Coats. The body on the rail: Shared/Rail. Contract: docs/m8_c1a/ACCEPTANCE_NOTES_088B.md section 3.
 -- Plan view of the inside: u runs along the rail (0: middle, positive: to the right of whoever stands inside looking
 -- out), depth away from the door. She stands outside at one side, opens a gap in the middle of the door and parts the
 -- coats behind it, so from the left she sees the right half of the inside, and the other way round.
 -- Physical concealment decides: the body overlaps what she can see, or it does not. Swinging coats and a face at the slats
 -- only give her a reason to look at a place. She never uses a position she did not see.
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Rail = require(ReplicatedStorage.Shared.Rail)
+
 local Coats = {}
 
 export type Side = "Left" | "Middle" | "Right"
-export type Body = {
-	width: number, -- inside of the wardrobe
-	u: number,
-	lean: number, -- 0: behind the coats, 1: face at the slats
-	direction: number, -- wanted: -1, 0, 1
-	fast: boolean,
-	leaning: boolean,
-	swingUntil: number,
-}
+type Body = Rail.Body
 export type Phase = "Step" | "Announced" | "Look" | "Final" | "Done"
 export type Visit = {
 	config: any,
@@ -39,27 +35,6 @@ export type Visit = {
 }
 
 local SIGN = { Left = -1, Middle = 0, Right = 1 }
-
-function Coats.Body(width: number): Body
-	return { width = width, u = 0, lean = 0, direction = 0, fast = false, leaning = false, swingUntil = 0 }
-end
-
--- How far the body can go to either side.
-function Coats.Travel(width: number, coats: any): number
-	return width / 2 - coats.Body - 0.05
-end
-
-function Coats.Move(body: Body, closet: any, coats: any, now: number, dt: number)
-	local travel = Coats.Travel(body.width, coats)
-	local before = body.u
-	local speed = if body.fast then closet.Fast else closet.Slow
-	body.u = math.clamp(before + body.direction * speed * dt, -travel, travel)
-	if body.fast and body.u ~= before then
-		body.swingUntil = now + coats.Swing
-	end
-	local step = dt / closet.LeanTime
-	body.lean = if body.leaning then math.min(1, body.lean + step) else math.max(0, body.lean - step)
-end
 
 -- What she can see at the body's depth through the gap, from one side.
 function Coats.Zone(side: Side, width: number, coats: any): (number, number)
@@ -106,7 +81,8 @@ end
 
 local function go(visit: Visit, side: Side, now: number)
 	visit.side, visit.phase = side, "Step"
-	visit.stepUntil = now + (if visit.alarmed then visit.config.Step / 2 else visit.config.Step)
+	local pause = visit.rng:NextNumber(visit.config.Step[1], visit.config.Step[2])
+	visit.stepUntil = now + (if visit.alarmed then pause / 2 else pause)
 	if not visit.alarmed then
 		visit.seen = 0
 	end

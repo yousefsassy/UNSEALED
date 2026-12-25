@@ -1,0 +1,203 @@
+--!strict
+-- What a player sees and reads of the Mourner (M8-C1a). Two layers that never mix (docs/M8_C1A_PLAN_088.md R2):
+--   atmosphere, for everyone above ground: a quiet sign that she hums near, far, or not at all (Workspace Mourner). It is
+--     no all-clear: humming only means that she hunts nobody now.
+--   personal, from the MournerCue remote to one player: she turns to you, reaches for you, looks into your closet, has
+--     found you. A caption and a darkening at the screen edges, on the same two switches as the Listener's (K and V).
+-- A cue is answered once (CueShown), after a frame with it has been drawn. That tells the server when this client showed
+-- it, not that anybody looked.
+-- Her head turns here, from the model's Gaze and Tilt. No sound yet: the hum is the owner's choice (#088B).
+-- Studio only: BindableFunction ReplicatedStorage.MournerInspect, with the drawn time of every cue and of the death;
+-- Player attribute TestAnswer makes this client answer late or never.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local ListenerCueTwin = require(script.Parent.Parent:WaitForChild("ListenerCueTwin"))
+local Mourner = require(ReplicatedStorage.Shared.Config.Mourner)
+local Zones = require(ReplicatedStorage.Shared.Zones)
+
+local DARK = Color3.fromHex("07090B")
+local FADED = Color3.fromHex("8A9298")
+-- How dark the edges get (1: not at all) and how quickly.
+local EDGE: { [string]: { to: number, time: number } } = {
+	Warning = { to = 0.45, time = 0.6 },
+	Look = { to = 0.45, time = 0.4 },
+	Windup = { to = 0.05, time = 0.5 },
+	Final = { to = 0.05, time = 0.5 },
+}
+local CAPTION: { [string]: string } = {
+	Warning = "SHE TURNS TOWARD YOU",
+	Windup = "SHE REACHES FOR YOU",
+	Final = "SHE HAS FOUND YOU. GET OUT OF HER SIGHT",
+	Wide = "SHE PULLS IT WIDE OPEN. GET OUT",
+	Left = "SHE LOOKS IN FROM YOUR LEFT",
+	Middle = "SHE LOOKS IN FROM THE MIDDLE",
+	Right = "SHE LOOKS IN FROM YOUR RIGHT",
+}
+
+local player = Players.LocalPlayer
+
+local MournerController = {}
+
+local caption: TextLabel
+local sign: TextLabel
+local edges: { Frame }
+local shown: string? = nil -- the cue on screen
+local warned = false -- the warning still holds beneath a shorter cue
+local yaw, pitch = 0, 0
+local record: { any } = {} -- Studio only
+
+local function closetModel(): Instance?
+	local name = player:GetAttribute("Closet")
+	local night = workspace:FindFirstChild("M8Night")
+	local closets = night and night:FindFirstChild("Closets")
+	return if closets and type(name) == "string" then closets:FindFirstChild(name) else nil
+end
+
+local function render()
+	local captions, visual = ListenerCueTwin.Switches()
+	local kind = shown
+	local words = kind and CAPTION[kind]
+	local closet = closetModel()
+	if kind == "Look" and closet then
+		words = CAPTION[closet:GetAttribute("Side") :: string] or words
+	elseif kind == "Final" and closet and closet:GetAttribute("Wide") then
+		words = CAPTION.Wide
+	end
+	caption.Visible = captions and words ~= nil
+	caption.Text = words or ""
+	local edge = if visual and kind then EDGE[kind] else nil
+	local info = TweenInfo.new(if edge then edge.time else 0.4, Enum.EasingStyle.Linear)
+	for _, band in edges do
+		TweenService:Create(band, info, { BackgroundTransparency = if edge then edge.to else 1 }):Play()
+	end
+end
+
+local function onCue(kind: string, id: number, sentAt: number, answer: RemoteEvent)
+	if kind == "Clear" then
+		warned, shown = false, nil
+	elseif kind == "Struck" then
+		shown = if warned then "Warning" else nil
+	else
+		warned = warned or kind == "Warning"
+		shown = kind
+	end
+	render()
+	if id == 0 then
+		return
+	end
+	RunService.PreRender:Wait() -- the frame that draws it begins
+	RunService.PreRender:Wait() -- and is done
+	if RunService:IsStudio() then
+		table.insert(record, { kind = kind, id = id, sent = sentAt, drawn = workspace:GetServerTimeNow() })
+		local fault = player:GetAttribute("TestAnswer") -- seconds this client answers late; below 0: never
+		if type(fault) == "number" then
+			if fault < 0 then
+				return
+			end
+			task.wait(fault)
+		end
+	end
+	answer:FireServer(id)
+end
+
+-- Between two looks the caption goes; the warning stays under it as long as she is after this player.
+local function step(dt: number)
+	local closet = closetModel()
+	local phase = closet and closet:GetAttribute("Phase")
+	if (shown == "Look" and phase ~= "Announced" and phase ~= "Look") or (shown == "Final" and phase ~= "Final") then
+		shown = if warned then "Warning" else nil
+		render()
+	end
+
+	local camera = workspace.CurrentCamera
+	local state = workspace:GetAttribute("Mourner")
+	local above = camera ~= nil and not Zones.Underground(camera.CFrame.Position)
+	sign.Visible = above and state ~= nil
+	local her = workspace:FindFirstChild("Mourner")
+	local root = her and her:FindFirstChild("HumanoidRootPart")
+	if above and state == "Humming" then
+		local near = root
+			and root:IsA("BasePart")
+			and (root.Position - camera.CFrame.Position).Magnitude <= Mourner.Near
+		sign.Text = if near then "~  HUMMING, NEAR" else "~  HUMMING, FAR AWAY"
+	else
+		sign.Text = "~  NO HUMMING"
+	end
+
+	local neck = root and root:FindFirstChild("Neck")
+	if her and neck and neck:IsA("Motor6D") then
+		local alpha = 1 - math.exp(-8 * dt)
+		yaw += ((her:GetAttribute("Gaze") :: number? or 0) - yaw) * alpha
+		pitch += ((her:GetAttribute("Tilt") :: number? or 0) - pitch) * alpha
+		neck.Transform = CFrame.Angles(0, math.rad(yaw), 0) * CFrame.Angles(math.rad(pitch), 0, 0)
+	end
+end
+
+local function onCharacter(character: Model)
+	shown, warned = nil, false
+	render()
+	local humanoid = character:WaitForChild("Humanoid", 10)
+	if humanoid and humanoid:IsA("Humanoid") then
+		humanoid.Died:Connect(function()
+			shown, warned = nil, false
+			render()
+			if RunService:IsStudio() then
+				table.insert(record, { kind = "Death", drawn = workspace:GetServerTimeNow() })
+			end
+		end)
+	end
+end
+
+function MournerController.Start()
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "MournerUI"
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	gui.DisplayOrder = 5 -- as the Listener's twin: under the round's blackout and debrief
+	edges = ListenerCueTwin.Edges(gui)
+	for _, band in edges do
+		band.BackgroundColor3 = DARK
+	end
+	caption = ListenerCueTwin.Label("Caption", gui, 20)
+	caption.Position = UDim2.new(0.5, 0, 1, -184) -- the Listener's slot: the two are never on the same level
+	caption.Size = UDim2.fromOffset(0, 36)
+	sign = ListenerCueTwin.Label("Humming", gui, 14)
+	sign.AnchorPoint = Vector2.new(1, 0)
+	sign.Position = UDim2.new(1, -16, 0, 72)
+	sign.Size = UDim2.fromOffset(0, 26)
+	sign.TextColor3 = FADED
+	gui.Parent = player:WaitForChild("PlayerGui")
+	render()
+
+	player.CharacterAdded:Connect(onCharacter)
+	if player.Character then
+		task.spawn(onCharacter, player.Character)
+	end
+	if RunService:IsStudio() then
+		local hook = Instance.new("BindableFunction")
+		hook.Name = "MournerInspect"
+		hook.OnInvoke = function(command: string?): any
+			if command == "Clear" then
+				table.clear(record)
+			end
+			return { record = record, shown = shown, caption = caption.Visible and caption.Text, sign = sign.Text }
+		end
+		hook.Parent = ReplicatedStorage
+	end
+	RunService.PreRender:Connect(step)
+
+	-- The remotes exist only while she is on (MournerService).
+	local remotes = ReplicatedStorage:WaitForChild("Remotes")
+	local answer = remotes:WaitForChild("CueShown", 10) :: RemoteEvent?
+	local cue = remotes:WaitForChild("MournerCue", 10) :: RemoteEvent?
+	if cue and answer then
+		cue.OnClientEvent:Connect(function(kind: string, id: number, sentAt: number)
+			onCue(kind, id, sentAt, answer)
+		end)
+	end
+end
+
+return MournerController

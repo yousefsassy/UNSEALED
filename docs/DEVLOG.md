@@ -12,6 +12,15 @@ Entry template:
 
 ---
 
+## 2026-12-25: M8-C1a.0 to C1a.4b, the Mourner's ordinary evening and Between the Coats (#088B)
+- **Done:** the Listener's walking and strike code shared without a change in his behaviour; the Mourner walks her errands, works the front door by hand, notices by sight, warns one player at a time, hunts, strikes, looks into closets she saw somebody enter; closets with one shared truth; Between the Coats playable, with a trial switch for the owner.
+- **Files:** new `HouseService`, `HidingService`, `MournerService`, `MournerBrain`, `Warnings`, `Sight`, `Coats`, `Walker`, `Strike`, `Shared/Rail`, `Config/Mourner`, `MournerController`, `HidingController`, specs, `tests/MournerRun.luau`, `places/recovery/M8_C1A_Patch.luau`, `docs/m8_c1a/`; small changes in both bootstraps, `RoundService`, `EquipmentService`, `ListenerService`, `ListenerCueTwin`, `CharacterController`, `ChapterController`.
+- **Studio changes:** `ServerStorage.M8Night` added; no B2 object changed. New place checkpoint ([places/README](../places/README.md)).
+- **Decisions:** #088B ([DECISIONS](DECISIONS.md)): step 1 approved, the photograph falls on the ground, what an acknowledgement proves, Step 2 answers in principle only.
+- **Tests:** Passed (simulated, one client): 277 of 277 specs and everything in [RESULTS](m8_c1a/RESULTS.md). Untested: two clients (9.7 GB of memory free, about 12.6 needed), phone, frame rate with her on, B2 and Listener regression with her on, any human judgement.
+- **Known issues:** a blind left-right rhythm of 3.5 to 4 s survives the coats about 70 % of the time; the night is still bright outside.
+- **Next:** the owner plays Between the Coats and decides. C1a.5 can go on without that.
+
 ## 2026-12-24: M8-B2 closeout, technically accepted (#087)
 - **Done:** the owner finished the chapter by hand and accepted B2 as a technical foundation, not as an experience. Final regression on the exact candidate, feedback recorded, checkpoint, documents, two local commits, backup. No gameplay code, place or test file changed.
 - **Files:** new [ACCEPTANCE_087](m8_b2/ACCEPTANCE_087.md); ROADMAP (C1a/C1b/C2a/C2b, creative quality requirements, open items 21 to 23), both C1 handoffs, DECISIONS, INDEX, CURRENT_MILESTONE, `archive/M8_PHASE_LOG`, `places/README`, one status line in the #086 proposal. The missing #086 entry below went into its own commit with the #086 documents.

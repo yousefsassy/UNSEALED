@@ -7,6 +7,19 @@ return {
 	Enabled = false,
 
 	TickInterval = 0.1,
+	AppearDistance = 60, -- she comes back into the evening at an errand at least this far from everybody, or the farthest
+	Stranded = 4, -- errands in a row she could not reach: put at the front step, if nobody sees it
+
+	-- The front door (Services/HouseService). She stops this far before it and opens it by hand.
+	Door = {
+		Time = 0.6,
+		Clear = 3, -- nobody this close to the line, or it does not shut
+		Stop = 4,
+		Behind = 4, -- past it by this much: she turns and shuts it, on an ordinary errand
+		Patience = 3, -- seconds she waits for somebody in the way, then she leaves it open
+		Slack = 3,
+		Rate = { Burst = 3, PerSecond = 1.5 },
+	},
 
 	-- Body. The agent size is the widest and tallest she may be drawn in the graybox (ROADMAP open item 17).
 	Eye = 8, -- eye height above the floor
@@ -42,6 +55,8 @@ return {
 		-- A lit flashlight: the lens shows to anyone it points at, the lit spot to anyone who can see that place.
 		LensDot = 0.5,
 		SpotRange = 45,
+		LampShare = 0.5, -- of a lamp's range: a body this close, with a clear line to it, stands in its light
+		LampLeast = 0.3, -- dimmer lamps light nobody
 	},
 
 	-- Attention.
@@ -74,6 +89,7 @@ return {
 	FrontArcDot = 0.5,
 	MovingWindup = true, -- experiment (C1a.6): false stands still, as he does
 	WindupTurn = 45, -- degrees per second while winding up
+	WindupStop = 3.5, -- closer than this she no longer comes on
 	AttackCooldown = 1.5,
 
 	-- Cues to one player. Lead: how long it must be up after that player's client answered. Wait: how long an answer is
@@ -113,7 +129,13 @@ return {
 		Slow = 1.5,
 		Fast = 4.5,
 		LeanTime = 0.35,
+		ExitTime = 0.35,
+		ExitRoom = 3, -- studs in front of the door, and to either side, where a body can step out
+		Slack = 3,
+		Rate = { Burst = 3, PerSecond = 1.5 },
 		MoveRate = { Burst = 20, PerSecond = 20 },
+		Stand = 3.2, -- how far from the door she stops before she opens it
+		Empty = 2, -- seconds she looks into an empty one
 	},
 
 	-- Between the Coats (src/server/Coats). Off: she opens a closet she saw somebody enter, after the full warning.
@@ -129,8 +151,10 @@ return {
 		Clear = 0.4, -- share of the body she must see
 		Discover = 0.7, -- seconds of that until she is sure
 		Swing = 1, -- seconds the coats swing after a fast move
-		Step = 1.1, -- seconds she takes to another side
-		Look = { 1.6, 2.4 },
+		-- Seconds she takes to another side, and seconds she looks in. Wide on purpose: at a fixed 1.1 s a blind left-right
+		-- rhythm lived 96 % of the time.
+		Step = { 0.6, 2.6 },
+		Look = { 1.2, 3.2 },
 		Least = 2, -- looks
 		Most = 4,
 		SeenAt = 14, -- distance at which she can notice coats or a face at the slats

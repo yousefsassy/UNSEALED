@@ -45,3 +45,25 @@ runs during solo Play, without changing the place. Evidence is simulated (reset 
 3. **Client:** `ReplicatedStorage.LeakProbeQuery:Invoke()` and `ReplicatedStorage.MovementAudioInspect:Invoke()`.
    Pass: `removedRetained` is 0 (right after a death cycle one body can remain until the next cycle, which releases it)
    and `owned` is 1. The unrepaired M6 code kept every removed character (10 of 10).
+
+## The Mourner live: `MournerRun.luau` (M8-C1a)
+
+Solo Play with the `ServerStorage` attribute `MournerEnabled = true` (`RoundAdmitTime` and `RoundReturnDelay` = 1 save time),
+Studio in front (check the FPS first). From `execute_luau` on the **Server**; evidence is simulated.
+
+```lua
+local R = require(game.ServerStorage.Tests.MournerRun)
+R.Places()                      -- she walks to every place and closet front
+R.Door("gate", "cabinet")       -- out and in by the front door, one answer in every frame
+R.Corners()                     -- she gets away from corners where no path can begin
+R.SafeRooms()                   -- nobody is hunted there
+R.Caught(15, 40)                -- standing still in the open
+R.Faults({ 0, -1, 0.6, 1.5 })   -- late (seconds) or missing (-1) answers, in the open and in a closet
+R.Unseen({ "Stairs" }, Vector3.new(-88, -36, 97), Vector3.new(-88, -36, 84)) -- hunted, hidden unseen, still
+R.InFront("still")              -- she stands before every occupied closet; "peeking" must be found
+R.Habit("Stairs", "careful", 4) -- confrontations with a fixed habit
+R.SightMap(9)                   -- what she notices from her errands (2 minutes)
+R.Evening(1800)                 -- unattended; put it in task.spawn and read the result later
+```
+
+What the victim's screen showed: `ReplicatedStorage.MournerInspect:Invoke().record` on the **Client**.

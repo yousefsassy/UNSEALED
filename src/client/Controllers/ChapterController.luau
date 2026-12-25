@@ -23,6 +23,8 @@ local REASONS: { [string]: string } = {
 	nobody = "NO TEAMMATE CLOSE ENOUGH",
 	full = `YOU CAN CARRY {Flashlight.Battery.MaxSpares} SPARE BATTERIES AT MOST`,
 	taken = "NOTHING LEFT HERE FOR YOU",
+	occupied = "SOMEBODY IS ALREADY IN THERE",
+	inway = "SOMETHING IS IN THE WAY",
 }
 
 local ChapterController = {}
