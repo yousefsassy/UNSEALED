@@ -7,6 +7,7 @@
 --   Journal (J, gamepad Select, or a tap on the objective line): every open lead, then what the team knows.
 -- The journal closes for the terminal, the wiring panel and the results; it never pauses the game.
 local ContextActionService = game:GetService("ContextActionService")
+local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
@@ -14,6 +15,7 @@ local UserInputService = game:GetService("UserInputService")
 local ChapterState = require(script.Parent.Parent:WaitForChild("ChapterState"))
 local Chapter = require(ReplicatedStorage.Shared.Config.Chapter)
 local Journal = require(ReplicatedStorage.Shared.Config.Journal)
+local NightTest = require(ReplicatedStorage.Shared.Config.NightTest) -- horror test
 local Objective = require(ReplicatedStorage.Shared.Objective)
 local Zones = require(ReplicatedStorage.Shared.Zones)
 
@@ -78,7 +80,17 @@ local function limit(parent: Instance, x: number, y: number)
 	size.Parent = parent
 end
 
+-- Horror test: its own objective and notes instead of the chapter's, for as long as Workspace NightTest is there.
+local function nightTest(): { notes: { string }, answer: string? }?
+	local json = workspace:GetAttribute("NightTest")
+	return if type(json) == "string" then HttpService:JSONDecode(json) else nil
+end
+
 local function leads(): { Objective.Lead }
+	local test = nightTest()
+	if test then
+		return { { Goal = test.answer or NightTest.Goal, Hint = NightTest.Hint } }
+	end
 	local state = ChapterState()
 	local eye = workspace.CurrentCamera.CFrame.Position
 	local offset = road.CFrame:PointToObjectSpace(eye)
@@ -96,8 +108,12 @@ local function stalled(): boolean
 end
 
 local function draw(open: { Objective.Lead }, hints: boolean)
-	local facts = ChapterState().facts
+	local test = nightTest()
+	local facts = if test then {} else ChapterState().facts
 	local rows: { { any } } = { { "WHAT WE COULD DO", 13, STENCIL, MONO } }
+	for _, words in if test then NightTest.Sheet else {} do
+		table.insert(rows, { words, 14, STENCIL, MONO })
+	end
 	for _, lead in open do
 		table.insert(rows, { lead.Goal, 16, AMBER, MONO_BOLD })
 		if hints then
@@ -111,7 +127,10 @@ local function draw(open: { Objective.Lead }, hints: boolean)
 			table.insert(rows, { entry[2], 14, STENCIL, MONO })
 		end
 	end
-	if next(facts) == nil then
+	for _, note in if test then test.notes else {} do
+		table.insert(rows, { note, 15, STENCIL, MONO_BOLD })
+	end
+	if next(facts) == nil and not (test and #test.notes > 0) then
 		table.insert(rows, { "Nothing yet.", 14, STENCIL, MONO })
 	end
 	local parts = {}
@@ -163,6 +182,10 @@ local function refresh()
 	local agent = player:GetAttribute("Agent")
 	-- Returning: a blackout. A phone has no room beside a panel, and the line would catch its taps.
 	line.Visible = playing and agent ~= "Returning" and not (onTouch() and player:GetAttribute("OpenPanel"))
+	local test = nightTest()
+	if workspace:GetAttribute("NoticesHidden") and not (test and test.answer) then
+		line.Visible = false
+	end
 	if sheet.Visible and (not playing or player:GetAttribute("OpenPanel")) then
 		setOpen(false)
 	end
@@ -281,7 +304,7 @@ function JournalController.Start()
 		end
 		return Enum.ContextActionResult.Sink
 	end, false, Enum.KeyCode.J, Enum.KeyCode.ButtonSelect)
-	for _, name in { "Chapter", "Phase" } do
+	for _, name in { "Chapter", "Phase", "NightTest" } do
 		workspace:GetAttributeChangedSignal(name):Connect(refresh)
 	end
 	case:GetAttributeChangedSignal("State"):Connect(refresh)

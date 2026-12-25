@@ -48,6 +48,9 @@ local GLIDE, FOLLOW = 5, 12 -- per second, of an anchored body to its pose; alon
 local trial: string? = nil
 local bottom = math.huge -- ten studs below her lowest place
 local ASIDE = 3 -- studs
+local DIRECT: any = table.clone(Mourner) -- a path to that very point, none beside it
+DIRECT.AlternativeGoals = 0
+local STOREY = 4 -- a path that ends this much higher or lower than its goal leads to another floor
 local ARRIVED = 2.4 -- of her place before a closet; a path counts as walked 2 studs short of its end (Walker)
 
 type Nav = {
@@ -60,6 +63,7 @@ type Nav = {
 	failures: number,
 	checkAt: number,
 	checkFrom: Vector3?,
+	below: boolean, -- this path ends as near as she gets to somebody out of reach
 }
 -- Her visit to one closet. Walk: on the way. Visit: Between the Coats. Open: Coats switched off. Empty: nobody there.
 type Call = {
@@ -116,8 +120,14 @@ local function turned(from: Vector3, to: Vector3, most: number): Vector3
 	return Vector3.new(math.sin(angle), 0, math.cos(angle))
 end
 
+-- Horror test only (NightTestService): told of every entry of the log.
+MournerService.Noted = nil :: ((any) -> ())?
+
 local function note(entry: any)
 	entry.t = math.round(os.clock() * 100) / 100
+	if MournerService.Noted then
+		MournerService.Noted(entry)
+	end
 	table.insert(log, entry)
 	if #log > LOG_SIZE then
 		table.remove(log, 1)
@@ -135,6 +145,7 @@ local function newNav(): Nav
 		failures = 0,
 		checkAt = 0,
 		checkFrom = nil,
+		below = false,
 	}
 end
 nav = newNav()
@@ -262,6 +273,12 @@ local function watchCloset(b: Brain.Brain, player: Player, now: number)
 	end
 end
 
+-- A client only claims its stance. Whoever the server measures running does not crouch.
+local function moving(player: Player, claimed: string): string
+	local tier = NoiseService.GetTier(player)
+	return if tier == "High" then "Sprint" elseif tier == "Moderate" and claimed == "Crouch" then "Walk" else claimed
+end
+
 local function look(b: Brain.Brain, now: number, living: { [Player]: BasePart })
 	for player, body in living do
 		local closet, phase = HidingService.Of(player)
@@ -273,12 +290,13 @@ local function look(b: Brain.Brain, now: number, living: { [Player]: BasePart })
 			continue
 		end
 		local at = body.Position
-		if trial or MournerService.Safe(at) then
+		if trial then
 			Brain.Safe(b, player, at, now)
 			continue
 		end
 		local character = player.Character :: Model
-		local stance = character:GetAttribute("Stance") :: string
+		local claimed = character:GetAttribute("Stance") :: string
+		local stance = if closet then claimed else moving(player, claimed) -- into and out of a closet the server moves them
 		local offset = eye() - at
 		local lens = character:GetAttribute("Flashlight") == true
 			and flat(offset).Magnitude > 0
@@ -300,7 +318,12 @@ local function look(b: Brain.Brain, now: number, living: { [Player]: BasePart })
 			view.share = 0
 		end
 		local rate = Sight.Rate(view, Mourner.Sight)
-		if rate > 0 then
+		if MournerService.Safe(at) then
+			if rate > 0 then -- unseen in there, they are simply gone
+				Brain.Safe(b, player, at, now)
+			end
+			continue
+		elseif rate > 0 then
 			Brain.See(b, player, at, rate, now)
 		end
 		if closet and phase == "Entering" then
@@ -341,6 +364,9 @@ local function notices(b: Brain.Brain, now: number)
 		return (at - eye()).Magnitude <= range and inCone(at) and clear(eye(), at)
 	end
 	if HouseService.LeftOpen() and sees(HouseService.DoorAt(), Mourner.Notices.DoorRange) then
+		local outside = HouseService.DoorSide(root.Position) > 0
+		local stand = if outside then Mourner.Notices.DoorThrough else Mourner.Notices.DoorStand
+		doorChore.position = HouseService.DoorAt() * Vector3.new(1, 0, 1) + Vector3.new(-stand, doorChore.position.Y, 0)
 		Brain.Notice(b, doorChore, now)
 	elseif PhotographService.Missing() and sees(photographChore.look, Mourner.Notices.PhotographRange) then
 		Brain.Notice(b, photographChore, now)
@@ -373,17 +399,67 @@ local function computeAside(goal: Vector3): { PathWaypoint }?
 	if #workspace:GetPartBoundsInBox(CFrame.new(root.Position), box, touching) == 0 then
 		return nil
 	end
-	local only = table.clone(Mourner) :: any
-	only.AlternativeGoals = 0
 	local from = root.Position
 	for i = 0, 7 do
 		local angle = i / 8 * 2 * math.pi
 		local at = from + Vector3.new(math.cos(angle), 0, math.sin(angle)) * ASIDE
 		if Strike.ClearLine(from, at, model) then
-			local waypoints = Walker.Compute(at, goal, only, MournerService.Safe)
+			local waypoints = Walker.Compute(at, goal, DIRECT, MournerService.Safe)
 			if waypoints then
 				return waypoints
 			end
+		end
+	end
+	return nil
+end
+
+-- Yields. To somebody she sees on a perch or in a gap: the nearest place, on her side first, from which she sees them
+-- still. From there a step closer, where only her body has to fit.
+local function computeBelow(target: Vector3): { PathWaypoint }?
+	local ground = RaycastParams.new()
+	ground.FilterDescendantsInstances = bodies
+	ground.RespectCanCollide = true
+	local feet = target.Y - 3
+	local mine = flat(root.Position - target)
+	local towards = math.atan2(mine.Z, mine.X)
+	local spots: { { at: Vector3, order: number } } = {}
+	local perch = false
+	for ring, away in Mourner.BelowRings do
+		for i, turn in { 0, 1, -1, 2, -2, 3, -3, 4 } do
+			local angle = towards + turn * math.pi / 4
+			local out = Vector3.new(math.cos(angle), 0, math.sin(angle)) * away
+			local floor = workspace:Raycast(target + out, Vector3.new(0, -50, 0), ground)
+			if floor then
+				local at = floor.Position
+				local sees = clear(at + Vector3.new(0, Mourner.Eye, 0), target + Vector3.new(0, 1, 0))
+				table.insert(spots, { at = at, order = (if sees then 0 else 1000) + ring * 10 + i })
+				perch = perch or at.Y < feet - 2
+			end
+		end
+	end
+	table.sort(spots, function(x, y)
+		return x.order < y.order
+	end)
+	local tries = 0
+	for _, spot in spots do
+		if perch and spot.at.Y > feet - 2 then
+			continue -- up there with them
+		end
+		tries += 1
+		if tries > Mourner.BelowTries then
+			break
+		end
+		local waypoints = Walker.Compute(root.Position, spot.at + Vector3.new(0, 3, 0), DIRECT, MournerService.Safe)
+		if waypoints and math.abs(waypoints[#waypoints].Position.Y - spot.at.Y) < STOREY then
+			local last = waypoints[#waypoints].Position
+			local closer = flat(target - last)
+			if closer.Magnitude > 0.1 then
+				local at = last + closer.Unit * math.min(Mourner.BelowStep, closer.Magnitude)
+				if clear(at + Vector3.new(0, Mourner.Eye, 0), target + Vector3.new(0, 1, 0)) then
+					table.insert(waypoints, PathWaypoint.new(at, Enum.PathWaypointAction.Walk))
+				end
+			end
+			return waypoints
 		end
 	end
 	return nil
@@ -394,16 +470,25 @@ local function requestPath(b: Brain.Brain, goal: Vector3, now: number)
 	local mine, id = nav, nav.request
 	nav.computing, nav.goal, nav.computedAt = true, goal, now
 	cost.paths += 1
+	local hunting = b.state == "Hunt"
+	local light = b.state == "Approach" and b.attention == nil -- may shine anywhere: she looks up at it
 	task.spawn(function()
-		local first = 2 -- the first point is where she stands
-		local waypoints = Walker.Compute(root.Position, goal, Mourner, MournerService.Safe)
+		local first, below = 2, false -- the first point is where she stands
+		local waypoints = Walker.Compute(root.Position, goal, if hunting then DIRECT else Mourner, MournerService.Safe)
 		if not waypoints then
 			first, waypoints = 1, computeAside(goal)
+		end
+		if waypoints and not light and math.abs(waypoints[#waypoints].Position.Y - goal.Y + 3) > STOREY then
+			waypoints = nil -- somebody on a cabinet is not upstairs, where the engine's nearest floor may be
+		end
+		if not waypoints and hunting then
+			waypoints = computeBelow(goal)
+			first, below = 2, waypoints ~= nil
 		end
 		if nav ~= mine or nav.request ~= id then
 			return -- stopped, reset, or a newer request replaced this one
 		end
-		nav.computing = false
+		nav.computing, nav.below = false, below
 		if waypoints then
 			nav.waypoints, nav.index = waypoints, math.min(first, #waypoints)
 			nav.checkAt, nav.checkFrom = os.clock() + Mourner.StuckWindow, root.Position
@@ -430,8 +515,8 @@ local function navigate(b: Brain.Brain, goal: Vector3?, now: number)
 		return
 	end
 	local old = nav.goal
-	local moved = old == nil or (goal - old).Magnitude > Mourner.RepathDistance
 	local ended = Walker.AtEnd(nav.waypoints, nav.index, root)
+	local moved = old == nil or (goal - old).Magnitude > (if ended then 1 else Mourner.RepathDistance)
 	if not nav.computing then
 		if moved and old and (goal - old).Magnitude > 12 then
 			nav.failures = 0 -- another destination
@@ -440,13 +525,17 @@ local function navigate(b: Brain.Brain, goal: Vector3?, now: number)
 			requestPath(b, goal, now)
 		end
 	end
-	if not nav.waypoints then
+	local waypoints = nav.waypoints
+	if not waypoints then
 		return
 	end
-	if ended and not moved and not nav.computing and flat(goal - root.Position).Magnitude > b.arrive then
-		if b.state ~= "Hunt" then
-			unreachable(b, now) -- the path ended at an alternative point short of the goal
-		end
+	-- Whether this path ever led to its goal, whoever has walked on since.
+	local offset = goal - waypoints[#waypoints].Position - Vector3.new(0, STAND, 0) -- as she would stand there
+	local short = nav.below
+		or flat(offset).Magnitude > b.arrive
+		or (b.state == "Hunt" and math.abs(offset.Y) > Mourner.StrikeVertical)
+	if ended and not moved and not nav.computing and short then
+		unreachable(b, now)
 		return
 	end
 	if now >= nav.checkAt then
@@ -466,6 +555,18 @@ local function navigate(b: Brain.Brain, goal: Vector3?, now: number)
 		end
 		nav.checkAt, nav.checkFrom = now + Mourner.StuckWindow, root.Position
 	end
+end
+
+-- Close to somebody she sees, nothing between them: there she stands and turns to them. She never walks into a body.
+local function stands(b: Brain.Brain, now: number): boolean
+	local person = if b.state == "Hunt" then b.people[b.target] else nil
+	if not person or person.seenAt < now then
+		return false
+	end
+	local offset = person.position - root.Position
+	return flat(offset).Magnitude < Mourner.WindupStop
+		and math.abs(offset.Y) <= Mourner.StrikeVertical
+		and Strike.ClearLine(root.Position, person.position, model)
 end
 
 -- The front door. Returns the point she turns to while she stands and works it; nil: nothing to do here.
@@ -614,7 +715,8 @@ local function resolve(attack: Brain.Attack): string
 		return "safe"
 	end
 	local miss = Strike.Miss(root.Position, body.Position, attack.facing, Mourner)
-	if miss then
+	-- Who is inside her, which only a jump allows (shed), is at no side of her.
+	if miss and not (miss == "arc" and flat(body.Position - root.Position).Magnitude < 1.5) then
 		return miss
 	elseif not Strike.ClearLine(root.Position, body.Position, model) then
 		return "blocked"
@@ -914,6 +1016,32 @@ local function forget(b: Brain.Brain, living: { [Player]: BasePart }, now: numbe
 	end
 end
 
+-- Nobody stands on her. A jump goes higher than her shoulders; up there she could not reach them, and they could go on
+-- from her onto a roof. Whoever is in the air beside her passes through her, and is solid to her again once clear. This
+-- keeps her from being shoved by such a body; that it does not land on her is decided on its own screen (MournerController).
+local function shed(body: BasePart)
+	local character = body.Parent :: Instance
+	local away = flat(body.Position - root.Position).Magnitude
+	local floor = RaycastParams.new()
+	floor.FilterDescendantsInstances = bodies
+	floor.RespectCanCollide = true
+	local air = away <= Mourner.ShedRange and not workspace:Raycast(body.Position, Vector3.new(0, -4.5, 0), floor)
+	local apart = character:FindFirstChild("PastHer")
+	if air and not apart then
+		local folder = Instance.new("Folder")
+		folder.Name = "PastHer"
+		for _, part in character:GetDescendants() do
+			if part:IsA("BasePart") then
+				local pair = Instance.new("NoCollisionConstraint")
+				pair.Part0, pair.Part1, pair.Parent = root, part, folder
+			end
+		end
+		folder.Parent = character
+	elseif apart and not air and away > 3 then -- never while they overlap: the engine would throw them apart
+		apart:Destroy()
+	end
+end
+
 -- Four errands in a row out of reach: something holds her. Put at the front step, only if nobody can see either place.
 local function rescue(living: { [Player]: BasePart })
 	local fallen = root.Position.Y < bottom -- left the world: the engine would delete her for good
@@ -942,7 +1070,11 @@ local function publish(b: Brain.Brain)
 	local yaw = math.deg(math.atan2(forward:Cross(gaze).Y, forward:Dot(gaze)))
 	m:SetAttribute("Gaze", math.round(yaw / 3) * 3)
 	m:SetAttribute("Tilt", math.round(tilt / 5) * 5)
-	workspace:SetAttribute("Mourner", if b.hums then "Humming" else "Silent")
+	local sign = if b.hums then "Humming" else "Silent"
+	if workspace:GetAttribute("Mourner") ~= sign then
+		workspace:SetAttribute("Mourner", sign)
+		note({ what = sign, state = b.state, errand = b.errand and b.errand.name, chore = b.chore and b.chore.kind })
+	end
 	for _, player in Players:GetPlayers() do
 		local watched = b.state == "Closet" and b.target == player
 		player:SetAttribute("Watched", if watched then true else nil)
@@ -992,7 +1124,14 @@ local function step(now: number)
 		aroundAt = now + 0.5
 		survey(living)
 	end
+	for _, body in living do
+		shed(body)
+	end
 	b.position, b.facing = root.Position, flat(root.CFrame.LookVector).Unit
+	b.atSafe = false
+	for _, away in { Vector3.xAxis, -Vector3.xAxis, Vector3.zAxis, -Vector3.zAxis } do
+		b.atSafe = b.atSafe or MournerService.Safe(root.Position + away * 8)
+	end
 	forget(b, living, now)
 	look(b, now, living)
 	notices(b, now)
@@ -1034,6 +1173,7 @@ local function step(now: number)
 			local c = call
 			local goal = if c and c.stage == "Walk"
 				then HidingService.Point(c.closet, 0, Mourner.Closet.Stand) + Vector3.new(0, 3, 0)
+				elseif stands(b, now) then nil
 				else b.goal
 			if nav.waypoints and not nav.checkFrom then
 				nav.checkAt, nav.checkFrom = now + Mourner.StuckWindow, root.Position
@@ -1101,6 +1241,10 @@ local function snapshot(): any
 		Around = around[Players:GetPlayers()[1]],
 		Door = HouseService.DoorState(),
 		Chore = b.chore and b.chore.kind,
+		Below = b.below ~= nil,
+		Rounds = b.rounds,
+		Waiting = b.waitUntil ~= nil,
+		Guesses = b.guesses,
 		Happened = b.happened,
 		Cost = cost,
 		Log = log,
@@ -1120,6 +1264,7 @@ local function test(command: string?, arg: any): any
 			Brain.Drop(b, player, os.clock())
 		end
 		table.clear(b.watched)
+		table.clear(b.spared)
 		b.position, b.state, b.errand, b.stayUntil = root.Position, "Routine", nil, nil
 		b.goal, b.look, b.restUntil = nil, root.Position + arg[2] * 10, os.clock() + 3
 	elseif command == "Errand" then -- its name: she sets out now
@@ -1156,6 +1301,8 @@ local function test(command: string?, arg: any): any
 		Brain.See(b, arg[1], (arg[1].Character :: Model):GetPivot().Position, 0, os.clock())
 		b.people[arg[1]].certainty = 1
 		Brain.Entered(b, arg[1], arg[2], os.clock())
+	elseif command == "Set" then -- { key of Config/Mourner, value }: to compare variants within one session
+		(Mourner :: any)[arg[1]] = arg[2]
 	elseif command == "Clear" then
 		table.clear(log)
 	end

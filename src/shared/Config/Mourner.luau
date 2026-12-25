@@ -21,6 +21,8 @@ return {
 		Rate = { Burst = 3, PerSecond = 1.5 },
 	},
 
+	ShedRange = 8, -- somebody in the air this near passes through her instead of landing on her
+
 	-- Body. The agent size is the widest and tallest she may be drawn in the graybox (ROADMAP open item 17).
 	Eye = 8, -- eye height above the floor
 	AgentRadius = 2.5,
@@ -71,8 +73,9 @@ return {
 
 	-- Hunting.
 	LoseAfter = 2, -- unseen this long: her speed fades and she may lose you
-	FadeSpeed = true, -- experiment (C1a.6): false resets the speed at once
+	FadeSpeed = true, -- experiment (C1a.6): false resets the speed at the first corner
 	HuntMemory = 6, -- unseen this long: she stops hunting and searches
+	LookAhead = 12, -- studs past the last place she saw them, the way they were going: there she looks
 	SwitchLock = 2,
 	SwitchCloser = 0.6, -- another player counts only when this much closer than the target
 	SearchTime = 25,
@@ -80,6 +83,19 @@ return {
 	SearchReach = 30,
 	SearchLook = 3,
 	SafeWatch = 8, -- she sees somebody in a safe place
+	-- Somebody she sees and has no way to (on a perch, in a gap): she stands as near as she gets and looks, this long in
+	-- all, then leaves them alone until they come away from there. What a perch does to them is an open decision (C1a.6).
+	BelowTime = 8,
+	SparedWithin = 3, -- small: whoever steps down beside it is no longer up there
+	BelowRings = { 3, 6, 9, 12 }, -- studs around them, where she looks for a place to stand
+	BelowTries = 8, -- paths, a tenth of a second each
+	BelowStep = 1.5, -- beyond the end of that path, as far as her body fits
+	-- Experiment (C1a.6). After one person has run this many rounds before her eyes, when she next loses sight of them, she
+	-- stays where she last saw them and looks back. Once a hunt, never beside a safe room. 0: never.
+	Circles = 2,
+	CircleArea = 40, -- square studs their way must enclose; the smallest things to run round take about 100
+	CircleLost = 0.5, -- seconds out of sight after that many rounds
+	CircleWait = 12,
 	AfterKill = 4,
 
 	-- Striking. Instantly lethal; every death has had its full warning (src/server/Warnings).
@@ -127,6 +143,7 @@ return {
 		PhotographRange = 16,
 		LeftFor = 4, -- seconds since a player opened the door: left open, not in use
 		DoorStand = 3.6, -- from its line, on the inside; farther than Door.Clear
+		DoorThrough = 5.8, -- the same when she comes in from the yard: she stops up to 2.4 short, clear of it herself
 		ChairStand = 2.7,
 		SwitchStand = 2.9,
 		Turn = 0.8, -- seconds she turns to a thing before her hand moves

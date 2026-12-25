@@ -221,6 +221,20 @@ return function(t: any)
 		expect.truthy(b.state ~= "Hunt")
 	end)
 
+	t.test("out of sight she looks the way they were going, and still goes to where she last saw them", function()
+		local b = fresh()
+		run(b, 0, 2, standing(alice, V(20, 0, 0), 0.1, 2))
+		for i = 1, 5 do -- past her, towards +Z
+			Brain.See(b, alice, V(20, 0, i * 2), 1, 2 + i * TICK)
+			Brain.Tick(b, 2 + i * TICK)
+			expect.truthy((b.look - V(20, 0, i * 2)).Magnitude < 1e-3) -- in sight: at them
+		end
+		Brain.Tick(b, 2.7)
+		expect.equal(b.state, "Hunt")
+		expect.truthy((b.look - V(20, 0, 10 + Config.LookAhead)).Magnitude < 1e-3)
+		expect.truthy((b.goal - V(20, 0, 10)).Magnitude < 1e-3)
+	end)
+
 	t.test("she gets faster in sight and slower once you are gone", function()
 		local b = fresh()
 		run(b, 0, 9, standing(alice, V(400, 0, 0), 0.1, 2))
@@ -302,6 +316,15 @@ return function(t: any)
 		expect.equal(#got.strikes, 0)
 	end)
 
+	t.test("watching a safe place she still sees somebody else", function()
+		local b = fresh()
+		run(b, 0, 2, standing(alice, V(20, 0, 0), 0.1, 2))
+		Brain.Safe(b, alice, V(20, 0, 0), 2)
+		local _, got = run(b, 2, 2, standing(bob, V(10, 0, 5), 0.1, 2))
+		expect.equal(b.target, bob)
+		expect.truthy(first(got, "Warning", bob))
+	end)
+
 	t.test("dead or gone: nothing about them stays, in any state", function()
 		for _, seconds in { 0.6, 2, 5 } do
 			local b = fresh()
@@ -329,6 +352,150 @@ return function(t: any)
 		end)
 		expect.falsy(far)
 		expect.truthy(b.state == "Return" or b.state == "Routine")
+	end)
+
+	t.test("out of her reach: one warning, one long look, no windup, then left alone until they come away", function()
+		local b = fresh()
+		local at = V(12, 9, 0)
+		local see = standing(alice, at, 0.1, 2)
+		local function each(now: number, brain: any)
+			Brain.See(brain, alice, at, 2, now)
+			see(now, brain)
+			if brain.state == "Hunt" and brain.goal then
+				Brain.Unreachable(brain, now)
+			end
+			return nil
+		end
+		local now, got = run(b, 0, 40, each)
+		local warnings = 0
+		for _, cue in got.cues do
+			warnings += if cue.kind == "Warning" then 1 else 0
+		end
+		expect.equal(warnings, 1)
+		expect.equal(first(got, "Windup"), nil)
+		local held = first(got, "Clear").at - first(got, "Warning").at
+		expect.truthy(held > Config.BelowTime and held < Config.BelowTime + 3)
+		expect.truthy(b.state == "Return" or b.state == "Routine")
+		at = V(12, 5, 0)
+		see = standing(alice, at, 0.1, 2)
+		local _, after = run(b, now, 5, each)
+		expect.truthy(first(after, "Warning", alice)) -- a step down is enough: a new hunt with its own warning
+	end)
+
+	t.test("whoever she can get to matters more than somebody out of reach", function()
+		local b = fresh()
+		local up, there = standing(alice, V(10, 9, 0), 0.1, 2), standing(bob, V(40, 0, 0), 0.1, 2)
+		local _, got = run(b, 0, 5, function(now, brain)
+			up(now, brain)
+			if now > 2 then
+				there(now, brain)
+			end
+			if brain.target == alice and brain.goal then
+				Brain.Unreachable(brain, now)
+			end
+			return nil
+		end)
+		expect.equal(b.target, bob)
+		expect.truthy(first(got, "Warning", bob))
+	end)
+
+	-- Alice runs round something, always opposite; three quarters of the time it hides her. The Mourner runs after her.
+	-- 8: long enough hidden for her to come where she last saw Alice. 25.5 (160 studs round, seen at the same four places
+	-- every time): she never gets there in time.
+	local function rounds(b: any, seconds: number, hidden: boolean?, radius: number?): number
+		local waits, waiting, angle = 0, false, 0
+		local r = radius or 8
+		run(b, 0, seconds, function(now, brain)
+			local waitsNow = brain.waitUntil ~= nil
+			waits += if waitsNow and not waiting then 1 else 0
+			waiting = waitsNow
+			if not waiting then
+				angle += 2 / r
+				brain.position = V(math.cos(angle) * r, 0, math.sin(angle) * r)
+			end
+			if brain.state ~= "Search" and not (waiting and hidden) and math.floor(now * 2) % 4 == 0 then
+				Brain.See(brain, alice, V(-math.cos(angle) * r, 0, -math.sin(angle) * r), 5, now)
+			end
+			return nil
+		end)
+		return waits
+	end
+
+	t.test("through a short search she keeps most of her speed; with the experiment off none", function()
+		for _, fades in { true, false } do
+			local config: any = table.clone(Config)
+			config.FadeSpeed = fades
+			local b = Brain.new(config, Random.new(1), ERRANDS, PLACES, V(0, 0, 0)) :: any
+			b.last = 0
+			run(b, 0, 8, function(now, brain)
+				Brain.See(brain, alice, brain.position + V(0, 0, -10), 5, now)
+				return nil
+			end)
+			local fast = b.speed
+			expect.truthy(fast > Config.Speed.Hunt + 2)
+			run(b, 8, 3) -- gone round a corner: lost, and she looks for her
+			expect.equal(b.state, "Search")
+			run(b, 11, 0.5, function(now, brain)
+				Brain.See(brain, alice, brain.position + V(0, 0, -10), 5, now)
+				return nil
+			end)
+			expect.equal(b.state, "Hunt")
+			expect.equal(b.speed > Config.Speed.Hunt + 1, fades)
+			expect.truthy(b.speed < fast)
+		end
+	end)
+
+	t.test("after two rounds before her eyes she waits where she last saw them, once in a hunt", function()
+		local b = fresh()
+		local waits = rounds(b, 30)
+		expect.equal(waits, 1)
+		expect.equal(b.guesses.right, 1)
+		expect.equal(b.state, "Hunt")
+		expect.equal(rounds(fresh(), 40, false, 25.5), 1)
+		local other = fresh()
+		local again = rounds(other, 11 + Config.CircleWait, true) -- they do not come
+		expect.equal(again, 1)
+		expect.equal(other.guesses.wrong, 1)
+		expect.equal(other.warning, nil)
+		expect.truthy(other.state ~= "Hunt")
+	end)
+
+	t.test("she does not wait for somebody who runs round her at arm's length", function()
+		local b = fresh()
+		local waits = 0
+		run(b, 0, 20, function(now, brain)
+			brain.position = V(0, 0, 0)
+			local at = V(math.sin(now * 3) * 6, 0, math.cos(now * 3) * 6)
+			if math.floor(now * 3 / math.pi) % 2 == 0 then -- half of the way behind her
+				Brain.See(brain, alice, at, 5, now)
+			end
+			waits += if brain.waitUntil then 1 else 0
+			return nil
+		end)
+		expect.truthy(b.rounds >= Config.Circles)
+		expect.equal(waits, 0)
+	end)
+
+	t.test("dodging to and fro before her is no round", function()
+		local b = fresh()
+		run(b, 0, 20, function(now, brain)
+			brain.position = V(0, 0, -20)
+			Brain.See(brain, alice, V(math.sin(now * 2) * 10, 0, 0), 5, now)
+			return nil
+		end)
+		expect.equal(b.state, "Hunt")
+		expect.equal(b.rounds, 0)
+	end)
+
+	t.test("beside a safe room she never waits, and never with the experiment off", function()
+		local b = fresh()
+		b.atSafe = true
+		expect.equal(rounds(b, 20), 0)
+		local off: any = table.clone(Config)
+		off.Circles = 0
+		local plain = Brain.new(off, Random.new(1), ERRANDS, PLACES, V(0, 0, 0)) :: any
+		plain.last = 0
+		expect.equal(rounds(plain, 20), 0)
 	end)
 
 	-- C1a.5: what she notices about her house. The hand is the service's; here it is always free.

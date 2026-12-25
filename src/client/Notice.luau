@@ -37,6 +37,9 @@ local count = 0
 
 -- warn: amber, for a refusal or a loss.
 return function(text: string, warn: boolean?)
+	if workspace:GetAttribute("NoticesHidden") then
+		return -- horror test
+	end
 	count += 1
 	local line = Instance.new("TextLabel")
 	line.Name = "Notice"

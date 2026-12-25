@@ -30,6 +30,7 @@ local state = "Shut" -- Shut | Opening | Open | Shutting
 local leftAt: number? = nil -- when a player opened it; nil once anybody works it again
 local chair: Model
 local chairOut: CFrame
+local chairParts: { [BasePart]: CFrame } = {} -- from its seat
 local turn = 0 -- the current movement of the leaves; an older one never finishes a newer one
 local limit = RateLimit.new(Mourner.Door.Rate.Burst, Mourner.Door.Rate.PerSecond)
 
@@ -50,7 +51,8 @@ local function swing(open: boolean, time: number)
 			local angle = if open then side * math.pi else 0
 			local goal = hinge * CFrame.Angles(0, angle, 0) * CFrame.new(0, 0, -side * leaf.Size.Z / 2)
 			if time > 0 then
-				-- By way of the half-open leaf: a straight tween between the ends would pass through the wall.
+				-- By way of the half-open leaf: a straight tween between the ends would pass through the wall. A newer tween
+				-- ends an older one, so the last movement always wins, a reset's too.
 				local half = hinge * CFrame.Angles(0, side * math.pi / 2, 0) * CFrame.new(0, 0, -side * leaf.Size.Z / 2)
 				local info = TweenInfo.new(time / 2, Enum.EasingStyle.Linear)
 				TweenService:Create(leaf, info, { CFrame = half }):Play()
@@ -60,7 +62,7 @@ local function swing(open: boolean, time: number)
 					end
 				end)
 			else
-				leaf.CFrame = goal
+				TweenService:Create(leaf, TweenInfo.new(0), { CFrame = goal }):Play()
 			end
 		end
 	end
@@ -126,14 +128,15 @@ function HouseService.LeftOpen(): boolean
 	return state == "Open" and leftAt ~= nil and os.clock() - leftAt >= Mourner.Notices.LeftFor
 end
 
-function HouseService.TidyChair()
-	local goal = chair:GetAttribute("Tidy") :: CFrame
-	local seat = chair.PrimaryPart :: BasePart
-	local info = TweenInfo.new(0.6, Enum.EasingStyle.Quad)
-	for _, piece in chair:GetChildren() do
-		local at = goal * seat.CFrame:ToObjectSpace((piece :: BasePart).CFrame)
-		TweenService:Create(piece, info, { CFrame = at }):Play()
+local function moveChair(goal: CFrame, time: number)
+	local info = TweenInfo.new(time, Enum.EasingStyle.Quad)
+	for piece, offset in chairParts do
+		TweenService:Create(piece, info, { CFrame = goal * offset }):Play()
 	end
+end
+
+function HouseService.TidyChair()
+	moveChair(chair:GetAttribute("Tidy") :: CFrame, 0.6)
 end
 
 function HouseService.PutOutDining()
@@ -170,7 +173,7 @@ function HouseService.Reset()
 		leftAt = nil
 		setState("Shut")
 		swing(false, 0)
-		chair:PivotTo(chairOut)
+		moveChair(chairOut, 0)
 		for _, lamp in lamps do
 			lamp.light.Brightness = lamp.night
 		end
@@ -214,7 +217,10 @@ function HouseService.Init()
 		table.insert(lamps, { light = light, night = light.Brightness, dining = value:GetAttribute("Dining") == true })
 	end
 	chair = (copy:FindFirstChild("Things") :: any).Chair
-	chairOut = chair:GetPivot()
+	chairOut = (chair.PrimaryPart :: BasePart).CFrame
+	for _, piece in chair:GetChildren() do
+		chairParts[piece :: BasePart] = chairOut:ToObjectSpace((piece :: BasePart).CFrame)
+	end
 	night = copy
 	setState("Shut")
 	copy.Parent = workspace

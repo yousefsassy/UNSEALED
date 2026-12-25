@@ -64,7 +64,23 @@ R.InFront("still")              -- she stands before every occupied closet; "pee
 R.Habit("Stairs", "careful", 4) -- confrontations with a fixed habit
 R.Disturbed("door", true)       -- she notices: "door", "photograph" or "chair"; false: undone again, nothing happens
 R.SightMap(9)                   -- what she notices from her errands (2 minutes)
+R.LeftOpen(3)                   -- the front door left open, she comes from the yard: shut every time
 R.Evening(1800)                 -- unattended; put it in task.spawn and read the result later
+R.DoorInFace(0.15, 30)          -- the front door shut in her face again and again: seconds late, for so long
+R.SafeDoor(60)                  -- in and out of the gatehouse in front of her
+R.TwoLights(45)                 -- two lights in turn, nobody in view
+R.Behind(7, 10)                 -- crouched so far behind her
+R.Claim()                       -- a client that says it crouches and runs
 ```
 
 What the victim's screen showed: `ReplicatedStorage.MournerInspect:Invoke().record` on the **Client**.
+
+- **`PursuitRun.luau`** (C1a.6): a runner on the real body, round the stairs, the hall, the windows, tanks and sheds, and
+  somebody standing on each perch. `Batch({ { loop, mode, seconds, settings? } })` runs on by itself and repeats a run
+  that lost its frame rate; read it with `Lines()`. `Close("circle", 6, 40)` and `Close("hop", 0, 20)`: at arm's length,
+  round her and onto her. `Hide("Parlour", 20)`: hunted, then into a closet. Start: head of the file.
+- **`PairRun.luau`** (C1a.7): what needs two people. One server and two clients, never more; about two minutes.
+  `Carrier()` last, it disconnects a player. For delay set `settings().Network` in each client while it runs.
+- **`PerchTrial.luau`** (C1a.6): not a test. The owner's playable comparison of what a perch should do; runs only in the
+  play copy `places/UNSEALED_M8_PERCHES.rbxl`.
+- Places nobody can strike: `docs/m8_c1a/safe_spots.luau` (Edit mode, throwaway copy).

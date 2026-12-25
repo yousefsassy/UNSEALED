@@ -53,6 +53,7 @@ local HouseService = require(script.Parent.HouseService)
 local HidingService = require(script.Parent.HidingService)
 local PhotographService = require(script.Parent.PhotographService)
 local MournerService = require(script.Parent.MournerService)
+local NightTestService = require(script.Parent.NightTestService)
 
 type Phase = Expedition.Phase
 type Entry = Expedition.Entry
@@ -512,6 +513,7 @@ local function reset()
 	HidingService.Reset()
 	HouseService.Reset()
 	PhotographService.Reset()
+	NightTestService.Reset(Expedition.Derive(seed, "nighttest")) -- horror test
 	MournerService.Reset(Expedition.Derive(seed, "mourner"))
 	table.clear(accepted)
 	for _, player in Players:GetPlayers() do
@@ -642,6 +644,9 @@ local function tick()
 		reconcile()
 	end
 	streamSpectators()
+	if phase == "Expedition" and NightTestService.Over() then -- horror test
+		return runReset()
+	end
 	local returnable = false
 	if phase == "Preparing" and step == "Spawn" then
 		startLoads(now) -- a load still in flight from an earlier expedition delays this player's attempt

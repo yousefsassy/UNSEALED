@@ -132,6 +132,23 @@ local function step(dt: number)
 	end
 end
 
+-- Nobody stands on her: to a body in the air, or higher than her shoulders, she is not solid, until it is clear of her.
+-- The server does the same (MournerService.shed), but this body moves on this screen: its answer comes after the landing.
+local function shed(root: BasePart)
+	local character = player.Character
+	local body = character and character.PrimaryPart
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not body or not humanoid then
+		return
+	end
+	local offset = body.Position - root.Position
+	if humanoid.FloorMaterial == Enum.Material.Air or offset.Y > 4 then
+		root.CanCollide = false
+	elseif Vector3.new(offset.X, 0, offset.Z).Magnitude > 3 then
+		root.CanCollide = true
+	end
+end
+
 local function onCharacter(character: Model)
 	shown, warned = nil, false
 	render()
@@ -184,6 +201,13 @@ function MournerController.Start()
 		hook.Parent = ReplicatedStorage
 	end
 	RunService.PreRender:Connect(step)
+	RunService.PreSimulation:Connect(function()
+		local her = workspace:FindFirstChild("Mourner")
+		local root = her and her:FindFirstChild("HumanoidRootPart")
+		if root and root:IsA("BasePart") then
+			shed(root)
+		end
+	end)
 
 	-- The remotes exist only while she is on (MournerService).
 	local remotes = ReplicatedStorage:WaitForChild("Remotes")

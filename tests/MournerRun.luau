@@ -559,6 +559,197 @@ function MournerRun.Disturbed(what: string, expected: boolean): string
 		.. `door {hook().Door}, chair moved {string.format("%.1f", moved)}, dining lamp {lamp}`
 end
 
+-- The front door left open and seen from the yard, `times` times in one run: only the first is an event, and each time
+-- she has to end up shutting it. C1a.7: she once stopped in the opening and was in her own way.
+function MournerRun.LeftOpen(times: number): string
+	local player = MournerRun.Ready()
+	if not player then
+		return "not ready"
+	end
+	local lines = {}
+	for i = 1, times do
+		MournerRun.Out(player)
+		hook("MovePlayer", { player, CFrame.lookAlong(Vector3.new(-62, -33, 103), Vector3.xAxis) })
+		task.wait(1.2)
+		if hook().Door ~= "Open" then
+			hook("Door", player)
+		end
+		task.wait(1.5)
+		hook("MovePlayer", { player, CFrame.new(-104, -33, 60) }) -- nobody about
+		hook("Place", { Vector3.new(-38, -36, 103), -Vector3.xAxis })
+		hook("Clear")
+		local began, states = os.clock(), {}
+		local shut = until_(30, function()
+			local s = hook()
+			if states[#states] ~= s.State then
+				table.insert(states, s.State)
+			end
+			return s.Door == "Shut"
+		end)
+		until_(30, function() -- and she goes on with her evening
+			local s = hook()
+			if states[#states] ~= s.State then
+				table.insert(states, s.State)
+			end
+			return s.State == "Routine"
+		end)
+		table.insert(
+			lines,
+			`{if shut then "ok" else "UNEXPECTED"} time {i}: door {hook().Door} after {seconds(os.clock() - began)}; `
+				.. table.concat(states, " ")
+		)
+	end
+	return table.concat(lines, "\n")
+end
+
+-- The exploits the plan wants tried on purpose (section 3). C1a.7.
+-- The front door shut in her face again and again, while she hunts whoever stands behind it. late: seconds from the door
+-- being open until the next request arrives; no player is faster than about 0.15 (their connection, twice, and a frame).
+function MournerRun.DoorInFace(late: number, time: number): string
+	local player = MournerRun.Ready()
+	if not player then
+		return "not ready"
+	end
+	MournerRun.Out(player)
+	if hook().Door ~= "Open" then
+		hook("MovePlayer", { player, CFrame.new(-61, -33, 103) })
+		task.wait(1)
+		hook("Door", player)
+		task.wait(1)
+	end
+	MournerRun.Scene(Vector3.new(-34, -36, 103), -Vector3.xAxis, CFrame.new(-61, -33, 103))
+	local hunted = until_(12, function()
+		return hook().State == "Hunt" and hook().Position.X < -45
+	end)
+	hook("Door", player)
+	local shuts, tries, inside, began, wasOpen = 1, 1, nil, os.clock(), false
+	while os.clock() - began < time and not inside do
+		task.wait()
+		local s = hook()
+		local open = s.Door == "Open"
+		if open and not wasOpen then
+			task.wait(late)
+			tries += 1
+			hook("Door", player)
+			shuts += if hook().Door == "Shutting" then 1 else 0
+		end
+		wasOpen = open
+		inside = if s.Position.X < -58 then os.clock() - began else nil
+	end
+	return `door in her face, {late} s late: hunted {hunted}, shut {shuts} of {tries} times, `
+		.. (if inside then `she is in after {math.round(inside * 10) / 10} s` else `KEPT OUT for {time} s`)
+end
+
+-- In and out of a safe place in front of her eyes. How much of the time does one person at no risk keep her there?
+function MournerRun.SafeDoor(time: number): string
+	local player = MournerRun.Ready()
+	if not player then
+		return "not ready"
+	end
+	local within, without = CFrame.new(-5, -33, 141), CFrame.new(-5, -33, 131)
+	MournerRun.Scene(Vector3.new(-5, -36, 108), Vector3.zAxis, without)
+	local began, busy, last, warnings, nextMove, out = os.clock(), 0, os.clock(), 0, 0, false
+	local story, state = {}, ""
+	while os.clock() - began < time and player:GetAttribute("Agent") == "Alive" do
+		task.wait(0.1)
+		local s, now = hook(), os.clock()
+		busy += if s.State == "Routine" or s.State == "Return" then 0 else now - last
+		last = now
+		if s.State ~= state then
+			state = s.State
+			table.insert(story, `{math.round(now - began)} {state}`)
+		end
+		-- Out until she turns to them, then back in for five seconds.
+		if out and MournerRun.Count(s.Log, "cue") > warnings then
+			warnings, out, nextMove = MournerRun.Count(s.Log, "cue") + 1, false, now + 5
+			hook("MovePlayer", { player, within })
+		elseif not out and now >= nextMove then
+			warnings, out = MournerRun.Count(s.Log, "cue"), true
+			hook("MovePlayer", { player, without })
+		end
+	end
+	return `safe doorway: alive {player:GetAttribute("Agent") == "Alive"}, she was busy with them {math.round(
+		busy / (os.clock() - began) * 100
+	)} % of {time} s; {table.concat(story, ", ", 1, math.min(#story, 24))}`
+end
+
+-- Two lights in turn, at two places, nobody in view: how long does each one hold her?
+function MournerRun.TwoLights(time: number): string
+	local player = MournerRun.Ready()
+	if not player then
+		return "not ready"
+	end
+	local spots = { CFrame.new(-10, -33, 122), CFrame.new(-10, -33, 92) }
+	MournerRun.Scene(Vector3.new(-40, -36, 107), Vector3.xAxis, CFrame.new(-104, -33, 60))
+	local character = player.Character :: Model
+	local began, busy, last, hunts, i = os.clock(), 0, os.clock(), 0, 1
+	while os.clock() - began < time and player:GetAttribute("Agent") == "Alive" do
+		-- Lit for two seconds facing away from her, dark and gone for three.
+		hook("MovePlayer", { player, spots[i] * CFrame.Angles(0, -math.pi / 2, 0) })
+		character:SetAttribute("Flashlight", true)
+		task.wait(2)
+		character:SetAttribute("Flashlight", false)
+		hook("MovePlayer", { player, CFrame.new(-104, -33, 60) })
+		for _ = 1, 30 do
+			task.wait(0.1)
+			local s = hook()
+			busy += if s.State == "Routine" or s.State == "Return" then 0 else os.clock() - last
+			last = os.clock()
+			hunts += if s.State == "Hunt" then 1 else 0
+		end
+		i = 3 - i
+	end
+	return `two lights in turn: alive {player:GetAttribute("Agent") == "Alive"}, hunts {hunts}, busy {math.round(
+		busy / (os.clock() - began) * 100
+	)} % of {time} s`
+end
+
+-- Crouched behind her for a while: does she notice at that distance? She must not beyond Sight.Close.
+function MournerRun.Behind(distance: number, time: number): string
+	local player = MournerRun.Ready()
+	if not player then
+		return "not ready"
+	end
+	MournerRun.Scene(Vector3.new(4, -36, 120), Vector3.xAxis, CFrame.new(4 - distance, -33, 120), true)
+	hook("Errand", "gate")
+	local ends, noticed = os.clock() + time, false
+	while os.clock() < ends and not noticed do
+		task.wait(0.05)
+		local s = hook()
+		local character = player.Character :: Model
+		local her = (workspace:FindFirstChild("Mourner") :: Model).PrimaryPart :: BasePart
+		local back = her.Position - her.CFrame.LookVector * distance
+		character:PivotTo(CFrame.new(back.X, character:GetPivot().Y, back.Z))
+		noticed = s.State == "Alerted" or s.State == "Hunt"
+	end
+	return `crouched {distance} behind her for {time} s: noticed {noticed}`
+end
+
+-- The client says it crouches, 25 studs away in the open, and runs across. She must see a runner.
+function MournerRun.Claim(): string
+	local player = MournerRun.Ready()
+	if not player then
+		return "not ready"
+	end
+	local out = {}
+	for _, speed in { 6, 20 } do
+		MournerRun.Scene(OPEN, Vector3.xAxis, CFrame.new(OPEN + Vector3.new(26, 3, -14)), true)
+		task.wait(1.5)
+		local character = player.Character :: Model
+		local ends, seen = os.clock() + 1.4, false
+		local z = -14
+		while os.clock() < ends do
+			local dt = task.wait()
+			z += speed * dt
+			character:PivotTo(CFrame.new(OPEN + Vector3.new(26, 3, z)))
+			character:SetAttribute("Stance", "Crouch")
+			seen = seen or hook().People[player.Name] ~= nil
+		end
+		table.insert(out, `claims to crouch at {speed} studs per second: seen {seen}`)
+	end
+	return table.concat(out, "; ")
+end
+
 -- Somebody stands still in full view in every safe place while she stands outside it: she must never start a hunt.
 function MournerRun.SafeRooms(): string
 	local out = {}

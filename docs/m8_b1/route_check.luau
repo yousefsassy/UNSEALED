@@ -159,7 +159,8 @@ return "ready"
 -- CLIMBING SEARCH: _G.scan(), then local f, n, s = _G.climb(22.8, _G.gy, 60) return _G.sum(f), s. One height per call. ------
 -- Nodes: every surface top with 4.5 headroom on a 1-stud grid. Starts: _G.gy yard, _G.st forecourt. Edge from A to B if the
 -- rise is <= H, the distance <= 20 * (0.271 + sqrt(2 * (H - rise) / 196.2)) + 1, and feet and head rays are clear at landing or
--- apex height. H = 7.2, 12.4, 17.6, 22.8 for one to four stacked players. road, lipFence, outside, loft, stairHouse must be 0;
+-- apex height. H = 7.2, 12.4, 17.6, 22.8 for one to four stacked players (measured in C1a.6: really 10.5, 14.6, 18.7, 22.8, so
+-- only the last of these four checks counts, and it covers all of them). road, lipFence, outside, loft, stairHouse must be 0;
 -- workroom must be 0 in Exploration. scan() sets Exploration: do NOT switch to Test before climb(), the outer gate is open there.
 -- Known false reading: ResidenceRoof.Ceiling at H 17.6, through a gap about 0.1 high (rays have no width).
 -- Rerun it after any change to roofs, outer walls, fence, snowbank or tall furniture.

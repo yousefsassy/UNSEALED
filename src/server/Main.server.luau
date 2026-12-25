@@ -22,6 +22,7 @@ Boot("Server", {
 	script.Parent.Services.HidingService,
 	script.Parent.Services.PhotographService,
 	script.Parent.Services.MournerService,
+	script.Parent.Services.NightTestService, -- horror test
 	script.Parent.Services.RoundService,
 	script.Parent.Services.SpectatorService,
 })

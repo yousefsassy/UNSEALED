@@ -16,6 +16,10 @@
 --   * Before any strike on a player: a Warning cue to that player that is due (src/server/Warnings), then a Windup cue that
 --     is due. A new target always gets a new Warning. The Warning ends with the activity it belongs to.
 --   * Once she winds up, the target is fixed.
+--   * Somebody she sees and cannot get to (Unreachable in a hunt) is one long look with one warning, never a string of them:
+--     she stands below, then leaves them alone up there until they come away from it.
+--   * Going round in circles she knows only by where she saw one person, until she is calm again (circled). She may then stay
+--     where she last saw them and look back the way she came, once in a hunt, and be wrong.
 --   * Humming means only that she is hunting nobody now.
 local Warnings = require(script.Parent.Warnings)
 
@@ -24,7 +28,15 @@ export type Stop = { position: Vector3, facing: Vector3 }
 export type Errand = { name: string, stops: { Stop } }
 -- Something she sets right by hand. room: the search place it belongs to; otherwise places: the ones she searches after it.
 export type Chore = { kind: string, position: Vector3, look: Vector3, room: Vector3?, places: { Vector3 }? }
-export type Person = { certainty: number, rate: number, position: Vector3, seenAt: number, distance: number }
+-- heading: the way they were going when she last saw them move.
+export type Person = {
+	certainty: number,
+	rate: number,
+	position: Vector3,
+	heading: Vector3,
+	seenAt: number,
+	distance: number,
+}
 export type Attack = { id: number, target: any, facing: Vector3, cue: Warnings.Entry }
 export type Cue = { kind: string, player: any, entry: Warnings.Entry? }
 
@@ -76,7 +88,18 @@ function Brain.new(
 		lightClose = false,
 		warning = nil :: Warnings.Entry?, -- to `attention` or `target`
 		target = nil :: any?,
-		seenFor = 0, -- seconds of sight in this hunt, for her speed
+		seenFor = 0, -- seconds of sight while hunting, for her speed
+		below = nil :: Vector3?, -- where the target was when no way led to them
+		belowFor = 0,
+		spared = {} :: { [any]: Vector3 }, -- left alone there
+		chased = nil :: any?, -- whom she was after since she was last calm
+		trail = {} :: { Vector3 }, -- where she saw them since
+		rounds = 0, -- over the same places, since she last waited
+		waitUntil = nil :: number?, -- for them to come round
+		waitLook = nil :: Vector3?,
+		atSafe = false, -- set by the service: beside a place she does not enter. There she never waits for anybody
+		waited = false, -- once in a hunt
+		guesses = { right = 0, wrong = 0 }, -- did they
 		switchedAt = -math.huge,
 		attack = nil :: Attack?,
 		attacks = 0,
@@ -123,6 +146,15 @@ local function endAttack(b: Brain)
 	end
 end
 
+-- Somebody else, or nobody any more: what she learned of the last one's way counts no more.
+local function chase(b: Brain, player: any?)
+	b.below, b.waitUntil, b.waited = nil, nil, false
+	if player ~= b.chased then
+		b.chased, b.rounds, b.belowFor = player, 0, 0
+		table.clear(b.trail)
+	end
+end
+
 local function enter(b: Brain, state: State, now: number)
 	b.state, b.since = state, now
 	b.goal, b.speed, b.look, b.lookUntil = nil, 0, nil, nil
@@ -134,7 +166,7 @@ local function enter(b: Brain, state: State, now: number)
 	b.chore, b.work, b.worked, b.event = nil, nil, false, false
 	if state ~= "Hunt" and state ~= "Closet" then
 		endAttack(b)
-		b.target, b.seenFor = nil, 0
+		b.target = nil
 	end
 end
 
@@ -144,6 +176,7 @@ local function calm(b: Brain, now: number)
 	b.attention, b.interest = nil, nil
 	table.clear(b.hiding)
 	table.clear(b.watched)
+	chase(b, nil)
 	enter(b, "Return", now)
 end
 
@@ -172,6 +205,7 @@ end
 local function startHunt(b: Brain, player: any, now: number)
 	local person = b.people[player]
 	enter(b, "Hunt", now)
+	chase(b, player)
 	b.target, b.attention = player, nil
 	b.switchedAt = now
 	b.interest = person.position
@@ -191,10 +225,21 @@ end
 
 -- She sees this body now; rate: certainty per second (Sight).
 function Brain.See(b: Brain, player: any, position: Vector3, rate: number, now: number)
+	local spared = b.spared[player]
+	if spared then
+		if (position - spared).Magnitude <= b.config.SparedWithin then
+			return
+		end
+		b.spared[player] = nil
+	end
 	local person = b.people[player]
 	if not person then
-		person = { certainty = 0, rate = 0, position = position, seenAt = now, distance = 0 }
+		person = { certainty = 0, rate = 0, position = position, heading = Vector3.zero, seenAt = now, distance = 0 }
 		b.people[player] = person
+	end
+	local moved = flat(position - person.position)
+	if moved.Magnitude > 0.5 then
+		person.heading = moved.Unit
 	end
 	person.rate, person.position, person.seenAt = rate, position, now
 	person.distance = (position - b.position).Magnitude
@@ -313,7 +358,7 @@ end
 
 -- Dead, gone, or no longer above ground: she keeps nothing about them.
 function Brain.Drop(b: Brain, player: any, now: number)
-	b.people[player], b.hiding[player], b.watched[player] = nil, nil, nil
+	b.people[player], b.hiding[player], b.watched[player], b.spared[player] = nil, nil, nil, nil
 	if b.warning and b.warning.player == player then
 		closeWarning(b)
 	end
@@ -349,7 +394,12 @@ function Brain.Unreachable(b: Brain, now: number)
 	elseif b.state == "Closet" then
 		Brain.ClosetDone(b, now)
 	elseif b.state == "Hunt" then
-		startSearch(b, b.position, b.config.SearchPlaces, now)
+		local person = b.people[b.target]
+		if person and now - person.seenAt <= b.config.LoseAfter then
+			b.below = person.position
+		else
+			startSearch(b, b.position, b.config.SearchPlaces, now)
+		end
 	else
 		calm(b, now)
 	end
@@ -417,9 +467,41 @@ local function routine(b: Brain, now: number)
 	end
 end
 
+-- Out of sight she slows down little by little, through a short search too: a corner must not save anybody by itself.
+local function fade(b: Brain, dt: number)
+	b.seenFor = if b.config.FadeSpeed then math.max(0, b.seenFor - 2 * dt) else 0
+end
+
 local function speedInHunt(b: Brain): number
 	local speed = b.config.Speed
 	return speed.Hunt + (speed.HuntMost - speed.Hunt) * math.clamp(b.seenFor / speed.HuntRise, 0, 1)
+end
+
+-- She sees them where she saw them before, and the way since then goes round something: it encloses an area, upright too
+-- (up one staircase and down the other). Dodging to and fro does not.
+local function circled(b: Brain, here: Vector3): boolean
+	local trail = b.trail
+	if #trail > 0 and (here - trail[#trail]).Magnitude < 3 then
+		return false
+	end
+	local area, after = Vector3.zero, Vector3.zero
+	for i = #trail, 1, -1 do
+		local point = trail[i] - here
+		area += after:Cross(point) / 2
+		after = point
+		if point.Magnitude < 4 and area.Magnitude > b.config.CircleArea then
+			table.clear(trail)
+			return true
+		end
+	end
+	table.insert(trail, here)
+	return false
+end
+
+-- Whether a blow from here could reach them at all. She never reaches for somebody she cannot get.
+local function near(b: Brain, position: Vector3): boolean
+	local offset = position - b.position
+	return flat(offset).Magnitude <= b.config.AttackTrigger and math.abs(offset.Y) <= b.config.StrikeVertical
 end
 
 local function hunt(b: Brain, now: number, dt: number)
@@ -430,18 +512,21 @@ local function hunt(b: Brain, now: number, dt: number)
 		return
 	end
 	local unseen = now - person.seenAt
+	b.interest = person.position -- the last place she saw them, in the middle of a blow too
 	if unseen <= 0 then
 		b.seenFor += dt
-		b.interest = person.position
 	elseif unseen > config.LoseAfter then
-		b.seenFor = if config.FadeSpeed then math.max(0, b.seenFor - 2 * dt) else 0
+		fade(b, dt)
 	end
 	b.speed = speedInHunt(b)
-	b.goal, b.look = b.interest, person.position
+	b.goal = b.interest
+	-- Out of sight she looks the way they were going, or somebody who runs round her would leave her staring at a spot.
+	b.look = person.position + (if unseen > 0 then person.heading * config.LookAhead else Vector3.zero)
 
-	-- Somebody else, seen, certain and clearly closer. Their own warning starts from nothing.
+	-- Somebody else, seen, certain and clearly closer, or anywhere when she cannot get to this one. Their own warning
+	-- starts from nothing.
 	if now - b.switchedAt >= config.SwitchLock then
-		local best, distance = nil, person.distance * config.SwitchCloser
+		local best, distance = nil, if b.below then math.huge else person.distance * config.SwitchCloser
 		for other, seen in b.people do
 			if other ~= b.target and seen.certainty >= 1 and now - seen.seenAt <= 0 and seen.distance < distance then
 				best, distance = other, seen.distance
@@ -449,6 +534,7 @@ local function hunt(b: Brain, now: number, dt: number)
 		end
 		if best ~= nil then
 			b.target, b.switchedAt = best, now
+			chase(b, best)
 			b.interest = b.people[best].position
 			b.watched[best] = b.watched[best] or 0
 			warn(b, best, now)
@@ -456,18 +542,50 @@ local function hunt(b: Brain, now: number, dt: number)
 		end
 	end
 
-	if unseen > config.LoseAfter and arrived(b) or unseen > config.HuntMemory then
+	if b.below then
+		if (person.position - b.below).Magnitude > config.RepathDistance then
+			b.below = nil -- perhaps there is a way now
+		else
+			b.goal, b.speed = nil, 0
+			b.belowFor += if unseen <= 0 and not near(b, person.position) then dt else 0
+			if b.belowFor >= config.BelowTime then
+				b.spared[b.target], person.certainty = person.position, 0
+				calm(b, now)
+				return
+			end
+		end
+	elseif unseen <= 0 and circled(b, person.position) then
+		b.rounds += 1
+	end
+	local due = config.Circles > 0 and b.rounds >= config.Circles and not b.waited and not b.atSafe
+	-- Round a tank or a shed she never gets to that place without a glimpse of them: there she stops on the way. Somebody
+	-- who slips out of her view at arm's length runs round her, not round a thing: she turns after them.
+	if due and unseen >= config.CircleLost and (arrived(b) or not near(b, person.position)) then
+		b.waited, b.waitUntil, b.rounds = true, now + config.CircleWait, 0
+		table.clear(b.trail)
+		b.waitLook = b.position - b.facing * 10 -- they will come the way she did
+	end
+	if b.waitUntil then
+		if unseen <= 0 then
+			b.waitUntil = nil
+			b.guesses.right += 1
+		elseif now >= b.waitUntil then
+			b.waitUntil = nil
+			b.guesses.wrong += 1
+			startSearch(b, b.interest :: Vector3, config.SearchPlaces, now)
+			return
+		else
+			b.goal, b.speed, b.look = nil, 0, b.waitLook
+			return
+		end
+	end
+
+	if unseen > config.LoseAfter and (b.below or arrived(b)) or unseen > config.HuntMemory then
 		startSearch(b, b.interest :: Vector3, config.SearchPlaces, now)
 		return
 	end
 	local warning = b.warning
-	if
-		unseen <= 0
-		and person.distance <= config.AttackTrigger
-		and now >= b.restUntil
-		and warning
-		and now >= warning.due
-	then
+	if unseen <= 0 and near(b, person.position) and now >= b.restUntil and warning and now >= warning.due then
 		b.attacks += 1
 		local offset = flat(person.position - b.position)
 		b.attack = {
@@ -588,6 +706,10 @@ function Brain.Tick(b: Brain, now: number): Attack?
 		end
 	end
 
+	if b.state ~= "Hunt" and b.state ~= "Closet" then
+		fade(b, dt)
+	end
+
 	local attack = b.attack
 	if attack then
 		if now < attack.cue.due then
@@ -610,12 +732,12 @@ function Brain.Tick(b: Brain, now: number): Attack?
 				break
 			end
 		end
-	elseif state == "Watch" then
-		if now - b.since >= b.config.SafeWatch then
-			calm(b, now)
-		end
 	elseif not notice(b, now) then
-		if state == "Alerted" then
+		if state == "Watch" then
+			if now - b.since >= b.config.SafeWatch then
+				calm(b, now)
+			end
+		elseif state == "Alerted" then
 			local person = if b.attention then b.people[b.attention] else nil
 			if b.attention and (not person or person.certainty < b.config.LoseInterest) then
 				calm(b, now) -- nothing there after all
