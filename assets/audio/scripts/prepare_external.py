@@ -83,6 +83,28 @@ def cut(item, c):
     return x
 
 
+def deepen(x, low):
+    """The same voice again, "low" semitones down, almost as loud and exactly under the first: one mouth, two throats."""
+    out = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
+                          "-af", f"rubberband=pitch={2 ** (low / 12)}:pitchq=quality", "-f", "f32le", "-"],
+                         input=x[0].astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+    y = np.zeros(x.shape[1])
+    got = np.frombuffer(out, np.float32)[:len(y)]
+    y[:len(got)] = got
+    # Pitch shifting may move the voice by some milliseconds: laid back by the two envelopes.
+    env = [signal.sosfiltfilt(signal.butter(2, 30, fs=SR, output="sos"), np.abs(v))[::48] for v in (x[0], y)]
+    y = np.roll(y, 48 * (int(np.argmax(signal.correlate(*(e - e.mean() for e in env)))) - len(env[0]) + 1))
+    return x + y * 10 ** ((level(x) - level(y[None]) - 2) / 20)
+
+
+def lay(takes, bed, hp):
+    """Takes with their pauses (bed["rest"], seconds after each) on one bed without a seam, bed["db"] under the voice."""
+    x = np.concatenate([v for t, rest in zip(takes, bed["rest"]) for v in (t, np.zeros((1, int(rest * SR))))], 1)
+    air = cut({"loop": 2.0, "hp": hp}, {"file": bed["file"], "a": bed["a"], "b": bed["a"] + x.shape[1] / SR})
+    n = min(x.shape[1], air.shape[1])
+    return [x[:, :n] + air[:, :n] * 10 ** ((level(x) - level(air) + bed["db"]) / 20)]
+
+
 def level(x):
     return lufs_momentary_max(x.mean(0))
 
@@ -91,9 +113,13 @@ def prepare(item):
     takes = [cut(item, c) for c in item["cuts"]]
     goal, even = np.median([level(t) for t in takes]), item.get("even", 0.7)
     takes = [t * 10 ** (even * (goal - level(t)) / 20) for t in takes]
+    if item.get("low"):
+        takes = [deepen(t, item["low"]) for t in takes]
+    if item.get("bed"):
+        takes = lay(takes, item["bed"], item.get("hp", 40))
     gap = np.zeros((takes[0].shape[0], int(GAP * SR)))
     parts, regions, at = [], [], 0.0
-    for c, t in zip(item["cuts"], takes):
+    for t in takes:
         if parts:
             parts.append(gap)
             at += GAP
@@ -138,9 +164,10 @@ def page(data, report):
         ogg = subprocess.run(["ffmpeg", "-v", "error", "-i", path("prepared", item["id"] + ".wav"), "-c:a", "libvorbis",
                               "-q:a", "6", "-f", "ogg", "-"], capture_output=True, check=True).stdout
         source = data["sources"][item["source"]]
+        under = data["sources"].get(item.get("bed", {}).get("source"))
         sounds.append({**{k: item.get(k) for k in ("id", "group", "letter", "name", "watch", "loop")},
                        "takes": report[item["id"]]["takes"], "lufs": report[item["id"]]["lufs_m"], "preview": bool(source.get("preview")),
-                       "credit": f'{source["author"]}, {source["site"]}, {source["licence"]}',
+                       "credit": f'{source["author"]}, {source["site"]}, {source["licence"]}' + (f'; wind: {under["author"]}, {under["site"]}' if under else ""),
                        "ogg": base64.b64encode(ogg).decode()})
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "audition.html"), encoding="utf-8") as f:
         html = f.read()
@@ -152,7 +179,7 @@ def page(data, report):
 def inventory(data, report):
     out = ["# External audio: inventory (#096)", "",
            "Written by `assets/audio/scripts/prepare_external.py` from [sounds.json](sounds.json); do not edit by hand. Rules: "
-           "[AUDIO_SOURCING](../../../docs/AUDIO_SOURCING.md). **Approval of every row: open. Uploaded: none.**", "",
+           "[AUDIO_SOURCING](../../../docs/AUDIO_SOURCING.md). **\"Chosen\": the owner's choice and yes to one private upload; every other row is open. Uploaded: none.**", "",
            "**Original:** `master` is the file as published; `preview` is the site's lossy listening copy: for audition only, "
            "fetch the original (sign-in) before any upload.", ""]
     for key, group in data["groups"].items():
@@ -163,8 +190,15 @@ def inventory(data, report):
             done = f'{len(item["cuts"])} take{"s" if len(item["cuts"]) > 1 else ""} cut, ' if not item.get("loop") else \
                 f'{r["seconds"]:.0f} s made into a loop ({item["loop"]} s cross-fade), '
             done += f'high-pass {item.get("hp", 40)} Hz, fades, levelled, {"stereo" if item.get("stereo") else "mono"}'
+            if item.get("low"):
+                done += f', the same voice {-item["low"]} semitones lower under it'
+            if item.get("bed"):
+                b = data["sources"][item["bed"]["source"]]
+                done = (f'{len(item["cuts"])} breaths with pauses laid on wind, {-item["bed"]["db"]} dB under the voice, one loop. '
+                        f'Wind: {b["author"]}: [{b["title"]}]({b["url"]}), {b["site"]}; {b["credit"]}')
             more = f', seam {r["seam"]}' if "seam" in r else ""
-            out.append(f'| {item["letter"]} | {item["name"]} (`{item["id"]}.wav`) | {s["author"]}: [{s["title"]}]({s["url"]}), '
+            chosen = f' chosen {item["chosen"]}' if "chosen" in item else ""
+            out.append(f'| {item["letter"]}{chosen} | {item["name"]} (`{item["id"]}.wav`) | {s["author"]}: [{s["title"]}]({s["url"]}), '
                        f'{s["site"]} | {s["licence"]}; {s["credit"]} | {"preview" if s.get("preview") else "master"}, {s["format"]} | '
                        f'{done} | {r["seconds"]} s, {r["lufs_m"]} LUFS-M, {r["peak_dbtp"]} dBTP{more} |')
         out.append("")
@@ -180,7 +214,7 @@ def main():
     report = {}
     for item in data["sounds"]:
         row = report[item["id"]] = prepare(item)
-        files = {c.get("file", item.get("file")) for c in item["cuts"]}
+        files = {c.get("file", item.get("file")) for c in item["cuts"]} | {b["file"] for b in [item.get("bed")] if b}
         row["sha256"] = sha(path("prepared", item["id"] + ".wav"))
         row["originals"] = {f: sha(path("originals", f)) for f in sorted(files)}
         hz = " ".join(str(t["Hz"]) for t in row["takes"] if "Hz" in t)

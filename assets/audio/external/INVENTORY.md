@@ -1,6 +1,6 @@
 # External audio: inventory (#096)
 
-Written by `assets/audio/scripts/prepare_external.py` from [sounds.json](sounds.json); do not edit by hand. Rules: [AUDIO_SOURCING](../../../docs/AUDIO_SOURCING.md). **Approval of every row: open. Uploaded: none.**
+Written by `assets/audio/scripts/prepare_external.py` from [sounds.json](sounds.json); do not edit by hand. Rules: [AUDIO_SOURCING](../../../docs/AUDIO_SOURCING.md). **"Chosen": the owner's choice and yes to one private upload; every other row is open. Uploaded: none.**
 
 **Original:** `master` is the file as published; `preview` is the site's lossy listening copy: for audition only, fetch the original (sign-in) before any upload.
 
@@ -13,6 +13,8 @@ No tune; means only that she hunts nobody. In the game now: `Hum` in `Config/Due
 | P | Held breaths of one woman, dry, no tune (`Hum_Woman_Breaths.wav`) | drotzruhn: [Humming C D A for alexggqs](https://freesound.org/people/drotzruhn/sounds/439504/), Freesound | CC0 1.0; no credit needed | preview, WAV 44.1 kHz 24 bit mono | 4 takes cut, high-pass 90 Hz, fades, levelled, mono | 16.9 s, -18.0 LUFS-M, -12.7 dBTP |
 | Q | A woman alone in her room, a wandering phrase (`Hum_Phrase_Room.wav`) | Pennywind: [woman humming](https://freesound.org/people/Pennywind/sounds/816688/), Freesound | CC0 1.0; no credit needed | preview, WAV 44.1 kHz 16 bit stereo | 2 takes cut, high-pass 90 Hz, fades, levelled, mono | 9.15 s, -18.0 LUFS-M, -12.1 dBTP |
 | R | Low voice, a folk phrase (`Hum_Phrase_Alto.wav`) | PSsoundproject: [woman humming](https://freesound.org/people/PSsoundproject/sounds/183565/), Freesound | CC0 1.0; no credit needed | preview, WAV 44.1 kHz 16 bit mono | 1 take cut, high-pass 90 Hz, fades, levelled, mono | 5.5 s, -18.0 LUFS-M, -13.3 dBTP |
+| S | P with a light wind behind her (`Hum_Wind_Light.wav`) | drotzruhn: [Humming C D A for alexggqs](https://freesound.org/people/drotzruhn/sounds/439504/), Freesound | CC0 1.0; no credit needed | preview, WAV 44.1 kHz 24 bit mono | 4 breaths with pauses laid on wind, 22 dB under the voice, one loop. Wind: Ivo Vicic: [Winter textures vol. 1](https://sonniss.com/gameaudiogdc), Sonniss GDC 2019; no credit needed | 22.05 s, -18.0 LUFS-M, -11.0 dBTP, seam 0.1 |
+| T | P with a clear winter wind behind her (`Hum_Wind_Clear.wav`) | drotzruhn: [Humming C D A for alexggqs](https://freesound.org/people/drotzruhn/sounds/439504/), Freesound | CC0 1.0; no credit needed | preview, WAV 44.1 kHz 24 bit mono | 4 breaths with pauses laid on wind, 12 dB under the voice, one loop. Wind: Ivo Vicic: [Winter textures vol. 1](https://sonniss.com/gameaudiogdc), Sonniss GDC 2019; no credit needed | 22.05 s, -18.0 LUFS-M, -9.8 dBTP, seam 0.18 |
 
 ## Her voice in the tune
 
@@ -20,7 +22,15 @@ Single notes, retuned to the answer. In the game now: `Voice`.
 
 | | Sound (file) | Author, source | Licence, credit | Original | What was done | Measured |
 |---|---|---|---|---|---|---|
-| P | The same woman, three single notes (A, C, D) (`Voice_Woman_Notes.wav`) | drotzruhn: [Humming C D A for alexggqs](https://freesound.org/people/drotzruhn/sounds/439504/), Freesound | CC0 1.0; no credit needed | preview, WAV 44.1 kHz 24 bit mono | 3 takes cut, high-pass 90 Hz, fades, levelled, mono | 8.1 s, -18.0 LUFS-M, -12.7 dBTP |
+| P chosen 2026-12-25 | The same woman, three single notes (A, C, D) (`Voice_Woman_Notes.wav`) | drotzruhn: [Humming C D A for alexggqs](https://freesound.org/people/drotzruhn/sounds/439504/), Freesound | CC0 1.0; no credit needed | preview, WAV 44.1 kHz 24 bit mono | 3 takes cut, high-pass 90 Hz, fades, levelled, mono | 8.1 s, -18.0 LUFS-M, -12.7 dBTP |
+
+## She has you
+
+The moment she catches a player. New (owner, 2026-12-25); nothing in the game yet.
+
+| | Sound (file) | Author, source | Licence, credit | Original | What was done | Measured |
+|---|---|---|---|---|---|---|
+| P | No words: a woman's rage, with a devil's throat under it (`Catch_Rage.wav`) | Coll Anderson: [Monster Zombie Vocal](https://sonniss.com/gameaudiogdc), Sonniss GDC 2015 | Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound); no credit needed | master, WAV | 2 takes cut, high-pass 40 Hz, fades, levelled, mono, the same voice 9 semitones lower under it | 3.9 s, -18.0 LUFS-M, -5.5 dBTP |
 
 ## The piano
 
@@ -39,7 +49,7 @@ Keys 4 and 7 until the hammers are found. In the game now: `DeadKey`.
 
 | | Sound (file) | Author, source | Licence, credit | Original | What was done | Measured |
 |---|---|---|---|---|---|---|
-| P | The wooden action of a real piano, no string (`DeadKey_Action.wav`) | Alexander Holm: [key release noises](https://github.com/sfzinstruments/SalamanderGrandPiano), Salamander Grand Piano V3 | CC BY 3.0; **credit required:** "Salamander Grand Piano" by Alexander Holm, CC BY 3.0, edited | master, FLAC 48 kHz 24 bit stereo | 6 takes cut, high-pass 35 Hz, fades, levelled, mono | 3.45 s, -18.7 LUFS-M, -1.1 dBTP |
+| P chosen 2026-12-25 | The wooden action of a real piano, no string (`DeadKey_Action.wav`) | Alexander Holm: [key release noises](https://github.com/sfzinstruments/SalamanderGrandPiano), Salamander Grand Piano V3 | CC BY 3.0; **credit required:** "Salamander Grand Piano" by Alexander Holm, CC BY 3.0, edited | master, FLAC 48 kHz 24 bit stereo | 6 takes cut, high-pass 35 Hz, fades, levelled, mono | 3.45 s, -18.7 LUFS-M, -1.1 dBTP |
 
 ## The line, while a call waits
 
@@ -48,7 +58,7 @@ Loop at the receiver. In the game now: `Hiss`.
 | | Sound (file) | Author, source | Licence, credit | Original | What was done | Measured |
 |---|---|---|---|---|---|---|
 | P | Shortwave static, steady (`Hiss_Shortwave.wav`) | CFry: [Shortwave](https://sonniss.com/sound-effects/shortwave/), Sonniss GDC 2018 | Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound); no credit needed | master, WAV | 20 s made into a loop (1.5 s cross-fade), high-pass 60 Hz, fades, levelled, mono | 20.0 s, -20.0 LUFS-M, -8.8 dBTP, seam 0.1 |
-| Q | Shortwave, a low tone in it (`Hiss_Shortwave_Hum.wav`) | CFry: [Shortwave](https://sonniss.com/sound-effects/shortwave/), Sonniss GDC 2018 | Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound); no credit needed | master, WAV | 12 s made into a loop (1.5 s cross-fade), high-pass 60 Hz, fades, levelled, mono | 12.0 s, -20.0 LUFS-M, -8.2 dBTP, seam 0.63 |
+| Q chosen 2026-12-25 | Shortwave, a low tone in it (`Hiss_Shortwave_Hum.wav`) | CFry: [Shortwave](https://sonniss.com/sound-effects/shortwave/), Sonniss GDC 2018 | Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound); no credit needed | master, WAV | 12 s made into a loop (1.5 s cross-fade), high-pass 60 Hz, fades, levelled, mono | 12.0 s, -20.0 LUFS-M, -8.2 dBTP, seam 0.63 |
 | R | CB receiver, rough static (`Hiss_CB.wav`) | Soundopolis: [CB Radio](https://sonniss.com/gameaudiogdc/), Sonniss GDC 2015 | Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound); no credit needed | master, WAV | 12 s made into a loop (1.5 s cross-fade), high-pass 60 Hz, fades, levelled, mono | 12.0 s, -20.0 LUFS-M, -8.9 dBTP, seam 0.53 |
 | S | Your Freesound find: an old relay in a farmhouse cellar, buzzing (`Hiss_Relay_Buzz.wav`) | iainmccurdy: [Buzzing Relay](https://freesound.org/people/iainmccurdy/sounds/759257/), Freesound | CC BY 4.0; **credit required:** "Buzzing Relay" by iainmccurdy (Freesound), CC BY 4.0, edited | preview, WAV 192 kHz 24 bit stereo | 3 s made into a loop (0.6 s cross-fade), high-pass 60 Hz, fades, levelled, mono | 2.6 s, -20.0 LUFS-M, -7.5 dBTP, seam 0.47 |
 | T | Your Freesound find: howling shortwave (`Hiss_Websdr.wav`) | AlienXXX: [Stactic_003_Ethereal.wav](https://freesound.org/people/AlienXXX/sounds/259196/), Freesound | CC BY 4.0; **credit required:** "Stactic_003_Ethereal.wav" by AlienXXX (Freesound), CC BY 4.0, edited | preview, WAV 7.1 kHz 16 bit mono | 6 s made into a loop (1.0 s cross-fade), high-pass 60 Hz, fades, levelled, mono | 5.5 s, -20.0 LUFS-M, -10.3 dBTP, seam 0.13 |
@@ -70,7 +80,7 @@ Her walk outdoors. In the game now: `StepSnow`.
 
 | | Sound (file) | Author, source | Licence, credit | Original | What was done | Measured |
 |---|---|---|---|---|---|---|
-| P | Light slow steps (`StepSnow_Light.wav`) | Alexander Fokshtein: [Snow Steps](https://sonniss.com/sound-effects/snow-steps/), Sonniss GDC 2018 | Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound); no credit needed | master, WAV | 8 takes cut, high-pass 70 Hz, fades, levelled, mono | 6.37 s, -19.3 LUFS-M, -1.1 dBTP |
+| P chosen 2026-12-25 | Light slow steps (`StepSnow_Light.wav`) | Alexander Fokshtein: [Snow Steps](https://sonniss.com/sound-effects/snow-steps/), Sonniss GDC 2018 | Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound); no credit needed | master, WAV | 8 takes cut, high-pass 70 Hz, fades, levelled, mono | 6.37 s, -19.3 LUFS-M, -1.1 dBTP |
 | Q | Dry single steps (`StepSnow_Singles.wav`) | Studio 23: [Ultimate Footstep Collection](https://sonniss.com/sound-effects/ultimate-footstep-collection-2/), Sonniss GDC 2019 | Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound); no credit needed | master, WAV | 8 takes cut, high-pass 70 Hz, fades, levelled, mono | 4.57 s, -25.3 LUFS-M, -1.1 dBTP |
 | R | Your Freesound find: clean snow, basic boots (`StepSnow_Clean.wav`) | xkeril: [Footsteps on snow (clean)](https://freesound.org/people/xkeril/sounds/611277/), Freesound | CC0 1.0; no credit needed | preview, WAV 48 kHz 24 bit mono | 8 takes cut, high-pass 70 Hz, fades, levelled, mono | 5.17 s, -21.2 LUFS-M, -1.1 dBTP |
 | S | Breaking through a crust (`StepSnow_Crust.wav`) | Wav Junction Sound Effects: [Footsteps](https://sonniss.com/sound-effects/footsteps/), Sonniss GDC 2020 | Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound); no credit needed | master, WAV | 8 takes cut, high-pass 110 Hz, fades, levelled, mono | 6.08 s, -19.1 LUFS-M, -1.1 dBTP |
@@ -82,7 +92,7 @@ Her walk in the residence. In the game now: `StepFloor`.
 | | Sound (file) | Author, source | Licence, credit | Original | What was done | Measured |
 |---|---|---|---|---|---|---|
 | P | Your Freesound find: leather boots on hardwood, no room (`StepFloor_Boots.wav`) | Vrymaa: [Footsteps Boots - Hardwood, walk](https://freesound.org/people/Vrymaa/sounds/734600/), Freesound | CC0 1.0; no credit needed | preview, WAV 44.1 kHz 16 bit mono | 8 takes cut, high-pass 50 Hz, fades, levelled, mono | 4.17 s, -21.4 LUFS-M, -1.1 dBTP |
-| Q | Your Freesound find: soft shoes on a wooden floor (`StepFloor_Shoes.wav`) | doctorphil: [Footsteps on a wooden floor.wav](https://freesound.org/people/doctorphil/sounds/536770/), Freesound | CC0 1.0; no credit needed | preview, WAV 44.1 kHz 16 bit mono | 8 takes cut, high-pass 50 Hz, fades, levelled, mono | 3.7 s, -27.1 LUFS-M, -1.1 dBTP |
+| Q chosen 2026-12-25 | Your Freesound find: soft shoes on a wooden floor (`StepFloor_Shoes.wav`) | doctorphil: [Footsteps on a wooden floor.wav](https://freesound.org/people/doctorphil/sounds/536770/), Freesound | CC0 1.0; no credit needed | preview, WAV 44.1 kHz 16 bit mono | 8 takes cut, high-pass 50 Hz, fades, levelled, mono | 3.7 s, -27.1 LUFS-M, -1.1 dBTP |
 | R | Creeping on wood (`StepFloor_Creeping.wav`) | Levan Nadashvili: [Civilian Footsteps](https://sonniss.com/sound-effects/civilian-footsteps/), Sonniss GDC 2016 | Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound); no credit needed | master, WAV | 2 takes cut, high-pass 50 Hz, fades, levelled, mono | 1.07 s, -18.9 LUFS-M, -1.1 dBTP |
 | S | Your Freesound find: old squeaky planks, late winter (`StepFloor_Squeaky.wav`) | PhilllChabbb: [Footsteps On Squeaky Wood Floor](https://freesound.org/people/PhilllChabbb/sounds/266527/), Freesound | CC0 1.0; no credit needed | preview, WAV 44.1 kHz 24 bit stereo | 6 takes cut, high-pass 90 Hz, fades, levelled, mono | 5.55 s, -28.7 LUFS-M, -1.1 dBTP |
 
@@ -150,3 +160,6 @@ Collected; not used yet.
 | Sonniss bundles 2015 to 2020, voices | No humming woman in 5,833 files; only screams, fights, laughter and ghosts |
 | Sonniss 2023/2024 and 2026 bundles | Track lists read. Interesting: "Weeping Widow, Crying" (344 Audio), "Crying Vocal Female Low Energy Weep" (Epic Stock Media), "Vintage Radio" (Sonic Bat), "Quiet School" old wooden door. Not fetched: the mirrors did not answer or were over quota, and the main download refuses scripts |
 | Creator Store search, community uploads | Rights cannot be checked, several taken from other games |
+| Creator Store, spoken lines for "She has you" | The search returns community uploads, many named after films, series and games: rights cannot be checked |
+| OpenGameArt, ghost and voice packs | The site asks AI tools to stay away (robots.txt): nothing downloaded |
+| "Fetch me their souls" from Call of Duty: Black Ops | Belongs to its publisher. Only the mood is a model, not the recording or a copy of it |

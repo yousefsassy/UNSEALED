@@ -12,6 +12,13 @@ Entry template:
 
 ---
 
+## 2026-12-25: The owner's first choice of sounds, wind behind her hum, the search for a catch line (#097)
+**Done:** five choices recorded. Hum P laid on a real winter wind (Ivo Vicic, Sonniss) in two strengths, one loop of 22 s in which the wind goes on while she breathes; the "wind" in Q is the steady air of its room, about 30 dB under the voice. New group "She has you" with the devilish layer: a woman's rage (Coll Anderson, Sonniss) and the same voice nine semitones lower. A performer's library with the wanted lines found and its licence read.
+**Files:** `prepare_external.py` (`bed`, `low`, `chosen`), `sounds.json`, `INVENTORY.md`, `report.json`, [SOUNDS_S20](m8_c1a/SOUNDS_S20.md), [AUDIO_SOURCING](AUDIO_SOURCING.md), `DECISIONS`, `CURRENT_MILESTONE`. No game script changed.
+**Tests:** Passed, simulated and silent: 43 files prepared, 0 failed; wind in the pauses 21 dB (S) and 11 dB (T) under the voice; the low voice lies exactly under the first (0 ms) and 2 dB softer; the 9 buttons of the rows concerned give sound, no script error. **Not listened to.**
+**Known issues:** no spoken catch line yet: the library gives files only through its own button, whose save dialog only the owner can answer. Seven pages of OpenGameArt were read in the same command that showed that the site turns AI tools away; nothing was downloaded, no further visit.
+**Next:** the owner chooses S or T, saves the lines, answers piano and relay; then one upload round and the integration.
+
 ## 2026-12-25: Sounds from real recordings, up to the owner's choice (#096)
 **Done:** sources searched and licences read; 40 recordings from outside Roblox cut, levelled, looped and measured (13 groups), with reasons for what was refused; 19 more Creator Store sounds in the Studio listening file; an offline listening page; permanent sourcing rules; a brief for a human voice session.
 **Files:** new [AUDIO_SOURCING](AUDIO_SOURCING.md), `assets/audio/external/` (`sounds.json`, `INVENTORY.md`, `report.json`), `assets/audio/scripts/prepare_external.py` and `audition.html`, `soundboard/Candidates.luau`; `SoundBoard.client.luau` and its project file; `.gitignore`; [SOUNDS_S20](m8_c1a/SOUNDS_S20.md), [PLAYTEST_PAUSE1](m8_c1a/PLAYTEST_PAUSE1.md), `INDEX`, `DECISIONS`, `CURRENT_MILESTONE`, both READMEs. **No game script changed**; `Config/DuetAudio` is as before.

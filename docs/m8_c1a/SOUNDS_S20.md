@@ -9,6 +9,20 @@ For the owner, about 10 minutes with headphones. Two places, one letter system:
 
 Every button plays the sound the way the game uses it. SILENCE stops everything. **Answer with one letter per row, or "none".** Nothing here is final, uploaded or accepted. **Claude cannot hear:** the choice was made by name, description, pitch and measured level, so "listen for" is a guess.
 
+## Chosen so far (#097, 2026-12-25)
+Voice **P**, key without its hammer **P**, snow step **P**, indoor step **Q**, line hiss **Q**, each with your yes to one private upload. Nothing is uploaded yet: one round for all, once the open rows are answered and the originals are here.
+
+**Open:**
+- **Hum:** P with wind behind her, two strengths on the page: **S** light (close to Q), **T** clear.
+- **She has you** (new): **P** is only the devil's throat, a real woman's rage with a second voice nine semitones lower under it. The line on top needs files that only you can save (below).
+- **Piano** and **relay:** no answer yet; the game keeps A.
+
+**Lines for the catch,** all spoken by one performer, free for commercial games. Listen on the page, press "Download WAV" at those you like and save them; Claude finds them in your Downloads folder:
+- ["...until I find you."](https://alesiadavina.com/sound/creepy-girl-i-will-find-you-threat-voice-sfx/) The last three words are cut out: "I find you". A girl's voice; deepened, it may grow up.
+- ["Give me your soul."](https://alesiadavina.com/sound/dark-witch-says-give-me-your-soul-voice-line/) Nearest to "fetch me their souls".
+- ["You can't hide from me."](https://alesiadavina.com/sound/dark-witch-you-cant-hide-from-me-voice-line/) Fits the closets.
+- ["I have been waiting for you."](https://alesiadavina.com/sound/dark-witch-says-i-have-been-waiting-for-you-voice-line/) Fits her story: she waits for him.
+
 ## Decide now (Pause 1)
 | Sound | From outside (needs upload) | Creator Store (no upload) | Listen for |
 |---|---|---|---|
@@ -42,6 +56,6 @@ Every button plays the sound the way the game uses it. SILENCE stops everything.
 - **Better replaced by an original recording:** hum, voice and breath. Nothing found is one woman in one state of mind across all three; hum P and voice P are the closest. What a session needs: [AUDIO_SOURCING](../AUDIO_SOURCING.md) "A human voice for the Mourner".
 
 ## Checked
-Silent and simulated, on 2026-12-25: all 40 outside recordings without clipping or clicks, loops without a seam; all 61 buttons of the page give sound; all 39 Creator Store takes load; in Studio the 45 buttons appear and clicks in 11 of the 14 groups started the right sound, without a script error. Not checked: how any of it sounds.
+Silent and simulated, on 2026-12-25: all 43 outside recordings without clipping or clicks, loops without a seam; 61 buttons of the page gave sound, and after #097 the 9 buttons of hum P, S, T, voice P and catch P again (65 are there now); all 39 Creator Store takes load; in Studio the 45 buttons appear and clicks in 11 of the 14 groups started the right sound, without a script error. Not checked: how any of it sounds.
 
 The game still plays the first entry of each list in `src/shared/Config/DuetAudio.luau`; it changes only on your choice.

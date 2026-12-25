@@ -72,6 +72,48 @@
    "freesound_previews/183565_3363267-hq.mp3": "91cbe734978378ef1283ad4c0266600b663f2ebc5ba6cdd7eb4f5cc7f9058873"
   }
  },
+ "Hum_Wind_Light": {
+  "seconds": 22.05,
+  "channels": 1,
+  "lufs_m": -18.0,
+  "peak_dbtp": -11.0,
+  "clipped": 0,
+  "onset_ms": 0.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 22.05
+   }
+  ],
+  "seam": 0.1,
+  "ok": true,
+  "sha256": "2d223ef162787f3cf1757751c58ad9daed97dbad111480f8cbff605bd883104f",
+  "originals": {
+   "freesound_previews/439504_6616150-hq.mp3": "1b84d1c2f98bf4e04542f28e0097400a9bbbd2ef4d5d1ad999f899e795b25db6",
+   "sonniss/2019__07 Blizzard_Snow melting_wind_MS stereo.wav": "78fc8cc21ce339aeb8085d55e573f12422cd5bd845fb1eb7dd779296d82c3591"
+  }
+ },
+ "Hum_Wind_Clear": {
+  "seconds": 22.05,
+  "channels": 1,
+  "lufs_m": -18.0,
+  "peak_dbtp": -9.8,
+  "clipped": 0,
+  "onset_ms": 0.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 22.05
+   }
+  ],
+  "seam": 0.18,
+  "ok": true,
+  "sha256": "71951c1bca8877a420f352702fd66043fca4f73de5a8eef1a2057c139141ae92",
+  "originals": {
+   "freesound_previews/439504_6616150-hq.mp3": "1b84d1c2f98bf4e04542f28e0097400a9bbbd2ef4d5d1ad999f899e795b25db6",
+   "sonniss/2019__07 Blizzard_Snow melting_wind_MS stereo.wav": "78fc8cc21ce339aeb8085d55e573f12422cd5bd845fb1eb7dd779296d82c3591"
+  }
+ },
  "Voice_Woman_Notes": {
   "seconds": 8.1,
   "channels": 1,
@@ -100,6 +142,29 @@
   "sha256": "b38131a4100cedaa88e577d9d1882741a7981069959b63e598106f56e8a90e36",
   "originals": {
    "freesound_previews/439504_6616150-hq.mp3": "1b84d1c2f98bf4e04542f28e0097400a9bbbd2ef4d5d1ad999f899e795b25db6"
+  }
+ },
+ "Catch_Rage": {
+  "seconds": 3.9,
+  "channels": 1,
+  "lufs_m": -18.0,
+  "peak_dbtp": -5.5,
+  "clipped": 0,
+  "onset_ms": 74.7,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 1.7
+   },
+   {
+    "From": 1.85,
+    "To": 3.9
+   }
+  ],
+  "ok": true,
+  "sha256": "b100e01e06d63ae11a79189db390a137386cb9861e0b1042ba4ca1a6dbb2ea2f",
+  "originals": {
+   "sonniss/2015__EFX SD Female Ragging Creature 03 A.wav": "109ff0ea5c9c88a2099bfe599089f6cb166271debb286be72c73949383d8e31c"
   }
  },
  "Piano_Player_1900s": {

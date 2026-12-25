@@ -12,6 +12,12 @@
    "mode": "voice",
    "gain": 0.8
   },
+  "Catch": {
+   "title": "She has you",
+   "use": "The moment she catches a player. New (owner, 2026-12-25); nothing in the game yet.",
+   "mode": "one",
+   "gain": 0.8
+  },
   "Piano": {
    "title": "The piano",
    "use": "The eight keys. In the game now: `Piano`, one note retuned for all eight.",
@@ -415,6 +421,24 @@
    "licence": "CC BY 3.0",
    "credit": "**credit required:** \"Salamander Grand Piano\" by Alexander Holm, CC BY 3.0, edited",
    "format": "FLAC 48 kHz 24 bit stereo"
+  },
+  "vicic": {
+   "site": "Sonniss GDC 2019",
+   "author": "Ivo Vicic",
+   "title": "Winter textures vol. 1",
+   "url": "https://sonniss.com/gameaudiogdc",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
+  },
+  "collmonster": {
+   "site": "Sonniss GDC 2015",
+   "author": "Coll Anderson",
+   "title": "Monster Zombie Vocal",
+   "url": "https://sonniss.com/gameaudiogdc",
+   "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
+   "credit": "no credit needed",
+   "format": "WAV"
   }
  },
  "sounds": [
@@ -491,6 +515,94 @@
    "fout": 0.4
   },
   {
+   "id": "Hum_Wind_Light",
+   "group": "Hum",
+   "letter": "S",
+   "name": "P with a light wind behind her",
+   "source": "drotzruhn",
+   "file": "freesound_previews/439504_6616150-hq.mp3",
+   "cuts": [
+    {
+     "a": 40.1,
+     "b": 43.45
+    },
+    {
+     "a": 50.7,
+     "b": 54.3
+    },
+    {
+     "a": 1.4,
+     "b": 5.85
+    },
+    {
+     "a": 7.15,
+     "b": 12.2
+    }
+   ],
+   "watch": "Close to Q, a little clearer. The wind goes on while she breathes",
+   "hp": 90,
+   "fin": 0.12,
+   "fout": 0.4,
+   "even": 0.8,
+   "loop": 2.0,
+   "bed": {
+    "source": "vicic",
+    "file": "sonniss/2019__07 Blizzard_Snow melting_wind_MS stereo.wav",
+    "a": 20,
+    "db": -22,
+    "rest": [
+     1.1,
+     1.6,
+     1.0,
+     1.9
+    ]
+   }
+  },
+  {
+   "id": "Hum_Wind_Clear",
+   "group": "Hum",
+   "letter": "T",
+   "name": "P with a clear winter wind behind her",
+   "source": "drotzruhn",
+   "file": "freesound_previews/439504_6616150-hq.mp3",
+   "cuts": [
+    {
+     "a": 40.1,
+     "b": 43.45
+    },
+    {
+     "a": 50.7,
+     "b": 54.3
+    },
+    {
+     "a": 1.4,
+     "b": 5.85
+    },
+    {
+     "a": 7.15,
+     "b": 12.2
+    }
+   ],
+   "watch": "The same wind, 10 dB louder. Does she still come first?",
+   "hp": 90,
+   "fin": 0.12,
+   "fout": 0.4,
+   "even": 0.8,
+   "loop": 2.0,
+   "bed": {
+    "source": "vicic",
+    "file": "sonniss/2019__07 Blizzard_Snow melting_wind_MS stereo.wav",
+    "a": 20,
+    "db": -12,
+    "rest": [
+     1.1,
+     1.6,
+     1.0,
+     1.9
+    ]
+   }
+  },
+  {
    "id": "Voice_Woman_Notes",
    "group": "Voice",
    "letter": "P",
@@ -516,7 +628,31 @@
    "fin": 0.05,
    "fout": 0.25,
    "even": 0.9,
-   "tuned": true
+   "tuned": true,
+   "chosen": "2026-12-25"
+  },
+  {
+   "id": "Catch_Rage",
+   "group": "Catch",
+   "letter": "P",
+   "name": "No words: a woman's rage, with a devil's throat under it",
+   "source": "collmonster",
+   "file": "sonniss/2015__EFX SD Female Ragging Creature 03 A.wav",
+   "cuts": [
+    {
+     "a": 1.6,
+     "b": 3.3
+    },
+    {
+     "a": 4.05,
+     "b": 6.1
+    }
+   ],
+   "watch": "Is this the devil you mean? It would lie under her spoken line",
+   "hp": 40,
+   "fin": 0.004,
+   "fout": 0.12,
+   "low": -9
   },
   {
    "id": "Piano_Player_1900s",
@@ -708,7 +844,8 @@
    ],
    "watch": "Is it clearly a key that does nothing?",
    "hp": 35,
-   "fout": 0.12
+   "fout": 0.12,
+   "chosen": "2026-12-25"
   },
   {
    "id": "Hiss_Shortwave",
@@ -745,7 +882,8 @@
    "loop": 1.5,
    "hp": 60,
    "stereo": false,
-   "lufs": -20
+   "lufs": -20,
+   "chosen": "2026-12-25"
   },
   {
    "id": "Hiss_CB",
@@ -920,7 +1058,8 @@
      "b": 8.85
     }
    ],
-   "hp": 70
+   "hp": 70,
+   "chosen": "2026-12-25"
   },
   {
    "id": "StepSnow_Singles",
@@ -1138,7 +1277,8 @@
      "b": 8.62
     }
    ],
-   "hp": 50
+   "hp": 50,
+   "chosen": "2026-12-25"
   },
   {
    "id": "StepFloor_Creeping",
@@ -1521,6 +1661,18 @@
   [
    "Creator Store search, community uploads",
    "Rights cannot be checked, several taken from other games"
+  ],
+  [
+   "Creator Store, spoken lines for \"She has you\"",
+   "The search returns community uploads, many named after films, series and games: rights cannot be checked"
+  ],
+  [
+   "OpenGameArt, ghost and voice packs",
+   "The site asks AI tools to stay away (robots.txt): nothing downloaded"
+  ],
+  [
+   "\"Fetch me their souls\" from Call of Duty: Black Ops",
+   "Belongs to its publisher. Only the mood is a model, not the recording or a copy of it"
   ]
  ]
 }
