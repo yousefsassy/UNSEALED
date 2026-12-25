@@ -3,6 +3,7 @@
 -- it runs only in the play copy places/UNSEALED_M8_PERCHES.rbxl, where a Script calls it on the server and a LocalScript
 -- on the client. Sheet: docs/m8_c1a/PLAYTEST_PERCHES.md. The Mourner herself is the real one throughout; the variants are
 -- added around her through ServerStorage.MournerTest.
+-- Decided (#091): answer 5, built into the game. This belongs to C1A7's geometry and jump; never run it on a later place.
 -- shortcut: snow, shaking and captions are stand-ins without sound or art, enough to judge the idea.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")

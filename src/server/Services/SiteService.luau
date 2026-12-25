@@ -108,7 +108,7 @@ local function updateLeaving()
 			leaving[player] = now :: string
 			for _, part in if character then character:GetDescendants() else {} do
 				if part:IsA("BasePart") then
-					part.CollisionGroup = if now then LEAVING else "Default"
+					part.CollisionGroup = if now then LEAVING else CharacterService.BODIES
 				end
 			end
 		end
@@ -136,6 +136,8 @@ function SiteService.Init()
 	PhysicsService:RegisterCollisionGroup(ONE_WAY)
 	PhysicsService:RegisterCollisionGroup(LEAVING)
 	PhysicsService:CollisionGroupSetCollidable(ONE_WAY, LEAVING, false)
+	PhysicsService:CollisionGroupSetCollidable(LEAVING, LEAVING, false) -- still a player's body
+	PhysicsService:CollisionGroupSetCollidable(LEAVING, CharacterService.BODIES, false)
 	panels = workspace:WaitForChild("M8Blockout"):WaitForChild("Doors")
 	local site = workspace:WaitForChild("M8Chapter")
 	for name, row in Chapter.Doors do

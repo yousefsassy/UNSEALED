@@ -22,7 +22,7 @@ return {
 	SpawnGrace = 0.5,
 
 	-- Landing (M5): studs between the highest airborne root sample (or the take-off point) and the standing height on the landing ground.
-	-- Below MinDrop is an ordinary landing (a jump on flat ground, a step): no event. Default JumpHeight is 7.2.
+	-- Below MinDrop is an ordinary landing (a jump on flat ground, a step): no event. JumpHeight: Config/Movement.
 	-- Crouching does not lower a landing. One event per landing, source "landing", attributed to the player.
 	Landing = { MinDrop = 9, HighDrop = 16 },
 

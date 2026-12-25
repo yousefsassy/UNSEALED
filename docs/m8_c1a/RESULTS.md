@@ -266,7 +266,38 @@ A teammate's light reaches her view from nearly every spot in every room with a 
 4. **The horror-test build still offered the story:** map, keeper's key, his call, the clues and the piano answered in it, against plan R6 and R7 ("B2 fact prompts hidden", "no story, names, melody or final puzzle"). Now none of the chapter's prompts does; flashlight and batteries stay.
 5. **An account name in the horror test's log** when somebody left while she was after them. The log now knows only P1, P2, also for people who have gone.
 
+## C1a.7b: perch answer 5 built (#091, 2026-12-25)
+The owner chose answer 5. Built: jump 2.5 instead of 7.2 for every player everywhere (`Config/Movement`), her reach 7 up instead of 5, players pass through one another, three geometry edits (`places/recovery/M8_Perch_Patch.luau`). *Simulated*, one client, 60 FPS, in the saved file.
+
+| Check | Result |
+|---|---|
+| Specs | 305 of 305 |
+| Jump key held against fuel tank, truck, pipe rack, porch, store shed, machine, winder, six sides each | Nobody gets onto any of them. The low wall (3.5) can still be climbed |
+| Dropped onto another player's body | Falls through to the ground; onto an ordinary solid body (control) it comes to rest 4 studs up |
+| The whole chapter without her, with the low jump | 279 s, success, every step in order. Walked before the path repair below, which only concerns her |
+| Jumping at her, three times | Hit after 3.2 to 3.3 s, feet never above 2.8 |
+| Round her at 6 studs, 40 s, three times | Caught after 15 and 26 s; once alive with 5 blows out of range |
+| Standing on a cabinet or a machine (put there by hook) | Dead after 5 s. On the tank's edge and the truck the roof edge still blocks her blow; nobody gets there |
+| Chases, human-like | Window and front door 3 of 3 caught, low wall 3 of 3, stairs 3 of 3, tank 1 of 2, shed 1 of 2. **Both parlour windows: 0 of 3**, still the safest loop |
+| Every place and closet front | 38 of 38 after the repair; stuck once instead of four times |
+| 30 minutes unattended, final code | 102 stops on her errands, front door opened 29 times. Never without a way, never put back, no failed step, longest stop on the way 2 s, no error. Her step 0.11 ms on average, 1.48 ms at most. 60 FPS |
+
+**Found and repaired:** with the shorter low wall she came to the generator house from the west, and there the engine's own path has a point inside the thin wall beside the doorway: she walked against it and gave up (0 of 8; with the old geometry 3 of 3, because she came another way). The fault was older than the edit. Now such a point is left out when the way through it is blocked and the way past it is clear (20 of 17,000 points on 552 paths). 5 of 5 afterwards; the check stays as `MournerRun.Doorway`.
+
+**Not run:** the scenes with two real clients. 9.1 GB of memory were left with the owner's own window open; they need about 13. The calculated map of places she cannot reach (6 cracks, none raised) is from C1a.6 and was not calculated again. Other chases, closets and the Listener's scenarios were not repeated.
+
 ## C1a.8: the horror test is prepared, not held
+**First solo try by the owner (manual, #091):** two runs. Not a pass; the verdict on the test is still open.
+
+| | |
+|---|---|
+| Moment they remember | "I just played, that's it. Hide and nothing else" |
+| What they did differently because of her | "I don't know" |
+| Why they died | "She caught me" |
+| Dark enough | "No. I don't see the use of the flashlight if it's too bright" |
+| From the log | Run 1: 1.1 min, a guess at the board, nothing looked at, she was never met. Run 2 (this one hides the objective line): 5.1 min, 3 encounters, 5 warnings, 3 hunts, 4 times into a closet, 2 deaths (one in a closet, one in the open), both fully warned |
+
+What it suggests (mine, not proven): she was met, but only as something to hide from; nothing pulled the player on. The night was too bright, and the run with the encounters was the one that shows no objective.
 *Simulated*: one real client at 60 FPS, a scripted player holds the real prompts. This shows that the build works, nothing about fear.
 
 | Check | Result |
@@ -277,7 +308,9 @@ A teammate's light reaches her view from nearly every spot in every room with a 
 | The log | Two deaths by her with everything before them; positions never run from one run into the next; read back by `night_log.py` |
 | Off | Nothing in the world, on screen or in the log |
 
-Open, for you: how dark the night is, a hum, a private upload for groups. The candidate file: [places/README](../../places/README.md).
+**Darkness (#091):** step 2, the darkest prepared, is set in the new test file. As built, everything can be seen without a light; with step 2 walls and unlit rooms are black until the flashlight reaches them ([pictures](../screenshots/M8_C1A/night_flashlight.jpg)). For the test only; the chapter's own light is unchanged.
+
+Open, for you: whether step 2 is right, a hum, a private upload for groups. The candidate file: [places/README](../../places/README.md).
 
 ## Not done
 - **No person has played** the refined coats, the perch comparison or the ordinary night. The horror gate is open.

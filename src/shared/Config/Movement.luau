@@ -4,6 +4,9 @@ return {
 	WalkSpeed = 12,
 	CrouchSpeed = 6,
 	SprintSpeed = 20,
+	-- Owner, #091: low, so that nobody gets out of the Mourner's reach. With the jump key held against a wall the body steps
+	-- up onto ledges just under 6 studs (10.5 with Roblox's 7.2). Window sills and low walls stay possible.
+	JumpHeight = 2.5,
 
 	-- First-person camera drop while crouched, in studs (Humanoid.CameraOffset.Y).
 	CrouchCameraOffset = -1.6,

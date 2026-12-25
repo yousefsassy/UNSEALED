@@ -56,6 +56,7 @@ local R = require(game.ServerStorage.Tests.MournerRun)
 R.Places()                      -- she walks to every place and closet front
 R.Door("gate", "cabinet")       -- out and in by the front door, one answer in every frame
 R.Corners()                     -- she gets away from corners where no path can begin
+R.Doorway(5)                    -- into the generator house from the west, past a bad point in the engine's path
 R.SafeRooms()                   -- nobody is hunted there
 R.Caught(15, 40)                -- standing still in the open
 R.Faults({ 0, -1, 0.6, 1.5 })   -- late (seconds) or missing (-1) answers, in the open and in a closet

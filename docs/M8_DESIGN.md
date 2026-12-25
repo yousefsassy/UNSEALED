@@ -165,7 +165,7 @@ Altered facility -> surface -> broadcast at the Signals hut -> gate opens -> esc
 - **[DEFAULT]** Entering while she watches does not hide you, and a caption says so. Your flashlight goes out inside.
 - **[DEFAULT]** **Between the Coats** (prototype, #088B): she comes to a closet she saw somebody enter, stands at one side, opens a gap and looks in. The player moves along the rail to where she cannot see. Physical concealment decides; swinging coats and a face at the slats only draw her eye. Found once: one last chance. **#089: kept as a direction and refined once, not finally accepted.** She is read by watching her, not by words: her head turns first, her eye follows what it glimpses.
 - **[DEFAULT]** The residence has more closets than players, other places have one or two. Rooms on a chase route have two ways out; dead ends are few, optional and listed in [plan §7](M8_B1_PLAN_078B.md). Graybox layout since #080: [REVISION_080](m8_b1/REVISION_080.md).
-- **Open for C1:** players can stand where she cannot reach them (porch roof alone, house roof as two), and the two house stairs form a loop. Neither has an answer in the design yet: [REVISION_080](m8_b1/REVISION_080.md).
+- **[CONFIRMED]** (#091) nobody gets out of her reach by climbing: jump height 2.5, her reach 7 up, players pass through one another. **Open for C1:** the tight pursuit loops ([RESULTS](m8_c1a/RESULTS.md)).
 - **[DEFAULT]** Closets do nothing against hearing: a slammed door is a sound the Listener can follow.
 
 ### 6.6 The music box: one object, two meanings

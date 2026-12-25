@@ -864,6 +864,18 @@ function MournerRun.Corners(): string
 	return table.concat(out, "\n")
 end
 
+-- From the west into the generator house: the engine's path has a point inside the wall beside that doorway (#091).
+function MournerRun.Doorway(times: number): string
+	local reached = 0
+	for _ = 1, times do
+		hook("Place", { Vector3.new(38, -36, 91), Vector3.xAxis })
+		if string.find(MournerRun.Places("^PlantHall$"), "reached 1", 1, true) then
+			reached += 1
+		end
+	end
+	return `into the generator house from the west: {reached} of {times}`
+end
+
 function MournerRun.Me(): Player
 	return Players:GetPlayers()[1]
 end

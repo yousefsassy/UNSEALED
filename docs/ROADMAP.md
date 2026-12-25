@@ -97,7 +97,7 @@ Accepting the graybox settled none of these. Each item is closed only by the pha
 
 | # | Item | Status now | Phase that must settle it |
 |---|---|---|---|
-| 1 | Mourner: rooftops and other raised places she cannot reach ([list](m8_b1/REVISION_080.md)) | **Worse than noted, measured in C1a.6:** a player gets onto ledges of 10.5 studs, not 7.2, so one player alone reaches every roof. Five answers to play: [PLAYTEST_PERCHES](m8_c1a/PLAYTEST_PERCHES.md) | **C1**, owner's choice |
+| 1 | Mourner: rooftops and other raised places she cannot reach ([list](m8_b1/REVISION_080.md)) | **Closed in C1a.7b (owner, #091):** lower jump, three geometry edits, higher reach, players pass through one another. Left: six cracks at ground level or on the upper floor ([RESULTS](m8_c1a/RESULTS.md)). Two real clients still to run | **C1**, done but for that |
 | 2 | Rooftop silhouettes are solid; the #080 plan said not solid. They add perches (tower, stacks) | Accepted deviation, open | **C1**, with item 1; final shapes M10 |
 | 3 | Pursuit loop over the two house stairs, possible endless kiting | Measured in C1a.6 with a scripted runner ([RESULTS](m8_c1a/RESULTS.md)). Stairs: with human delays caught in 4 of 5 runs, after 10 to 42 s. She waits once a hunt where she lost somebody after two rounds. **Endless today:** round the store shed and the fuel tank; for somebody who watches her also the machines and the dining table. Options wait for the owner | **C1** |
 | 4 | Parlour escape fairness, solo and multiplayer. Neither exit is proven safe | Open | **C1**; four players in **D** |

@@ -12,6 +12,15 @@ Entry template:
 
 ---
 
+## 2026-12-25: M8-C1a.7b, perch answer 5 built, a darker horror-test file (#091)
+**Done:** the owner played and decided: perches answer 5; the night is too bright. Answer 5 built in code and place; a fault in her walking that the new geometry uncovered found and repaired; the darkest prepared step set in a new test file; the owner's first solo try and its log recorded.
+**Files:** `Config/Movement`, `Config/Mourner`, `Config/Noise` (comment), `CharacterService`, `SiteService`, `MournerService`; `MournerRun.Doorway`, `PursuitRun`; new `places/recovery/M8_Perch_Patch.luau`; documents.
+**Studio changes:** low wall 5 shorter, winder 3 taller, fallen dish 4 lower. New read-only `UNSEALED_M8_C1A7B_CHECKPOINT.rbxl`, same bytes in `UNSEALED_M8_WORKING.rbxl`; new `UNSEALED_M8_C1A_NIGHT_DARK.rbxl`.
+**Decisions:** #091, two entries ([DECISIONS](DECISIONS.md)).
+**Tests:** Passed, simulated (one client): 305 of 305 specs, climbing, the whole chapter in 279 s, 38 of 38 places, the affected chases, 30 minutes unattended. Untested: two real clients (memory), phone and gamepad with the low jump. Manual: the owner's first solo try of the horror test, **not a pass**. Numbers: [RESULTS](m8_c1a/RESULTS.md) "C1a.7b" and "C1a.8".
+**Known issues:** both parlour windows are still a loop in which she never catches a human-like runner; the coats verdict is open.
+**Next:** the owner plays the darker night; the two-client scenes once the memory allows. Nothing pushed, uploaded or published.
+
 ## 2026-12-25: M8-C1a.7, the last two checks on the saved file (#090)
 **Done:** the two checks the entry below left open, on `UNSEALED_M8_WORKING.rbxl` itself (same bytes as the checkpoint, its 128 scripts equal to the repo). Both passed, nothing had to be repaired.
 **Files:** documents only (`RESULTS`, `CURRENT_MILESTONE`, this entry).

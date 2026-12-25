@@ -1,5 +1,7 @@
 # Playtest: somebody on a tank, a truck or a roof (C1a.6)
 
+**Decided (owner, #091, 2026-12-25): answer 5, built into the game** ([RESULTS](RESULTS.md) "C1a.7b"). This sheet and its file stay as a record.
+
 For the owner. About 10 minutes, alone, without sound. **The rule you approved:** no place that was never meant to be safe may protect a player for good, alone or in a group. Giving up and walking away is not a solution. What replaces it is your choice; nothing of this is in the game yet.
 
 ## Start

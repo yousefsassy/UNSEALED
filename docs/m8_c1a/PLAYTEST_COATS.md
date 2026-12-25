@@ -29,4 +29,4 @@ For the owner. About 10 minutes, alone. Everything is a graybox, without sound. 
 It is not final acceptance: her appearance, the wardrobe's look and all sound come later.
 
 ## Optional: what she notices in the house (C1a.5)
-Not in these two files: they hold her older behaviour, in which she could end up standing in an open front door for good (repaired in C1a.6). Open `places/UNSEALED_M8_C1A_NIGHT_CANDIDATE.rbxl` instead, set the graphics to **21** (on Auto the yard begins as a grey day) and press Play. Leave the front door open while she is about, or take the photograph from his cabinet in the dining room, hide, and watch.
+Not in these two files: they hold her older behaviour, in which she could end up standing in an open front door for good (repaired in C1a.6). Open `places/UNSEALED_M8_C1A_NIGHT_DARK.rbxl` instead, set the graphics to **21** (on Auto the yard begins as a grey day) and press Play. Leave the front door open while she is about, or take the photograph from his cabinet in the dining room, hide, and watch.

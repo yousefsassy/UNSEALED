@@ -238,7 +238,7 @@ PursuitRun.Loops = {
 	Crates = { points = box(-2, 4, 89, 95), her = V(-6, G, 116) },
 	Machine = { points = box(58, 68, 75, 81), her = V(56, G, 100) },
 	MachineGap = { points = box(72, 80, 75, 81), her = V(56, G, 70) },
-	LowWall = { points = box(-22, -21, 96, 116), her = V(-10, G, 106) },
+	LowWall = { points = box(-22, -21, 101, 116), her = V(-10, G, 106) },
 	Table = { points = box(-74, -66, 83, 89), her = V(-60.5, G, 91) },
 	Shed = { points = box(-10, 12, 80, 104), her = V(-18, G, 60) },
 	ShedDoors = {

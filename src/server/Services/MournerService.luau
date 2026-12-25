@@ -413,6 +413,23 @@ local function computeAside(goal: Vector3): { PathWaypoint }?
 	return nil
 end
 
+-- The engine now and then puts a point of the path inside a thin wall beside a doorway, and she would walk against it for
+-- good (#091: generator house). Such a point is left out: the way through it is blocked, the way past it is not.
+local function straighten(waypoints: { PathWaypoint })
+	local up = Vector3.new(0, 4, 0)
+	local i = 2
+	while i < #waypoints do
+		local before, at, after =
+			waypoints[i - 1].Position + up, waypoints[i].Position + up, waypoints[i + 1].Position + up
+		local through = Strike.ClearLine(before, at, model) and Strike.ClearLine(at, after, model)
+		if not through and Strike.ClearLine(before, after, model) then
+			table.remove(waypoints, i)
+		else
+			i += 1
+		end
+	end
+end
+
 -- Yields. To somebody she sees on a perch or in a gap: the nearest place, on her side first, from which she sees them
 -- still. From there a step closer, where only her body has to fit.
 local function computeBelow(target: Vector3): { PathWaypoint }?
@@ -490,6 +507,7 @@ local function requestPath(b: Brain.Brain, goal: Vector3, now: number)
 		end
 		nav.computing, nav.below = false, below
 		if waypoints then
+			straighten(waypoints)
 			nav.waypoints, nav.index = waypoints, math.min(first, #waypoints)
 			nav.checkAt, nav.checkFrom = os.clock() + Mourner.StuckWindow, root.Position
 		else
@@ -1016,7 +1034,8 @@ local function forget(b: Brain.Brain, living: { [Player]: BasePart }, now: numbe
 	end
 end
 
--- Nobody stands on her. A jump goes higher than her shoulders; up there she could not reach them, and they could go on
+-- Nobody stands on her. Roblox's own jump of 7.2 goes higher than her shoulders (ours, 2.5, does not; a changed client's
+-- may); up there she could not reach them, and they could go on
 -- from her onto a roof. Whoever is in the air beside her passes through her, and is solid to her again once clear. This
 -- keeps her from being shoved by such a body; that it does not land on her is decided on its own screen (MournerController).
 local function shed(body: BasePart)

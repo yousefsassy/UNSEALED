@@ -3,6 +3,8 @@
 -- change through a validated remote; the server applies WalkSpeed from config itself.
 -- Every new character starts at Walk with the light off, and the light turns off on death (attribute Flashlight; who may
 -- light it is EquipmentService's business).
+-- Players pass through one another (collision group BODIES), so that nobody is lifted onto a roof.
+local PhysicsService = game:GetService("PhysicsService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
@@ -15,7 +17,7 @@ local SPEEDS: { [string]: number } = {
 	Sprint = Movement.SprintSpeed,
 }
 
-local CharacterService = {}
+local CharacterService = { BODIES = "Bodies" }
 
 -- The player's living character, its Humanoid and root part; all nil when dead, loading or missing.
 function CharacterService.GetAlive(player: Player): (Model?, Humanoid?, BasePart?)
@@ -35,7 +37,17 @@ local function isStance(value: any): boolean
 	return type(value) == "string" and SPEEDS[value] ~= nil
 end
 
+local function join(part: Instance)
+	if part:IsA("BasePart") then
+		part.CollisionGroup = CharacterService.BODIES
+	end
+end
+
 local function onCharacter(character: Model)
+	character.DescendantAdded:Connect(join)
+	for _, part in character:GetDescendants() do
+		join(part)
+	end
 	character:SetAttribute("Stance", "Walk")
 	character:SetAttribute("Flashlight", false)
 	local humanoid = character:WaitForChild("Humanoid", 10)
@@ -43,6 +55,8 @@ local function onCharacter(character: Model)
 		return
 	end
 	humanoid.WalkSpeed = Movement.WalkSpeed
+	humanoid.UseJumpPower = false
+	humanoid.JumpHeight = Movement.JumpHeight
 	humanoid.Died:Connect(function()
 		character:SetAttribute("Flashlight", false)
 	end)
@@ -56,6 +70,9 @@ local function onPlayer(player: Player)
 end
 
 function CharacterService.Init()
+	PhysicsService:RegisterCollisionGroup(CharacterService.BODIES)
+	PhysicsService:CollisionGroupSetCollidable(CharacterService.BODIES, CharacterService.BODIES, false)
+
 	Remote.Listen("SetStance", Movement.StanceRate, { isStance }, function(player: Player, stance: string): string?
 		local character, humanoid = CharacterService.GetAlive(player)
 		if not character or not humanoid then

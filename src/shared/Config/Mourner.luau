@@ -101,7 +101,7 @@ return {
 	-- Striking. Instantly lethal; every death has had its full warning (src/server/Warnings).
 	AttackTrigger = 7,
 	StrikeHorizontal = 6,
-	StrikeVertical = 5,
+	StrikeVertical = 7, -- 5 until #091: reaches somebody on a machine or a cabinet
 	FrontArcDot = 0.5,
 	MovingWindup = true, -- experiment (C1a.6): false stands still, as he does
 	WindupTurn = 45, -- degrees per second while winding up

@@ -6,7 +6,7 @@ For the owner, who runs it. **Only people can pass this test.** Everything here 
 Whether an ordinary evening with her is frightening **and** changes what people do. Not her looks, not the house's looks, not the puzzles. The objective is a stand-in ("Another way out"): the gate stays shut, one of three ways out is open, looking at things settles which, one report at the gatehouse board ends the run. Nothing follows after it.
 
 ## The build
-`places/UNSEALED_M8_C1A_NIGHT_CANDIDATE.rbxl`, read-only. Open it, press **Play**. The switches are already set in it. Each new run starts by itself about 12 s after the report. The next run changes by itself, in this order, and nobody is told:
+`places/UNSEALED_M8_C1A_NIGHT_DARK.rbxl`, read-only (#091: darkest step and perch answer 5; the older `NIGHT_CANDIDATE` is the bright one the owner tried first). Open it, press **Play**. The switches are already set in it. Each new run starts by itself about 12 s after the report. The next run changes by itself, in this order, and nobody is told:
 
 | Run | Objective line, notices, signs | She also falls silent on ordinary errands (A5) |
 |---|---|---|
