@@ -296,6 +296,48 @@ return function(t: any)
 		expect.truthy(first(got, "Warning", bob))
 	end)
 
+	t.test("somebody else in and out of a closet before her eyes saves nobody she hunts", function()
+		local b = fresh()
+		local hunted = standing(alice, V(5, 0, 0), 0.1, 2)
+		local _, got = run(b, 0, 8, function(now, brain)
+			hunted(now, brain)
+			local part = now % 1.4
+			if now > 1 and (part < 0.6 or part > 1) then
+				Brain.See(brain, bob, V(12, 0, 4), 2, now)
+				if part > 0.3 and part < 0.6 and not brain.hiding[bob] then
+					Brain.Entered(brain, bob, "hall", now)
+				elseif part > 1 and brain.hiding[bob] then
+					Brain.Left(brain, bob, true, now)
+				end
+			end
+			return nil
+		end)
+		expect.equal(first(got, "Warning", bob), nil)
+		expect.equal(got.strikes[1] and got.strikes[1].target, alice)
+	end)
+
+	t.test("who hid before her eyes meanwhile is next once she has lost the one she is after", function()
+		for _, out in { false, true } do
+			local b = fresh()
+			local hunted, hider = standing(alice, V(20, 0, 0), 0.1, 2), standing(bob, V(20, 0, 6), 0.1, 2)
+			run(b, 0, 2, hunted)
+			run(b, 2, 0.5, function(now, brain)
+				hunted(now, brain)
+				return hider(now, brain)
+			end)
+			Brain.Entered(b, bob, "hall", 2.5)
+			expect.equal(b.target, alice)
+			if out then
+				Brain.Left(b, bob, true, 3) -- she sees him come out again
+			end
+			local _, got = run(b, 3, 15, function(_, brain)
+				return brain.state ~= "Hunt"
+			end)
+			expect.equal(b.state, if out then "Search" else "Closet")
+			expect.equal(first(got, "Warning", bob) ~= nil, not out)
+		end
+	end)
+
 	t.test("leaving the closet in her sight goes on with the same hunt and no second warning", function()
 		local b = fresh()
 		run(b, 0, 2, standing(alice, V(20, 0, 0), 0.1, 2))

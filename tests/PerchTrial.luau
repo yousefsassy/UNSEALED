@@ -52,7 +52,7 @@ if not RunService:IsServer() then
 	local head = label(44, 18, Color3.fromRGB(235, 235, 225))
 	local help = label(70, 13, Color3.fromRGB(170, 170, 165))
 	local event = label(108, 24, Color3.fromRGB(255, 225, 150))
-	help.Text = "1-5 answer    N next place    R again here    B windows    (the trial's own words, not the game's)"
+	help.Text = "1-5 answer    P next place    R again here    B windows    (the trial's own words, not the game's)"
 	gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 	RunService.RenderStepped:Connect(function()
 		local variant, place = workspace:GetAttribute("TrialVariant"), workspace:GetAttribute("TrialPlace")
@@ -71,8 +71,8 @@ if not RunService:IsServer() then
 		local number = NUMBERS[input.KeyCode.Name]
 		if number then
 			remote:FireServer("Variant", number)
-		elseif input.KeyCode == Enum.KeyCode.N or input.KeyCode == Enum.KeyCode.R then
-			remote:FireServer(if input.KeyCode == Enum.KeyCode.N then "Next" else "Again")
+		elseif input.KeyCode == Enum.KeyCode.P or input.KeyCode == Enum.KeyCode.R then
+			remote:FireServer(if input.KeyCode == Enum.KeyCode.P then "Next" else "Again")
 		elseif input.KeyCode == Enum.KeyCode.B then
 			remote:FireServer("Windows")
 		end

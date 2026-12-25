@@ -19,6 +19,11 @@ return function(onLost: (player: Player, spot: Vector3?) -> ()): Carry
 	local connections: { RBXScriptConnection } = {}
 	local carry = {}
 
+	-- Inside a closet is no good ground: a thing lost there would lie behind its shut door, out of everybody's reach.
+	local function shutIn(player: Player): boolean
+		return player:GetAttribute("Closet") ~= nil
+	end
+
 	function carry.Holder(): Player?
 		return holder
 	end
@@ -44,7 +49,7 @@ return function(onLost: (player: Player, spot: Vector3?) -> ()): Carry
 		if holder then
 			return false
 		end
-		holder, last = player, spot
+		holder, last = player, if shutIn(player) then nil else spot
 		local function lose()
 			carry.Lose(player)
 		end
@@ -54,7 +59,9 @@ return function(onLost: (player: Player, spot: Vector3?) -> ()): Carry
 	end
 
 	function carry.Sample(spot: Vector3)
-		last = spot
+		if holder and not shutIn(holder) then
+			last = spot
+		end
 	end
 
 	function carry.Freeze()

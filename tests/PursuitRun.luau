@@ -246,6 +246,11 @@ PursuitRun.Loops = {
 		her = V(-20, G, 124),
 		walk = true,
 	},
+	Workshop = { -- generator house: in at one door of the workshop, out at the other
+		points = { V(76, G, 85), V(97, G, 85), V(97, G, 96), V(77, G, 96) },
+		her = V(62, G, 88),
+		walk = true,
+	},
 	Hall = { -- hall, parlour, passage and back
 		points = { V(-64, G, 106), V(-64, G, 118), V(-88, G, 116), V(-88, G, 106), V(-78, G, 107) },
 		her = V(-64, G, 122),

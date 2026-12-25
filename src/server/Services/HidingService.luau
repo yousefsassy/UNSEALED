@@ -350,10 +350,7 @@ function HidingService.Init()
 	end)
 	Players.PlayerRemoving:Connect(function(player: Player)
 		limit:Forget(player)
-		local closet = whereabouts[player]
-		if closet then
-			free(closet)
-		end
+		HidingService.Expel(player) -- what they leave behind lies in front of the door, not behind it
 	end)
 	RunService.Heartbeat:Connect(function(dt: number)
 		local now = os.clock()

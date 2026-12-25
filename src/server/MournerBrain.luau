@@ -13,6 +13,8 @@
 -- Rules that must hold:
 --   * Only a body she sees fills certainty, and only certainty starts a hunt. A light makes her curious, never more.
 --   * Pursuit goes to the last seen position. Hiding is known only as "I saw this person go in there" (Entered).
+--   * Whoever she hunts comes before a closet: somebody else hiding in her sight takes her off nobody, or going in and out
+--     would buy the hunted one a new warning every time. That closet is next, once she has lost the one she is after.
 --   * Before any strike on a player: a Warning cue to that player that is due (src/server/Warnings), then a Windup cue that
 --     is due. A new target always gets a new Warning. The Warning ends with the activity it belongs to.
 --   * Once she winds up, the target is fixed.
@@ -75,6 +77,7 @@ function Brain.new(
 		-- What she knows.
 		people = {} :: { [any]: Person },
 		hiding = {} :: { [any]: string }, -- player -> closet she saw them enter
+		later = nil :: any?, -- the one of them who hid while she was after somebody else
 		watched = {} :: { [any]: number }, -- how often, in this hunt
 		lights = {} :: { { position: Vector3, at: number } },
 		-- What she is doing.
@@ -206,7 +209,7 @@ local function startHunt(b: Brain, player: any, now: number)
 	local person = b.people[player]
 	enter(b, "Hunt", now)
 	chase(b, player)
-	b.target, b.attention = player, nil
+	b.target, b.attention, b.later = player, nil, nil
 	b.switchedAt = now
 	b.interest = person.position
 	b.watched[player] = b.watched[player] or 0
@@ -219,6 +222,16 @@ local function startCloset(b: Brain, player: any, closet: string, now: number)
 	b.speed = b.config.Speed.Approach
 	b.watched[player] = (b.watched[player] or 0) + 1
 	warn(b, player, now)
+end
+
+-- The one she was after is lost.
+local function lose(b: Brain, centre: Vector3, now: number)
+	local closet = b.later and b.hiding[b.later]
+	if closet then
+		startCloset(b, b.later, closet, now)
+	else
+		startSearch(b, centre, b.config.SearchPlaces, now)
+	end
 end
 
 -- Senses, called by the service before Tick ------------------------------------------------------------------------------
@@ -297,7 +310,11 @@ function Brain.Entered(b: Brain, player: any, closet: string, now: number)
 	b.hiding[player] = closet
 	local person = b.people[player]
 	if b.target == player or b.attention == player or (person and person.certainty >= b.config.Notice) then
-		startCloset(b, player, closet, now)
+		if b.state == "Hunt" and b.target ~= player then
+			b.later = player
+		else
+			startCloset(b, player, closet, now)
+		end
 	end
 end
 
@@ -398,7 +415,7 @@ function Brain.Unreachable(b: Brain, now: number)
 		if person and now - person.seenAt <= b.config.LoseAfter then
 			b.below = person.position
 		else
-			startSearch(b, b.position, b.config.SearchPlaces, now)
+			lose(b, b.position, now)
 		end
 	else
 		calm(b, now)
@@ -572,7 +589,7 @@ local function hunt(b: Brain, now: number, dt: number)
 		elseif now >= b.waitUntil then
 			b.waitUntil = nil
 			b.guesses.wrong += 1
-			startSearch(b, b.interest :: Vector3, config.SearchPlaces, now)
+			lose(b, b.interest :: Vector3, now)
 			return
 		else
 			b.goal, b.speed, b.look = nil, 0, b.waitLook
@@ -581,7 +598,7 @@ local function hunt(b: Brain, now: number, dt: number)
 	end
 
 	if unseen > config.LoseAfter and (b.below or arrived(b)) or unseen > config.HuntMemory then
-		startSearch(b, b.interest :: Vector3, config.SearchPlaces, now)
+		lose(b, b.interest :: Vector3, now)
 		return
 	end
 	local warning = b.warning

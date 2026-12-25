@@ -1,6 +1,6 @@
 # M8-C1a Step 1: results
 
-What was checked, how, and what was not. Criteria: [acceptance notes](ACCEPTANCE_NOTES_088B.md). Newest state: 2026-12-25, checkpoints C1a.0 to C1a.5.
+What was checked, how, and what was not. Criteria: [acceptance notes](ACCEPTANCE_NOTES_088B.md). Newest state: 2026-12-25, C1a.0 to C1a.7 and the prepared C1a.8.
 
 **Evidence:** *simulated* unless a line says otherwise: one real client in solo Studio Play, driven by `tests/MournerRun.luau` through Studio hooks. Judged by a person: only the first version of Between the Coats (owner, #089, below).
 
@@ -115,10 +115,175 @@ The best blind rhythm still lives about 60 %. It could only be pushed down by ta
 
 **Fixed on the way:** after shutting the door she searched the porch, so she opened it again and left it open. After an event she now searches the rooms of the ground floor only.
 
+## C1a.6: chases, perches, reach (2026-12-25)
+At 60 FPS in the real graybox; a series whose frame rate dropped was thrown away and repeated. Drivers: `tests/PursuitRun.luau`, `MournerRun.luau`; map of places she cannot reach: `safe_spots.luau`. All approved starting values are unchanged.
+
+### Chases
+A scripted runner steers a real body at sprint speed and starts with her 12 studs behind, the least lead anybody has. *Human-like* loses 0.3 s at every sharp corner and keeps going round without looking for her. *Perfect* loses no time anywhere and is better than any person. At most 45 s a run, all at 60 FPS. **The same run ends differently every time**, so the human-like one was repeated (61 runs, three to five for each way); the perfect column is one run each.
+
+| Round what | Way once round | Human-like: caught | after | Perfect |
+|---|---|---|---|---|
+| Hall, parlour, passage | 70 | 5 of 5 | 2 to 19 s | still running |
+| Hall, dining room, passage | 94 | 4 of 4 | 5 to 26 s | still running |
+| Low wall in the yard | 56 | 4 of 4 | 4 to 42 s | still running |
+| Truck | 62 | 4 of 4 | 8 to 27 s | caught after 9 s |
+| Garden window and front door | 112 | 4 of 4 | 9 to 39 s | still running |
+| **Up one staircase, down the other** | 136 | 4 of 5 | 10 to 42 s | still running |
+| One machine | 46 | 4 of 5 | 8 to 29 s | caught after 16 s |
+| Dining table | 42 | 3 of 4 | 14 to 29 s | caught after 41 s |
+| Both doors of the generator workshop | 63 | 3 of 3 | 11 s | still running |
+| Through both doors of the store shed | 99 | 2 of 4 | 8 and 35 s | still running |
+| Both parlour windows | 82 | 2 of 5 | 10 and 32 s | still running |
+| Two machines close together | 42 | 2 of 5 | 16 and 38 s | caught after 8 s |
+| **Fuel tank** | 48 | **1 of 5** | 19 s; once shaken off after 20 s | shakes her off after 15 s |
+| **Round the store shed** | 106 | **0 of 4** | seven rounds in 45 s; let run on: 17 rounds in two minutes, not caught, and once caught after 76 s | caught after 11 s |
+
+- **What works as planned:** a corner alone saves nobody, she keeps her speed; breaking sight is worth something. Inside the house a runner without a plan dies within seconds.
+- **Somebody who watches her** and keeps the thing between them (one run each, 45 s) was never caught round the fuel tank, one machine, two machines or the dining table, 9 to 12 rounds each. She sees them all the time and hardly gets to strike: no blow at the machines, one at the tank. Through both parlour windows she had this runner after 7 s.
+- **Approved rule "a sprint never loops forever" (M8_DESIGN §6.5): not met yet.** Without a plan most people die going round, but the store shed and the fuel tank are safe more often than not, and with a look over the shoulder so are the machines and the table. By the plan's own measure (more than three rounds without risk, R5) these are exploits. Options below; furniture, openings and new behaviour are the owner's.
+- **She waits and looks back** once a hunt after two rounds before her eyes (approved experiment). Against the runner who never looks ahead she was right 24 of 27 times; the plan calls more than about 70 % too good, but a person looks. Against the one who watches her she waited once in five runs, wrongly: she hardly loses sight of them. So the experiment helps against panic and not against skill.
+- **Parlour windows** (data for Step 2, nothing decided): with both open they are the safest loop of the house, because she does not fit through and has to go round. With the garden window alone every run ended.
+- **What she sees through them** (calculated): from the garden 37 of 68 spots in the parlour, from outside the yard window 56, from inside at the yard window 65 of 170 spots in the yard. Glass or an empty frame makes no difference to her eyes; boarded up, all three are 0, and her errand at the parlour window has no point.
+- **Wind-up, moving against standing:** standing still, as the Listener does, never hit anybody in 45 s (16 of 16 blows out of range, in the hall and on the stairs). Moving stays. Steering harder during it (90 to 180 degrees a second instead of 45) did not help reliably.
+- **Speed after losing sight:** resetting it at a corner changes little for a human runner, but makes the first corner free for a good one. Fading stays. A higher top speed (29 instead of 23) did not end the tight loops.
+- **Trigger distance 7 or 5:** with 5 her first blow usually kills, with 7 it usually misses once and warns. 7 stays.
+
+### At arm's length
+| Trick | Before | Now |
+|---|---|---|
+| Running round her in the open without a mistake, 4.5 to 9 studs away, 45 s | From 4.5 studs outwards safe for good (40 s, 6 blows, all missed) | Caught in 8 of 10 runs, after 6 to 40 s; the other two lived with 8 and 3 blows out of range |
+| Jumping at her with the key held | Up on her shoulders, out of her reach, and from there onto an upstairs window sill | Never higher than a jump from the ground (7.5); hit after 3.2 and 3.3 s |
+| Front door shut in her face, late by 0.15 and 0.3 s, five tries | - | She is in after 0.9 to 7.0 s |
+| In and out of the gatehouse for a minute | - | She is busy with it for 1 % of the time |
+| Two flashlights in turn, 45 s, twice | - | Busy 56 and 63 %, hunting 2 to 4 s: a lure, at a price, as planned |
+| Crouching 7 behind her for 10 s; 4 behind her | - | Not noticed; noticed |
+| Client says it crouches and runs | Seen as crouching | Seen as running |
+
+### Into a closet in the middle of a hunt
+The runner turns and runs the shortest way into a closet, she is 12 or 20 studs behind (10 runs, 5 closets: parlour, kitchen, bedroom, store shed, hut). In 9 she had lost sight of them: she searched, opened nothing, they lived. In one (hut, 12 behind) she saw them go in, looked into that closet and found somebody standing still. Both as intended.
+
+### Body and reach
+- 5 wide and 9 tall is the largest body that still reaches every place. 5 × 10 loses seven rooms to low doors, 6 × 9 the hall, cellar, store, cabinet and dining room.
+- Reach 5 up and 6 across. Seven up would add only the lowest perches.
+
+### Raised places
+**Corrected:** all earlier notes, B1's included, took 7.2 studs for the highest jump. Measured with the jump key held against a wall, the body steps up onto ledges of **10.5**. So today one player alone gets onto **every roof**: 85 groups of places where she can never strike (82 with reach 7). The snowbank, fence and outer walls were tested up to 22.8, which is what four stacked players really reach: still closed.
+
+| What if | Groups of places left |
+|---|---|
+| As it is | 85 |
+| Reach 7 instead of 5 | 82 |
+| Jump height 2.5 (ledges under 6) | 18 |
+| That and reach 7 | 15 |
+| That, the low wall 5 studs shorter, winder 3 taller, fallen dish 4 lower | **6, none of them raised** |
+| The same three edits with today's jump | 78 |
+
+The six left are cracks: behind the relay racks and the winder (up to 1.5 wide), beside the hut ramp (4), at the stove (3), a bed corner, two spots on the upper floor. The large ground area in the raw list is the forecourt and the lane, which she never enters.
+What she does today about somebody up there: warns once, stands below, looks for 8 s, goes, and leaves them alone until they come down. Playable comparison of five answers: [PLAYTEST_PERCHES](PLAYTEST_PERCHES.md).
+
+### Fixed on the way
+1. Somebody unseen in the gatehouse or culvert ended her hunt.
+2. She gave up with "no way there" while running after somebody.
+3. She walked into a standing player and ended inside them; her blows missed.
+4. A client's word for its stance was believed.
+5. A reset could lose against a door leaf or the chair still moving.
+6. Looking at somebody in a safe place she noticed nobody else for 8 s.
+7. Whoever climbed down beside their perch was still ignored within 6 studs (now 3).
+8. **The front door left open and seen from the yard:** she stopped in the opening, was in her own way and stood there for the rest of the night. The C1a.5 test had only ever placed her inside.
+9. **Somebody who slipped past her stood behind a frozen monster:** she stared at the last place she had seen them. Now she looks the way they were going.
+10. One could stand on her. The first repair still came too late with a slow connection, and somebody hopping about inside her could not be hit from any side. Both closed; decided on the player's own screen.
+
+### Options for the weak loops (owner's decision, not built)
+| Option | Effect | Price |
+|---|---|---|
+| **Furniture and openings** (Step 2 geometry): table to the wall, the gap between the machines closed, one parlour window that does not open | Takes the loops away inside the buildings; the tank and the store shed stand free in the yard and stay | Three edits; the house stays believable |
+| Wind-up 0.8 s instead of 1.2 | Circling at arm's length ends sooner; at 6 studs no difference measured | Less time to read the blow |
+| Reach 9 instead of 6 | Catches wide circles, not tight ones | A longer arm than the body suggests |
+| After two rounds in her sight she turns round and comes the other way | Uses only what she sees; meant for the tank, the shed and the machines. **Untested:** somebody who watches her can turn as well | New behaviour, needs your word |
+| Leave it to the horror test | The log shows whether anybody does it | None |
+
+## C1a.7: robustness and regression (2026-12-25)
+On the final code of this session. **To be repeated after your decision on perches or geometry:** the chases, the 30 minutes, the two-client scenes. Everything else does not depend on it.
+
+| Check | Result |
+|---|---|
+| Specs, lint | 305 of 305 in the build session; `selene` and `stylua` clean. **Not yet repeated in the saved checkpoint file itself** |
+| **B2 without her** (all her switches off) | Nothing of hers in the world, no remote of hers. 13 chapter states: 12 doors and 171 pairs of places each, 0 differences. Evidence set down on 39 floors, 0 failed. A scripted player walks the whole chapter by itself (Blackout), road to gate in 280 s: success, every step in order, no return used |
+| **The whole chapter with her in the house** | The same walk, she takes no notice of people: 280 s, every step within 0.3 s of the run without her, success. She goes about her evening, passes within 3 studs, shuts the front door they left open, is gone while everybody is below and for good once the evidence is taken. Then the surface part with her awake, a player who only runs: twelve steps in 120 s; she turned to them twice, hunted once, killed them; back at the road they went on, nothing lost |
+| The Listener | His code, rules and values are unchanged since the accepted comparison. His eleven one-player reference scenarios (seed 11): the same events in the same order as recorded before C1a.1, times within 0.2 s. With two clients: change of target and a target who leaves (seeds 11 and 23) as his rules ask |
+| Unseen into every closet above ground, hunted | 13 of 13 lived, she opened nothing. In the stairs closet she came within 3 studs |
+| She looks round in front of every occupied closet | Still: found in 0 of 14. Face at the slats: found in 14 of 14 |
+| Death, lost connection, new expedition, each in a hunt and in a closet | She is after nobody, no warning stays, the closet is empty and shut, the player is back and can move. What somebody carried in there, photograph or evidence case, lies in front of the door (13 closets and 3), where the others can take it |
+| Everybody dead for good (four deaths in hunts) | Results, then a new expedition: door shut, photograph on the cabinet, she hunts again as usual |
+| Twelve times into a closet, then killed there, killed outside or a new expedition | Old bodies do not pile up in the player's memory: only the last one is still held, as before C1a |
+| New expedition while the front door or her hand is moving | Door shut 3 of 3, every part of the chair back in place |
+| Late, missing answers of the victim's client | 0.6 and 1.5 s late, in the open and in a closet: the blow comes at least 4.7 s after the answer to the warning and 0.9 s after the answer to the last cue, confirmed. Missing: the blow comes later still and is logged as unconfirmed, both places. Wrong and repeated answers: refused (C1a.3) |
+| What she notices in the house | Each as the first event of a run: door left open noticed after 3.4 s, photograph after 3.0 s, dining room searched and nobody there after 10.1 s; every hand within 5 studs of its thing. Door shut again or photograph put back: nothing. Left open three more times in one run: shut 3 of 3, she goes on with her evening |
+| Safe rooms; the tricks under "At arm's length" again on the final code | Never hunted in the gatehouse or the culvert; the tricks as in that table |
+| Surface and underground | Somebody below: she is not in the world, no sign, no cue. A spectator's screen goes by the camera: sign above ground, none below |
+| Phone (iPhone 17 Pro in the device simulator) | In a closet everything can be read and pressed: LEAVE, help, state, captions, humming sign, RUN, DUCK, LIGHT, none on top of another |
+| Gamepad (simulated input) | X hides and leaves. The stick could not be simulated here: a person must try it |
+| She walks to every place and in front of every closet once | 38 of 38; caught at a corner four times, free again by herself each time |
+| **30 minutes unattended, normal speed** (60 FPS) | 108 stops on her errands: cabinet and front step 14 each, gate and parlour window 12 each, hut 11, garden round 9 times. Front door opened 35 times. Never without a way, never put back, no failed step, no error or warning. Seven times she stood at a corner for up to 3 s (porch, front door) and went on by herself. Her step 0.10 ms on average, 1.47 ms at most; memory of the scripts 9.7 MB before, 9.4 MB after |
+
+### Performance
+This PC, Studio window in front, graphics level 21, one real client. The same scripted walk of the whole chapter without her and with her:
+
+| | Without her | With her |
+|---|---|---|
+| Frames per second | 60 in every place | 60 in every place |
+| Worst frame | 20.6 ms | 21.2 ms |
+| Render CPU, mean per place | 2.3 to 2.9 ms | 2.5 to 2.9 ms |
+| GPU, mean per place; worst | 2.7 to 3.8 ms; 8.1 ms | 2.6 to 4.0 ms; 9.5 ms |
+
+Inside a closet, with her standing in front of it, the picture costs nothing extra: 60 FPS, GPU 3.8 ms on average, worst frame 19.5 ms.
+
+Her own cost on the server: 0.09 ms a step on average while she is on the surface, 0.98 ms at most, ten steps a second. In a hunt 0.15 ms, 0.98 ms at most.
+
+### Two clients (*real networked*)
+One server and two clients on this PC at the lowest graphics quality. The first attempt in C1a.4 had failed for lack of memory. Now: nothing else of this project open but one Studio, 15.5 GB free before, never less than 8.2 GB with two clients (5.9 GB for half a minute, while one was being replaced); a guard would have ended only the test's own windows below 4 GB. Driver: `tests/PairRun.luau`. Every scene ran with no added delay, and with one player at 365 ms and the other at 187 ms (measured ping, with jitter and 0.5 % loss).
+
+| Check | Result |
+|---|---|
+| One in the yard, one upstairs in the house | Only the one she turns to is warned. The other sees nothing personal, both read the same quiet sign |
+| One closet, two people in the same moment | The first has it, the other is told and sees somebody in it, hides next door. She stands before both: nobody found |
+| She saw A go in; A slips out, B in, both unseen | She stops before it, leaves it shut, searches the room. B stays hidden |
+| A friend's light beside the closet she looks into | One look longer there, still after the same person |
+| A on a tank as a decoy, B comes close | She turns to B within 1 s. B has a full warning of their own, A's warning is gone. When B's screen never answers, the blow comes 5.9 s after B's warning was sent, logged as unconfirmed; when it answers 1.5 s late, 4.9 s after that answer |
+| A gets away, B stands there instead | A hunt of its own with its own full warning |
+| Both stand still in the open, side by side | She kills one, then turns to the other at once: a full warning again, the second blow 5.6 s after the first (3 of 3) |
+| Both reach for the photograph; the carrier, hunted, loses the connection | One has it. It lies where they stood, she is after nobody, the other takes it up and puts it back |
+| The same inside a closet, with two spare batteries (repaired code, no added delay) | The photograph lies in front of the door and the other takes it; the batteries stay with the one who left |
+| Somebody joins late, while she is about, a teammate sits in a closet and holds the photograph | Finds everything as it is: her, all closets shut, the photograph taken. Watches, plays from the next expedition on (B2's rule) |
+| Dead, watching a teammate who hides | Sees the inside of the shut door and the humming sign, nothing of the room: no unfair help, but no view either |
+
+A teammate's light reaches her view from nearly every spot in every room with a closet (1,890 of 1,907 spots, calculated).
+
+### Found by the audit and repaired
+1. **Two players, never a blow:** while she hunted one, the other could go in and out of a closet in her sight. Every entry took her off the hunted one for a moment, and their three-second warning began anew each time: in the rules' own simulation nobody was struck in 60 s, standing in the open five studs before her. Now whoever she hunts comes first; the closet is next once she has lost them. *Real networked:* four times in and out, blow after 4.2 s, one warning. Two players who draw her off each other in turn without a closet gain no such thing (simulated on an open field, 60 of 60 runs ended with a hit, half of them within 14 s).
+2. **Things carried into a closet:** when the carrier of the evidence case or the photograph was killed or lost the connection in there, the thing lay behind the shut door where nobody could reach it: the case until it went back to the checkpoint after 90 s, the photograph until the next expedition. The case could also be set down in there. Now the last ground outside counts, and the case answers NO ROOM TO SET IT DOWN HERE. Checked in 13 closets with the photograph, in 3 with the case.
+3. **Spare batteries** of somebody who dies or leaves in a closet: the same. Now they are kept or lie in front.
+4. **The horror-test build still offered the story:** map, keeper's key, his call, the clues and the piano answered in it, against plan R6 and R7 ("B2 fact prompts hidden", "no story, names, melody or final puzzle"). Now none of the chapter's prompts does; flashlight and batteries stay.
+5. **An account name in the horror test's log** when somebody left while she was after them. The log now knows only P1, P2, also for people who have gone.
+
+## C1a.8: the horror test is prepared, not held
+*Simulated*: one real client at 60 FPS, a scripted player holds the real prompts. This shows that the build works, nothing about fear.
+
+| Check | Result |
+|---|---|
+| Six runs one after another without a restart | Order, notices and ordinary silences as in the [guide](HORROR_TEST.md); the next run begins by itself 14 s after the report; notes empty again |
+| All nine things to look at | Each can be made out, in the dark too (6 s), and is written once into the shared journal |
+| Reports | Right, wrong and partly guessed: each ends the run and says so |
+| The log | Two deaths by her with everything before them; positions never run from one run into the next; read back by `night_log.py` |
+| Off | Nothing in the world, on screen or in the log |
+
+Open, for you: how dark the night is, a hum, a private upload for groups. The candidate file: [places/README](../../places/README.md).
+
 ## Not done
-- **Refined coats:** not played by a person. Not run again for the refinement: late, wrong and missing answers inside a closet (that code is unchanged), touch and gamepad, a friend's light.
-- **C1a.5 with two players:** two people reaching for the photograph, a disconnecting carrier, somebody hidden in the dining room watching her tidy up.
+- **No person has played** the refined coats, the perch comparison or the ordinary night. The horror gate is open.
+- **Refined coats with two clients:** only from outside (occupied closet, wrong closet, a friend's light).
+- Three and four players, separate computers, real phones, a real gamepad, a real rejoin of the same user.
 - A carried photograph cannot be laid down or handed over by choice, only put back; nobody sees who has it except in the notice line.
-- **Two clients: not run.** The PC had 9.7 GB of memory left, the test needs about 12.6. So untested: a second player seeing an occupied closet from outside, the wrong closet, a change of target, a friend's light, leaving with a body behind.
-- Phone, frame rate in the 26 baseline places, B2 and Listener regression with her on: C1a.7.
-- **The night is still bright outside.** `Lighting` is unchanged, only the lamps are dimmer. It matters for the horror test: C1a.8 at the latest.
+- Whoever is dead and watches somebody in a closet looks at a plank door until they come out. What they should see instead is a design question.
+- The ways to the first and second closet (C1a.4) were not walked again: house, doors and speeds are the same.
+- **On low graphics the night looks like a grey day** ([pictures](../screenshots/M8_C1A/night_brightness.jpg)). Roblox drops the shadows below about level 15. Not C1a's to solve: ROADMAP, open items.

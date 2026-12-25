@@ -4,7 +4,8 @@
 -- changes, and drains the battery while it is lit during the expedition.
 -- Supplies: Workspace.M8Chapter.Gear, one part per spot (places/recovery/M8_B2_Patch.luau). A spot gives each player one
 -- thing and stays for the others; the client hides what its own player has already taken.
--- Death leaves the spares as a pile on the last good ground, for anyone. No good ground, or on a lift ride: they are kept.
+-- Death leaves the spares as a pile on the last good ground, for anyone. No good ground, on a lift ride or inside a
+-- closet (behind its shut door): they are kept.
 -- Replicated (server-written): Player attributes Light (owns one), Charge (0 to 1 in steps, 0 only when empty), Spares,
 -- GearTaken (names of the spots, comma-separated).
 -- Studio only: BindableFunction ServerStorage.EquipmentTest.
@@ -135,7 +136,8 @@ end
 function EquipmentService.Drop(player: Player, character: Model)
 	local root = character:FindFirstChild("HumanoidRootPart")
 	local gear = gearOf(player)
-	if gear.spares == 0 or player:GetAttribute("Ride") or not root or not root:IsA("BasePart") then
+	local shutIn = player:GetAttribute("Ride") or player:GetAttribute("Closet")
+	if gear.spares == 0 or shutIn or not root or not root:IsA("BasePart") then
 		return
 	end
 	local at = DropSpot(rooms, root.Position, graybox)

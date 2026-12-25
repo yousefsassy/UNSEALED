@@ -293,6 +293,57 @@ function PairRun.Light()
 	)
 end
 
+-- She is after A, who stands in the open, while B goes in and out of a closet before her eyes: A gains nothing by it, B is
+-- not warned. The second time A gets away: now she comes for the closet she saw B go into.
+function PairRun.Meanwhile()
+	local her = V(-48, G, 86)
+	local function begin()
+		local a, b = scene(her, -Vector3.zAxis)
+		put(a, V(-44, G, 75), her)
+		put(b, V(-48, G, 66), her)
+		return a, b, until_(12, function()
+			return hook().Target == a.Name
+		end)
+	end
+	local a, b, first = begin()
+	local from, times = os.clock(), 0
+	local struck = until_(14, function()
+		if b:GetAttribute("Closet") then
+			hook("Leave", b)
+		elseif hook("Enter", { b, "TestWide" }) == nil then
+			times += 1
+		end
+		return count(hook().Log, "strike") > 0
+	end)
+	local after = os.clock() - from
+	local blow
+	for _, entry in hook().Log do
+		blow = if entry.what == "strike" then entry else blow
+	end
+	local mine, theirs = told("Warning", a), told("Warning", b)
+	MournerRun.Out(b)
+	local a2, b2, again = begin()
+	hook("Enter", { b2, "TestWide" })
+	task.wait(1)
+	local still = hook().Target == a2.Name
+	put(a2, V(-10, G, 150))
+	local next_ = until_(15, function()
+		return hook().State == "Closet" and hook().Target == b2.Name
+	end)
+	local warned = told("Warning", b2)
+	MournerRun.Out(b2)
+	put(b2, V(10, G, 150))
+	local ok = first and struck and blow.player == a.Name and mine == 1 and theirs == 0
+	ok = ok and again and still and next_ and warned == 1
+	return line(
+		"in and out meanwhile",
+		ok,
+		`B {times} times in and out: blow on {blow and (blow.player == a.Name and "A" or "B")} after `
+			.. `{math.round(after * 10) / 10} s, warnings A {mine}, B {theirs}. Then B stays in, she keeps to A {still}; A gone, `
+			.. `she comes for B's closet {next_}, B warned {warned} time(s)`
+	)
+end
+
 -- Both reach for the photograph in one frame. The carrier, hunted, loses the connection: it lies where they stood, B can
 -- take it up and put it back, and she is after nobody. Last: it removes a player.
 function PairRun.Carrier()
@@ -337,7 +388,7 @@ end
 
 function PairRun.All()
 	local out = {}
-	for _, name in { "Apart", "Taken", "Wrong", "Light", "Decoy", "Instead" } do
+	for _, name in { "Apart", "Taken", "Wrong", "Light", "Decoy", "Instead", "Meanwhile" } do
 		local ok, text = pcall(PairRun[name])
 		table.insert(out, if ok then text else `FAILED {name}: {text}`)
 	end

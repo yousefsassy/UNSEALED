@@ -44,6 +44,22 @@ return function(t: any)
 		expect.equal(carry.Holder(), nil)
 	end)
 
+	t.test("inside a closet is no good ground", function()
+		local carry, lost, humanoid = new()
+		carry.Take(player, humanoid, Vector3.zero)
+		player:SetAttribute("Closet", "Spec")
+		carry.Sample(Vector3.one)
+		player:SetAttribute("Closet", nil)
+		carry.Lose(player)
+		expect.equal(lost[1].spot, Vector3.zero)
+
+		player:SetAttribute("Closet", "Spec")
+		carry.Take(player, humanoid, Vector3.one) -- through its open door
+		player:SetAttribute("Closet", nil)
+		carry.Lose(player)
+		expect.equal(lost[2].spot, nil)
+	end)
+
 	t.test("setting it down cuts the old carrier's callbacks", function()
 		local carry, lost, humanoid = new()
 		carry.Take(player, humanoid, Vector3.zero)

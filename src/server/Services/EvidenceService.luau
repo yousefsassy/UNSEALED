@@ -182,7 +182,7 @@ local function onRequest(player: Player, action: string): string?
 		return "ride"
 	end
 	if action == "SetDown" then
-		local at = DropSpot(rooms, root.Position, graybox)
+		local at = if player:GetAttribute("Closet") then nil else DropSpot(rooms, root.Position, graybox)
 		if not at then
 			Tell(player, "nospace")
 			return "nospace"

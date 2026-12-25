@@ -50,6 +50,20 @@ local function named(player: Player): string
 	return names[player]
 end
 
+-- The same for an account name in her log, of somebody who has just left too.
+local function nameless(account: string): string
+	local player = Players:FindFirstChild(account)
+	if player then
+		return named(player :: Player)
+	end
+	for gone, label in names do
+		if gone.Name == account then
+			return label
+		end
+	end
+	return "P?"
+end
+
 local function log(entry: any)
 	entry.t = math.round((os.clock() - began) * 100) / 100
 	entry.run = run
@@ -301,6 +315,13 @@ function NightTestService.Init()
 			end
 		end
 	end
+	-- The chapter's own prompts are hidden (plan R6, R7: no story, names, melody or puzzle). Only the gear stays.
+	local chapter = workspace:WaitForChild("M8Chapter")
+	for _, item in chapter:GetDescendants() do
+		if item:IsA("ProximityPrompt") and not item:IsDescendantOf(chapter.Gear) then
+			item.MaxActivationDistance = 0 -- Enabled belongs to the services that own them
+		end
+	end
 	MournerService.Noted = function(entry: any)
 		local copy = table.clone(entry)
 		for key, value in entry do
@@ -309,9 +330,8 @@ function NightTestService.Init()
 			end
 		end
 		for _, key in { "player", "target" } do
-			local player = if type(copy[key]) == "string" then Players:FindFirstChild(copy[key]) else nil
-			if player then
-				copy[key] = named(player :: Player)
+			if type(copy[key]) == "string" then
+				copy[key] = nameless(copy[key])
 			end
 		end
 		copy.her = true
