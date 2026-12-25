@@ -88,11 +88,11 @@ stylua --check src tests       # format check (stylua src tests to fix)
 - `docs/INDEX.md`: knowledge index (topic → source), authority, reading tiers, note conventions
 - `docs/DECISIONS.md`: owner decision register
 - `docs/EXTERNAL_REFERENCES.md`: fwjelaa vault location and reviewed search commands
-- `docs/GDD.md`: design (Slice / M8 / Later)
+- `docs/GDD.md`: design (Slice / M8 / Later); §1 holds the owner's permanent creative references and the game's identity, for every chapter
 - `docs/M8_DESIGN.md`: working design of Chapter 1; every entry labelled confirmed, direction, proposal, default or open
 - `docs/ARCHITECTURE.md`: runtime, services, remotes, security, budgets
 - `docs/ROADMAP.md`: milestones and acceptance criteria
-- `docs/VISUAL_DIRECTION.md`: art direction and reference index
+- `docs/VISUAL_DIRECTION.md`: art direction, the owner's lighting vision (§1) and reference index
 - `docs/SKILLS.md`: skills per milestone
 - `docs/DEVLOG.md`: history
 - `docs/CURRENT_MILESTONE.md`: the active milestone's plan, decisions, progress and open tests

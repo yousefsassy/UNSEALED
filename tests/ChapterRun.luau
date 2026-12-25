@@ -100,6 +100,10 @@ function R.Walk(player: Player, goal: Vector3): (boolean, string)
 			end
 			local best, moved = math.huge, os.clock()
 			while true do
+				-- At a few FPS the gate can leave before the last steps are walked: the body is frozen, not stuck.
+				if workspace:GetAttribute("Phase") == "Results" then
+					return true, ""
+				end
 				local offset = point.Position - root.Position
 				local left = V(offset.X, 0, offset.Z).Magnitude
 				if left < 1.5 and math.abs(offset.Y) < 7 then
@@ -320,7 +324,7 @@ function R.Out(player: Player)
 	R.Go(player, V(0, -36, 212), "the road")
 	need(
 		R.Until(function()
-			return workspace:GetAttribute("Gate") == "Leaving"
+			return workspace:GetAttribute("Gate") == "Leaving" or workspace:GetAttribute("Phase") == "Results"
 		end, 3),
 		"the gate countdown did not start",
 		player

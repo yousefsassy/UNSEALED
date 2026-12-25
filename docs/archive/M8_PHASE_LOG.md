@@ -118,3 +118,13 @@ Moved from CURRENT_MILESTONE at the end of B2.4 (B2.0 to B2.3), B2.5 (B2.4) and 
 
 ### B2 closeout (#087)
 Technically accepted and closed on 2026-12-24 after the owner's own expedition and a final regression: [ACCEPTANCE_087](../m8_b2/ACCEPTANCE_087.md).
+
+## M8-C1a step 1: an ordinary night (2026-12-24 to 2026-12-25, #088B to #094)
+Closed technically by #094. Horror validation by people: **not passed**. Results: [m8_c1a/RESULTS](../m8_c1a/RESULTS.md). State of the table when the phase closed (written in #091; "answer 5" and the coats are provisional since):
+
+| Checkpoint | State |
+|---|---|
+| C1a.0 to C1a.5 | Built and checked. C1a.4b (Between the Coats, refined once): **the owner's second playtest is postponed (#090)**, not finally accepted. [Playtest](../m8_c1a/PLAYTEST_COATS.md) |
+| C1a.6 chases, perches, windows, body | Measured, defects repaired. **Perches: answer 5, built and checked with one client (#091)** |
+| C1a.7 robustness and regression | Done, the saved file included: specs 305 of 305, the whole chapter without her in 279 s. A last reading found a co-op exploit (in and out of a closet kept a hunted teammate safe for good), repaired and confirmed with two real clients. After answer 5 the affected chases and the 30 minutes ran again; the two-client scenes did not |
+| C1a.8 the horror test | **Prepared, not held.** The owner's first solo try (#091): "hide and nothing else", too bright. [Guide](../m8_c1a/HORROR_TEST.md), new darker file, log reader |

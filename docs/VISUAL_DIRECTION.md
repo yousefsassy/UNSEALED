@@ -10,6 +10,18 @@ This document replaces re-analysing `references/`. The images there are **inspir
 - **Never:** simulator colours, cartoon UI, SCP branding or numbering, or copies of third-party creatures.
 - ✅ **Tone:** suspense first, minimal blood.
 
+### Darkness interrupted by light ✅ (owner, #092, 2026-12-25)
+**Applies to every later environment-art and lighting pass, in every chapter. It is no order for a lighting redesign now.** The owner played the darker night and approves its overall darkness as the foundation of UNSEALED's atmosphere. The intended final direction, in the owner's words, is *darkness interrupted by carefully placed environmental light sources*:
+- Table lamps and wall lamps.
+- Light spilling through doors and around corners.
+- Illuminated entrances and staircases.
+- Warm domestic lighting inside the residence.
+- Cold industrial lighting underground.
+- Isolated exterior floodlights and subtle moonlight.
+- Contextual lighting changes during horror events.
+
+The flashlight stays genuinely useful, while environmental light naturally guides players through certain areas. **Preserve the darker foundation.** First step, S2.0: the dark night above ground only; the accepted light underground stays as it is.
+
 ## 2. Palette
 | Role | Hex | Use |
 |---|---|---|

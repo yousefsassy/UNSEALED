@@ -12,6 +12,15 @@ Entry template:
 
 ---
 
+## 2026-12-25: M8-C1a step 1 closed technically, step 2 "The Duet" approved (#092 to #094)
+**Done:** step 2 planned (#092), revised after the owner's review (#093) and approved (#094); step 1 closed: the regressions #091 had left out, the owner's lighting vision and permanent references recorded, the B2 commit tagged, a brief for the fresh session.
+**Files:** documents, and one test driver (`tests/ChapterRun.luau`: an expedition that ends while the body still walks is an arrival). New [STEP2_BRIEF_094](m8_c1a/STEP2_BRIEF_094.md) and [M8_C1A2_PLAN_093](M8_C1A2_PLAN_093.md); `GDD` §1, `VISUAL_DIRECTION` §1, `DECISIONS`, `ROADMAP`, `M8_DESIGN`, `INDEX`, `SKILLS`, `CLAUDE.md`, `CURRENT_MILESTONE`, `RESULTS`, `archive/M8_PHASE_LOG`.
+**Studio changes:** none. All tests ran in a throwaway copy; every place file keeps its hash. Local Git tag `m8-b2-approved` on `f28f721`.
+**Decisions:** #092 and #094, five entries ([DECISIONS](DECISIONS.md)).
+**Tests:** Passed, simulated (one client): 305 of 305 specs, the Listener's eleven one-player scenarios, the whole chapter without her in Lockdown (1061 s at 5 FPS) and Venting (371 s at 60 FPS). Passed on paper, by a script: the twelve clue layouts and all hammer pairings of step 2 have one solution each. **Untested: two real clients on the code since #091** (memory). Manual: none; the human horror test is not passed.
+**Known issues:** two players through one door or in one lift are unproven since players pass through one another; the outdoor loops; whoever starts the hammer puzzle in the cellar lacks the lengths (S2.2).
+**Next:** S2.0 and S2.1 in a fresh session, then Pause 1. Nothing pushed, uploaded or published.
+
 ## 2026-12-25: M8-C1a.7b, perch answer 5 built, a darker horror-test file (#091)
 **Done:** the owner played and decided: perches answer 5; the night is too bright. Answer 5 built in code and place; a fault in her walking that the new geometry uncovered found and repaired; the darkest prepared step set in a new test file; the owner's first solo try and its log recorded.
 **Files:** `Config/Movement`, `Config/Mourner`, `Config/Noise` (comment), `CharacterService`, `SiteService`, `MournerService`; `MournerRun.Doorway`, `PursuitRun`; new `places/recovery/M8_Perch_Patch.luau`; documents.

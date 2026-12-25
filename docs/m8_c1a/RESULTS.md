@@ -1,6 +1,6 @@
 # M8-C1a Step 1: results
 
-What was checked, how, and what was not. Criteria: [acceptance notes](ACCEPTANCE_NOTES_088B.md). Newest state: 2026-12-25, C1a.0 to C1a.7 and the prepared C1a.8.
+What was checked, how, and what was not. Criteria: [acceptance notes](ACCEPTANCE_NOTES_088B.md). Newest state: 2026-12-25, step 1 closed technically (#094). **No horror validation by people has passed.**
 
 **Evidence:** *simulated* unless a line says otherwise: one real client in solo Studio Play, driven by `tests/MournerRun.luau` through Studio hooks. Judged by a person: only the first version of Between the Coats (owner, #089, below).
 
@@ -285,6 +285,19 @@ The owner chose answer 5. Built: jump 2.5 instead of 7.2 for every player everyw
 **Found and repaired:** with the shorter low wall she came to the generator house from the west, and there the engine's own path has a point inside the thin wall beside the doorway: she walked against it and gave up (0 of 8; with the old geometry 3 of 3, because she came another way). The fault was older than the edit. Now such a point is left out when the way through it is blocked and the way past it is clear (20 of 17,000 points on 552 paths). 5 of 5 afterwards; the check stays as `MournerRun.Doorway`.
 
 **Not run:** the scenes with two real clients. 9.1 GB of memory were left with the owner's own window open; they need about 13. The calculated map of places she cannot reach (6 cracks, none raised) is from C1a.6 and was not calculated again. Other chases, closets and the Listener's scenarios were not repeated.
+
+## Step 1 closeout (#094, 2026-12-25)
+What #091 had not repeated, on a throwaway copy of `UNSEALED_M8_C1A7B_CHECKPOINT.rbxl` (hash checked). *Simulated*, one real client, solo Play, the Mourner off. No game code and no place file changed; the game needed no repair. One test driver did: at 5 FPS the gate leaves before the last two steps are walked, and `tests/ChapterRun.luau` took the frozen body for a stuck one.
+
+| Check | Result |
+|---|---|
+| Specs | 305 of 305 |
+| The Listener's eleven one-player scenarios, seed 11 | All as in the [reference](LISTENER_BASELINE_088.md): one hit, one miss out of range, one out of arc, one blocked by cover; the unreachable noise given up, a point beside the solid block taken, stuck and back on his round, hunt lost at the safe room, both resets clean, hunt dropped on a death. Investigation leg of the patrol 42.2 s (window in the background, 5 FPS, like the reference; the four strikes at 60 FPS) |
+| The whole chapter, **Lockdown** (`ChapterRun`, real prompts through hooks) | **Passed**, 1061 s at a walk, window in the background at 5 FPS. The server's own record: escaped, evidence carried, one agent out. The driver called it stuck at the exit; repaired as described above |
+| The whole chapter, **Venting** | **Passed**, 371 s at a walk, 60 FPS: the dead lift refuses, the stair counts as the way up, success, no return used. Walked with the repaired functions pasted into the running test, not yet from the synced file |
+| Protected files | B2_APPROVED, C1A7B_CHECKPOINT and M8_WORKING have their recorded hashes; `M8_B2_Patch` and `M8_Blockout` unchanged since the B2 commit |
+
+**Not run: A1, two real clients** (`PairRun.All`, `Carrier`, two players in a one-way door, one lift ride together, the Listener's `retarget` and `leaves`). 7.6 GB of commit memory were free at the start and 3.7 at the end with one test Studio open (about 7.4 without it); two clients need about 13. It stays open by name in [ROADMAP](../ROADMAP.md) (items 1 and 15). **S2.3 does not begin before it has passed.** Since #091 every player passes through every other: whether two real players still get through a door and up in the lift together is **unproven**.
 
 ## C1a.8: the horror test is prepared, not held
 **First solo try by the owner (manual, #091):** two runs. Not a pass; the verdict on the test is still open.

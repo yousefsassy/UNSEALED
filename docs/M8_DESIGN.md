@@ -22,6 +22,7 @@
 | 2026-12-24 | M8-B1 accepted (#081). Section 3: seal rule accepted in principle, with conditions. Section 7.5: navigation row. Open items and their phases: [ROADMAP](ROADMAP.md) "Open after M8-B1" |
 | 2026-12-24 | M8-B2 approved (#083). Section 5: the seal also needs the station map. Section 8: shorter delay when alone. Section 9.4: strict boarding, interrupted broadcast. Architecture: [M8_B2_PLAN_083](M8_B2_PLAN_083.md) |
 | 2026-12-25 | M8-C1a step 1 approved (#088B). Section 6.3: the last two rows wait for step 2. Section 6.4: humming, warnings and the door. Section 6.5: what happens in a watched closet. Section 9.4: the photograph falls on the ground. Contract: [m8_c1a/ACCEPTANCE_NOTES_088B](m8_c1a/ACCEPTANCE_NOTES_088B.md) |
+| 2026-12-25 | M8-C1a step 2 approved (#094). Section 5: the last note is missing in every run. Section 6: the step 2 plan wins over 6.1 to 6.3. The entries themselves are rewritten when S2.1 and S2.2 are built and have been played |
 
 ---
 
@@ -111,7 +112,7 @@ Altered facility -> surface -> broadcast at the Signals hut -> gate opens -> esc
 - **[DEFAULT]** (preliminary, 7.5) **Preliminary paper check:** every step can be reached, there are no loops, and the flashlight, batteries and music box are never required, so losing them cannot end a run.
 - **[DEFAULT]**, **provisional since #084A:** **the two circuits** make a real decision (dark corridor, or one door at a time) and never force half the team to wait. Doors always open from inside. B2 keeps them as a working prototype; they are not the terminal's final puzzle (§5.1).
 - **[CONFIRMED]** **Fixed in every run:** the duet, the map, all essential story.
-- **[CONFIRMED]** that missing portions, clue places and paths vary; **[DEFAULT]** for this list. **Varies by seed:** which two of her notes are missing, which two of three places hold them, where the hammers are, codes, lockers, item and battery spots, escape state, optional artifact and discoveries. The melody part alone has 108 layouts, none of them circular.
+- **[CONFIRMED]** that missing portions, clue places and paths vary; **[DEFAULT]** for this list. **Varies by seed:** which two of her notes are missing, which two of three places hold them, where the hammers are, codes, lockers, item and battery spots, escape state, optional artifact and discoveries. The melody part alone has 108 layouts, none of them circular. **#094:** the last note is now missing in every run, so 12 layouts of the notes and clue places remain; hammers and hiding spots still vary ([brief](m8_c1a/STEP2_BRIEF_094.md) section 3).
 
 ### 5.1 The Security Terminal: direction under review (owner, #084A)
 - **[DIRECTION]** It should feel like the real computer of an abandoned listening and intelligence station, not a switch panel for electricity. It should serve investigation, environmental storytelling, progression and psychological horror.
@@ -123,7 +124,7 @@ Altered facility -> surface -> broadcast at the Signals hut -> gate opens -> esc
 ---
 
 ## 6. The melody sequence and the Mourner
-**[DIRECTION] for the sequence; [DEFAULT] for its rules.**
+**[DIRECTION] for the sequence; [DEFAULT] for its rules.** **Since #094 the approved step 2 plan ([M8_C1A2_PLAN_093](M8_C1A2_PLAN_093.md)) wins over 6.1 to 6.3 where they differ:** she waits outside window 1 instead of coming in; a call waits until it is answered; the relay drops instead of the piano closing itself; the last note is always missing.
 
 ### 6.1 Sequence
 1. **[DIRECTION]** Her humming is heard across the compound. It is the players' distance gauge: near, far, or **stopped**. A small on-screen sign and caption say the same.

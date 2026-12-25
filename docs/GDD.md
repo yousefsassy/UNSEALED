@@ -13,6 +13,21 @@ Owner decisions are marked ✅. Anything marked TBD needs the owner. Do not inve
 - **Core emotion:** fear against curiosity. Players should be terrified *and* excited to open the next vault.
 - **Not:** a generic SCP clone, a string of jumpscares, or simulator aesthetics.
 - ✅ **Tone:** suspense-led psychological horror with minimal blood.
+- ✅ **Intended identity:** sophisticated, disturbing, mysterious, immersive and psychologically unsettling.
+
+### Permanent creative references ✅ (owner, #092, 2026-12-25)
+Enduring design references for **all** chapters. Take inspiration from their general design principles; mechanics, environments, characters, narrative and encounters stay original.
+
+| Reference | What the owner values in it |
+|---|---|
+| **Silent Hill** | Disturbing psychological horror; symbolism and environmental storytelling; uncomfortable, mysterious environments; emotionally significant puzzles and encounters |
+| **Resident Evil** | Sophisticated environmental puzzles; interconnected level design; meaningful exploration and backtracking; tension between investigation and survival |
+| **The Outlast Trials** | Interactive and varied objectives; cooperative pressure and coordination; environmental interruptions during tasks; unpredictable enemy encounters |
+| **[We Escaped a Twisted Game](https://store.steampowered.com/app/2524930/We_Escaped_a_Twisted_Game/)** (Deluded Games, Steam) | Atmospheric darkness and localized lighting; disturbing interiors; environmental puzzle-solving; cooperative discovery and communication; horror integrated into the investigation itself |
+| **The Mimic** (Roblox) | Oppressive atmosphere; lighting contrasts; immersive horror environments within Roblox |
+
+*How to read the fourth one:* it is made for exactly two players who talk to each other. UNSEALED also works alone and without chat (pillar 5), so sharing what each player sees is always a choice, never a requirement.
+Light: [VISUAL_DIRECTION](VISUAL_DIRECTION.md) §1. What each phase has to deliver: [ROADMAP](ROADMAP.md) "Creative quality requirements".
 
 ### Pillars
 1. **Earned randomness.** Players earn vault contents through play. There is no paid gambling, no paid rerolls and no paid luck. The server decides every roll.
