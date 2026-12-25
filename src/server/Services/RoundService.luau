@@ -54,6 +54,7 @@ local HidingService = require(script.Parent.HidingService)
 local PhotographService = require(script.Parent.PhotographService)
 local MournerService = require(script.Parent.MournerService)
 local NightTestService = require(script.Parent.NightTestService)
+local PianoService = require(script.Parent.PianoService)
 
 type Phase = Expedition.Phase
 type Entry = Expedition.Entry
@@ -515,6 +516,7 @@ local function reset()
 	PhotographService.Reset()
 	NightTestService.Reset(Expedition.Derive(seed, "nighttest")) -- horror test
 	MournerService.Reset(Expedition.Derive(seed, "mourner"))
+	PianoService.Reset(Expedition.Derive(seed, "duet")) -- after her: a scene of hers lets go of the workroom
 	table.clear(accepted)
 	for _, player in Players:GetPlayers() do
 		local character = player.Character

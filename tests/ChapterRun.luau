@@ -164,10 +164,15 @@ function R.Case(command: string, player: Player, action: string?): string
 	end)
 end
 
+function R.Has(fact: string): boolean
+	return table.find(hook("ChapterTest"):Invoke().Facts, fact) ~= nil
+end
+
 -- Walks up to a step's prompt and pulls it.
 function R.Step(player: Player, fact: string)
 	local chapter = workspace:FindFirstChild("M8Chapter") :: any
-	local part = chapter.Steps:FindFirstChild(fact) or chapter.StandIns:FindFirstChild(fact)
+	local duet = if fact == "duet" then chapter.Duet.Piano else chapter.Duet:FindFirstChild(fact)
+	local part = chapter.Steps:FindFirstChild(fact) or chapter.StandIns:FindFirstChild(fact) or duet
 	local params = RaycastParams.new()
 	params.FilterDescendantsInstances = { player.Character :: Instance }
 	local front = part.Position + part.CFrame.LookVector * V(1, 0, 1) * 3.5
@@ -175,9 +180,26 @@ function R.Step(player: Player, fact: string)
 	need(floor, `{fact}: no floor in front`, player)
 	R.Go(player, (floor :: RaycastResult).Position, fact)
 	local answer = R.Ask(function()
+		if duet then -- the four keys of her answer, or the sender in the hut (PianoService)
+			local piano = hook("PianoTest")
+			local melody = require(game.ReplicatedStorage.Shared.Config.Melody)
+			local command = if fact == "duet" then "Play" else fact
+			return piano:Invoke(command, player, melody.Answer).Result or "accepted"
+		end
 		return hook("StepTest"):Invoke(fact, { player })[1]
 	end)
-	need(answer == "accepted", `{fact}: {answer}`, player)
+	need(answer == "accepted" and R.Has(fact), `{fact}: {answer}`, player)
+	if fact == "duet" then -- she lets him in: the workroom waits for her hand
+		local from = os.clock()
+		need(
+			R.Until(function()
+				return not hook("PianoTest"):Invoke().Held
+			end, 70),
+			"the workroom stays shut",
+			player
+		)
+		say(`workroom open after {math.round(os.clock() - from)} s`)
+	end
 	say(fact)
 end
 

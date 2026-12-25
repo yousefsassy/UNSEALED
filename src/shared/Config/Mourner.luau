@@ -208,4 +208,37 @@ return {
 		AlongAngle = 60, -- beyond it forward moves along the rail
 		BackAngle = 120, -- beyond it the player faces the back wall
 	},
+
+	-- Scenes of the duet (src/server/Scenes, C1a step 2): where she stands, on the floor, and what she turns to.
+	Scenes = {
+		Blind = 4, -- seconds after recognition before she notices anybody
+		Again = 90, -- a call sent by hand this soon after she waited in vain brings her to the hut
+		Window = {
+			At = Vector3.new(-52.5, -36, 121), -- outside window 1
+			Gate = Vector3.new(0, -31, 176),
+			Door = Vector3.new(-56.5, -29, 103), -- the front door, over her shoulder
+			House = Vector3.new(-61.2, -30, 116), -- and on to the window behind her
+			Aside = Vector3.new(-50, -33, 111.5), -- her body meanwhile
+			Step = 3,
+			Stay = { 25, 30 },
+		},
+		Piano = { From = Vector3.new(-72, -36, 122.2), Keys = Vector3.new(-72, -32, 128) },
+		Hut = {
+			At = Vector3.new(-58.6, -36, 32.2),
+			Switch = Vector3.new(-58.6, -32.5, 28), -- M8Chapter.Duet.Repeat
+			Round = { Vector3.new(-67, -31, 38), Vector3.new(-51, -31, 44) },
+		},
+		Recognition = {
+			Most = 90, -- seconds in all
+			Hold = 60, -- the workroom door waits this long for her hand. Later than that is a failed test
+			Lamp = Vector3.new(-58.5, -30, 108.8), -- on the hall table
+			LampFrom = Vector3.new(-61.8, -36, 105.6),
+			Bright = 1.2, -- as the blockout has it
+			Lock = Vector3.new(-93, -31.5, 121.5),
+			LockFrom = Vector3.new(-89.4, -36, 121.5),
+			WindowFrom = Vector3.new(-80.5, -36, 127.6), -- window 2, inside
+			Garden = Vector3.new(-88, -31, 146),
+			Away = Vector3.new(-51, -36, 103),
+		},
+	},
 }

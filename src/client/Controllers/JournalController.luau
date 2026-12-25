@@ -110,6 +110,7 @@ end
 local function draw(open: { Objective.Lead }, hints: boolean)
 	local test = nightTest()
 	local facts = if test then {} else ChapterState().facts
+	local clues = ChapterState().clues
 	local rows: { { any } } = { { "WHAT WE COULD DO", 13, STENCIL, MONO } }
 	for _, words in if test then NightTest.Sheet else {} do
 		table.insert(rows, { words, 14, STENCIL, MONO })
@@ -125,6 +126,9 @@ local function draw(open: { Objective.Lead }, hints: boolean)
 		if facts[entry[1]] then
 			table.insert(rows, { Chapter.Facts[entry[1]].Label, 15, STENCIL, MONO_BOLD })
 			table.insert(rows, { entry[2], 14, STENCIL, MONO })
+			if clues[entry[1]] then
+				table.insert(rows, { clues[entry[1]], 15, AMBER, MONO_BOLD })
+			end
 		end
 	end
 	for _, note in if test then test.notes else {} do
@@ -304,7 +308,7 @@ function JournalController.Start()
 		end
 		return Enum.ContextActionResult.Sink
 	end, false, Enum.KeyCode.J, Enum.KeyCode.ButtonSelect)
-	for _, name in { "Chapter", "Phase", "NightTest" } do
+	for _, name in { "Chapter", "Clues", "Phase", "NightTest" } do
 		workspace:GetAttributeChangedSignal(name):Connect(refresh)
 	end
 	case:GetAttributeChangedSignal("State"):Connect(refresh)

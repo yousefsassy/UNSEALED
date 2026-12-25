@@ -8,6 +8,8 @@
 --                 them, and there is no open door left to close.
 --   lift          the seal: shut unless the upper lift car stands in it (CarAtTop, from TransportService)
 -- A door never becomes solid while somebody living stands in it: it stays open until they have left.
+-- The workroom is held shut while the Mourner is on her way to unlock it (Hold), and only then: the chapter has opened it
+-- already. If her hand does not come it opens by itself, so she can never block the way.
 -- Inner sides: zones in Workspace.M8Chapter.Inside, named after the door. Prompts for real steps: M8Chapter.Steps.
 local PhysicsService = game:GetService("PhysicsService")
 local Players = game:GetService("Players")
@@ -15,6 +17,7 @@ local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Chapter = require(ReplicatedStorage.Shared.Config.Chapter)
+local Mourner = require(ReplicatedStorage.Shared.Config.Mourner)
 local Step = require(script.Parent.Parent.Step)
 local Within = require(script.Parent.Parent.Within)
 local ChapterService = require(script.Parent.ChapterService)
@@ -24,6 +27,7 @@ local TICK = 0.1
 -- Studs around a panel that must be clear before it becomes solid: a sprinting player's own screen is that far ahead.
 local MARGIN = Vector3.new(4, 0, 4)
 local ONE_WAY, LEAVING = "OneWayDoor", "LeavingInside"
+local HELD = "WorkroomMain"
 
 local SiteService = {}
 
@@ -35,6 +39,7 @@ local leaving: { [Player]: string } = {} -- the one-way door each player may wal
 local lamps: { Light } = {}
 local glass: { BasePart } = {} -- what glows at those lamps while they are lit
 local carAtTop = false
+local heldUntil: number? = nil
 
 local params = OverlapParams.new()
 params.FilterType = Enum.RaycastFilterType.Include
@@ -69,7 +74,7 @@ end
 
 local function apply()
 	for name, part in doors do
-		local rule = ChapterService.Door(name)
+		local rule = if heldUntil and name == HELD then "shut" else ChapterService.Door(name)
 		part.CollisionGroup = if rule == "inside" then ONE_WAY else "Default"
 		if rule == "open" or (rule == "lift" and carAtTop) then
 			waiting[part] = nil
@@ -132,6 +137,16 @@ function SiteService.CarAtTop(there: boolean)
 	apply()
 end
 
+-- MournerService and PianoService: recognition begins, or she has turned the key or left the scene for any reason.
+function SiteService.Hold(on: boolean)
+	heldUntil = if on then os.clock() + Mourner.Scenes.Recognition.Hold else nil
+	apply()
+end
+
+function SiteService.Held(): boolean
+	return heldUntil ~= nil
+end
+
 function SiteService.Init()
 	PhysicsService:RegisterCollisionGroup(ONE_WAY)
 	PhysicsService:RegisterCollisionGroup(LEAVING)
@@ -172,6 +187,10 @@ end
 function SiteService.Start()
 	while true do
 		task.wait(TICK)
+		if heldUntil and os.clock() >= heldUntil then
+			warn("[Site] the workroom opened by its time limit, not by her hand")
+			SiteService.Hold(false)
+		end
 		shutWaiting()
 		updateLeaving()
 	end

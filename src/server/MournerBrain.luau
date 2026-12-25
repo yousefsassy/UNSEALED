@@ -8,7 +8,12 @@
 --   Routine | Return -> Tend (the door left open, the photograph missing) -> Search the first time, else Return
 --   Search -> Tend (a room without anybody: chair, lamp; once each) -> Search
 --   Alerted | Approach | Search -> Hunt (certain of a body) -> Search | Closet (she saw them hide) | Watch (safe place)
+--   Scene: beats in a fixed order, given by the service (src/server/Scenes). Never begins during a hunt or at a closet.
 -- A stronger activity drops the weaker one; nothing is queued.
+--
+-- Recognition is the one guarded scene, and the one exception to both (#094): it may begin during a hunt, a search or at
+-- a closet, and it waits for one thing only, a blow already committed. Committed is a blow from its last cue on: Windup in
+-- the open, Final in a closet. That blow keeps its ordinary result. Nothing ends the scene but its own time limits.
 --
 -- Rules that must hold:
 --   * Only a body she sees fills certainty, and only certainty starts a hunt. A light makes her curious, never more.
@@ -25,7 +30,17 @@
 --   * Humming means only that she is hunting nobody now.
 local Warnings = require(script.Parent.Warnings)
 
-export type State = "Routine" | "Alerted" | "Approach" | "Search" | "Hunt" | "Closet" | "Watch" | "Return" | "Tend"
+export type State =
+	"Routine"
+	| "Alerted"
+	| "Approach"
+	| "Search"
+	| "Hunt"
+	| "Closet"
+	| "Watch"
+	| "Return"
+	| "Tend"
+	| "Scene"
 export type Stop = { position: Vector3, facing: Vector3 }
 export type Errand = { name: string, stops: { Stop } }
 -- Something she sets right by hand. room: the search place it belongs to; otherwise places: the ones she searches after it.
@@ -41,6 +56,26 @@ export type Person = {
 }
 export type Attack = { id: number, target: any, facing: Vector3, cue: Warnings.Entry }
 export type Cue = { kind: string, player: any, entry: Warnings.Entry? }
+-- One beat. Walk: to `at`. Wait: for `time`. Hand: turns to `look`, does `hand`, stands there for `time`. Each has an end:
+-- limit is the most a Walk or a Hand may take.
+export type Beat = {
+	kind: "Walk" | "Wait" | "Hand",
+	at: Vector3?,
+	speed: number?,
+	time: number?,
+	limit: number?,
+	hand: string?,
+	look: Vector3?, -- where she looks; her body turns there too, unless `face`
+	glance: Vector3?, -- the same from where she stands now: studs to her right, up from her root, ahead. Her body stays
+	face: Vector3?,
+	turn: number?, -- degrees per second
+	slide: Vector3?, -- a step towards it without turning round
+	hum: { number | false }?, -- she begins this
+	again: number?, -- and once more after so many seconds, for as long as the beat lasts
+	heeds: boolean?, -- a light she sees now brings her
+}
+-- guarded: see above. curious: ordinary eyes, whoever she notices ends it; otherwise only somebody she is certain of.
+export type Scene = { name: string, beats: { Beat }, most: number, guarded: boolean?, curious: boolean? }
 
 local Brain = {}
 
@@ -118,6 +153,19 @@ function Brain.new(
 		work = nil :: string?, -- what her hand should do now; the service clears it once done
 		worked = false,
 		paused = nil :: number?, -- the stay at the cabinet in which she already fell silent
+		-- Scenes.
+		scene = nil :: Scene?,
+		beat = 0,
+		beatAt = nil :: number?, -- since when; nil: it is about to begin
+		face = nil :: Vector3?, -- what her body turns to, when it is not where she looks
+		turn = nil :: number?,
+		slide = nil :: Vector3?,
+		song = nil :: { number | false }?, -- the last thing she began to hum
+		songs = 0, -- how many so far
+		songAt = 0,
+		pending = nil :: Scene?, -- recognition, behind a committed blow
+		committed = false, -- set by the service: her last cue at a closet is out
+		blindUntil = 0,
 	}
 end
 
@@ -167,6 +215,7 @@ local function enter(b: Brain, state: State, now: number)
 		b.closet = nil
 	end
 	b.chore, b.work, b.worked, b.event = nil, nil, false, false
+	b.scene, b.beatAt, b.face, b.turn, b.slide = nil, nil, nil, nil, nil
 	if state ~= "Hunt" and state ~= "Closet" then
 		endAttack(b)
 		b.target = nil
@@ -234,10 +283,62 @@ local function lose(b: Brain, centre: Vector3, now: number)
 	end
 end
 
+-- Scenes ----------------------------------------------------------------------------------------------------------------
+
+local function play(b: Brain, scene: Scene, now: number)
+	closeWarning(b)
+	b.attention, b.interest, b.later = nil, nil, nil
+	chase(b, nil)
+	if scene.guarded then -- she forgets everybody
+		table.clear(b.people)
+		table.clear(b.hiding)
+		table.clear(b.watched)
+		table.clear(b.spared)
+		b.seenFor = 0
+	end
+	enter(b, "Scene", now)
+	b.scene, b.beat = scene, 1
+end
+
+-- A scene anybody may break. False: she has something stronger to do. Nothing waits for its turn.
+function Brain.Begin(b: Brain, scene: Scene, now: number): boolean
+	if b.attack or b.pending or b.state == "Hunt" or b.state == "Closet" or b.state == "Scene" then
+		return false
+	end
+	play(b, scene, now)
+	return true
+end
+
+-- Whatever she is doing. It begins with the next Tick, or with the one after a committed blow has been judged.
+function Brain.Recognise(b: Brain, scene: Scene)
+	b.pending = scene
+end
+
+-- She leaves the world in the middle of anything.
+function Brain.Leave(b: Brain, now: number)
+	b.pending, b.committed = nil, false
+	calm(b, now)
+end
+
+local function over(b: Brain, now: number)
+	if (b.scene :: Scene).guarded then
+		b.blindUntil = now + b.config.Scenes.Blind
+	end
+	calm(b, now)
+end
+
+-- She sees and collects nothing during recognition and for a moment after it.
+local function blind(b: Brain, now: number): boolean
+	return (b.scene ~= nil and b.scene.guarded == true) or now < b.blindUntil
+end
+
 -- Senses, called by the service before Tick ------------------------------------------------------------------------------
 
 -- She sees this body now; rate: certainty per second (Sight).
 function Brain.See(b: Brain, player: any, position: Vector3, rate: number, now: number)
+	if blind(b, now) then
+		return
+	end
 	local spared = b.spared[player]
 	if spared then
 		if (position - spared).Magnitude <= b.config.SparedWithin then
@@ -273,15 +374,28 @@ function Brain.Light(b: Brain, position: Vector3, now: number)
 			end
 		end
 	end
-	if (known and not again) or not (b.state == "Routine" or b.state == "Return") then
+	local beat = b.scene and b.scene.beats[b.beat]
+	local heeds = beat ~= nil and beat.heeds == true
+	if (known and not again) or not (b.state == "Routine" or b.state == "Return" or heeds) or blind(b, now) then
 		return
 	end
 	if not known then
 		table.insert(b.lights, { position = position, at = now })
 	end
-	b.attention, b.interest, b.lightClose = nil, position, again
+	b.attention, b.interest, b.lightClose = nil, position, again or heeds
 	enter(b, "Alerted", now)
 	b.look = position
+end
+
+-- Somebody at the piano answered wrongly: she comes and looks who it is, by her ordinary rules. A hunt goes on.
+function Brain.Hear(b: Brain, from: Vector3, stand: Vector3, now: number)
+	if b.attack or b.pending or b.state == "Hunt" or b.state == "Closet" or blind(b, now) then
+		return
+	end
+	closeWarning(b)
+	b.attention, b.interest, b.lightClose = nil, stand, true
+	enter(b, "Alerted", now)
+	b.look = from
 end
 
 local function tend(b: Brain, chore: Chore, event: boolean, now: number)
@@ -307,6 +421,9 @@ end
 
 -- She watched this player go into a closet, from the opening of the door until it shut.
 function Brain.Entered(b: Brain, player: any, closet: string, now: number)
+	if blind(b, now) then
+		return
+	end
 	b.hiding[player] = closet
 	local person = b.people[player]
 	if b.target == player or b.attention == player or (person and person.certainty >= b.config.Notice) then
@@ -320,7 +437,7 @@ end
 
 -- Coats moved or a face showed at a closet she can see. It tells her somebody is in there.
 function Brain.Disturbed(b: Brain, player: any, closet: string, now: number)
-	if b.state == "Closet" or (b.state == "Hunt" and b.target ~= player) or b.state == "Watch" then
+	if b.state == "Closet" or (b.state == "Hunt" and b.target ~= player) or b.state == "Watch" or blind(b, now) then
 		return
 	end
 	b.hiding[player] = closet
@@ -408,6 +525,8 @@ function Brain.Unreachable(b: Brain, now: number)
 		b.errand = nil
 	elseif b.state == "Search" then
 		table.remove(b.search, 1)
+	elseif b.scene and b.scene.guarded then
+		b.beat, b.beatAt = b.beat + 1, nil -- the rest of it still happens
 	elseif b.state == "Closet" then
 		Brain.ClosetDone(b, now)
 	elseif b.state == "Hunt" then
@@ -708,10 +827,63 @@ local function search(b: Brain, now: number)
 	end
 end
 
+local function act(b: Brain, now: number)
+	local scene = b.scene :: Scene
+	local beat = scene.beats[b.beat]
+	if not beat or now - b.since >= scene.most then
+		over(b, now)
+		return
+	end
+	if not b.beatAt then
+		b.beatAt, b.worked, b.chore = now, false, nil
+		b.goal, b.speed, b.arrive = beat.at, beat.speed or 0, 2.4 -- as in `tend`
+		b.look, b.face, b.turn, b.slide = beat.look, beat.face, beat.turn, beat.slide
+		local glance = beat.glance
+		if glance then
+			local ahead = flat(b.facing).Unit
+			local right = ahead:Cross(Vector3.yAxis)
+			b.look = b.position + right * glance.X + Vector3.yAxis * glance.Y + ahead * glance.Z
+			b.face = b.position + ahead * 10
+		end
+	end
+	local since = b.beatAt :: number
+	if beat.hum and (since == now or (beat.again and now - b.songAt >= beat.again)) then
+		b.song, b.songs, b.songAt = beat.hum, b.songs + 1, now
+	end
+	local passed, time = now - since, beat.time or 0
+	local done = passed >= time
+	if beat.kind == "Walk" then
+		done = arrived(b)
+		if not done and passed >= beat.limit :: number then
+			if not scene.guarded then
+				over(b, now) -- she gives it up
+				return
+			end
+			done = true
+		end
+	elseif beat.kind == "Hand" then
+		local turn = b.config.Notices.Turn
+		if not b.worked and passed >= turn then
+			b.chore = { kind = beat.hand :: string, position = b.position, look = beat.look :: Vector3 }
+			b.work, b.worked = beat.hand, true
+		end
+		done = b.worked and passed >= turn + time and (b.work == nil or passed >= beat.limit :: number)
+	end
+	if done then
+		b.goal, b.speed, b.slide, b.work = nil, 0, nil, nil
+		b.beat, b.beatAt = b.beat + 1, nil
+	end
+end
+
 -- Every tick. Returns a finished attack for the service to judge, or nil.
 function Brain.Tick(b: Brain, now: number): Attack?
 	local dt = now - (b.last or now)
 	b.last = now
+	if b.pending and not b.attack and not b.committed then
+		local scene = b.pending
+		b.pending = nil
+		play(b, scene, now)
+	end
 	for player, person in b.people do
 		if now - person.seenAt <= 0 then
 			person.certainty = math.min(1, person.certainty + person.rate * dt)
@@ -739,7 +911,17 @@ function Brain.Tick(b: Brain, now: number): Attack?
 	end
 
 	local state = b.state
-	if state == "Hunt" then
+	if state == "Scene" and (b.scene :: Scene).guarded then
+		act(b, now)
+	elseif state == "Scene" and not (b.scene :: Scene).curious then
+		for player, person in b.people do
+			if person.certainty >= 1 and now - person.seenAt <= 0 then
+				startHunt(b, player, now)
+				return nil
+			end
+		end
+		act(b, now)
+	elseif state == "Hunt" then
 		hunt(b, now, dt)
 	elseif state == "Closet" then
 		-- The service walks her there and runs the visit. A body she sees outside is stronger than a closet.
@@ -777,6 +959,8 @@ function Brain.Tick(b: Brain, now: number): Attack?
 			search(b, now)
 		elseif state == "Tend" then
 			tending(b, now)
+		elseif state == "Scene" then
+			act(b, now)
 		else
 			routine(b, now)
 		end

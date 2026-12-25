@@ -1,6 +1,7 @@
 --!strict
 -- Turns replicated chapter state into notices (client/Notice):
 --   a new fact or checkpoint (Workspace Chapter)           -> everybody sees what the team just did
+--   a line somebody has read for the first time (Workspace Clues)  -> everybody reads it once; the journal keeps it
 --   the local Player's Refusal and RefusalAt (server Tell) -> why the server refused this player's request
 --   State and Holder of the evidence case, and on the ordinary night of the photograph -> who has it, or where it went
 -- The objective line and the journal are JournalController's.
@@ -15,7 +16,8 @@ local Flashlight = require(ReplicatedStorage.Shared.Config.Flashlight)
 local player = Players.LocalPlayer
 
 local REASONS: { [string]: string } = {
-	clues = "THE MELODY IS INCOMPLETE: REPAIR TICKET AND TWO CLUES NEEDED",
+	nocall = "NOBODY IS WAITING FOR AN ANSWER: THE HUT HAS TO SEND HIS CALL",
+	piano = "A TEAMMATE IS AT THE PIANO",
 	overload = `OVERLOAD: {Chapter.Circuits.Max} CIRCUITS AT MOST`,
 	override = "OVERRIDE ACTIVE: ALL POWERED DOORS RELEASED",
 	case = "THE EVIDENCE MUST BE IN YOUR HANDS",
@@ -82,6 +84,16 @@ function ChapterController.Start()
 			Notice(`CHECKPOINT SECURED: {string.upper(checkpoint)}`)
 		end
 		known = state
+	end)
+	local read = ChapterState().clues
+	workspace:GetAttributeChangedSignal("Clues"):Connect(function()
+		local clues = ChapterState().clues
+		for fact, line in clues do
+			if not read[fact] then
+				Notice(string.upper(line))
+			end
+		end
+		read = clues
 	end)
 	player:GetAttributeChangedSignal("RefusalAt"):Connect(function()
 		local code = player:GetAttribute("Refusal")

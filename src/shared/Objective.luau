@@ -12,18 +12,6 @@ type Facts = { [string]: boolean }
 -- outside: on the road before the outer gate. underground: this viewer (Shared/Zones). case: the evidence's State.
 export type View = { facts: Facts, escape: string?, outside: boolean, underground: boolean, case: string? }
 
-local NOTES = { "clueInscription", "cluePhotograph", "clueSongbook" } -- two of these hold her missing notes
-
--- B2 only: what the stand-in piano asks for beyond the duet's own needs. The real duet never refuses over an unread clue
--- (owner, #083), so this goes away with the stand-in in C1. StandInService asks it too.
-function Objective.Melody(facts: Facts): boolean
-	local notes = 0
-	for _, clue in NOTES do
-		notes += if facts[clue] then 1 else 0
-	end
-	return notes >= 2 and facts.clueTicket == true
-end
-
 local function met(facts: Facts, needs: { string }): boolean
 	for _, need in needs do
 		if not facts[need] then
@@ -69,10 +57,9 @@ function Objective.Leads(view: View): { Lead }
 		elseif lead.After and not facts[lead.After] then
 			continue
 		end
-		local shown: Lead = if lead.Fact == "duet" and not Objective.Melody(facts) then Journal.Notes else lead
 		local last = leads[#leads]
-		if not (last and last.Goal == shown.Goal) then
-			table.insert(leads, shown)
+		if not (last and last.Goal == lead.Goal) then
+			table.insert(leads, lead)
 		end
 	end
 	return leads

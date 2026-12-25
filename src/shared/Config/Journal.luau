@@ -36,7 +36,12 @@ return {
 			Goal = "FIND THE PIANO'S MISSING HAMMERS",
 			Hint = "THE REPAIR TICKET SAYS WHERE THEY WENT",
 		},
-		{ Fact = "duet", Goal = "PLAY HIS CALL AND HER ANSWER ON THE PIANO", Hint = "THE PIANO IS IN THE PARLOUR" },
+		{
+			Fact = "duet",
+			Goal = "ANSWER HIS CALL ON THE PIANO",
+			Hint = "THE HUT SENDS HIS CALL, THE PARLOUR HAS THE PIANO. WHAT IS BLOTTED ON HER SCORE SHE KEPT ELSEWHERE: "
+				.. "IN THE RESIDENCE AND OUT AT THE SOUND MIRRORS",
+		},
 		{ Fact = "card", Goal = "SEARCH HIS WORKROOM", Hint = "ITS DOOR STANDS OPEN, WEST OF THE PARLOUR" },
 		{
 			Fact = "sealReleased",
@@ -72,11 +77,6 @@ return {
 
 	-- What is not a fact to go and set.
 	Arrival = { Goal = "FIND A WAY INTO THE STATION", Hint = "THE SNOW HAS DRIFTED HIGH BESIDE THE GATE" },
-	-- B2 only (Objective.Melody): the stand-in piano also asks for the ticket and two of her notes.
-	Notes = {
-		Goal = "COMPLETE HER ANSWER TO HIS CALL",
-		Hint = "SHE KEPT IT IN MORE THAN ONE PLACE: IN THE RESIDENCE AND OUT AT THE SOUND MIRRORS",
-	},
 	Recover = {
 		Dropped = { Goal = "RECOVER THE EVIDENCE", Hint = "IT LIES WHERE IT WAS LAST CARRIED" },
 		Safe = { Goal = "RECOVER THE EVIDENCE", Hint = "IT IS SAFE AT THE LAST CHECKPOINT" },
@@ -114,7 +114,8 @@ return {
 		Hint = "THE GATE IS SOUTH OF THE GATEHOUSE. EVERYONE MUST STAND ON THE ROAD",
 	},
 
-	-- One entry per fact, in story order. Titles are the facts' labels (Config/Chapter).
+	-- One entry per fact, in story order. Titles are the facts' labels (Config/Chapter). For his call and the three places
+	-- of her answer the server adds what was read there (Workspace Clues, PianoService).
 	Entries = {
 		{ "keepersKey", "From a staff locker in the gatehouse. The seal asks for it." },
 		{ "map", "The whole station on one sheet, with a bearing marked for the listening horns." },

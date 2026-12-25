@@ -1,5 +1,6 @@
 --!strict
--- The replicated chapter state (Workspace Chapter, one JSON snapshot written by ChapterService), with sets for lookups.
+-- The replicated chapter state (Workspace Chapter, one JSON snapshot written by ChapterService), with sets for lookups,
+-- and what was read at the places of the duet (Workspace Clues, by PianoService).
 local HttpService = game:GetService("HttpService")
 
 export type View = {
@@ -8,10 +9,11 @@ export type View = {
 	escape: string?,
 	checkpoint: string?,
 	since: number, -- server time of the last new fact
+	clues: { [string]: string }, -- by fact
 }
 
-local source: any = nil
-local view: View = { facts = {}, circuits = {}, since = 0 }
+local source: any, read: any = nil, nil
+local view: View = { facts = {}, circuits = {}, since = 0, clues = {} }
 
 local function set(list: any): { [string]: boolean }
 	local names = {}
@@ -22,9 +24,9 @@ local function set(list: any): { [string]: boolean }
 end
 
 return function(): View
-	local json = workspace:GetAttribute("Chapter")
-	if json ~= source and type(json) == "string" then
-		source = json
+	local json, clues = workspace:GetAttribute("Chapter"), workspace:GetAttribute("Clues")
+	if (json ~= source or clues ~= read) and type(json) == "string" then
+		source, read = json, clues
 		local raw = HttpService:JSONDecode(json)
 		view = {
 			facts = set(raw.facts),
@@ -32,6 +34,7 @@ return function(): View
 			escape = raw.escape,
 			checkpoint = raw.checkpoint,
 			since = raw.since or 0,
+			clues = if type(clues) == "string" then HttpService:JSONDecode(clues) else {},
 		}
 	end
 	return view

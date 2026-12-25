@@ -11,6 +11,7 @@ All of it comes from the licensed partner libraries of the Creator Store (Pro So
 | **Piano** | A Practice 16 (`9117317214`) · B Practice 12 (`9117316673`) · C Practice 9 (`9117316311`) | the eight keys, one recorded note retuned | the highest keys may sound thin |
 | **Line hiss** | A Light Bulb Buzz 2 (`9112823813`) · B steady hum (`9119997818`) · C 1960s electricity (`9038880848`) | loops while a call waits for an answer | A is very quiet in the file |
 | **Relay drops** | A `9120089728` · B `9117028855` | wrong answer | |
+| **A key without its hammer** | `9117028855`, slowed | keys 4 and 7 until the hammers are found | |
 | **Her steps** | floor `9120836291` (two places in the file) · snow `9114166629` | her walk, indoors and out | only one or two takes each: they will repeat |
 | **Window glass** | `9114592102` | not used before S2.3 | |
 

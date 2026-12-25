@@ -55,14 +55,16 @@ return function(t: any)
 		expect.truthy(string.find(table.concat(goals({ "clueTicket" })), "HAMMERS", 1, true))
 	end)
 
-	t.test("an incomplete melody sends them to her notes, a complete one to the piano", function()
-		local ready = { "keepersKey", "map", "stationPower", "hisCall", "hammers", "clueTicket" }
-		expect.equal(goals(ready)[1], Journal.Notes.Goal)
-		table.insert(ready, "cluePhotograph")
-		expect.equal(goals(ready)[1], Journal.Notes.Goal)
-		table.insert(ready, "clueInscription")
-		expect.falsy(goals(ready)[1] == Journal.Notes.Goal)
-		expect.truthy(Objective.Melody(view(ready).facts))
+	t.test("the piano is the goal once it can be played, whatever has been read (#083)", function()
+		local ready = { "keepersKey", "map", "stationPower", "hisCall", "hammers" }
+		local all = goals(ready)
+		local first
+		for _, lead in Journal.Leads do
+			first = first or (if lead.Fact == "duet" then lead.Goal else nil)
+		end
+		expect.truthy(table.find(all, first))
+		table.insert(ready, "clueTicket")
+		expect.equal(goals(ready)[1], first)
 	end)
 
 	t.test("the way out: one goal, by escape state, place and where the evidence is", function()

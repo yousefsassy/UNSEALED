@@ -635,4 +635,274 @@ return function(t: any)
 		expect.equal(b.state, "Hunt")
 		expect.falsy(b.happened.photograph) -- seen while hunting: not used up
 	end)
+
+	-- Scenes ----------------------------------------------------------------------------------------------------------------
+
+	local function waiting(heeds: boolean?): any
+		return {
+			name = "Window",
+			most = 40,
+			beats = {
+				{ kind = "Walk", at = V(10, 0, 0), speed = 9, limit = 10 },
+				{ kind = "Wait", look = V(0, 0, 50), time = 20, hum = { 2, false, 7 }, heeds = heeds },
+			},
+		}
+	end
+	local function recognition(): any
+		return {
+			name = "Recognition",
+			guarded = true,
+			most = 90,
+			beats = {
+				{ kind = "Wait", glance = V(0, -2, 6), time = 2, hum = { 2, 4, 7 } },
+				{ kind = "Walk", at = V(30, 0, 0), speed = 9, limit = 10 },
+				{ kind = "Hand", hand = "workroom", look = V(33, 0, 0), time = 1, limit = 4 },
+				{ kind = "Wait", time = 3 },
+			},
+		}
+	end
+	-- The service's hands: does what is asked at once.
+	local function handy(done: { string }): (number, any) -> boolean?
+		return function(_, b)
+			if b.work then
+				table.insert(done, b.work)
+				b.work = nil
+			end
+			return nil
+		end
+	end
+
+	t.test("a call: she walks to the window, hums once in silence, gives up and goes back to her evening", function()
+		local b = fresh()
+		expect.truthy(Brain.Begin(b, waiting(), 0))
+		expect.falsy(b.hums) -- the ordinary hum means something else
+		run(b, 0, 5)
+		expect.equal(b.state, "Scene")
+		expect.equal(b.songs, 1)
+		expect.truthy((b.position - V(10, 0, 0)).Magnitude <= 2.5)
+		expect.falsy(b.hums)
+		run(b, 5, 22)
+		expect.equal(b.songs, 1)
+		expect.truthy(b.state == "Return" or b.state == "Routine")
+		expect.equal(b.scene, nil)
+	end)
+
+	t.test("no scene begins during a hunt, at a closet or in another scene; one begins during a search", function()
+		local b = fresh()
+		run(b, 0, 2, standing(alice, V(30, 0, 0), 0.1, 2))
+		expect.equal(b.state, "Hunt")
+		expect.falsy(Brain.Begin(b, waiting(), 2))
+		Brain.Entered(b, alice, "Stairs", 2)
+		expect.equal(b.state, "Closet")
+		expect.falsy(Brain.Begin(b, waiting(), 2))
+		Brain.ClosetDone(b, 2)
+		expect.equal(b.state, "Search")
+		expect.truthy(Brain.Begin(b, waiting(), 2))
+		expect.falsy(Brain.Begin(b, waiting(), 2))
+	end)
+
+	t.test("waiting, she turns only to somebody she is certain of, and then it is an ordinary hunt", function()
+		local b = fresh()
+		Brain.Begin(b, waiting(), 0)
+		run(b, 0, 0.8, standing(alice, V(20, 0, 0), 0.1, 1)) -- 0.8 certain
+		expect.equal(b.state, "Scene")
+		local _, got = run(b, 0.8, 0.5, standing(alice, V(20, 0, 0), 0.1, 1))
+		expect.equal(b.state, "Hunt")
+		expect.truthy(first(got, "Warning", alice))
+		expect.equal(b.scene, nil)
+	end)
+
+	t.test("a light brings her only in the beat in which she listens", function()
+		local deaf, heeding = fresh(), fresh()
+		Brain.Begin(deaf, waiting(false), 0)
+		run(deaf, 0, 4)
+		Brain.Light(deaf, V(-20, 0, 0), 4)
+		expect.equal(deaf.state, "Scene")
+		Brain.Begin(heeding, waiting(true), 0)
+		run(heeding, 0, 4)
+		Brain.Light(heeding, V(-20, 0, 0), 4)
+		expect.equal(heeding.state, "Alerted")
+		run(heeding, 4, 8)
+		expect.truthy((heeding.position - V(-20, 0, 0)).Magnitude <= 3.5) -- all the way
+	end)
+
+	t.test("a way she cannot walk: a wait ends, recognition goes on with the next beat", function()
+		local b = fresh()
+		Brain.Begin(b, waiting(), 0)
+		Brain.Tick(b, 0.1)
+		Brain.Unreachable(b, 0.2)
+		expect.equal(b.state, "Return")
+		Brain.Recognise(b, recognition())
+		run(b, 0.2, 2.6)
+		expect.equal(b.beat, 2)
+		Brain.Unreachable(b, 2.8)
+		local worked = {}
+		run(b, 2.8, 2.5, handy(worked))
+		expect.equal(table.concat(worked), "workroom")
+		expect.equal(b.state, "Scene")
+	end)
+
+	t.test("somebody held in the way: every beat has its end and so has the whole", function()
+		local b = fresh()
+		b.position = V(0, 0, 0)
+		Brain.Recognise(b, recognition())
+		-- She never moves an inch, and her hand never gets free.
+		local now = run(b, 0, 200, function(_, brain)
+			brain.position = V(0, 0, 0)
+			return brain.songs > 0 and brain.state ~= "Scene"
+		end)
+		expect.truthy(now <= 2 + 10 + 4 + 3 + 1.5)
+		local long = recognition()
+		long.most = 5
+		local other = fresh()
+		Brain.Recognise(other, long)
+		now = run(other, 0, 200, function(_, brain)
+			return brain.songs > 0 and brain.state ~= "Scene"
+		end)
+		expect.truthy(now <= 5.5)
+	end)
+
+	t.test("recognition in every state of hers: at once, and everything about everybody is forgotten", function()
+		for _, state in { "Routine", "Alerted", "Search", "Hunt", "Closet", "Watch", "Scene" } do
+			local b = fresh()
+			local from = 0
+			if state == "Alerted" then
+				from = run(b, 0, 0.6, standing(alice, V(10, 0, 0), 0.1, 1))
+			elseif state == "Scene" then
+				Brain.Begin(b, waiting(), 0)
+			elseif state ~= "Routine" then
+				from = run(b, 0, 1.5, standing(alice, V(30, 0, 0), 0.1, 2))
+				if state == "Closet" then
+					Brain.Entered(b, alice, "Stairs", from)
+				elseif state == "Watch" then
+					Brain.Safe(b, alice, V(30, 0, 0), from)
+				elseif state == "Search" then
+					Brain.Entered(b, alice, "Stairs", from)
+					Brain.ClosetDone(b, from)
+				end
+			end
+			expect.truthy(b.state == state or (state == "Routine" and b.state == "Return"))
+			Brain.Recognise(b, recognition())
+			local _, got = run(b, from, 0.1)
+			expect.equal(b.state, "Scene")
+			expect.equal(b.target, nil)
+			expect.equal(b.warning, nil)
+			expect.equal(next(b.people), nil)
+			expect.equal(next(b.hiding), nil)
+			if state == "Alerted" or state == "Hunt" or state == "Closet" then
+				expect.truthy(first(got, "Clear", alice)) -- her warning goes from that screen
+			end
+		end
+	end)
+
+	-- One tick before, on and after the last cue (#094, safeguard 3).
+	t.test("a blow in the open: not yet begun is dropped, begun keeps its result, then recognition", function()
+		for _, offset in { -1, 0, 1 } do
+			local b = fresh()
+			-- When does the last cue go out in this very run?
+			local probe = fresh()
+			local cueAt = run(probe, 0, 10, function(now, brain)
+				standing(alice, V(3, 0, 0), 0.1, 5)(now, brain)
+				return brain.attack ~= nil
+			end) - TICK
+			local see = standing(alice, V(3, 0, 0), 0.1, 5)
+			local now = run(b, 0, cueAt + offset * TICK - 1e-6, see)
+			expect.equal(b.attack ~= nil, offset >= 0)
+			Brain.Recognise(b, recognition())
+			local _, got = run(b, now, 4, see)
+			if offset < 0 then
+				expect.equal(#got.strikes, 0)
+				expect.falsy(first(got, "Windup"))
+			else
+				expect.equal(#got.strikes, 1)
+				expect.equal(got.strikes[1].target, alice)
+				-- Judged when it was due, not sooner and not later.
+				expect.truthy(math.abs(got.strikes[1].at - got.strikes[1].cue.due) <= TICK + 1e-6)
+			end
+			expect.equal(b.state, "Scene")
+			expect.equal(b.scene.name, "Recognition")
+		end
+	end)
+
+	t.test("at a closet: until she has found them it ends at once, after that the blow comes first", function()
+		local b = fresh()
+		run(b, 0, 1.5, standing(alice, V(30, 0, 0), 0.1, 2))
+		Brain.Entered(b, alice, "Stairs", 1.5)
+		b.committed = true -- the service: Final is out
+		Brain.Recognise(b, recognition())
+		run(b, 1.5, 1.2)
+		expect.equal(b.state, "Closet")
+		b.committed = false -- judged: here a miss
+		run(b, 2.7, 0.1)
+		expect.equal(b.state, "Scene")
+
+		local dead = fresh()
+		run(dead, 0, 1.5, standing(alice, V(30, 0, 0), 0.1, 2))
+		Brain.Entered(dead, alice, "Stairs", 1.5)
+		dead.committed = true
+		Brain.Recognise(dead, recognition())
+		dead.committed = false
+		Brain.Killed(dead, alice, 1.6) -- a hit
+		run(dead, 1.6, 0.1)
+		expect.equal(dead.state, "Scene")
+	end)
+
+	t.test("during recognition and four seconds after it she sees nobody and strikes nobody", function()
+		local b = fresh()
+		Brain.Recognise(b, recognition())
+		local ended: number? = nil
+		local noticed: number? = nil
+		local see = standing(alice, V(3, 0, 0), 0.1, 5)
+		local work = handy({})
+		local _, got = run(b, 0, 60, function(now, brain)
+			see(now, brain)
+			work(now, brain)
+			Brain.Entered(brain, bob, "Stairs", now)
+			Brain.Light(brain, V(5, 0, 5), now)
+			if brain.scene == nil and brain.songs > 0 then
+				ended = ended or now
+				noticed = noticed or (if next(brain.people) then now else nil)
+			else
+				expect.equal(next(brain.people), nil)
+				expect.equal(next(brain.hiding), nil)
+			end
+			return noticed ~= nil
+		end)
+		expect.equal(#got.strikes, 0)
+		expect.truthy(ended and noticed)
+		expect.truthy((noticed :: number) - (ended :: number) >= Config.Scenes.Blind - 2 * TICK)
+	end)
+
+	t.test("a wrong answer: she comes and looks, by her ordinary rules; a hunt goes on", function()
+		local b = fresh()
+		Brain.Begin(b, waiting(), 0)
+		run(b, 0, 4)
+		Brain.Hear(b, V(-20, 0, 6), V(-20, 0, 0), 4)
+		expect.equal(b.state, "Alerted")
+		local nearest = math.huge
+		run(b, 4, 14, function(_, brain)
+			nearest = math.min(nearest, (brain.position - V(-20, 0, 0)).Magnitude)
+			return nil
+		end)
+		expect.truthy(nearest <= 3)
+		local hunting = fresh()
+		run(hunting, 0, 2, standing(alice, V(30, 0, 0), 0.1, 2))
+		Brain.Hear(hunting, V(-20, 0, 6), V(-20, 0, 0), 2)
+		expect.equal(hunting.state, "Hunt")
+	end)
+
+	t.test("leaving the world in the middle of anything leaves nothing behind", function()
+		local b = fresh()
+		Brain.Recognise(b, recognition())
+		Brain.Leave(b, 0)
+		run(b, 0, 1)
+		expect.falsy(b.state == "Scene")
+		Brain.Recognise(b, recognition())
+		run(b, 1, 1)
+		expect.equal(b.state, "Scene")
+		Brain.Leave(b, 2)
+		expect.equal(b.scene, nil)
+		expect.equal(b.slide, nil)
+		expect.equal(b.face, nil)
+	end)
 end

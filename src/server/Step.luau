@@ -34,8 +34,7 @@ if RunService:IsStudio() then
 	hook.Parent = ServerStorage
 end
 
--- ask: a further reason to refuse, asked after the fact's own requirements.
-return function(part: Instance, ask: (() -> string?)?)
+return function(part: Instance)
 	local fact = part.Name
 	local prompt = part:FindFirstChildWhichIsA("ProximityPrompt", true)
 	assert(prompt, `Step: {part:GetFullName()} has no prompt`)
@@ -47,7 +46,7 @@ return function(part: Instance, ask: (() -> string?)?)
 		if not reachable then
 			return why
 		end
-		local refusal = ChapterService.Refusal(fact) or (ask and ask()) or ChapterService.Complete(fact, player)
+		local refusal = ChapterService.Complete(fact, player)
 		if refusal and refusal ~= "done" then -- done: a teammate was faster
 			Tell(player, refusal)
 		end

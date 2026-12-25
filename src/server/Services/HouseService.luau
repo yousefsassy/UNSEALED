@@ -4,7 +4,8 @@
 -- ServerStorage attribute MournerEnabled overrides it, read once at start). Off: Night() is nil and nothing is touched.
 -- The door has one state. Fully shut: solid, opaque, closed to strikes. In every other state the opening is free for all
 -- three, so what is seen, walked and struck through always agree. The leaves are only a picture. It is never locked.
--- C1a.5: whether a player left it open, the dining chair and the dining lamp. Only the Mourner's hand changes those two.
+-- C1a.5: whether a player left it open, the dining chair and the dining lamp; step 2: the hall lamp. Only the Mourner's
+-- hand changes those three.
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
@@ -143,6 +144,16 @@ function HouseService.PutOutDining()
 	for _, lamp in lamps do
 		if lamp.dining then
 			lamp.light.Brightness = 0
+		end
+	end
+end
+
+-- Recognition: she lights the hall for somebody who comes home. It stays lit until the next expedition.
+function HouseService.LightHall()
+	local place = Mourner.Scenes.Recognition
+	for _, lamp in lamps do
+		if ((lamp.light.Parent :: BasePart).Position - place.Lamp).Magnitude < 1 then
+			lamp.light.Brightness = place.Bright
 		end
 	end
 end

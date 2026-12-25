@@ -27,7 +27,8 @@ Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this in
 | M8-B2 playtest guide (played by the owner, #087) | [m8_b2/PLAYTEST_GUIDE](m8_b2/PLAYTEST_GUIDE.md) |
 | **M8-C1 technical handoff** (C1a and C1b): what stays, what is replaced and in which phase | [M8_C1_HANDOFF](M8_C1_HANDOFF.md) |
 | **Chapter 1 creative proposal** (#086): direction approved, details provisional, story not canon; M8_DESIGN wins | [M8_CREATIVE_PROPOSAL_086](M8_CREATIVE_PROPOSAL_086.md) |
-| **M8-C1a step 2, The Duet: start here** (S2.0 and S2.1 authorised, #094): mandate, safeguards, contracts, order of work | [m8_c1a/STEP2_BRIEF_094](m8_c1a/STEP2_BRIEF_094.md) |
+| **M8-C1a step 2, in the middle of S2.1: go on here** | [m8_c1a/S21_HANDOFF](m8_c1a/S21_HANDOFF.md) |
+| **M8-C1a step 2, The Duet: the mandate** (S2.0 and S2.1 authorised, #094): mandate, safeguards, contracts, order of work | [m8_c1a/STEP2_BRIEF_094](m8_c1a/STEP2_BRIEF_094.md) |
 | M8-C1a step 2 approved plan (Part 1 wins over Part 2; frozen) | [M8_C1A2_PLAN_093](M8_C1A2_PLAN_093.md) |
 | **Permanent creative references and identity** (#092, every chapter) | [GDD](GDD.md) (§1 "Permanent creative references") |
 | **Lighting vision: darkness interrupted by light** (#092, every chapter) | [VISUAL_DIRECTION](VISUAL_DIRECTION.md) (§1) |

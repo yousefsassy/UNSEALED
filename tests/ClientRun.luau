@@ -270,8 +270,24 @@ end
 
 function C.Step(fact)
 	local site = workspace.M8Chapter
-	local part = site.Steps:FindFirstChild(fact) or site.StandIns:FindFirstChild(fact)
+	local duet = site.Duet
+	local part = site.Steps:FindFirstChild(fact)
+		or site.StandIns:FindFirstChild(fact)
+		or (if fact == "duet" then duet.Piano else duet:FindFirstChild(fact))
 	C.Use(part, nil, fact)
+	if fact == "duet" then
+		local screen = ReplicatedStorage.PianoInspect
+		need(
+			until_(function()
+				return screen:Invoke().session
+			end, 3),
+			"the keys do not open"
+		)
+		for _, key in require(ReplicatedStorage.Shared.Config.Melody).Answer do
+			screen:Invoke("Press", key)
+			task.wait(0.4)
+		end
+	end
 	need(
 		until_(function()
 			return has(fact)
@@ -279,6 +295,16 @@ function C.Step(fact)
 		`{fact}: refused ({player:GetAttribute("Refusal")})`
 	)
 	say(fact)
+	if fact == "duet" then
+		local door = workspace.M8Blockout.Doors.WorkroomMain
+		need(
+			until_(function()
+				return not door.CanCollide
+			end, 70),
+			"the workroom stays shut"
+		)
+		say("workroom open")
+	end
 end
 
 function C.Supply(spot)

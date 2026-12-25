@@ -115,6 +115,7 @@ local GROUPS: { { title: string, list: string, ways: { { label: string, run: (an
 for title, list in
 	{
 		["THE RELAY DROPS (wrong answer)"] = "Relay",
+		["A KEY WITHOUT ITS HAMMER"] = "DeadKey",
 		["HER STEP INDOORS"] = "StepFloor",
 		["HER STEP ON SNOW"] = "StepSnow",
 		["THE WINDOW BREAKS (later, S2.3)"] = "Glass",

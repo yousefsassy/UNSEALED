@@ -136,6 +136,17 @@ return {
 		{ Name = "Moviola editing machine 17 (Pro Sound Effects)", Id = 9120089728, From = 0, To = 0.7, Volume = 2.5 },
 		{ Name = "Moviola toggle switch 10 (Pro Sound Effects)", Id = 9117028855, From = 0, To = 1.1, Volume = 2.5 },
 	} :: { Take },
+	-- A key without its hammer.
+	DeadKey = {
+		{
+			Name = "Moviola toggle switch 10, slowed (Pro Sound Effects)",
+			Id = 9117028855,
+			From = 0,
+			To = 0.5,
+			Speed = 0.6,
+			Volume = 1.2,
+		},
+	} :: { Take },
 	StepFloor = {
 		{ Name = "Floorboards, creeping (Pro Sound Effects)", Id = 9120836291, From = 6.4, To = 7, Volume = 3 },
 		{ Name = "Floorboards, another step (Pro Sound Effects)", Id = 9120836291, From = 2.9, To = 3.5, Volume = 3 },

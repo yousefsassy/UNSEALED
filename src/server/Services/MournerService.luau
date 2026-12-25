@@ -8,9 +8,11 @@
 -- player's body now; a miss never falls on somebody else. Every strike is logged as confirmed or not.
 -- Closets: she walks to the one she saw somebody enter. Between the Coats (src/server/Coats) decides what she sees in it.
 -- She exists only while somebody living is above ground, and no longer once the evidence is taken (the B2 finale).
+-- Scenes of the duet (C1a step 2, src/server/Scenes): Call, Disturb, Recognise. The brain plays them; here are the hands,
+--   the slow turns and the end of one: whatever ends recognition lets go of the workroom door (SiteService.Hold).
 -- Navigation: her own short version; Walker computes and follows. Shut front door: she stops and opens it by hand.
 -- Replicated: Workspace Mourner = Humming | Silent (nil: not there); her model's Gaze and Tilt (degrees her head is
--- turned and raised); closet attributes Phase, Wide and Eye (hers, in studs along the door), Side (Studio tests); Player attribute Watched (she saw them hide).
+-- turned and raised) and Motif = "server time;2,0,7": what she begins to hum, 0 a place left empty; closet attributes Phase, Wide and Eye (hers, in studs along the door), Side (Studio tests); Player attribute Watched (she saw them hide).
 -- Remotes: MournerCue (to the one player it concerns), CueShown (their client's answer).
 -- Studio only: BindableFunction ServerStorage.MournerTest; attribute ServerStorage CoatsTest (tryCoats).
 local Players = game:GetService("Players")
@@ -23,8 +25,10 @@ local Movement = require(ReplicatedStorage.Shared.Config.Movement)
 local Zones = require(ReplicatedStorage.Shared.Zones)
 local Brain = require(script.Parent.Parent.MournerBrain)
 local Coats = require(script.Parent.Parent.Coats)
+local Duet = require(script.Parent.Parent.Duet)
 local Remote = require(script.Parent.Parent.Remote)
 local RoundState = require(script.Parent.Parent.RoundState)
+local Scenes = require(script.Parent.Parent.Scenes)
 local Sight = require(script.Parent.Parent.Sight)
 local Strike = require(script.Parent.Parent.Strike)
 local Walker = require(script.Parent.Parent.Walker)
@@ -36,6 +40,7 @@ local HidingService = require(script.Parent.HidingService)
 local HouseService = require(script.Parent.HouseService)
 local NoiseService = require(script.Parent.NoiseService)
 local PhotographService = require(script.Parent.PhotographService)
+local SiteService = require(script.Parent.SiteService)
 
 local IS_STUDIO = RunService:IsStudio()
 local LOG_SIZE = 200
@@ -105,6 +110,11 @@ local side = 0 -- of the front door she was on
 local shutting: number? = nil -- since when she wants to shut it behind her
 local working: Vector3? = nil -- the door she stands at and works
 local stranded = 0
+local playing: Brain.Scene? = nil -- as of the last tick, to see when one ends
+local playingSince = 0
+local waitedAt = -math.huge -- when she last gave up waiting at the window
+local sung = 0
+local sliding = false
 local log: { any } = {}
 local cost = { failed = 0, steps = 0, total = 0, most = 0, rays = 0, paths = 0, placed = 0, unreachable = 0 }
 
@@ -168,6 +178,61 @@ end
 function MournerService.Hunting(player: Player): boolean
 	local b = brain
 	return present and b ~= nil and (b.target == player or (b.warning ~= nil and b.warning.player == player))
+end
+
+-- Scenes ----------------------------------------------------------------------------------------------------------------
+
+-- PianoService: she switches off the repeating call by hand.
+MournerService.RepeatOff = nil :: (() -> ())?
+
+-- After every tick, and when she leaves the world: has a scene ended, for whatever reason?
+local function watchScene(b: Brain.Brain, now: number)
+	if playing == b.scene then
+		return
+	end
+	if playing then
+		note({ what = "sceneends", name = playing.name, after = now - playingSince })
+		if playing.name == "Window" then
+			waitedAt = now
+		elseif playing.guarded then
+			SiteService.Hold(false)
+		end
+	end
+	if b.scene then
+		note({ what = "scene", name = b.scene.name })
+	end
+	playing, playingSince = b.scene, now
+end
+
+-- His call reaches her. byHand: somebody stands at the sender. She answers it unless she has something stronger to do.
+function MournerService.Call(layout: Duet.Layout, byHand: boolean)
+	local b, now = brain, os.clock()
+	if b and present then
+		local whose = byHand and now - waitedAt < Mourner.Scenes.Again
+		Brain.Begin(b, if whose then Scenes.Hut() else Scenes.Window(rng, Duet.Performance(layout, 2)), now)
+	end
+end
+
+-- A wrong answer: she comes to see who plays.
+function MournerService.Disturb()
+	local b = brain
+	if b and present then
+		local place = Mourner.Scenes.Piano
+		Brain.Hear(b, place.Keys, place.From + Vector3.new(0, 3, 0), os.clock())
+	end
+end
+
+-- The right one. False: she is not there.
+function MournerService.Recognise(layout: Duet.Layout): boolean
+	local b = brain
+	if not b or not present then
+		return false
+	end
+	local function hears(count: number): Duet.Notes
+		return Duet.Performance(layout, count)
+	end
+	Brain.Recognise(b, Scenes.Recognition(hears(2), hears(3), hears(4)))
+	return true
 end
 
 -- Eyes ------------------------------------------------------------------------------------------------------------------
@@ -594,7 +659,7 @@ local function doorway(b: Brain.Brain, now: number): Vector3?
 	local before = side
 	local off, level
 	side, off, level = HouseService.DoorSide(root.Position)
-	local calm = b.state == "Routine" or b.state == "Return"
+	local calm = b.state == "Routine" or b.state == "Return" or b.state == "Scene"
 	if before ~= 0 and before ~= side and level and calm then
 		shutting = now
 	elseif not calm then
@@ -634,6 +699,12 @@ local function move(dt: number)
 		return
 	end
 	local target: Vector3? = working or b.look
+	local towards: Vector3? = working or b.face or b.look
+	local slide = b.slide
+	if sliding and not slide then
+		humanoid:Move(Vector3.zero)
+	end
+	sliding = slide ~= nil
 	if root.Anchored then
 		if pose then
 			local c = call
@@ -660,13 +731,17 @@ local function move(dt: number)
 		humanoid.AutoRotate = walking
 		if walking and waypoints then
 			nav.index = Walker.Follow(waypoints, nav.index, humanoid, root, Mourner.WaypointReach)
-		elseif target then
-			local wanted = flat(target - root.Position)
+		elseif towards then
+			local wanted = flat(towards - root.Position)
 			if wanted.Magnitude > 0.1 then
-				local most = math.rad(Mourner.BodyTurn) * dt
+				local most = math.rad(b.turn or Mourner.BodyTurn) * dt
 				root.CFrame = CFrame.lookAlong(root.Position, turned(root.CFrame.LookVector, wanted.Unit, most))
 			end
 		end
+	end
+	if slide and not root.Anchored then -- a step or two, without turning round
+		local away = flat(slide - root.Position)
+		humanoid:Move(if away.Magnitude > 0.3 then away.Unit else Vector3.zero)
 	end
 	local forward = flat(root.CFrame.LookVector).Unit
 	local wanted, rise = forward, 0
@@ -677,7 +752,7 @@ local function move(dt: number)
 			rise = math.clamp(math.deg(math.atan2(offset.Y, flat(offset).Magnitude)), -40, 40)
 		end
 	end
-	gaze = turned(gaze, wanted, math.rad(Mourner.HeadTurn) * dt)
+	gaze = turned(gaze, wanted, math.rad(if b.turn then 1.4 * b.turn else Mourner.HeadTurn) * dt)
 	tilt = rise
 end
 
@@ -758,6 +833,12 @@ local function tendHand(b: Brain.Brain)
 			HouseService.TidyChair()
 		elseif kind == "lamp" then
 			HouseService.PutOutDining()
+		elseif kind == "hall" then
+			HouseService.LightHall()
+		elseif kind == "workroom" then
+			SiteService.Hold(false)
+		elseif kind == "repeat" and MournerService.RepeatOff then
+			MournerService.RepeatOff()
 		end
 	end
 	if refusal == nil then
@@ -791,6 +872,7 @@ end
 local function setCue(b: Brain.Brain, c: Call, kind: string, now: number)
 	Warnings.Close(b.warnings, c.cue)
 	c.cue = Warnings.Send(b.warnings, kind, c.player, now)
+	b.committed = kind == "Final" -- from here on not even recognition stops her
 	send(c.player, kind, c.cue)
 end
 
@@ -801,6 +883,7 @@ local function endCall(b: Brain.Brain)
 		return
 	end
 	call, pose = nil, nil
+	b.committed = false
 	Warnings.Close(b.warnings, c.cue)
 	local shell = c.closet.inside.Parent :: Instance
 	shell:SetAttribute("Phase", nil)
@@ -987,6 +1070,12 @@ local function vanish(b: Brain.Brain, now: number)
 	for _, player in Players:GetPlayers() do
 		Brain.Drop(b, player, now)
 	end
+	local held = playing ~= nil or b.pending ~= nil
+	Brain.Leave(b, now)
+	watchScene(b, now)
+	if held then
+		SiteService.Hold(false) -- also when recognition had not begun yet
+	end
 	Brain.TakeCues(b)
 	stop()
 	present = false
@@ -1089,6 +1178,15 @@ local function publish(b: Brain.Brain)
 	local yaw = math.deg(math.atan2(forward:Cross(gaze).Y, forward:Dot(gaze)))
 	m:SetAttribute("Gaze", math.round(yaw / 3) * 3)
 	m:SetAttribute("Tilt", math.round(tilt / 5) * 5)
+	if b.songs ~= sung and b.song then
+		sung = b.songs
+		local notes = {}
+		for i, key in b.song do
+			notes[i] = tostring(key or 0)
+		end
+		m:SetAttribute("Motif", `{workspace:GetServerTimeNow()};{table.concat(notes, ",")}`)
+		note({ what = "motif", notes = table.concat(notes, ",") })
+	end
 	local sign = if b.hums then "Humming" else "Silent"
 	if workspace:GetAttribute("Mourner") ~= sign then
 		workspace:SetAttribute("Mourner", sign)
@@ -1175,6 +1273,7 @@ local function step(now: number)
 		end
 		stop()
 	end
+	watchScene(b, now)
 	if b.state ~= before then
 		note({ what = "state", from = before, to = b.state, target = b.target and (b.target :: Player).Name })
 	end
@@ -1222,7 +1321,7 @@ function MournerService.Reset(given: number)
 	local new = Brain.new(Mourner, Random.new(given + 1), errands, places, errands[1].stops[1].position, tidies)
 	new.warnings.seq = cueSeq
 	brain = new
-	stranded = 0
+	stranded, sung, waitedAt = 0, 0, -math.huge
 	table.clear(around)
 	table.clear(log)
 	print(`[Mourner] seed {given}`)
@@ -1260,6 +1359,10 @@ local function snapshot(): any
 		Around = around[Players:GetPlayers()[1]],
 		Door = HouseService.DoorState(),
 		Chore = b.chore and b.chore.kind,
+		Scene = b.scene and b.scene.name,
+		Beat = b.beat,
+		Pending = b.pending ~= nil,
+		Committed = b.committed,
 		Below = b.below ~= nil,
 		Rounds = b.rounds,
 		Waiting = b.waitUntil ~= nil,

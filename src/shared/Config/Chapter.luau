@@ -3,7 +3,7 @@
 -- Doors, checkpoints and the softlock spec (tests/Chapter.spec.luau) all derive from this file.
 return {
 	-- Every fact of an expedition; permanent once set. Needs: facts that must be set first, whoever asks. Nothing here may
-	-- depend on having read a clue: a B2 stand-in may ask for clues, the duet itself never refuses (owner, #083).
+	-- depend on having read a clue: the duet never refuses over one (owner, #083).
 	-- Label: how the screen names it, both as "requires" and once it is done.
 	-- Optional: never needed by any fact or door that the way out depends on (checked by the spec).
 	Facts = {

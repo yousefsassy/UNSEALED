@@ -6,7 +6,11 @@
 --     found you. A caption and a darkening at the screen edges, on the same two switches as the Listener's (K and V).
 -- A cue is answered once (CueShown), after a frame with it has been drawn. That tells the server when this client showed
 -- it, not that anybody looked.
--- Her head turns here, from the model's Gaze and Tilt. No sound yet: the hum is the owner's choice (#088B).
+-- Her head turns here, from the model's Gaze and Tilt.
+-- What she is heard to do (C1a step 2; temporary sounds, Config/DuetAudio), only above ground:
+--   the hum: no tune, says the same as the sign; steps, by the way she has gone and what lies under her.
+--   the motif (the model's Motif): her notes of the tune at the piano's own pitches, a missing one left empty in time. Its
+--     caption draws the four places. It never sounds together with the hum, and never means the same.
 -- Studio only: BindableFunction ReplicatedStorage.MournerInspect, with the drawn time of every cue and of the death;
 -- Player attribute TestAnswer makes this client answer late or never.
 local Players = game:GetService("Players")
@@ -14,7 +18,11 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
+local AudioBus = require(script.Parent.Parent:WaitForChild("AudioBus"))
 local ListenerCueTwin = require(script.Parent.Parent:WaitForChild("ListenerCueTwin"))
+local Takes = require(script.Parent.Parent:WaitForChild("Takes"))
+local Audio = require(ReplicatedStorage.Shared.Config.DuetAudio) :: any
+local Melody = require(ReplicatedStorage.Shared.Config.Melody)
 local Mourner = require(ReplicatedStorage.Shared.Config.Mourner)
 local Zones = require(ReplicatedStorage.Shared.Zones)
 
@@ -35,6 +43,12 @@ local CAPTION: { [string]: string } = {
 	Look = "SHE BENDS DOWN TO LOOK IN", -- from where, only she shows: the player has to watch her (#089)
 }
 
+-- How far she is heard, in studs. Not in the Creature group: that one falls silent above ground, for the Listener's sake.
+local HUM, TUNE, STEPS = { Min = 6, Max = 70 }, { Min = 10, Max = 100 }, { Min = 5, Max = 55 }
+local BREATH = 0.8 -- seconds between two breaths of the hum
+local STRIDE = { Least = 3.2, PerSpeed = 0.12 } -- studs; she takes longer steps when she hurries
+local MOTIF_STAYS = 2.5 -- seconds the caption stays after the last note
+
 local player = Players.LocalPlayer
 
 local MournerController = {}
@@ -45,6 +59,12 @@ local edges: { Frame }
 local shown: string? = nil -- the cue on screen
 local warned = false -- the warning still holds beneath a shorter cue
 local yaw, pitch = 0, 0
+local tune: TextLabel
+local singing = 0 -- a newer tune ends the older one
+local hum: Sound? = nil
+local nextHum, breaths = 0, 0
+local lastAt: Vector3? = nil
+local gone, steps = 0, 0
 local record: { any } = {} -- Studio only
 
 local function closetModel(): Instance?
@@ -99,6 +119,80 @@ local function onCue(kind: string, id: number, sentAt: number, answer: RemoteEve
 	answer:FireServer(id)
 end
 
+-- What she hums of the tune, note by note, and the four places as they fill.
+local function sing(her: Model, value: any)
+	local fields = if type(value) == "string" then string.split(value, ";") else {}
+	local root = her.PrimaryPart
+	if not root or not fields[2] or workspace:GetServerTimeNow() - (tonumber(fields[1]) or 0) > 2 then
+		return -- an old one, seen when her body comes into the world again
+	end
+	singing += 1
+	local mine = singing
+	local notes, places = string.split(fields[2], ","), {}
+	for i = 1, #Melody.Answer do
+		places[i] = "·"
+	end
+	for i, word in notes do
+		local key = tonumber(word) or 0
+		places[i] = if key == 0 then "–" else word
+		local above = not Zones.Underground(workspace.CurrentCamera.CFrame.Position)
+		tune.Text = `SHE HUMS   {table.concat(places, "  ")}`
+		tune.Visible = above and (ListenerCueTwin.Switches())
+		if above and key > 0 then
+			local take = Audio.Voice[1]
+			local speed = Melody.Hz * Melody.VoiceOctave * 2 ^ (Melody.Semitones[key] / 12) / take.Hz
+			Takes.Play(root, take, speed, 1, TUNE, AudioBus.Gameplay)
+		end
+		task.wait(Melody.NoteTime)
+		if singing ~= mine then
+			return
+		end
+	end
+	task.wait(MOTIF_STAYS)
+	if singing == mine then
+		tune.Visible = false
+	end
+end
+
+local function breathe(root: BasePart?, hums: boolean)
+	local now = os.clock()
+	if not (root and hums) then
+		if hum then
+			Takes.Stop(hum, 0.25)
+			hum, nextHum = nil, 0
+		end
+	elseif now >= nextHum then
+		local take = Audio.Hum[1]
+		breaths += 1
+		local speed = 2 ^ (take.Drift[breaths % #take.Drift + 1] / 12)
+		hum = Takes.Play(root :: BasePart, take, speed, 1, HUM, AudioBus.Gameplay)
+		nextHum = now + (take.To - take.From) / ((take.Speed or 1) * speed) + BREATH
+	end
+end
+
+local ground = RaycastParams.new()
+ground.FilterType = Enum.RaycastFilterType.Exclude
+
+local function walk(root: BasePart?, dt: number)
+	local at = root and root.Position
+	if not root or not at or not lastAt or (at - lastAt).Magnitude > 6 then
+		lastAt, gone = at, 0
+		return
+	end
+	local moved = Vector3.new(at.X - lastAt.X, 0, at.Z - lastAt.Z).Magnitude
+	lastAt = at
+	gone += moved
+	if gone < STRIDE.Least + STRIDE.PerSpeed * moved / math.max(dt, 1e-3) then
+		return
+	end
+	gone = 0
+	steps += 1
+	ground.FilterDescendantsInstances = { root.Parent :: Instance }
+	local floor = workspace:Raycast(at, Vector3.new(0, -8, 0), ground)
+	local list = if floor and floor.Material == Enum.Material.Snow then Audio.StepSnow else Audio.StepFloor
+	Takes.Play(root, list[steps % #list + 1], 0.94 + 0.12 * math.random(), 1, STEPS, AudioBus.Gameplay)
+end
+
 -- Between two looks the caption goes; the warning stays under it as long as she is after this player.
 local function step(dt: number)
 	local closet = closetModel()
@@ -118,9 +212,15 @@ local function step(dt: number)
 		local near = root
 			and root:IsA("BasePart")
 			and (root.Position - camera.CFrame.Position).Magnitude <= Mourner.Near
-		sign.Text = if near then "~  HUMMING, NEAR" else "~  HUMMING, FAR AWAY"
+		sign.Text = if near then "[HUMMING]  NEAR" else "[HUMMING]  FAR AWAY"
 	else
-		sign.Text = "~  NO HUMMING"
+		sign.Text = "NO HUMMING"
+	end
+	local heard = if above and root and root:IsA("BasePart") then root else nil
+	breathe(heard, state == "Humming")
+	walk(heard, dt)
+	if not above then
+		tune.Visible = false
 	end
 
 	local neck = root and root:FindFirstChild("Neck")
@@ -182,8 +282,24 @@ function MournerController.Start()
 	sign.Position = UDim2.new(1, -16, 0, 72)
 	sign.Size = UDim2.fromOffset(0, 26)
 	sign.TextColor3 = FADED
+	tune = ListenerCueTwin.Label("Motif", gui, 22)
+	tune.Position = UDim2.new(0.5, 0, 1, -232) -- above her warnings
+	tune.Size = UDim2.fromOffset(0, 40)
+	tune.Visible = false
 	gui.Parent = player:WaitForChild("PlayerGui")
 	render()
+	local function meet(her: Instance)
+		if her.Name == "Mourner" and her:IsA("Model") then
+			her:GetAttributeChangedSignal("Motif"):Connect(function()
+				sing(her, her:GetAttribute("Motif"))
+			end)
+		end
+	end
+	workspace.ChildAdded:Connect(meet)
+	local there = workspace:FindFirstChild("Mourner")
+	if there then
+		meet(there)
+	end
 
 	player.CharacterAdded:Connect(onCharacter)
 	if player.Character then
@@ -196,7 +312,13 @@ function MournerController.Start()
 			if command == "Clear" then
 				table.clear(record)
 			end
-			return { record = record, shown = shown, caption = caption.Visible and caption.Text, sign = sign.Text }
+			return {
+				record = record,
+				shown = shown,
+				caption = caption.Visible and caption.Text,
+				sign = sign.Text,
+				tune = tune.Visible and tune.Text,
+			}
 		end
 		hook.Parent = ReplicatedStorage
 	end
