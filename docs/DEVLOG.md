@@ -15,9 +15,10 @@ Entry template:
 ## 2026-12-26: Artist onboarding
 **Done:** a guide for the 3D artist and their Claude.
 **Files:** new `docs/ARTIST_GUIDE.md`; `docs/INDEX.md`, `docs/DECISIONS.md`, `.gitignore` (`CLAUDE.local.md`). Pushed to GitHub with the earlier local commits.
+**Then:** the guide got a brief on the Mourner, and names `UNSEALED_M8_C1A2_VOICES.rbxl` (she is on in it).
 **Studio changes:** none.
 **Tests:** Untested: the setup steps on a second PC.
-**Next:** the owner adds the friend on GitHub and sends the place file, the fwjelaa folder and the skills folder.
+**Next:** the owner adds the friend on GitHub and sends the place file `UNSEALED_M8_C1A2_VOICES.rbxl`, the fwjelaa folder and the skills folder.
 
 ## 2026-12-26: Her words in the game (#098)
 **Done:** eleven voice files uploaded privately; each line built in at its approved moment, with captions, the ten-second first catch and the shorter later one.

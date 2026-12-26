@@ -14,7 +14,7 @@ Read, in this order:
 ## 2. Set up your PC
 Install [Claude Code](https://claude.com/claude-code) with **your own Claude subscription**, Git, Roblox Studio, Blender 5.3 and [uv](https://docs.astral.sh/uv/).
 
-Get the project, and ask the owner for three things that are not in Git: the current place file (`UNSEALED_M8_WORKING.rbxl`, goes in `places/`), the `fwjelaa` folder (goes in `C:\Vaults\fwjelaa`) and the `skills` folder (goes in `%USERPROFILE%\.claude\skills`).
+Get the project, and ask the owner for three things that are not in Git: the current place file (`UNSEALED_M8_C1A2_VOICES.rbxl`, goes in `places/`), the `fwjelaa` folder (goes in `C:\Vaults\fwjelaa`) and the `skills` folder (goes in `%USERPROFILE%\.claude\skills`).
 
 ```powershell
 git clone https://github.com/yousefsassy/UNSEALED.git "C:\Projects\The Unsealed"
@@ -46,6 +46,8 @@ It replaces CLAUDE.md's "Session workflow" for me. "Owner" in CLAUDE.md means th
 
 Skills for modeling: `fwjelaa:fwjelaa-blender-modeling`, `fwjelaa:make-model` (from a reference picture), `fwjelaa:fwjelaa-asset-import`, `animate-roblox-characters` and `universal-r15-animation-director` for animation. [SKILLS](SKILLS.md) is the full list.
 
+**See the game:** open a **copy** of the place file in Roblox Studio and press **Play**. The Mourner is switched on in it and walks above ground, around the house.
+
 ## 3. Art rules
 - **Darkness first.** One motivated light per space. Shapes must read as silhouettes.
 - **Grounded architecture, impossible phenomena.** Raw concrete, steel, pipes and analog machines that look believable.
@@ -71,13 +73,36 @@ Reuse before you build: `assets/blender/scripts/kit_lib.py` holds the palette, b
 ```
 Give render outputs an absolute path: headless Blender resolves a bare relative path against the drive root. The existing build scripts overwrite their `.blend` and `.fbx` files, so copy a script before you change it for a new asset.
 
-## 5. How to hand work over
+## 5. The Mourner
+**Who she is.** The wife of the station's senior listener. He sealed the facility below; the company told her he had deserted, and she still waits where he would come home. The details of this story are proposals, not canon ([M8_DESIGN](M8_DESIGN.md) §3). Two sides of her are approved and built: a demonic one that comes out, and moments when she comes to herself and speaks normally ([HER_VOICE_098](m8_c1a/HER_VOICE_098.md)).
+
+**How she behaves** (the model has to sell it):
+- She hunts **by sight**. Players must be able to read, from a distance and in the dark, **where she is looking**: keep a face that reads against the body.
+- While she hums she hunts nobody; she falls silent before she can strike.
+- She does things by hand, within reach: closes a door, searches, looks into closets.
+- She never goes underground. She is a person first, not a creature.
+
+**Her body today** is a placeholder of plain parts, built by `places/recovery/M8_C1A_Patch.luau` (the last block) into `ServerStorage.M8Night.Mourner`. Yours replaces the look, not the rig:
+
+| Keep | Value |
+|---|---|
+| Size | about 9 studs tall, at most 5 wide and 9 tall, arms and clothes included (still provisional) |
+| Eye height | 8 studs above the floor |
+| `HumanoidRootPart` | invisible 2 × 4 × 2 box, the PrimaryPart and only collider; `Humanoid` HipHeight 2.5 |
+| `Head` | its own mesh, with the face on it, joined by the Motor6D `Neck` from the root. The joint sits 7.5 studs above the floor, 0.5 below the head's centre |
+| Everything else | welded to the root, no collision, massless |
+
+Her code turns and tilts **only the head** (and the whole body as she walks). Check that no hair, collar or veil cuts through when the head turns far to either side or tilts. Arms or hands that move would need new code: ask the owner first.
+
+**Order of work:** silhouette sketches or a grey blockout → the owner approves → detail (about 9,000 triangles) → hand over as in §6.
+
+## 6. How to hand work over
 1. Work on your own branch (`art/<asset>`). Never push to `main`.
 2. Deliver the build script (if any), the `.blend` in `assets/blender/`, the `.fbx` in `assets/export/`, and a render or two in `docs/screenshots/`.
 3. In the pull request, list size in studs, triangles, and each mesh's Roblox Material and Color.
 4. The owner imports and uploads. **Do not upload** the game's assets under your own account: the game could not use them reliably.
 
-## 6. What not to touch
+## 7. What not to touch
 - `src/`, `tests/`, `docs/CURRENT_MILESTONE.md`, `docs/DEVLOG.md`, `docs/DECISIONS.md`, `docs/ROADMAP.md`, `CLAUDE.md`.
 - Existing `.blend` and `.fbx` files that are already uploaded (see the registries in `assets/README.md`). Make a new version instead.
 - The place file: look and test in your copy. Two people's `.rbxl` files cannot be merged, so only the owner's counts.
