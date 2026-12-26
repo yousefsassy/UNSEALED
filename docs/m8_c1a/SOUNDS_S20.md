@@ -14,14 +14,10 @@ Voice **P**, key without its hammer **P**, snow step **P**, indoor step **Q**, l
 
 **Open:**
 - **Hum:** P with wind behind her, two strengths on the page: **S** light (close to Q), **T** clear.
-- **She has you** (new): **P** is only the devil's throat, a real woman's rage with a second voice nine semitones lower under it. The line on top needs files that only you can save (below).
+- **She has you** (new): **P** is only the devil's throat, a real woman's rage with a second voice nine semitones lower under it. Her words on top: [HER_VOICE_098](HER_VOICE_098.md).
 - **Piano** and **relay:** no answer yet; the game keeps A.
 
-**Lines for the catch,** all spoken by one performer, free for commercial games. Listen on the page, press "Download WAV" at those you like and save them; Claude finds them in your Downloads folder:
-- ["...until I find you."](https://alesiadavina.com/sound/creepy-girl-i-will-find-you-threat-voice-sfx/) The last three words are cut out: "I find you". A girl's voice; deepened, it may grow up.
-- ["Give me your soul."](https://alesiadavina.com/sound/dark-witch-says-give-me-your-soul-voice-line/) Nearest to "fetch me their souls".
-- ["You can't hide from me."](https://alesiadavina.com/sound/dark-witch-you-cant-hide-from-me-voice-line/) Fits the closets.
-- ["I have been waiting for you."](https://alesiadavina.com/sound/dark-witch-says-i-have-been-waiting-for-you-voice-line/) Fits her story: she waits for him.
+**Her lines (#098):** the owner chose twelve recordings, for the whole night and not only for the catch. Which one sounds when, and the pages to save them from: [HER_VOICE_098](HER_VOICE_098.md). They replace the four lines suggested here before.
 
 ## Decide now (Pause 1)
 | Sound | From outside (needs upload) | Creator Store (no upload) | Listen for |

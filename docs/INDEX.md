@@ -27,7 +27,7 @@ Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this in
 | M8-B2 playtest guide (played by the owner, #087) | [m8_b2/PLAYTEST_GUIDE](m8_b2/PLAYTEST_GUIDE.md) |
 | **M8-C1 technical handoff** (C1a and C1b): what stays, what is replaced and in which phase | [M8_C1_HANDOFF](M8_C1_HANDOFF.md) |
 | **Chapter 1 creative proposal** (#086): direction approved, details provisional, story not canon; M8_DESIGN wins | [M8_CREATIVE_PROPOSAL_086](M8_CREATIVE_PROPOSAL_086.md) |
-| **M8-C1a step 2, Pause 1: the owner's playtest guide** | [m8_c1a/PLAYTEST_PAUSE1](m8_c1a/PLAYTEST_PAUSE1.md); sounds to choose: [m8_c1a/SOUNDS_S20](m8_c1a/SOUNDS_S20.md); numbers: [m8_c1a/RESULTS](m8_c1a/RESULTS.md) "C1a step 2" |
+| **M8-C1a step 2, Pause 1: the owner's playtest guide** | [m8_c1a/PLAYTEST_PAUSE1](m8_c1a/PLAYTEST_PAUSE1.md); sounds to choose: [m8_c1a/SOUNDS_S20](m8_c1a/SOUNDS_S20.md); her spoken lines (proposal): [m8_c1a/HER_VOICE_098](m8_c1a/HER_VOICE_098.md); numbers: [m8_c1a/RESULTS](m8_c1a/RESULTS.md) "C1a step 2" |
 | **M8-C1a step 2, The Duet: the mandate** (S2.0 and S2.1 authorised, #094): mandate, safeguards, contracts, order of work | [m8_c1a/STEP2_BRIEF_094](m8_c1a/STEP2_BRIEF_094.md) |
 | M8-C1a step 2 approved plan (Part 1 wins over Part 2; frozen) | [M8_C1A2_PLAN_093](M8_C1A2_PLAN_093.md) |
 | **Permanent creative references and identity** (#092, every chapter) | [GDD](GDD.md) (§1 "Permanent creative references") |
