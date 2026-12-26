@@ -1,6 +1,6 @@
 # Her two voices (#098)
 
-**Status:** the twelve recordings are the owner's choice, and that all of them are in the game. **Where and when each one sounds is a proposal, not approved.** Nothing is built, uploaded or listened to by Claude.
+**Status:** the twelve recordings are the owner's choice, and that all of them are in the game. **The order and the moment of each line: approved by the owner, 2026-12-26.** How each one sounds, the uploads and the building still wait for a yes of their own. Nothing is built, uploaded or listened to by Claude.
 
 **The owner's wish:** her demonic side comes out, and at the same time she comes to herself and speaks in her normal voice.
 

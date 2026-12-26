@@ -16,7 +16,8 @@ Entry template:
 **Done:** the owner's twelve recordings read on their pages (words, length, licence line) and compared with her states, scenes and rules; one proposal for where each sounds, with the turn from demon to woman after a catch.
 **Files:** new [HER_VOICE_098](m8_c1a/HER_VOICE_098.md); [SOUNDS_S20](m8_c1a/SOUNDS_S20.md), `DECISIONS`, `CURRENT_MILESTONE`. No game script, no sound changed.
 **Tests:** none, documents only. **Not listened to.**
-**Next:** the owner approves or changes the moments and saves the twelve files; then they are prepared for listening.
+**Decisions:** the owner approved the order as proposed.
+**Next:** the owner saves the twelve files; then they are prepared for listening.
 
 ## 2026-12-25: The owner's first choice of sounds, wind behind her hum, the search for a catch line (#097)
 **Done:** five choices recorded. Hum P laid on a real winter wind (Ivo Vicic, Sonniss) in two strengths, one loop of 22 s in which the wind goes on while she breathes; the "wind" in Q is the steady air of its room, about 30 dB under the voice. New group "She has you" with the devilish layer: a woman's rage (Coll Anderson, Sonniss) and the same voice nine semitones lower. A performer's library with the wanted lines found and its licence read.
