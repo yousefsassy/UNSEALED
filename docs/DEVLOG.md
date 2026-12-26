@@ -17,8 +17,8 @@ Entry template:
 The owner saved the seventeen files; all lines cut, deepened and laid over ghosts, the turn and the catch put together, all on the listening page.
 **Files:** `prepare_external.py` (`mix`, `scene`, four sounds at a time), `sounds.json`, `INVENTORY.md`, `report.json`; new [HER_VOICE_098](m8_c1a/HER_VOICE_098.md); [SOUNDS_S20](m8_c1a/SOUNDS_S20.md), `DECISIONS`, `CURRENT_MILESTONE`. No game script changed.
 **Tests:** Passed, simulated and silent: 64 files prepared (60 after the choice of P, the kept ones unchanged), 0 failed, the 43 older ones byte for byte as before; words 8 to 20 dB above the ghosts between 500 and 4000 Hz; the 23 new buttons give sound, no script error. **Not listened to.**
-**Decisions:** ghosts P, the quieter mix, by the owner's ear (the louder versions removed, a catch of 10 s added to compare). The owner approved the order as proposed, and wants ghost voices (Paranormal Voices, same library) behind the demon. Five of 600 proposed from names and descriptions.
-**Next:** the owner chooses the length of the first catch; then the upload round and, with their go, the building.
+**Decisions:** ghosts P, the quieter mix, by the owner's ear (the louder versions removed, the first catch in 10 s instead of 20: T). The owner approved the order as proposed, and wants ghost voices (Paranormal Voices, same library) behind the demon. Five of 600 proposed from names and descriptions.
+**Next:** hum, piano, relay and two Freesound originals; then the upload round and, with their go, the building.
 
 ## 2026-12-25: The owner's first choice of sounds, wind behind her hum, the search for a catch line (#097)
 **Done:** five choices recorded. Hum P laid on a real winter wind (Ivo Vicic, Sonniss) in two strengths, one loop of 22 s in which the wind goes on while she breathes; the "wind" in Q is the steady air of its room, about 30 dB under the voice. New group "She has you" with the devilish layer: a woman's rage (Coll Anderson, Sonniss) and the same voice nine semitones lower. A performer's library with the wanted lines found and its licence read.

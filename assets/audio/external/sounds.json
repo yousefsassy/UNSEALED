@@ -8,7 +8,7 @@
   },
   "Catch": {
    "title": "She has you",
-   "use": "The moment she catches a player: the parts, then the whole scene. New (owner, 2026-12-25); nothing in the game yet.",
+   "use": "T: the first catch of the night, as the owner chose (2026-12-26). R: every later one. The others are their parts. Nothing in the game yet.",
    "mode": "one",
    "gain": 0.8
   },
@@ -2033,87 +2033,10 @@
    ]
   },
   {
-   "id": "Catch_Turn",
-   "group": "Catch",
-   "letter": "11P",
-   "name": "The turn: the ghosts leave, then the deep voice, and she is left laughing alone",
-   "source": "alesiadavina",
-   "watch": "can you hear the moment she comes back?",
-   "mix": {
-    "long": 11.5,
-    "duck": 4,
-    "ghosts_db": 6,
-    "words": [
-     {
-      "file": "alesiadavina/siren-victory-laughter-as-the-ship-goes-down-alesiadavina.wav",
-      "a": 0,
-      "b": 2.75,
-      "at": 0.3,
-      "shift": -2,
-      "low": -9,
-      "under": 1,
-      "fout": 0.35
-     },
-     {
-      "file": "alesiadavina/siren-victory-laughter-as-the-ship-goes-down-alesiadavina.wav",
-      "a": 0.55,
-      "b": 2.75,
-      "at": 2.55,
-      "shift": -1,
-      "low": -9,
-      "under": 8,
-      "db": -1,
-      "fout": 0.35
-     },
-     {
-      "file": "alesiadavina/siren-victory-laughter-as-the-ship-goes-down-alesiadavina.wav",
-      "a": 0.55,
-      "b": 6.5,
-      "at": 4.6,
-      "tempo": 0.88,
-      "db": -3,
-      "fout": 3
-     }
-    ],
-    "ghosts": [
-     {
-      "file": "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav",
-      "a": 1.1,
-      "b": 4.7,
-      "at": 0,
-      "db": -9,
-      "fin": 0.5,
-      "fout": 1.0,
-      "lo": 250
-     },
-     {
-      "file": "alesiadavina/male-poltergeist-seems-to-fill-the-room-paranormal-sound-1-alesiadavina.wav",
-      "a": 1.8,
-      "b": 4.8,
-      "at": 0,
-      "db": -9,
-      "fin": 0.5,
-      "fout": 1.6,
-      "hi": 500
-     },
-     {
-      "file": "alesiadavina/male-poltergeist-seems-to-laugh-maliciously-paranormal-sound-alesiadavina.wav",
-      "a": 1.0,
-      "b": 3.2,
-      "at": 0.6,
-      "db": -7,
-      "fin": 0.2,
-      "fout": 1.2,
-      "hi": 1200
-     }
-    ]
-   }
-  },
-  {
    "id": "Catch_Turn_Short",
    "group": "Catch",
-   "letter": "11Q",
-   "name": "The turn, short: one laugh as the demon, one as herself, then the one sentence",
+   "letter": "11P",
+   "name": "Its second half alone, the turn: one laugh as the demon, one as herself, then the one sentence",
    "source": "alesiadavina",
    "mix": {
     "long": 6.4,
@@ -2183,40 +2106,10 @@
    }
   },
   {
-   "id": "Catch_Whole",
-   "group": "Catch",
-   "letter": "S",
-   "name": "The first catch of the night, whole: scream, \"Dinner is ready!\", the turn, silence, \"Why are you doing this to me?\"",
-   "source": "alesiadavina",
-   "watch": "is it too long? A player who is alone comes back after 10 seconds and would miss the end",
-   "scene": [
-    [
-     "Catch_Scream",
-     0,
-     0
-    ],
-    [
-     "Demon_Dinner",
-     1.5,
-     0
-    ],
-    [
-     "Catch_Turn",
-     5.2,
-     -1
-    ],
-    [
-     "Self_Why",
-     14.2,
-     -4
-    ]
-   ]
-  },
-  {
    "id": "Catch_Ten",
    "group": "Catch",
    "letter": "T",
-   "name": "The first catch in 10 seconds: the same order, shorter",
+   "name": "The first catch of the night, 10 seconds: scream, \"Dinner is ready!\", the turn, \"Why are you doing this to me?\"",
    "source": "alesiadavina",
    "watch": "is her last sentence whole? It was cut by its picture, not by ear",
    "scene": [

@@ -1498,29 +1498,6 @@
   "sha256": "2b2c12f48a20324d9aedeb16622880f38c8ac61bf150224ebfdfdb5c07c519a2",
   "originals": {}
  },
- "Catch_Turn": {
-  "seconds": 11.5,
-  "channels": 1,
-  "lufs_m": -18.0,
-  "peak_dbtp": -2.9,
-  "clipped": 0,
-  "onset_ms": 107.0,
-  "takes": [
-   {
-    "From": 0.0,
-    "To": 11.5
-   }
-  ],
-  "words_over_ghosts_db": 16.0,
-  "ok": true,
-  "sha256": "705c1cbc79b1dcaa1e1feccc249fa328362bf96f6fb4d9869f49759176818b74",
-  "originals": {
-   "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav": "24d6b68455de758ab9bc8b04a733ca4abcd60678c7cf2f5ab8a4729fc6d0027d",
-   "alesiadavina/male-poltergeist-seems-to-fill-the-room-paranormal-sound-1-alesiadavina.wav": "ea7000065452ac672fd93bf5a2d0b36157c17f51f41fc8c6aa1c39dfdb08bfc2",
-   "alesiadavina/male-poltergeist-seems-to-laugh-maliciously-paranormal-sound-alesiadavina.wav": "d53423bf6f4dec59d3623e821726cbe6d9d33034efbb8be2c3fd905ef0ef4e3a",
-   "alesiadavina/siren-victory-laughter-as-the-ship-goes-down-alesiadavina.wav": "1ba9c50f69572da00f24e09c4b2e5ea42d34fb6ea99ae3529ecb7cab227591c9"
-  }
- },
  "Catch_Turn_Short": {
   "seconds": 6.4,
   "channels": 1,
@@ -1544,23 +1521,6 @@
    "alesiadavina/male-poltergeist-seems-to-laugh-maliciously-paranormal-sound-alesiadavina.wav": "d53423bf6f4dec59d3623e821726cbe6d9d33034efbb8be2c3fd905ef0ef4e3a",
    "alesiadavina/siren-victory-laughter-as-the-ship-goes-down-alesiadavina.wav": "1ba9c50f69572da00f24e09c4b2e5ea42d34fb6ea99ae3529ecb7cab227591c9"
   }
- },
- "Catch_Whole": {
-  "seconds": 22.5,
-  "channels": 1,
-  "lufs_m": -18.0,
-  "peak_dbtp": -3.1,
-  "clipped": 0,
-  "onset_ms": 72.1,
-  "takes": [
-   {
-    "From": 0.0,
-    "To": 22.5
-   }
-  ],
-  "ok": true,
-  "sha256": "277bc734e4b5cba58b57d33f875b7886f145528a7b6a17e4bae820122f928cd9",
-  "originals": {}
  },
  "Catch_Ten": {
   "seconds": 10.1,
