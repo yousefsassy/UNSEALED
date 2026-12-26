@@ -8,8 +8,27 @@
 Two of them live in one body. **The demon speaks to the players; she never does.** She speaks to herself, to him, or to the thing inside her. So a player knows at once who is speaking, and the human lines tell her story without a note to read.
 
 - **Demon:** the recording, a second voice several semitones lower under it, and the rage already prepared (`Catch_Rage`).
-- **Herself:** the recording as it is: no deepening, no rage, quieter.
+- **The others (owner, 2026-12-26):** ghost voices from the same library speak under the demon, never under the woman. See below.
+- **Herself:** the recording as it is: no deepening, no rage, no ghosts, quieter.
 - **The turn:** one long laugh, first with the demon under it. The demon fades away while she is still laughing, and she is left alone with it.
+
+## The voices behind the demon
+The owner's wish: sounds of the category Paranormal Voices (600, all without words) as a background when she speaks as the demon, fitted in smoothly. Five are enough; more would turn to mud. Chosen from the names and descriptions, not by ear.
+
+| Layer | Recording | Under which lines |
+|---|---|---|
+| **The crowd:** almost words, never quite | Female ghost seems to speak unclearly 1 (10 s) | every demon line; alone and barely there under "Don't go on my nerves" |
+| **The presence:** something deep fills the room | Male poltergeist seems to fill the room 1 (13 s) | "Come out, come out", "Wrong decision", "Dinner is ready!" |
+| **The breath,** close | Male poltergeist, dark lurking horror breath (10 s) | "Wrong decision" at the closet door, instead of the presence if both are too much |
+| **The attack** | Paranormal female ghost attack (8 s) | "Get out of here!" and the scream of the catch |
+| **The second laugh** | Male poltergeist seems to laugh maliciously (7 s) | both laughs |
+
+**How they fit in (starting values, to be judged by ear):**
+- They swell up about half a second before her first word, sink under each word so that she stays clear, rise in her pauses and trail off about a second after her. Exception: "Get out of here!" and the closet laugh begin at once, because a warning may not come late.
+- The parts share the space: the presence below her voice, the crowd above and around it, the middle stays hers.
+- **The turn:** in the long laugh the ghosts leave one after the other, then the deep voice, and she is left laughing alone in silence.
+- No words, and no man who seems to speak: her husband is the only man's voice in this story. The deep layers are breath and presence only.
+- Each line is mixed into one finished file. The game plays one sound, so nothing can drift apart and there is no extra load.
 
 ## Where each line goes
 In the order a night usually brings them. All of these moments exist in the game now, except where it says otherwise.
@@ -63,3 +82,8 @@ Free Sound Library by Alesia-Davina, licence read 2026-12-25 ([AUDIO_SOURCING](.
 | 10 | https://alesiadavina.com/sound/wicked-woman-says-dinner-is-ready-voice-line/ | 3 |
 | 11 | https://alesiadavina.com/sound/siren-victory-laughter-as-the-ship-goes-down/ | 7 |
 | 12 | https://alesiadavina.com/sound/desperate-woman-asks-why-are-you-doing-this-to-me-voice-line/ | 11 |
+| Crowd | https://alesiadavina.com/sound/female-ghost-seems-to-speak-unclearly-paranormal-sound-1/ | 10 |
+| Presence | https://alesiadavina.com/sound/male-poltergeist-seems-to-fill-the-room-paranormal-sound-1/ | 13 |
+| Breath | https://alesiadavina.com/sound/male-poltergeist-dark-lurking-horror-breath/ | 10 |
+| Attack | https://alesiadavina.com/sound/paranormal-female-ghost-attack-sound-effect/ | 8 |
+| Second laugh | https://alesiadavina.com/sound/male-poltergeist-seems-to-laugh-maliciously-paranormal-sound/ | 7 |
