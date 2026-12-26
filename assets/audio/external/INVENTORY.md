@@ -1,6 +1,6 @@
 # External audio: inventory (#096)
 
-Written by `assets/audio/scripts/prepare_external.py` from [sounds.json](sounds.json); do not edit by hand. Rules: [AUDIO_SOURCING](../../../docs/AUDIO_SOURCING.md). **"Chosen": the owner's choice and yes to one private upload; every other row is open. Uploaded: none.**
+Written by `assets/audio/scripts/prepare_external.py` from [sounds.json](sounds.json); do not edit by hand. Rules: [AUDIO_SOURCING](../../../docs/AUDIO_SOURCING.md). **"Chosen": the owner's choice and yes to one private upload; every other row is open. Uploaded: her spoken lines only, [registry](../../README.md).**
 
 **Original:** `master` is the file as published; `preview` is the site's lossy listening copy: for audition only, fetch the original (sign-in) before any upload.
 
