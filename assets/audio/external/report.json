@@ -1255,27 +1255,6 @@
    "alesiadavina/half-annoyed-half-reluctant-woman-dont-go-on-my-nerves-alesiadavina.wav": "392e66104d0fbfa499212c2ede9dd470c97a2e9dc527fdff301c4bd7a78d973b"
   }
  },
- "Demon_Nerves_Loud": {
-  "seconds": 5.6,
-  "channels": 1,
-  "lufs_m": -18.0,
-  "peak_dbtp": -4.4,
-  "clipped": 0,
-  "onset_ms": 449.4,
-  "takes": [
-   {
-    "From": 0.0,
-    "To": 5.6
-   }
-  ],
-  "words_over_ghosts_db": 15.0,
-  "ok": true,
-  "sha256": "a8015e168598695ad588dfc6facf91dbfebf9a14065194a0dacd969e9a1ebd8f",
-  "originals": {
-   "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav": "24d6b68455de758ab9bc8b04a733ca4abcd60678c7cf2f5ab8a4729fc6d0027d",
-   "alesiadavina/half-annoyed-half-reluctant-woman-dont-go-on-my-nerves-alesiadavina.wav": "392e66104d0fbfa499212c2ede9dd470c97a2e9dc527fdff301c4bd7a78d973b"
-  }
- },
  "Demon_GetOut": {
   "seconds": 3.6,
   "channels": 1,
@@ -1292,28 +1271,6 @@
   "words_over_ghosts_db": 12.8,
   "ok": true,
   "sha256": "319fa96147cf5c9f9d76e3201f26614f6037eaec96c3c8604be49b56a4bd47bc",
-  "originals": {
-   "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav": "24d6b68455de758ab9bc8b04a733ca4abcd60678c7cf2f5ab8a4729fc6d0027d",
-   "alesiadavina/paranormal-female-ghost-attack-sound-effect-alesiadavina.wav": "5139fc23bbe40138fe92ba131b869b10bc0a9c93cc0c8c592ee771d719468735",
-   "alesiadavina/possessed-woman-get-out-of-here-horror-sfx-alesiadavina.wav": "cf4b8e15df87a3c9198ff4a784de57cc08398aa382abe4162fb7d328acf2b879"
-  }
- },
- "Demon_GetOut_Loud": {
-  "seconds": 3.6,
-  "channels": 1,
-  "lufs_m": -18.0,
-  "peak_dbtp": -4.5,
-  "clipped": 0,
-  "onset_ms": 2.7,
-  "takes": [
-   {
-    "From": 0.0,
-    "To": 3.6
-   }
-  ],
-  "words_over_ghosts_db": 7.8,
-  "ok": true,
-  "sha256": "bb089e14e8fa41b9f4f7324819f760e4cadbd3f7675a19f900daf8df98672837",
   "originals": {
    "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav": "24d6b68455de758ab9bc8b04a733ca4abcd60678c7cf2f5ab8a4729fc6d0027d",
    "alesiadavina/paranormal-female-ghost-attack-sound-effect-alesiadavina.wav": "5139fc23bbe40138fe92ba131b869b10bc0a9c93cc0c8c592ee771d719468735",
@@ -1342,28 +1299,6 @@
    "alesiadavina/wicked-woman-says-come-out-come-out-wherever-you-are-alesiadavina.wav": "1a16e67ffc95574799936d6bcf3b5be7008ccca113f759d1ce24653938467bb7"
   }
  },
- "Demon_ComeOut_Loud": {
-  "seconds": 5.9,
-  "channels": 1,
-  "lufs_m": -18.0,
-  "peak_dbtp": -3.9,
-  "clipped": 0,
-  "onset_ms": 47.1,
-  "takes": [
-   {
-    "From": 0.0,
-    "To": 5.9
-   }
-  ],
-  "words_over_ghosts_db": 8.8,
-  "ok": true,
-  "sha256": "1386aa5357a97eee889240a2e4b624f7e12f04f71bb274e0f83778472e3c76b1",
-  "originals": {
-   "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav": "24d6b68455de758ab9bc8b04a733ca4abcd60678c7cf2f5ab8a4729fc6d0027d",
-   "alesiadavina/male-poltergeist-seems-to-fill-the-room-paranormal-sound-1-alesiadavina.wav": "ea7000065452ac672fd93bf5a2d0b36157c17f51f41fc8c6aa1c39dfdb08bfc2",
-   "alesiadavina/wicked-woman-says-come-out-come-out-wherever-you-are-alesiadavina.wav": "1a16e67ffc95574799936d6bcf3b5be7008ccca113f759d1ce24653938467bb7"
-  }
- },
  "Demon_Wrong": {
   "seconds": 4.6,
   "channels": 1,
@@ -1380,28 +1315,6 @@
   "words_over_ghosts_db": 16.0,
   "ok": true,
   "sha256": "f2f6fc0a06677d2e6c5f5ccf537bd557f1aadb4453a193d4a4ea23cb3dea39f9",
-  "originals": {
-   "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav": "24d6b68455de758ab9bc8b04a733ca4abcd60678c7cf2f5ab8a4729fc6d0027d",
-   "alesiadavina/male-poltergeist-dark-lurking-horror-breath-alesiadavina.wav": "e6e7f63acbad52509ab521e5a7a3dfb923b7a04bab10144e197b83d2e8f1358c",
-   "alesiadavina/wicked-woman-says-wrong-decision-voice-line-alesiadavina.wav": "224770a4261081edaef4ad6831c3555dc2db7efc75051ae5708983d17329689f"
-  }
- },
- "Demon_Wrong_Loud": {
-  "seconds": 4.6,
-  "channels": 1,
-  "lufs_m": -18.0,
-  "peak_dbtp": -8.4,
-  "clipped": 0,
-  "onset_ms": 54.9,
-  "takes": [
-   {
-    "From": 0.0,
-    "To": 4.6
-   }
-  ],
-  "words_over_ghosts_db": 11.0,
-  "ok": true,
-  "sha256": "ec8114537a22563fe4f81fe7caddbc350cede78a7f06c3b814f2980abf421593",
   "originals": {
    "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav": "24d6b68455de758ab9bc8b04a733ca4abcd60678c7cf2f5ab8a4729fc6d0027d",
    "alesiadavina/male-poltergeist-dark-lurking-horror-breath-alesiadavina.wav": "e6e7f63acbad52509ab521e5a7a3dfb923b7a04bab10144e197b83d2e8f1358c",
@@ -1430,28 +1343,6 @@
    "alesiadavina/wicked-woman-sound-effect-laughter-2-alesiadavina.wav": "32f54b3f4c03920bbbe8e0e478afd7303589afd1d93ef71e8d4aa7986dccd479"
   }
  },
- "Demon_Laugh_Loud": {
-  "seconds": 5.2,
-  "channels": 1,
-  "lufs_m": -18.0,
-  "peak_dbtp": -1.6,
-  "clipped": 0,
-  "onset_ms": 2.5,
-  "takes": [
-   {
-    "From": 0.0,
-    "To": 5.2
-   }
-  ],
-  "words_over_ghosts_db": 10.2,
-  "ok": true,
-  "sha256": "800f2240597c59530d9ecdafb400d30ce6785ebf29a11f00967b5beb59cbc8ec",
-  "originals": {
-   "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav": "24d6b68455de758ab9bc8b04a733ca4abcd60678c7cf2f5ab8a4729fc6d0027d",
-   "alesiadavina/male-poltergeist-seems-to-laugh-maliciously-paranormal-sound-alesiadavina.wav": "d53423bf6f4dec59d3623e821726cbe6d9d33034efbb8be2c3fd905ef0ef4e3a",
-   "alesiadavina/wicked-woman-sound-effect-laughter-2-alesiadavina.wav": "32f54b3f4c03920bbbe8e0e478afd7303589afd1d93ef71e8d4aa7986dccd479"
-  }
- },
  "Demon_Dinner": {
   "seconds": 4.6,
   "channels": 1,
@@ -1468,28 +1359,6 @@
   "words_over_ghosts_db": 13.0,
   "ok": true,
   "sha256": "252f5e0be0ed028e431f7f06a3dc3e7bbcc76eebf0efe83d57d7e75f3af31106",
-  "originals": {
-   "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav": "24d6b68455de758ab9bc8b04a733ca4abcd60678c7cf2f5ab8a4729fc6d0027d",
-   "alesiadavina/male-poltergeist-seems-to-fill-the-room-paranormal-sound-1-alesiadavina.wav": "ea7000065452ac672fd93bf5a2d0b36157c17f51f41fc8c6aa1c39dfdb08bfc2",
-   "alesiadavina/wicked-woman-says-dinner-is-ready-voice-line-alesiadavina.wav": "9f1db5d3fc97f91ddca399d8781cf05857cc23b55926f0c62782a6dff39f956e"
-  }
- },
- "Demon_Dinner_Loud": {
-  "seconds": 4.6,
-  "channels": 1,
-  "lufs_m": -18.0,
-  "peak_dbtp": -3.4,
-  "clipped": 0,
-  "onset_ms": 107.0,
-  "takes": [
-   {
-    "From": 0.0,
-    "To": 4.6
-   }
-  ],
-  "words_over_ghosts_db": 8.0,
-  "ok": true,
-  "sha256": "3e9b3732de72edcd9b64587b188c3a4e8cf435673f8c6f796d72071d31989c47",
   "originals": {
    "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav": "24d6b68455de758ab9bc8b04a733ca4abcd60678c7cf2f5ab8a4729fc6d0027d",
    "alesiadavina/male-poltergeist-seems-to-fill-the-room-paranormal-sound-1-alesiadavina.wav": "ea7000065452ac672fd93bf5a2d0b36157c17f51f41fc8c6aa1c39dfdb08bfc2",
@@ -1652,6 +1521,30 @@
    "alesiadavina/siren-victory-laughter-as-the-ship-goes-down-alesiadavina.wav": "1ba9c50f69572da00f24e09c4b2e5ea42d34fb6ea99ae3529ecb7cab227591c9"
   }
  },
+ "Catch_Turn_Short": {
+  "seconds": 6.4,
+  "channels": 1,
+  "lufs_m": -18.0,
+  "peak_dbtp": -1.9,
+  "clipped": 0,
+  "onset_ms": 36.0,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 6.4
+   }
+  ],
+  "words_over_ghosts_db": 15.0,
+  "ok": true,
+  "sha256": "42636bea1476235f7c8d20d52eac53698f412fab22322b5a16da15b6e3a2e9fa",
+  "originals": {
+   "alesiadavina/desperate-woman-asks-why-are-you-doing-this-to-me-voice-line-alesiadavina.wav": "b25d3bbf06861d7262fbaa897925d4e0ed13aea5bfcc0badd84f890e93a0c6e8",
+   "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav": "24d6b68455de758ab9bc8b04a733ca4abcd60678c7cf2f5ab8a4729fc6d0027d",
+   "alesiadavina/male-poltergeist-seems-to-fill-the-room-paranormal-sound-1-alesiadavina.wav": "ea7000065452ac672fd93bf5a2d0b36157c17f51f41fc8c6aa1c39dfdb08bfc2",
+   "alesiadavina/male-poltergeist-seems-to-laugh-maliciously-paranormal-sound-alesiadavina.wav": "d53423bf6f4dec59d3623e821726cbe6d9d33034efbb8be2c3fd905ef0ef4e3a",
+   "alesiadavina/siren-victory-laughter-as-the-ship-goes-down-alesiadavina.wav": "1ba9c50f69572da00f24e09c4b2e5ea42d34fb6ea99ae3529ecb7cab227591c9"
+  }
+ },
  "Catch_Whole": {
   "seconds": 22.5,
   "channels": 1,
@@ -1667,6 +1560,23 @@
   ],
   "ok": true,
   "sha256": "277bc734e4b5cba58b57d33f875b7886f145528a7b6a17e4bae820122f928cd9",
+  "originals": {}
+ },
+ "Catch_Ten": {
+  "seconds": 10.1,
+  "channels": 1,
+  "lufs_m": -18.0,
+  "peak_dbtp": -3.1,
+  "clipped": 0,
+  "onset_ms": 72.1,
+  "takes": [
+   {
+    "From": 0.0,
+    "To": 10.1
+   }
+  ],
+  "ok": true,
+  "sha256": "8ec46fdafbc5583f50859f647b1dc88508feff975661f8d240e56a3b4944f7b7",
   "originals": {}
  }
 }

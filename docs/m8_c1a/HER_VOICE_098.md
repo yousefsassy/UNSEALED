@@ -59,9 +59,9 @@ In the order a night usually brings them. All of these moments exist in the game
 
 ## As prepared (2026-12-26)
 Recipes: `mix` and `scene` in `assets/audio/external/sounds.json`; built by `prepare_external.py`. Row numbers on the page are the numbers above.
-- **P** has the ghosts 13 to 16 dB under the words where speech is understood ("Don't go on my nerves" 20), **Q** 5 dB louder. The deep voice lies 7 to 9 semitones lower.
+- **The ghosts: the owner chose P, the quieter ones (2026-12-26):** 13 to 16 dB under the words where speech is understood ("Don't go on my nerves" 20). The louder versions are gone. The deep voice lies 7 to 9 semitones lower.
 - **The turn (11P):** the recording holds less than two seconds of laughter. It sounds three times: deep with the ghosts, half deep without them, then bare, slower and at its own height.
-- **The catch:** scream (Q), later catches (R, 6 s), the whole first catch (S, about 20 s of sound). **A player who is alone comes back after 10 s and would miss the end of S:** to decide after listening.
+- **The catch:** scream (Q), later catches (R, 6 s), the whole first catch (S, about 20 s of sound). **A player who is alone comes back after 10 s and would miss the end of S.** For comparison **T**: the same order in 10 s, with one laugh as the demon, one as herself (11Q) and only the middle sentence of "Why are you doing this to me?". Open: S or T.
 - The human lines carry a long echo that belongs to the recordings; it was faded out earlier, not removed. "Help, help, help" is as loud on the page as the others and much quieter in the game.
 
 ## What it needs
