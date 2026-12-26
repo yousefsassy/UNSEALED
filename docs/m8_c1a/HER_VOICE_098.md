@@ -27,7 +27,7 @@ The owner's wish: sounds of the category Paranormal Voices (600, all without wor
 - They swell up about half a second before her first word, sink under each word so that she stays clear, rise in her pauses and trail off about a second after her. Exception: "Get out of here!" and the closet laugh begin at once, because a warning may not come late.
 - The parts share the space: the presence below her voice, the crowd above and around it, the middle stays hers.
 - **The turn:** in the long laugh the ghosts leave one after the other, then the deep voice, and she is left laughing alone in silence.
-- No words, and no man who seems to speak: her husband is the only man's voice in this story. The deep layers are breath and presence only.
+- No words, and no man who seems to speak: her husband is the only man's voice in this story. The deep layers are breath, presence and one laugh, never speech.
 - Each line is mixed into one finished file. The game plays one sound, so nothing can drift apart and there is no extra load.
 
 ## Where each line goes
