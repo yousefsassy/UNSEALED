@@ -53,3 +53,6 @@ assets/textures/library/L10_FieldAtlas/_render/
 # in assets/audio/external/ (INVENTORY.md, sounds.json, report.json)
 assets/audio/external/originals/
 assets/audio/external/prepared/
+
+# Per-person Claude instructions (docs/ARTIST_GUIDE.md)
+CLAUDE.local.md

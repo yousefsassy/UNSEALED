@@ -68,6 +68,7 @@ Tiers 1–3 are defined in [CLAUDE.md](../CLAUDE.md) "Session workflow"; this in
 | Tests, harnesses, Studio hooks | [ARCHITECTURE](ARCHITECTURE.md) §8; [tests/README](../tests/README.md) |
 | Performance budgets | [ARCHITECTURE](ARCHITECTURE.md) §9 |
 | Art direction, palette, lighting values | [VISUAL_DIRECTION](VISUAL_DIRECTION.md) |
+| Onboarding the 3D artist: setup, art and model rules, handover | [ARTIST_GUIDE](ARTIST_GUIDE.md) |
 | Blender → Roblox model, rig and clip pipeline | [assets/README](../assets/README.md) ("Conventions", "FBX export settings", "The Listener" › "Rig assembly procedure") |
 | Uploaded asset IDs, ownership, permissions | [assets/README](../assets/README.md) ("Roblox import and asset registry", "Listener audio registry"); [ROADMAP](ROADMAP.md) "Deployment prerequisite" |
 | **Where sounds come from** (order of sources, licences, credits, workflow, voice session) | [AUDIO_SOURCING](AUDIO_SOURCING.md); every external recording: [INVENTORY](../assets/audio/external/INVENTORY.md) |
