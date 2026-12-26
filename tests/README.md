@@ -59,6 +59,7 @@ R.Corners()                     -- she gets away from corners where no path can 
 R.Doorway(5)                    -- into the generator house from the west, past a bad point in the engine's path
 R.SafeRooms()                   -- nobody is hunted there
 R.Caught(15, 40)                -- standing still in the open
+R.Voices()                      -- what she says from the gate to the second catch (3 minutes, in task.spawn); `DuetRun` "voices"
 R.Faults({ 0, -1, 0.6, 1.5 })   -- late (seconds) or missing (-1) answers, in the open and in a closet
 R.Unseen({ "Stairs" }, Vector3.new(-88, -36, 97), Vector3.new(-88, -36, 84)) -- hunted, hidden unseen, still
 R.InFront("still")              -- she stands before every occupied closet; "peeking" must be found

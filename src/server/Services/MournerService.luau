@@ -12,7 +12,8 @@
 --   the slow turns and the end of one: whatever ends recognition lets go of the workroom door (SiteService.Hold).
 -- Navigation: her own short version; Walker computes and follows. Shut front door: she stops and opens it by hand.
 -- Replicated: Workspace Mourner = Humming | Silent (nil: not there); her model's Gaze and Tilt (degrees her head is
--- turned and raised) and Motif = "server time;2,0,7": what she begins to hum, 0 a place left empty; closet attributes Phase, Wide and Eye (hers, in studs along the door), Side (Studio tests); Player attribute Watched (she saw them hide).
+-- turned and raised), Motif = "server time;2,0,7": what she begins to hum, 0 a place left empty, and Line = "server time;
+-- name;UserId of whom she caught": what she says (src/server/MournerVoice decides, nil: she falls silent); closet attributes Phase, Wide and Eye (hers, in studs along the door), Side (Studio tests); Player attribute Watched (she saw them hide).
 -- Remotes: MournerCue (to the one player it concerns), CueShown (their client's answer).
 -- Studio only: BindableFunction ServerStorage.MournerTest; attribute ServerStorage CoatsTest (tryCoats).
 local Players = game:GetService("Players")
@@ -31,6 +32,7 @@ local RoundState = require(script.Parent.Parent.RoundState)
 local Scenes = require(script.Parent.Parent.Scenes)
 local Sight = require(script.Parent.Parent.Sight)
 local Strike = require(script.Parent.Parent.Strike)
+local Voice = require(script.Parent.Parent.MournerVoice)
 local Walker = require(script.Parent.Parent.Walker)
 local Warnings = require(script.Parent.Parent.Warnings)
 local Within = require(script.Parent.Parent.Within)
@@ -114,6 +116,8 @@ local playing: Brain.Scene? = nil -- as of the last tick, to see when one ends
 local playingSince = 0
 local waitedAt = -math.huge -- when she last gave up waiting at the window
 local sung = 0
+local voice = Voice.new()
+local spoken = 0 -- voice.count as last shown
 local sliding = false
 local log: { any } = {}
 local cost = { failed = 0, steps = 0, total = 0, most = 0, rays = 0, paths = 0, placed = 0, unreachable = 0 }
@@ -219,6 +223,7 @@ end
 -- A wrong answer: she comes to see who plays.
 function MournerService.Disturb()
 	local b = brain
+	Voice.WrongAnswer(voice)
 	if b and present then
 		local place = Mourner.Scenes.Piano
 		Brain.Hear(b, place.Keys, place.From + Vector3.new(0, 3, 0), os.clock())
@@ -793,6 +798,7 @@ local function kill(b: Brain.Brain, player: Player, now: number)
 	if victim then
 		victim:TakeDamage(victim.MaxHealth)
 	end
+	Voice.Catch(voice, player.UserId, now)
 	Brain.Killed(b, player, now)
 end
 
@@ -1019,11 +1025,15 @@ local function attend(b: Brain.Brain, now: number, dt: number)
 	elseif event == "look" then
 		HidingService.Open(closet, "Gap")
 	elseif event == "final" then
+		Voice.Found(voice, now)
 		setCue(b, c, "Final", now)
 		HidingService.Open(closet, if Coats.Wide(visit) then "Wide" else "Gap")
 	elseif event == "caught" then
 		catch(b, c, now)
 	elseif event == "leave" then
+		if visit.found == 0 then
+			Voice.Missed(voice, now)
+		end
 		endCall(b)
 		Brain.ClosetDone(b, now)
 	end
@@ -1191,6 +1201,12 @@ local function publish(b: Brain.Brain)
 		m:SetAttribute("Motif", `{workspace:GetServerTimeNow()};{table.concat(notes, ",")}`)
 		note({ what = "motif", notes = table.concat(notes, ",") })
 	end
+	if voice.count ~= spoken then
+		spoken = voice.count
+		local line = voice.line
+		m:SetAttribute("Line", if line then `{workspace:GetServerTimeNow()};{line};{voice.victim or 0}` else nil)
+		note({ what = "says", line = line, state = b.state })
+	end
 	local sign = if b.hums then "Humming" else "Silent"
 	if workspace:GetAttribute("Mourner") ~= sign then
 		workspace:SetAttribute("Mourner", sign)
@@ -1306,6 +1322,22 @@ local function step(now: number)
 			navigate(b, goal, now)
 		end
 	end
+	local near = math.huge
+	for _, body in living do
+		near = math.min(near, (body.Position - root.Position).Magnitude)
+	end
+	local scene = b.scene
+	Voice.Tick(voice, {
+		state = b.state,
+		errand = b.errand and b.errand.name,
+		standing = b.stayUntil ~= nil,
+		looks = b.lookUntil ~= nil,
+		scene = scene and scene.name,
+		last = scene ~= nil and b.beat == #scene.beats,
+		guarded = scene ~= nil and scene.guarded == true,
+		songs = b.songs,
+		near = near,
+	}, now)
 	publish(b)
 end
 
@@ -1326,6 +1358,8 @@ function MournerService.Reset(given: number)
 	new.warnings.seq = cueSeq
 	brain = new
 	stranded, sung, waitedAt = 0, 0, -math.huge
+	voice, spoken = Voice.new(), 0
+	model:SetAttribute("Line", nil)
 	table.clear(around)
 	table.clear(log)
 	print(`[Mourner] seed {given}`)
@@ -1372,6 +1406,8 @@ local function snapshot(): any
 		Waiting = b.waitUntil ~= nil,
 		Guesses = b.guesses,
 		Happened = b.happened,
+		Says = voice.line,
+		Said = voice.at,
 		Cost = cost,
 		Log = log,
 		Now = os.clock(),

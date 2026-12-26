@@ -876,6 +876,65 @@ function MournerRun.Doorway(times: number): string
 	return `into the generator house from the west: {reached} of {times}`
 end
 
+-- Her words in a new night, each brought about by what really leads to it (#098). Expected: Crazy | GetOut ComeOut Worse |
+-- Wrong Help | Wrong Laugh CatchFirst | CatchLater. The piano's two lines: DuetRun "voices".
+function MournerRun.Voices(): string
+	local out = {}
+	local function part(name: string, run: (Player) -> string?)
+		local player = MournerRun.Ready()
+		if not player then
+			table.insert(out, `{name}: not ready`)
+			return
+		end
+		hook("Clear")
+		local began = os.clock()
+		local note = run(player)
+		task.wait(1)
+		local said = {}
+		for _, entry in hook().Log do
+			if entry.what == "says" and entry.t >= began then
+				table.insert(said, string.format("%.1f %s (%s)", entry.t - began, entry.line or "-", entry.state))
+			end
+		end
+		table.insert(out, `{name}: {table.concat(said, ", ")}{if note then ` [{note}]` else ""}`)
+	end
+	local function dies()
+		until_(12, function()
+			return MournerRun.Me():GetAttribute("Agent") ~= "Alive"
+		end)
+	end
+	ServerStorage.RoundTest:Invoke("Reset")
+	task.wait(1)
+	part("gate", function()
+		MournerRun.Scene(Vector3.new(-15, -36, 122), Vector3.xAxis, CFrame.new(0, -33, 150)) -- the gatehouse
+		hook("Errand", "gate")
+		until_(20, function()
+			return hook().Says == "Crazy"
+		end)
+		task.wait(6)
+		return nil
+	end)
+	part("hunted, lost", function()
+		return MournerRun.Unseen({ "Stairs" }, Vector3.new(-88, -36, 97), Vector3.new(-88, -36, 84))
+	end)
+	part("closet, survives", function()
+		local result = MournerRun.Visit("Stairs", MournerRun.Habits.careful).result
+		task.wait(7)
+		return result
+	end)
+	part("closet, found", function()
+		local result = MournerRun.Visit("Stairs", MournerRun.Habits.peeking).result
+		dies()
+		return result
+	end)
+	part("open", function()
+		MournerRun.Caught(15, 40)
+		dies()
+		return nil
+	end)
+	return table.concat(out, "\n")
+end
+
 function MournerRun.Me(): Player
 	return Players:GetPlayers()[1]
 end

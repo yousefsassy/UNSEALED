@@ -12,11 +12,15 @@
 --   the motif (the model's Motif): her notes of the tune at the piano's own pitches, a missing one left empty in time. Its
 --     caption draws the four places. It never sounds together with the hum, and never means the same: until its caption
 --     has gone, hum and sign are still. No Motif, or she is out of this world: it breaks off.
+--   her words (the model's Line, Config/MournerVoice), with a caption: from where she stands, but to the player she has
+--     just caught from everywhere, to the end, wherever the camera goes. Hum and sign wait for them as for the motif.
 -- Studio only: BindableFunction ReplicatedStorage.MournerInspect, with the drawn time of every cue and of the death;
 -- Player attribute TestAnswer makes this client answer late or never.
+local ContentProvider = game:GetService("ContentProvider")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 
 local AudioBus = require(script.Parent.Parent:WaitForChild("AudioBus"))
@@ -24,6 +28,7 @@ local ListenerCueTwin = require(script.Parent.Parent:WaitForChild("ListenerCueTw
 local Takes = require(script.Parent.Parent:WaitForChild("Takes"))
 local Audio = require(ReplicatedStorage.Shared.Config.DuetAudio) :: any
 local Melody = require(ReplicatedStorage.Shared.Config.Melody)
+local Lines = require(ReplicatedStorage.Shared.Config.MournerVoice)
 local Mourner = require(ReplicatedStorage.Shared.Config.Mourner)
 local Zones = require(ReplicatedStorage.Shared.Zones)
 
@@ -64,6 +69,11 @@ local tune: TextLabel
 local singing = 0 -- a newer tune ends the older one
 local sings = false -- until its caption has gone
 local voice: Sound? = nil
+local says: TextLabel
+local speaking = 0 -- a newer line ends the older one
+local speaks = false
+local line: Sound? = nil
+local mineUntil = 0 -- the end of the catch that was this player's own
 local hum: Sound? = nil
 local nextHum, breaths = 0, 0
 local lastAt: Vector3? = nil
@@ -177,6 +187,53 @@ local function sing(her: Model, value: any)
 	end
 end
 
+-- What she says, and its caption part by part.
+local function quiet()
+	speaking += 1
+	speaks, says.Visible = false, false
+	if line then
+		Takes.Stop(line, 0.08)
+		line = nil
+	end
+end
+
+local function speak(her: Model, value: any)
+	if os.clock() < mineUntil then
+		return
+	end
+	quiet()
+	local fields = if type(value) == "string" then string.split(value, ";") else {}
+	local said = Lines[fields[2] or ""]
+	if not said or workspace:GetServerTimeNow() - (tonumber(fields[1]) or 0) > 2 then
+		return
+	end
+	local mine = tonumber(fields[3]) == player.UserId
+	local root = her.PrimaryPart
+	if not mine and (not root or Zones.Underground(workspace.CurrentCamera.CFrame.Position)) then
+		return
+	end
+	local began, turn = os.clock(), speaking
+	speaks = true
+	if mine then
+		mineUntil = began + said.To
+		line = Takes.Play(SoundService, said, 1, 1, nil, AudioBus.Gameplay)
+	else
+		line = Takes.Play(root :: BasePart, said, 1, 1, said.Reach, AudioBus.Gameplay)
+	end
+	for _, part in said.Words do
+		task.wait(began + part.At - os.clock())
+		if speaking ~= turn then
+			return
+		end
+		says.Text = part.Text
+		says.Visible = (ListenerCueTwin.Switches())
+	end
+	task.wait(began + said.To - os.clock())
+	if speaking == turn then
+		speaks, says.Visible, line = false, false, nil
+	end
+end
+
 local function breathe(root: BasePart?, hums: boolean)
 	local now = os.clock()
 	if not (root and hums) then
@@ -235,7 +292,10 @@ local function step(dt: number)
 	if sings and not heard then
 		hush()
 	end
-	local hums = state == "Humming" and not sings
+	if speaks and not heard and os.clock() >= mineUntil then
+		quiet()
+	end
+	local hums = state == "Humming" and not sings and not speaks
 	if above and hums then
 		local near = root
 			and root:IsA("BasePart")
@@ -310,12 +370,25 @@ function MournerController.Start()
 	tune.Position = UDim2.new(0.5, 0, 1, -232) -- above her warnings
 	tune.Size = UDim2.fromOffset(0, 40)
 	tune.Visible = false
+	local over = Instance.new("ScreenGui")
+	over.Name = "MournerWords"
+	over.ResetOnSpawn = false
+	over.IgnoreGuiInset = true
+	over.DisplayOrder = 11 -- above the round's blackout (10): whoever she has just caught reads what she says
+	says = ListenerCueTwin.Label("Words", over, 22)
+	says.Position = tune.Position -- never both
+	says.Size = UDim2.fromOffset(0, 40)
+	says.Visible = false
 	gui.Parent = player:WaitForChild("PlayerGui")
+	over.Parent = gui.Parent
 	render()
 	local function meet(her: Instance)
 		if her.Name == "Mourner" and her:IsA("Model") then
 			her:GetAttributeChangedSignal("Motif"):Connect(function()
 				sing(her, her:GetAttribute("Motif"))
+			end)
+			her:GetAttributeChangedSignal("Line"):Connect(function()
+				speak(her, her:GetAttribute("Line"))
 			end)
 		end
 	end
@@ -342,6 +415,13 @@ function MournerController.Start()
 				caption = caption.Visible and caption.Text,
 				sign = sign.Text,
 				tune = tune.Visible and tune.Text,
+				words = says.Visible and says.Text,
+				line = line and {
+					id = line.SoundId,
+					at = line.TimePosition,
+					playing = line.IsPlaying,
+					mine = os.clock() < mineUntil,
+				},
 			}
 		end
 		hook.Parent = ReplicatedStorage
@@ -363,6 +443,13 @@ function MournerController.Start()
 		cue.OnClientEvent:Connect(function(kind: string, id: number, sentAt: number)
 			onCue(kind, id, sentAt, answer)
 		end)
+		local sounds = {} -- a warning in words may not wait for its sound to load
+		for _, said in Lines do
+			local sound = Instance.new("Sound") -- by the bare id Roblox does not know that it is one
+			sound.SoundId = `rbxassetid://{said.Id}`
+			table.insert(sounds, sound)
+		end
+		ContentProvider:PreloadAsync(sounds)
 	end
 end
 

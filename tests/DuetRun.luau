@@ -87,6 +87,8 @@ local function story(from)
 				table.insert(out, `{at} {entry.what} {entry.name}`)
 			elseif entry.what == "motif" then
 				table.insert(out, `{at} hums {entry.notes}`)
+			elseif entry.what == "says" then
+				table.insert(out, `{at} SAYS {entry.line or "-"}`)
 			elseif entry.what == "hand" then
 				table.insert(out, `{at} hand {entry.kind}{if entry.reaches then "" else " OUT OF REACH"}`)
 			elseif entry.what == "strike" then
@@ -440,6 +442,36 @@ function cases.wrong()
 	return `answer {answer.Result or "taken"}, waiting {answer.Waiting}, workroom {door()}; she comes within `
 		.. string.format("%.1f studs of the stool after %.1f s\n    ", nearest, when)
 		.. story(from)
+end
+
+-- Her words: nobody comes to the window (Where); the second wrong answer (Nerves), not the first.
+function cases.voices()
+	local player = D.Fresh()
+	her("Place", { V(-20, G, 110), V(1, 0, 0) })
+	called(player)
+	put(player, CFrame.new(-77, G + 3, 118))
+	her("Enter", { player, "Parlour" }) -- near the window and out of her sight
+	local from = os.clock()
+	until_(60, function()
+		return her().Says == "Where"
+	end)
+	task.wait(9)
+	her("Leave", player)
+	task.wait(3)
+	for _ = 1, 2 do
+		if not piano().Waiting then
+			called(player)
+		end
+		put(player, AT_PIANO)
+		her("Place", { V(-45, G, 110), V(1, 0, 0) })
+		ask("Play", player, Melody.Call)
+		put(player, CFrame.new(-106, G + 3, 82))
+		until_(30, function()
+			return her().Says == "Nerves"
+		end)
+		task.wait(2)
+	end
+	return story(from)
 end
 
 function cases.hut()

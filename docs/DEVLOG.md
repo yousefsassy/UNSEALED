@@ -12,6 +12,14 @@ Entry template:
 
 ---
 
+## 2026-12-26: Her words in the game (#098)
+**Done:** eleven voice files uploaded privately; each line built in at its approved moment, with captions, the ten-second first catch and the shorter later one.
+**Files:** new `src/server/MournerVoice.luau`, `Config/MournerVoice.luau`, `tests/MournerVoice.spec.luau`; `MournerService`, `MournerController`; test drivers `MournerRun` (`Voices`) and `DuetRun` (`voices`); `assets/README`, `ARCHITECTURE`, [HER_VOICE_098](m8_c1a/HER_VOICE_098.md), `DECISIONS`, `CURRENT_MILESTONE`, `places/README`.
+**Studio changes:** `UNSEALED_M8_WORKING.rbxl` saved with the new scripts only; new read-only `UNSEALED_M8_C1A2_VOICES.rbxl`. No other place opened or saved.
+**Tests:** Passed: 341 of 341 specs, selene, stylua; both files hold the scripts of the repo. Passed, simulated, one client: all eleven files at their moments with the right caption, never two at once, hum silent meanwhile, the first catch whole over the return, nothing said in recognition. The window ran in the background at about 4 FPS, so no timing counts. **Found and repaired on the way:** the sounds could not be preloaded by bare id; "Come out" was lost when she lost somebody at once. **Untested:** the same at full speed, two players, a phone. **Manual: nothing; nobody has heard her in the game yet.**
+**Known issues:** in the 4 FPS run of recognition she got stuck on the way to the workroom and the hand was out of reach; the scene ended by its limits. Not seen at 60 FPS before; to be repeated.
+**Next:** the owner plays the file and says what is too often, too loud or misplaced.
+
 ## 2026-12-26: Her two voices, a place for each of twelve lines (#098)
 **Done:** the owner's twelve recordings read on their pages (words, length, licence line) and compared with her states, scenes and rules; one proposal for where each sounds, with the turn from demon to woman after a catch.
 The owner saved the seventeen files; all lines cut, deepened and laid over ghosts, the turn and the catch put together, all on the listening page.

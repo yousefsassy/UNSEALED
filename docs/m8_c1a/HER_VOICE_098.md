@@ -1,8 +1,24 @@
 # Her two voices (#098)
 
-**Status:** the twelve recordings are the owner's choice, and that all of them are in the game. **The order and the moment of each line: approved by the owner, 2026-12-26.** How each one sounds, the uploads and the building still wait for a yes of their own. **All lines are prepared and on the listening page** (groups "Her lines" and "She has you"). Nothing is built, uploaded or listened to by Claude.
+**Status:** the twelve recordings are the owner's choice, and that all of them are in the game. **The order and the moment of each line: approved by the owner, 2026-12-26.** **Uploaded privately (owner's yes) and built into the game, 2026-12-26;** simulated with one client. **How she sounds in the game is not accepted yet:** the owner plays `places/UNSEALED_M8_C1A2_VOICES.rbxl` ("Play it" below). Claude has not listened to anything.
 
 **The owner's wish:** her demonic side comes out, and at the same time she comes to herself and speaks in her normal voice.
+
+## Play it (about 10 minutes, alone)
+File `places/UNSEALED_M8_C1A2_VOICES.rbxl`: she is on. Set the two menus above the picture to **LAN** and graphics **21**, headphones, Play; close it afterwards without saving. Hum, piano, hiss and steps are still the old temporary sounds.
+
+| To hear | Do this |
+|---|---|
+| "They say I'm crazy" | Wait in the gatehouse until she comes to the gate. She does not enter it |
+| "Get out of here!", then "Come out, come out" | Let her see you, run, get out of her sight |
+| "It's getting worse" | Stay hidden, not too far away, until she gives up |
+| "Wrong decision", the laugh | Get into a closet while she sees it, then peek until she finds you |
+| "Help, help, help" | The same, but keep out of her view until she leaves |
+| The long catch, 10 s | Get caught for the first time; the second time it is the short one |
+| "Tell me where is he" | Generator on, send his call from the hut, be near the parlour window, unseen, and do not play |
+| "Don't go on my nerves" | Play it wrong twice, hide, and let her come to look |
+
+**Please tell me:** does she speak too often, too loudly, or at a wrong moment? Do the two voices pass for one person?
 
 ## The idea
 Two of them live in one body. **The demon speaks to the players; she never does.** She speaks to herself, to him, or to the thing inside her. So a player knows at once who is speaking, and the human lines tell her story without a note to read.
@@ -57,6 +73,8 @@ In the order a night usually brings them. All of these moments exist in the game
 - **Words change nothing she does.** No timing, speed, warning or rule moves. No line gives away what she cannot know, and none means that it is safe.
 - **Everything has a caption,** on the existing switch, and only above ground.
 
+**As built, in detail:** her lines at the gate, the window, the piano, "Come out" and "It's getting worse" wait until somebody living can hear them, so none is spent on an empty yard. If she loses somebody while "Get out of here!" still sounds, "Come out" follows it, as long as she still searches. Whoever is caught hears the catch from everywhere and reads it on the black screen; it runs on over their return. Numbers, volumes and words: `src/shared/Config/MournerVoice.luau`. **Known limit:** with several players only one body speaks, so a second catch within ten seconds replaces the first for everybody but its own victim.
+
 ## As prepared (2026-12-26)
 Recipes: `mix` and `scene` in `assets/audio/external/sounds.json`; built by `prepare_external.py`. Row numbers on the page are the numbers above.
 - **The ghosts: the owner chose P, the quieter ones (2026-12-26):** 13 to 16 dB under the words where speech is understood ("Don't go on my nerves" 20). The louder versions are gone. The deep voice lies 7 to 9 semitones lower.
@@ -66,8 +84,8 @@ Recipes: `mix` and `scene` in `assets/audio/external/sounds.json`; built by `pre
 ## What it needs
 1. **Done. The files,** saved by the owner with "Download WAV" on each page (one performer, no AI, free for commercial games, no credit needed). Links below.
 2. **Prepared; the listening is the owner's.** Cut the words out (some files are far longer than their line: "Wrong decision" 16 s, the desperate lines 9 to 11 s), deepen the demon, build the turn, put the catch together, all on the listening page.
-3. **The owner's yes to a private upload** of eleven files: `Demon_Nerves`, `Demon_GetOut`, `Demon_ComeOut`, `Demon_Wrong`, `Demon_Laugh`, `Catch_Ten`, `Catch_Short`, `Self_Crazy`, `Self_Where`, `Self_Help`, `Self_Worse`. The other lines sound inside the two catches.
-4. **Building,** only then and only with the owner's go: `MournerService` puts the line on her model the way `Motif` is (time and name), a small pure module decides whether a line may sound (with a spec), `MournerController` plays it and draws the caption, and the hum waits as it does for the tune. No new remote.
+3. **Done (2026-12-26, IDs in [assets/README](../../assets/README.md)).** The private upload of eleven files: `Demon_Nerves`, `Demon_GetOut`, `Demon_ComeOut`, `Demon_Wrong`, `Demon_Laugh`, `Catch_Ten`, `Catch_Short`, `Self_Crazy`, `Self_Where`, `Self_Help`, `Self_Worse`. The other lines sound inside the two catches.
+4. **Done. Building:** `MournerService` puts the line on her model the way `Motif` is (time and name), a small pure module decides whether a line may sound (with a spec), `MournerController` plays it and draws the caption, and the hum waits as it does for the tune. No new remote.
 
 **To judge by ear:** the pages call every one of these recordings "processed, eerie", the human ones too. How normal they sound cannot be read from a page. "They say I'm crazy" comes from the wicked set, not from the desperate one. And hum P is another woman's voice: if the two do not pass for one person, one of them has to change.
 
