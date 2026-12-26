@@ -13,6 +13,7 @@ import json
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 from scipy import signal
@@ -83,18 +84,22 @@ def cut(item, c):
     return x
 
 
-def deepen(x, low):
-    """The same voice again, "low" semitones down, almost as loud and exactly under the first: one mouth, two throats."""
+def bend(x, semitones, tempo=1):
     out = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-                          "-af", f"rubberband=pitch={2 ** (low / 12)}:pitchq=quality", "-f", "f32le", "-"],
+                          "-af", f"rubberband=pitch={2 ** (semitones / 12)}:tempo={tempo}:pitchq=quality", "-f", "f32le", "-"],
                          input=x[0].astype(np.float32).tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(out, np.float32).astype(float)[None]
+
+
+def deepen(x, low, under=2):
+    """The same voice again, "low" semitones down, "under" dB softer and exactly under the first: one mouth, two throats."""
     y = np.zeros(x.shape[1])
-    got = np.frombuffer(out, np.float32)[:len(y)]
+    got = bend(x, low)[0, :len(y)]
     y[:len(got)] = got
     # Pitch shifting may move the voice by some milliseconds: laid back by the two envelopes.
     env = [signal.sosfiltfilt(signal.butter(2, 30, fs=SR, output="sos"), np.abs(v))[::48] for v in (x[0], y)]
     y = np.roll(y, 48 * (int(np.argmax(signal.correlate(*(e - e.mean() for e in env)))) - len(env[0]) + 1))
-    return x + y * 10 ** ((level(x) - level(y[None]) - 2) / 20)
+    return x + y * 10 ** ((level(x) - level(y[None]) - under) / 20)
 
 
 def lay(takes, bed, hp):
@@ -109,8 +114,78 @@ def level(x):
     return lufs_momentary_max(x.mean(0))
 
 
+def words(p, hp):
+    """One piece of her voice. A wide recording would hollow out in mono: then its left side alone."""
+    x = decode(p["file"], p["a"], p["b"])
+    x = x[:1] if len(x) > 1 and np.corrcoef(x)[0, 1] < 0.3 else to_mono(x)
+    x = signal.sosfiltfilt(signal.butter(2, hp, "hp", fs=SR, output="sos"), x, axis=1)
+    if "shift" in p or "tempo" in p:
+        x = bend(x, p.get("shift", 0), p.get("tempo", 1))
+    x = deepen(x, p["low"], p.get("under", 2)) if "low" in p else x
+    return fade(x, p.get("fin", 0.005), p.get("fout", 0.15))
+
+
+def fade(x, fin, fout):
+    n, m = int(fin * SR), int(fout * SR)
+    x = x.copy()
+    x[:, :n] *= np.sin(np.linspace(0, np.pi / 2, n)) ** 2
+    x[:, -m:] *= np.cos(np.linspace(0, np.pi / 2, m)) ** 2
+    return x
+
+
+def put(line, x, at, db, gain):
+    """Lays x into the line at that second, db against her voice."""
+    i = int(at * SR)
+    x = x[:, :line.shape[1] - i] * 10 ** ((db - level(x)) / 20) * gain
+    line[:, i:i + x.shape[1]] += x
+
+
+def mix(item):
+    """A spoken line: her words, and ghosts ("ghosts") that sink under each word by "duck" dB and rise in the pauses.
+    Second value: how far the words stand above the ghosts where speech is understood (500 to 4000 Hz), in dB."""
+    m, hp = item["mix"], item.get("hp", 60)
+    her, ghosts = np.zeros((1, int(m["long"] * SR))), np.zeros((1, int(m["long"] * SR)))
+    for p in m["words"]:
+        put(her, words(p, hp), p["at"], p.get("db", 0) - 18, 1)
+    env = np.sqrt(signal.sosfiltfilt(signal.butter(2, 3, fs=SR, output="sos"), her[0] ** 2).clip(0))
+    env = (env / np.percentile(env[env > 0.05 * env.max()], 80)).clip(0, 1)
+    for g in m.get("ghosts", []):
+        x = cut({"hp": g.get("lo", 40), "fin": g["fin"], "fout": g["fout"]}, g)
+        if "hi" in g:
+            x = signal.sosfiltfilt(signal.butter(2, g["hi"], fs=SR, output="sos"), x, axis=1)
+        i = int(g["at"] * SR)
+        put(ghosts, x, g["at"], g["db"] - 18 + m.get("ghosts_db", 0), 10 ** (-m.get("duck", 8) * env[i:i + x.shape[1]] / 20))
+    if not m.get("ghosts"):
+        return her, None
+    band = signal.butter(4, [500, 4000], "bp", fs=SR, output="sos")
+    a, b = ((signal.sosfiltfilt(band, v[0])[env > 0.5] ** 2).mean() for v in (her, ghosts))
+    return her + ghosts, float(10 * np.log10(a / b))
+
+
+def scene(steps):
+    """Sounds that are prepared already, laid one after another: [id, second, dB]."""
+    got = [(wavfile.read(path("prepared", i + ".wav"))[1] / 32767, at, db) for i, at, db in steps]
+    x = np.zeros((1, max(int(at * SR) + len(y) for y, at, _ in got)))
+    for y, at, db in got:
+        x[0, int(at * SR):int(at * SR) + len(y)] += y * 10 ** (db / 20)
+    return x
+
+
+def files_of(item):
+    m = item.get("mix", {})
+    return ({c.get("file", item.get("file")) for c in item.get("cuts", [])} | {b["file"] for b in [item.get("bed")] if b}
+            | {p["file"] for p in m.get("words", []) + m.get("ghosts", [])})
+
+
 def prepare(item):
-    takes = [cut(item, c) for c in item["cuts"]]
+    clear = None
+    if "mix" in item:
+        x, clear = mix(item)
+        takes = [x]
+    elif "scene" in item:
+        takes = [scene(item["scene"])]
+    else:
+        takes = [cut(item, c) for c in item["cuts"]]
     goal, even = np.median([level(t) for t in takes]), item.get("even", 0.7)
     takes = [t * 10 ** (even * (goal - level(t)) / 20) for t in takes]
     if item.get("low"):
@@ -145,11 +220,14 @@ def prepare(item):
         "onset_ms": round(float(np.argmax(loud > loud.max() * 10 ** (-30 / 20)) / SR * 1000), 1),
         "takes": regions,
     }
+    if clear is not None:
+        row["words_over_ghosts_db"] = round(clear, 1)
     if item.get("loop"):
         row["seam"] = round(float(np.abs(y[:, 0] - y[:, -1]).max() / (np.percentile(step, 99) + 1e-9)), 2)
     ends = np.abs(np.concatenate([y[:, :1], y[:, -1:]], 1)).max()
     row["ok"] = bool(row["clipped"] == 0 and row["peak_dbtp"] <= CEILING + 0.05
-                     and (row["seam"] <= 1 if item.get("loop") else ends < 0.01) and row["seconds"] < 420)
+                     and (row["seam"] <= 1 if item.get("loop") else ends < 0.01) and row["seconds"] < 420
+                     and (clear is None or clear >= 6))
     return row
 
 
@@ -187,7 +265,8 @@ def inventory(data, report):
                 "| | Sound (file) | Author, source | Licence, credit | Original | What was done | Measured |", "|---|---|---|---|---|---|---|"]
         for item in (s for s in data["sounds"] if s["group"] == key):
             s, r = data["sources"][item["source"]], report[item["id"]]
-            done = f'{len(item["cuts"])} take{"s" if len(item["cuts"]) > 1 else ""} cut, ' if not item.get("loop") else \
+            cuts = len(item.get("cuts", [0]))
+            done = f'{cuts} take{"s" if cuts > 1 else ""} cut, ' if not item.get("loop") else \
                 f'{r["seconds"]:.0f} s made into a loop ({item["loop"]} s cross-fade), '
             done += f'high-pass {item.get("hp", 40)} Hz, fades, levelled, {"stereo" if item.get("stereo") else "mono"}'
             if item.get("low"):
@@ -196,6 +275,14 @@ def inventory(data, report):
                 b = data["sources"][item["bed"]["source"]]
                 done = (f'{len(item["cuts"])} breaths with pauses laid on wind, {-item["bed"]["db"]} dB under the voice, one loop. '
                         f'Wind: {b["author"]}: [{b["title"]}]({b["url"]}), {b["site"]}; {b["credit"]}')
+            if "mix" in item:
+                low = [w["low"] for w in item["mix"]["words"] if "low" in w]
+                done = f'words cut out, high-pass {item.get("hp", 60)} Hz, mono, levelled'
+                done += f', the same voice {-low[0]} semitones lower under it' if low else ""
+                done += (f', {len(item["mix"]["ghosts"])} ghost voices behind it, the words {r["words_over_ghosts_db"]} dB above them'
+                         if item["mix"].get("ghosts") else ", otherwise as recorded")
+            if "scene" in item:
+                done = "put together from " + ", ".join(f"`{i}`" for i, _, _ in item["scene"])
             more = f', seam {r["seam"]}' if "seam" in r else ""
             chosen = f' chosen {item["chosen"]}' if "chosen" in item else ""
             out.append(f'| {item["letter"]}{chosen} | {item["name"]} (`{item["id"]}.wav`) | {s["author"]}: [{s["title"]}]({s["url"]}), '
@@ -211,10 +298,14 @@ def inventory(data, report):
 def main():
     with open(path("sounds.json"), encoding="utf-8") as f:
         data = json.load(f)
+    with ThreadPoolExecutor(4) as pool:  # the work is numpy and ffmpeg; a scene is put together from what is ready by then
+        done = {}
+        for group in ([i for i in data["sounds"] if "scene" not in i], [i for i in data["sounds"] if "scene" in i]):
+            done.update(zip([i["id"] for i in group], pool.map(prepare, group)))
     report = {}
     for item in data["sounds"]:
-        row = report[item["id"]] = prepare(item)
-        files = {c.get("file", item.get("file")) for c in item["cuts"]} | {b["file"] for b in [item.get("bed")] if b}
+        row = report[item["id"]] = done[item["id"]]
+        files = files_of(item)
         row["sha256"] = sha(path("prepared", item["id"] + ".wav"))
         row["originals"] = {f: sha(path("originals", f)) for f in sorted(files)}
         hz = " ".join(str(t["Hz"]) for t in row["takes"] if "Hz" in t)

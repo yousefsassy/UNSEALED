@@ -1,5 +1,23 @@
 {
  "groups": {
+  "Demon": {
+   "title": "Her lines: the demon",
+   "use": "Numbers as in the plan. P: ghosts behind her. Q: the same with the ghosts louder. Nothing in the game yet.",
+   "mode": "one",
+   "gain": 0.8
+  },
+  "Catch": {
+   "title": "She has you",
+   "use": "The moment she catches a player: the parts, then the whole scene. New (owner, 2026-12-25); nothing in the game yet.",
+   "mode": "one",
+   "gain": 0.8
+  },
+  "Self": {
+   "title": "Her lines: herself",
+   "use": "No deep voice, no ghosts, only her. Nothing in the game yet.",
+   "mode": "one",
+   "gain": 0.8
+  },
   "Hum": {
    "title": "Her ordinary hum",
    "use": "No tune; means only that she hunts nobody. In the game now: `Hum` in `Config/DuetAudio`.",
@@ -10,12 +28,6 @@
    "title": "Her voice in the tune",
    "use": "Single notes, retuned to the answer. In the game now: `Voice`.",
    "mode": "voice",
-   "gain": 0.8
-  },
-  "Catch": {
-   "title": "She has you",
-   "use": "The moment she catches a player. New (owner, 2026-12-25); nothing in the game yet.",
-   "mode": "one",
    "gain": 0.8
   },
   "Piano": {
@@ -439,6 +451,15 @@
    "licence": "Sonniss GameAudioGDC licence 2.0 (commercial games, royalty-free; never passed on as a sound)",
    "credit": "no credit needed",
    "format": "WAV"
+  },
+  "alesiadavina": {
+   "site": "Free Sound Library",
+   "author": "Alesia-Davina",
+   "title": "twelve lines and five ghost voices, pages in HER_VOICE_098",
+   "url": "https://alesiadavina.com/",
+   "licence": "Free Sound Library licence 1.0 (commercial games, edited; never passed on as a sound, no Content ID, no AI training or voice cloning)",
+   "credit": "no credit needed",
+   "format": "WAV 44.1 kHz 16 bit stereo"
   }
  },
  "sounds": [
@@ -1615,6 +1636,753 @@
    "hp": 50,
    "stereo": true,
    "lufs": -24
+  },
+  {
+   "id": "Demon_Nerves",
+   "group": "Demon",
+   "letter": "3P",
+   "name": "\"Don't go on my nerves.\" The first crack: one faint throat, the crowd barely there",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 5.6,
+    "words": [
+     {
+      "file": "alesiadavina/half-annoyed-half-reluctant-woman-dont-go-on-my-nerves-alesiadavina.wav",
+      "a": 0,
+      "b": 4.5,
+      "at": 0.4,
+      "low": -7,
+      "under": 9
+     }
+    ],
+    "ghosts": [
+     {
+      "file": "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.1,
+      "b": 6.3,
+      "at": 0.4,
+      "db": -15,
+      "fin": 1.0,
+      "fout": 1.0,
+      "lo": 250
+     }
+    ],
+    "ghosts_db": 7
+   },
+   "watch": "P or Q: do you understand every word, and are the ghosts there without shouting over her? One answer for all lines is enough"
+  },
+  {
+   "id": "Demon_Nerves_Loud",
+   "group": "Demon",
+   "letter": "3Q",
+   "name": "\"Don't go on my nerves.\" The first crack: one faint throat, the crowd barely there, ghosts louder",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 5.6,
+    "words": [
+     {
+      "file": "alesiadavina/half-annoyed-half-reluctant-woman-dont-go-on-my-nerves-alesiadavina.wav",
+      "a": 0,
+      "b": 4.5,
+      "at": 0.4,
+      "low": -7,
+      "under": 9
+     }
+    ],
+    "ghosts": [
+     {
+      "file": "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.1,
+      "b": 6.3,
+      "at": 0.4,
+      "db": -15,
+      "fin": 1.0,
+      "fout": 1.0,
+      "lo": 250
+     }
+    ],
+    "ghosts_db": 12
+   }
+  },
+  {
+   "id": "Demon_GetOut",
+   "group": "Demon",
+   "letter": "4P",
+   "name": "\"Get out of here!\"",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 3.6,
+    "words": [
+     {
+      "file": "alesiadavina/possessed-woman-get-out-of-here-horror-sfx-alesiadavina.wav",
+      "a": 0,
+      "b": 2.25,
+      "at": 0,
+      "low": -8
+     }
+    ],
+    "ghosts": [
+     {
+      "file": "alesiadavina/paranormal-female-ghost-attack-sound-effect-alesiadavina.wav",
+      "a": 2.6,
+      "b": 6.0,
+      "at": 0,
+      "db": -7,
+      "fin": 0.05,
+      "fout": 0.7
+     },
+     {
+      "file": "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.1,
+      "b": 4.5,
+      "at": 0.1,
+      "db": -10,
+      "fin": 0.1,
+      "fout": 1.0,
+      "lo": 250
+     }
+    ],
+    "ghosts_db": 5
+   }
+  },
+  {
+   "id": "Demon_GetOut_Loud",
+   "group": "Demon",
+   "letter": "4Q",
+   "name": "\"Get out of here!\", ghosts louder",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 3.6,
+    "words": [
+     {
+      "file": "alesiadavina/possessed-woman-get-out-of-here-horror-sfx-alesiadavina.wav",
+      "a": 0,
+      "b": 2.25,
+      "at": 0,
+      "low": -8
+     }
+    ],
+    "ghosts": [
+     {
+      "file": "alesiadavina/paranormal-female-ghost-attack-sound-effect-alesiadavina.wav",
+      "a": 2.6,
+      "b": 6.0,
+      "at": 0,
+      "db": -7,
+      "fin": 0.05,
+      "fout": 0.7
+     },
+     {
+      "file": "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.1,
+      "b": 4.5,
+      "at": 0.1,
+      "db": -10,
+      "fin": 0.1,
+      "fout": 1.0,
+      "lo": 250
+     }
+    ],
+    "ghosts_db": 10
+   }
+  },
+  {
+   "id": "Demon_ComeOut",
+   "group": "Demon",
+   "letter": "5P",
+   "name": "\"Come out, come out, wherever you are.\"",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 5.9,
+    "words": [
+     {
+      "file": "alesiadavina/wicked-woman-says-come-out-come-out-wherever-you-are-alesiadavina.wav",
+      "a": 0,
+      "b": 3.9,
+      "at": 0.6,
+      "low": -7
+     }
+    ],
+    "ghosts": [
+     {
+      "file": "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.1,
+      "b": 6.7,
+      "at": 0,
+      "db": -9,
+      "fin": 0.5,
+      "fout": 1.0,
+      "lo": 250
+     },
+     {
+      "file": "alesiadavina/male-poltergeist-seems-to-fill-the-room-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.8,
+      "b": 7.6,
+      "at": 0,
+      "db": -8,
+      "fin": 0.6,
+      "fout": 1.2,
+      "hi": 500
+     }
+    ],
+    "ghosts_db": 6
+   }
+  },
+  {
+   "id": "Demon_ComeOut_Loud",
+   "group": "Demon",
+   "letter": "5Q",
+   "name": "\"Come out, come out, wherever you are.\", ghosts louder",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 5.9,
+    "words": [
+     {
+      "file": "alesiadavina/wicked-woman-says-come-out-come-out-wherever-you-are-alesiadavina.wav",
+      "a": 0,
+      "b": 3.9,
+      "at": 0.6,
+      "low": -7
+     }
+    ],
+    "ghosts": [
+     {
+      "file": "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.1,
+      "b": 6.7,
+      "at": 0,
+      "db": -9,
+      "fin": 0.5,
+      "fout": 1.0,
+      "lo": 250
+     },
+     {
+      "file": "alesiadavina/male-poltergeist-seems-to-fill-the-room-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.8,
+      "b": 7.6,
+      "at": 0,
+      "db": -8,
+      "fin": 0.6,
+      "fout": 1.2,
+      "hi": 500
+     }
+    ],
+    "ghosts_db": 11
+   }
+  },
+  {
+   "id": "Demon_Wrong",
+   "group": "Demon",
+   "letter": "6P",
+   "name": "\"Wrong decision.\"",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 4.6,
+    "words": [
+     {
+      "file": "alesiadavina/wicked-woman-says-wrong-decision-voice-line-alesiadavina.wav",
+      "a": 0,
+      "b": 2.6,
+      "at": 0.6,
+      "low": -9,
+      "fout": 0.9
+     }
+    ],
+    "ghosts": [
+     {
+      "file": "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.1,
+      "b": 5.4,
+      "at": 0,
+      "db": -9,
+      "fin": 0.5,
+      "fout": 1.0,
+      "lo": 250
+     },
+     {
+      "file": "alesiadavina/male-poltergeist-dark-lurking-horror-breath-alesiadavina.wav",
+      "a": 1.9,
+      "b": 6.4,
+      "at": 0,
+      "db": -8,
+      "fin": 0.5,
+      "fout": 1.0,
+      "hi": 900
+     }
+    ],
+    "ghosts_db": 7
+   }
+  },
+  {
+   "id": "Demon_Wrong_Loud",
+   "group": "Demon",
+   "letter": "6Q",
+   "name": "\"Wrong decision.\", ghosts louder",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 4.6,
+    "words": [
+     {
+      "file": "alesiadavina/wicked-woman-says-wrong-decision-voice-line-alesiadavina.wav",
+      "a": 0,
+      "b": 2.6,
+      "at": 0.6,
+      "low": -9,
+      "fout": 0.9
+     }
+    ],
+    "ghosts": [
+     {
+      "file": "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.1,
+      "b": 5.4,
+      "at": 0,
+      "db": -9,
+      "fin": 0.5,
+      "fout": 1.0,
+      "lo": 250
+     },
+     {
+      "file": "alesiadavina/male-poltergeist-dark-lurking-horror-breath-alesiadavina.wav",
+      "a": 1.9,
+      "b": 6.4,
+      "at": 0,
+      "db": -8,
+      "fin": 0.5,
+      "fout": 1.0,
+      "hi": 900
+     }
+    ],
+    "ghosts_db": 12
+   }
+  },
+  {
+   "id": "Demon_Laugh",
+   "group": "Demon",
+   "letter": "7P",
+   "name": "She laughs: the last chance in the closet",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 5.2,
+    "words": [
+     {
+      "file": "alesiadavina/wicked-woman-sound-effect-laughter-2-alesiadavina.wav",
+      "a": 0,
+      "b": 4.8,
+      "at": 0,
+      "low": -9,
+      "fout": 0.8
+     }
+    ],
+    "ghosts": [
+     {
+      "file": "alesiadavina/male-poltergeist-seems-to-laugh-maliciously-paranormal-sound-alesiadavina.wav",
+      "a": 1.0,
+      "b": 5.2,
+      "at": 0,
+      "db": -7,
+      "fin": 0.05,
+      "fout": 1.0,
+      "hi": 1200
+     },
+     {
+      "file": "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.1,
+      "b": 5.9,
+      "at": 0.1,
+      "db": -10,
+      "fin": 0.2,
+      "fout": 1.0,
+      "lo": 250
+     }
+    ],
+    "ghosts_db": 7
+   }
+  },
+  {
+   "id": "Demon_Laugh_Loud",
+   "group": "Demon",
+   "letter": "7Q",
+   "name": "She laughs: the last chance in the closet, ghosts louder",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 5.2,
+    "words": [
+     {
+      "file": "alesiadavina/wicked-woman-sound-effect-laughter-2-alesiadavina.wav",
+      "a": 0,
+      "b": 4.8,
+      "at": 0,
+      "low": -9,
+      "fout": 0.8
+     }
+    ],
+    "ghosts": [
+     {
+      "file": "alesiadavina/male-poltergeist-seems-to-laugh-maliciously-paranormal-sound-alesiadavina.wav",
+      "a": 1.0,
+      "b": 5.2,
+      "at": 0,
+      "db": -7,
+      "fin": 0.05,
+      "fout": 1.0,
+      "hi": 1200
+     },
+     {
+      "file": "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.1,
+      "b": 5.9,
+      "at": 0.1,
+      "db": -10,
+      "fin": 0.2,
+      "fout": 1.0,
+      "lo": 250
+     }
+    ],
+    "ghosts_db": 12
+   }
+  },
+  {
+   "id": "Demon_Dinner",
+   "group": "Demon",
+   "letter": "10P",
+   "name": "\"Dinner is ready!\"",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 4.6,
+    "words": [
+     {
+      "file": "alesiadavina/wicked-woman-says-dinner-is-ready-voice-line-alesiadavina.wav",
+      "a": 0,
+      "b": 2.75,
+      "at": 0.6,
+      "low": -9
+     }
+    ],
+    "ghosts": [
+     {
+      "file": "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.1,
+      "b": 5.4,
+      "at": 0,
+      "db": -9,
+      "fin": 0.5,
+      "fout": 1.0,
+      "lo": 250
+     },
+     {
+      "file": "alesiadavina/male-poltergeist-seems-to-fill-the-room-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.8,
+      "b": 6.3,
+      "at": 0,
+      "db": -8,
+      "fin": 0.6,
+      "fout": 1.2,
+      "hi": 500
+     }
+    ],
+    "ghosts_db": 1
+   }
+  },
+  {
+   "id": "Demon_Dinner_Loud",
+   "group": "Demon",
+   "letter": "10Q",
+   "name": "\"Dinner is ready!\", ghosts louder",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 4.6,
+    "words": [
+     {
+      "file": "alesiadavina/wicked-woman-says-dinner-is-ready-voice-line-alesiadavina.wav",
+      "a": 0,
+      "b": 2.75,
+      "at": 0.6,
+      "low": -9
+     }
+    ],
+    "ghosts": [
+     {
+      "file": "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.1,
+      "b": 5.4,
+      "at": 0,
+      "db": -9,
+      "fin": 0.5,
+      "fout": 1.0,
+      "lo": 250
+     },
+     {
+      "file": "alesiadavina/male-poltergeist-seems-to-fill-the-room-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.8,
+      "b": 6.3,
+      "at": 0,
+      "db": -8,
+      "fin": 0.6,
+      "fout": 1.2,
+      "hi": 500
+     }
+    ],
+    "ghosts_db": 6
+   }
+  },
+  {
+   "id": "Self_Crazy",
+   "group": "Self",
+   "letter": "1P",
+   "name": "\"They say I'm crazy. They know nothing.\"",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 5.9,
+    "words": [
+     {
+      "file": "alesiadavina/wicked-woman-says-they-say-im-crazy-voice-line-alesiadavina.wav",
+      "a": 0,
+      "b": 5.9,
+      "at": 0,
+      "fout": 0.6
+     }
+    ]
+   },
+   "hp": 80,
+   "watch": "does she sound human enough next to the demon? The echo is part of the recordings"
+  },
+  {
+   "id": "Self_Where",
+   "group": "Self",
+   "letter": "2P",
+   "name": "\"Tell me where is he.\"",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 8.5,
+    "words": [
+     {
+      "file": "alesiadavina/desperate-woman-asks-tell-me-where-is-he-voice-line-alesiadavina.wav",
+      "a": 0,
+      "b": 8.5,
+      "at": 0,
+      "fout": 2.8
+     }
+    ]
+   },
+   "hp": 80
+  },
+  {
+   "id": "Self_Help",
+   "group": "Self",
+   "letter": "8P",
+   "name": "\"Help, help, help.\" In the game much quieter than here",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 6.5,
+    "words": [
+     {
+      "file": "alesiadavina/desperate-woman-begs-help-help-help-voice-line-alesiadavina.wav",
+      "a": 0,
+      "b": 6.5,
+      "at": 0,
+      "fout": 2
+     }
+    ]
+   },
+   "hp": 80
+  },
+  {
+   "id": "Self_Worse",
+   "group": "Self",
+   "letter": "9P",
+   "name": "\"It's getting worse.\"",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 5,
+    "words": [
+     {
+      "file": "alesiadavina/desperate-woman-says-its-getting-worse-voice-line-alesiadavina.wav",
+      "a": 0,
+      "b": 5,
+      "at": 0,
+      "fout": 2.2
+     }
+    ]
+   },
+   "hp": 80
+  },
+  {
+   "id": "Self_Why",
+   "group": "Self",
+   "letter": "12P",
+   "name": "\"Why are you doing this to me?\"",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 8.3,
+    "words": [
+     {
+      "file": "alesiadavina/desperate-woman-asks-why-are-you-doing-this-to-me-voice-line-alesiadavina.wav",
+      "a": 0,
+      "b": 8.3,
+      "at": 0,
+      "fout": 2.8
+     }
+    ]
+   },
+   "hp": 80
+  },
+  {
+   "id": "Catch_Scream",
+   "group": "Catch",
+   "letter": "Q",
+   "name": "The scream alone: the rage of P (Coll Anderson, Sonniss) with the ghosts rushing in",
+   "source": "alesiadavina",
+   "mix": {
+    "long": 2.6,
+    "ghosts_db": 6,
+    "words": [
+     {
+      "file": "sonniss/2015__EFX SD Female Ragging Creature 03 A.wav",
+      "a": 1.6,
+      "b": 3.3,
+      "at": 0.25,
+      "low": -9
+     }
+    ],
+    "ghosts": [
+     {
+      "file": "alesiadavina/paranormal-female-ghost-attack-sound-effect-alesiadavina.wav",
+      "a": 2.55,
+      "b": 5.05,
+      "at": 0,
+      "db": -5,
+      "fin": 0.1,
+      "fout": 0.7
+     }
+    ]
+   }
+  },
+  {
+   "id": "Catch_Short",
+   "group": "Catch",
+   "letter": "R",
+   "name": "Every later catch: scream, then \"Dinner is ready!\"",
+   "source": "alesiadavina",
+   "scene": [
+    [
+     "Catch_Scream",
+     0,
+     0
+    ],
+    [
+     "Demon_Dinner",
+     1.5,
+     0
+    ]
+   ]
+  },
+  {
+   "id": "Catch_Turn",
+   "group": "Catch",
+   "letter": "11P",
+   "name": "The turn: the ghosts leave, then the deep voice, and she is left laughing alone",
+   "source": "alesiadavina",
+   "watch": "can you hear the moment she comes back?",
+   "mix": {
+    "long": 11.5,
+    "duck": 4,
+    "ghosts_db": 6,
+    "words": [
+     {
+      "file": "alesiadavina/siren-victory-laughter-as-the-ship-goes-down-alesiadavina.wav",
+      "a": 0,
+      "b": 2.75,
+      "at": 0.3,
+      "shift": -2,
+      "low": -9,
+      "under": 1,
+      "fout": 0.35
+     },
+     {
+      "file": "alesiadavina/siren-victory-laughter-as-the-ship-goes-down-alesiadavina.wav",
+      "a": 0.55,
+      "b": 2.75,
+      "at": 2.55,
+      "shift": -1,
+      "low": -9,
+      "under": 8,
+      "db": -1,
+      "fout": 0.35
+     },
+     {
+      "file": "alesiadavina/siren-victory-laughter-as-the-ship-goes-down-alesiadavina.wav",
+      "a": 0.55,
+      "b": 6.5,
+      "at": 4.6,
+      "tempo": 0.88,
+      "db": -3,
+      "fout": 3
+     }
+    ],
+    "ghosts": [
+     {
+      "file": "alesiadavina/female-ghost-seems-to-speak-unclearly-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.1,
+      "b": 4.7,
+      "at": 0,
+      "db": -9,
+      "fin": 0.5,
+      "fout": 1.0,
+      "lo": 250
+     },
+     {
+      "file": "alesiadavina/male-poltergeist-seems-to-fill-the-room-paranormal-sound-1-alesiadavina.wav",
+      "a": 1.8,
+      "b": 4.8,
+      "at": 0,
+      "db": -9,
+      "fin": 0.5,
+      "fout": 1.6,
+      "hi": 500
+     },
+     {
+      "file": "alesiadavina/male-poltergeist-seems-to-laugh-maliciously-paranormal-sound-alesiadavina.wav",
+      "a": 1.0,
+      "b": 3.2,
+      "at": 0.6,
+      "db": -7,
+      "fin": 0.2,
+      "fout": 1.2,
+      "hi": 1200
+     }
+    ]
+   }
+  },
+  {
+   "id": "Catch_Whole",
+   "group": "Catch",
+   "letter": "S",
+   "name": "The first catch of the night, whole: scream, \"Dinner is ready!\", the turn, silence, \"Why are you doing this to me?\"",
+   "source": "alesiadavina",
+   "watch": "is it too long? A player who is alone comes back after 10 seconds and would miss the end",
+   "scene": [
+    [
+     "Catch_Scream",
+     0,
+     0
+    ],
+    [
+     "Demon_Dinner",
+     1.5,
+     0
+    ],
+    [
+     "Catch_Turn",
+     5.2,
+     -1
+    ],
+    [
+     "Self_Why",
+     14.2,
+     -4
+    ]
+   ]
   }
  ],
  "rejected": [

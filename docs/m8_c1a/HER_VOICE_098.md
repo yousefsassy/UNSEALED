@@ -1,6 +1,6 @@
 # Her two voices (#098)
 
-**Status:** the twelve recordings are the owner's choice, and that all of them are in the game. **The order and the moment of each line: approved by the owner, 2026-12-26.** How each one sounds, the uploads and the building still wait for a yes of their own. Nothing is built, uploaded or listened to by Claude.
+**Status:** the twelve recordings are the owner's choice, and that all of them are in the game. **The order and the moment of each line: approved by the owner, 2026-12-26.** How each one sounds, the uploads and the building still wait for a yes of their own. **All lines are prepared and on the listening page** (groups "Her lines" and "She has you"). Nothing is built, uploaded or listened to by Claude.
 
 **The owner's wish:** her demonic side comes out, and at the same time she comes to herself and speaks in her normal voice.
 
@@ -57,9 +57,16 @@ In the order a night usually brings them. All of these moments exist in the game
 - **Words change nothing she does.** No timing, speed, warning or rule moves. No line gives away what she cannot know, and none means that it is safe.
 - **Everything has a caption,** on the existing switch, and only above ground.
 
+## As prepared (2026-12-26)
+Recipes: `mix` and `scene` in `assets/audio/external/sounds.json`; built by `prepare_external.py`. Row numbers on the page are the numbers above.
+- **P** has the ghosts 13 to 16 dB under the words where speech is understood ("Don't go on my nerves" 20), **Q** 5 dB louder. The deep voice lies 7 to 9 semitones lower.
+- **The turn (11P):** the recording holds less than two seconds of laughter. It sounds three times: deep with the ghosts, half deep without them, then bare, slower and at its own height.
+- **The catch:** scream (Q), later catches (R, 6 s), the whole first catch (S, about 20 s of sound). **A player who is alone comes back after 10 s and would miss the end of S:** to decide after listening.
+- The human lines carry a long echo that belongs to the recordings; it was faded out earlier, not removed. "Help, help, help" is as loud on the page as the others and much quieter in the game.
+
 ## What it needs
-1. **The files,** saved by the owner with "Download WAV" on each page (one performer, no AI, free for commercial games, no credit needed). Links below.
-2. **Preparing and listening:** cut the words out (some files are far longer than their line: "Wrong decision" 16 s, the desperate lines 9 to 11 s), deepen the demon, build the turn, put the catch together, all on the listening page.
+1. **Done. The files,** saved by the owner with "Download WAV" on each page (one performer, no AI, free for commercial games, no credit needed). Links below.
+2. **Prepared; the listening is the owner's.** Cut the words out (some files are far longer than their line: "Wrong decision" 16 s, the desperate lines 9 to 11 s), deepen the demon, build the turn, put the catch together, all on the listening page.
 3. **The owner's yes by ear,** then the same private upload round as the other sounds.
 4. **Building,** only then and only with the owner's go: `MournerService` puts the line on her model the way `Motif` is (time and name), a small pure module decides whether a line may sound (with a spec), `MournerController` plays it and draws the caption, and the hum waits as it does for the tune. No new remote.
 
